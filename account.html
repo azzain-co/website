@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="emerald">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>حسابي | الزين</title>
+  <meta name="description" content="حسابك لدى الزين.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b3b30">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/features.css">
+  <link rel="stylesheet" href="assets/css/art.css">
+  <link rel="stylesheet" href="assets/css/anim.css">
+  <link rel="stylesheet" href="assets/css/gradients.css">
+  <link rel="stylesheet" href="assets/css/extras.css">
+  <link rel="stylesheet" href="assets/css/ux.css">
+  <link rel="stylesheet" href="assets/css/account.css">
+</head>
+<body data-page="account">
+  <header class="site-header" id="site-header"></header>
+
+  <section class="page-banner">
+    <div class="container"><h1>حسابي</h1><p id="acc-hello">جارٍ التحميل…</p></div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="acc-bar">
+        <a href="admin.html" class="btn btn-sm" id="admin-link" hidden>لوحة التحكم</a>
+        <a href="contact.html#quote" class="btn btn-sm btn-outline-dark">طلب جديد</a>
+        <button type="button" class="btn btn-sm btn-outline-dark" id="logout-btn">تسجيل الخروج</button>
+      </div>
+      <h2>طلباتي ومشاريعي</h2>
+      <div id="my-requests" class="req-list" aria-live="polite"></div>
+      <details class="card acc-settings">
+        <summary>بيانات الحساب وكلمة المرور</summary>
+        <form class="quote-form" id="profile-edit">
+          <div class="row">
+            <label>الاسم<input name="name" required></label>
+            <label>الشركة / المنشأة<input name="company"></label>
+          </div>
+          <label>الجوال<input name="phone" type="tel" dir="ltr"></label>
+          <button class="btn" type="submit">حفظ البيانات</button>
+          <p class="form-msg" aria-live="polite"></p>
+        </form>
+        <form class="quote-form" id="password-edit">
+          <div class="row">
+            <label>كلمة المرور الحالية<input name="current" type="password" required autocomplete="current-password"></label>
+            <label>كلمة المرور الجديدة<input name="new" type="password" required minlength="8" autocomplete="new-password"></label>
+          </div>
+          <button class="btn" type="submit">تغيير كلمة المرور</button>
+          <p class="form-msg" aria-live="polite"></p>
+        </form>
+      </details>
+    </div>
+  </section>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/city-pages.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/features.js"></script>
+  <script src="assets/js/extras.js"></script>
+  <script src="assets/js/account.js"></script>
+  <script>ICONS.run();</script>
+  <script src="assets/js/anim.js"></script>
+</body>
+</html>

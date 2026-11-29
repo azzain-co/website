@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="emerald">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تسجيل الدخول | الزين</title>
+  <meta name="description" content="سجّل دخولك لمتابعة طلباتك ومشاريعك مع الزين.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b3b30">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/features.css">
+  <link rel="stylesheet" href="assets/css/art.css">
+  <link rel="stylesheet" href="assets/css/anim.css">
+  <link rel="stylesheet" href="assets/css/gradients.css">
+  <link rel="stylesheet" href="assets/css/extras.css">
+  <link rel="stylesheet" href="assets/css/ux.css">
+  <link rel="stylesheet" href="assets/css/account.css">
+</head>
+<body data-page="account">
+  <header class="site-header" id="site-header"></header>
+
+  <section class="page-banner">
+    <div class="container"><h1>حسابي</h1><p>تابع طلباتك ومشاريعك وتحديثات التنفيذ في مكان واحد</p></div>
+  </section>
+  <section class="section">
+    <div class="container narrow">
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-tab="login" role="tab" aria-selected="true">تسجيل الدخول</button>
+        <button type="button" class="auth-tab" data-tab="register" role="tab" aria-selected="false">حساب جديد</button>
+      </div>
+      <form class="quote-form card auth-form" id="login-form" data-panel="login">
+        <label>البريد الإلكتروني<input name="email" type="email" required dir="ltr" autocomplete="email"></label>
+        <label>كلمة المرور<input name="password" type="password" required minlength="8" autocomplete="current-password"></label>
+        <button class="btn" type="submit">دخول</button>
+        <button type="button" class="link-btn" data-show="forgot">نسيت كلمة المرور؟</button>
+        <p class="form-msg" aria-live="polite"></p>
+      </form>
+      <form class="quote-form card auth-form" id="register-form" data-panel="register" hidden>
+        <div class="row">
+          <label>الاسم<input name="name" required autocomplete="name"></label>
+          <label>الشركة / المنشأة<input name="company" autocomplete="organization"></label>
+        </div>
+        <div class="row">
+          <label>البريد الإلكتروني<input name="email" type="email" required dir="ltr" autocomplete="email"></label>
+          <label>الجوال<input name="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx"></label>
+        </div>
+        <label>كلمة المرور (8 أحرف على الأقل)<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+        <button class="btn" type="submit">إنشاء الحساب</button>
+        <p class="muted small">لو أرسلت طلبات قبل كده بنفس البريد، هتظهر في حسابك تلقائيًا.</p>
+        <p class="form-msg" aria-live="polite"></p>
+      </form>
+      <form class="quote-form card auth-form" id="forgot-form" data-panel="forgot" hidden>
+        <p>اكتب بريدك وهنرسلك رابط لإعادة تعيين كلمة المرور.</p>
+        <label>البريد الإلكتروني<input name="email" type="email" required dir="ltr" autocomplete="email"></label>
+        <button class="btn" type="submit">إرسال الرابط</button>
+        <button type="button" class="link-btn" data-show="login">رجوع لتسجيل الدخول</button>
+        <p class="form-msg" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/city-pages.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/features.js"></script>
+  <script src="assets/js/extras.js"></script>
+  <script src="assets/js/account.js"></script>
+  <script>ICONS.run();</script>
+  <script src="assets/js/anim.js"></script>
+</body>
+</html>

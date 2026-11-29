@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="emerald">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لوحة التحكم | الزين</title>
+  <meta name="description" content="لوحة تحكم الزين.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b3b30">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/features.css">
+  <link rel="stylesheet" href="assets/css/art.css">
+  <link rel="stylesheet" href="assets/css/anim.css">
+  <link rel="stylesheet" href="assets/css/gradients.css">
+  <link rel="stylesheet" href="assets/css/extras.css">
+  <link rel="stylesheet" href="assets/css/ux.css">
+  <link rel="stylesheet" href="assets/css/account.css">
+</head>
+<body data-page="admin">
+  <header class="site-header" id="site-header"></header>
+
+  <section class="page-banner">
+    <div class="container"><h1>لوحة التحكم</h1><p>الطلبات والمشاريع والعملاء</p></div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="acc-bar">
+        <button type="button" class="btn btn-sm" data-view="requests">الطلبات</button>
+        <button type="button" class="btn btn-sm btn-outline-dark" data-view="users">العملاء</button>
+        <button type="button" class="btn btn-sm btn-outline-dark" id="new-project">+ مشروع جديد</button>
+        <a href="account.html" class="btn btn-sm btn-outline-dark">حسابي</a>
+      </div>
+      <div id="view-requests">
+        <div class="adm-filters">
+          <input type="search" id="adm-q" placeholder="بحث: اسم، شركة، جوال، رقم مشروع…">
+          <div id="adm-status" class="chips"></div>
+        </div>
+        <div id="adm-list" class="adm-table" aria-live="polite"></div>
+      </div>
+      <div id="view-users" hidden><div id="adm-users" class="adm-table"></div></div>
+    </div>
+  </section>
+  <dialog id="req-dialog" class="adm-dialog">
+    <form method="dialog" class="dlg-close"><button aria-label="إغلاق">✕</button></form>
+    <div id="req-detail"></div>
+  </dialog>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/city-pages.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/features.js"></script>
+  <script src="assets/js/extras.js"></script>
+  <script src="assets/js/account.js"></script>
+  <script>ICONS.run();</script>
+  <script src="assets/js/anim.js"></script>
+</body>
+</html>

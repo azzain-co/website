@@ -19,11 +19,16 @@
         <a class="btn" target="_blank" rel="noopener" href="${wa(T("استفسار عن المشروع رقم ", "Inquiry about project ") + code)}">${T("استفسر عن مشروعك", "Ask about your project")}</a>
       </article>`;
   };
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const code = form.code.value.trim().toUpperCase();
+    const code = form.code.value.trim().toUpperCase(), last4 = form.last4.value.trim();
     const p = TRACKING[code];
-    if (p && p.phoneLast4 === form.last4.value.trim()) show(code, p);
-    else out.innerHTML = `<div class="card track-card"><h3>${T("لم نجد مشروعًا بهذه البيانات", "No project found with these details")}</h3><p class="muted">${T("تأكد من رقم المشروع وآخر 4 أرقام من الجوال، أو تواصل معنا.", "Check the project number and the last 4 digits of the mobile, or contact us.")}</p><a class="btn" target="_blank" rel="noopener" href="${wa(T("مرحبًا، أحتاج متابعة مشروعي رقم ", "Hello, I need an update on project ") + code)}">${T("تواصل عبر واتساب", "Contact us on WhatsApp")}</a></div>`;
+    if (p && p.phoneLast4 === last4) return show(code, p);
+    /* المشاريع الحقيقية من لوحة التحكم */
+    if (typeof API !== "undefined") {
+      const r = await API.call(`requests.php?a=track&ref=${encodeURIComponent(code)}&last4=${encodeURIComponent(last4)}`);
+      if (r.ok && r.project) return show(code, { title: r.project.title || T("مشروعك", "Your project"), progress: r.project.progress, current: r.project.stage, updates: r.project.updates });
+    }
+    out.innerHTML = `<div class="card track-card"><h3>${T("لم نجد مشروعًا بهذه البيانات", "No project found with these details")}</h3><p class="muted">${T("تأكد من رقم المشروع وآخر 4 أرقام من الجوال، أو تواصل معنا.", "Check the project number and the last 4 digits of the mobile, or contact us.")}</p><a class="btn" target="_blank" rel="noopener" href="${wa(T("مرحبًا، أحتاج متابعة مشروعي رقم ", "Hello, I need an update on project ") + code)}">${T("تواصل عبر واتساب", "Contact us on WhatsApp")}</a></div>`;
   });
 })();

@@ -2,7 +2,7 @@
    كل الطلبات بتتبعت كرسالة واتساب جاهزة على رقم الشركة (الموقع static من غير سيرفر) */
 (function () {
   const wa = (msg) => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg)}`;
-  const send = (lines) => window.open(wa(lines.filter(Boolean).join("\n")), "_blank");
+  const send = (lines, type, d) => { window.open(wa(lines.filter(Boolean).join("\n")), "_blank"); if (type) saveRequest(type, d || {}, lines); };
   const svcName = (id) => (SERVICES.find((s) => s.id === id) || {}).title || id;
   const money = (n) => Math.round(n / 50) * 50;
   const fmt = (n) => money(n).toLocaleString("en-US");
@@ -43,7 +43,7 @@
         `${T("المساحة", "Area")}: ${last.a} ${last.unit}`,
         `${T("حالة الموقع", "Site condition")}: ${calc.condition.selectedOptions[0].text}`,
         `${T("التكلفة التقريبية", "Estimated cost")}: ${fmt(last.lo)} - ${fmt(last.hi)} ${T("ريال", "SAR")}`,
-        T("نرجو ترتيب معاينة وإرسال عرض سعر نهائي.", "Please arrange a site visit and send a final quote.")]);
+        T("نرجو ترتيب معاينة وإرسال عرض سعر نهائي.", "Please arrange a site visit and send a final quote.")], "estimate", d);
     });
   }
 
@@ -67,7 +67,7 @@
         `${T("الخدمات المطلوبة", "Required services")}: ${s.join(sep)}`,
         `${T("عدد الزيارات الوقائية", "Preventive visits")}: ${d.frequency}`,
         d.start && `${T("تاريخ البدء المتوقع", "Expected start")}: ${d.start}`,
-        d.notes && `${T("ملاحظات", "Notes")}: ${d.notes}`]);
+        d.notes && `${T("ملاحظات", "Notes")}: ${d.notes}`], "contract", d);
     });
   }
 
@@ -142,7 +142,7 @@
       send([T("طلب حجز زيارة معاينة", "Site visit booking request"),
         `${T("الشركة", "Company")}: ${d.company}`, `${T("المسؤول", "Contact")}: ${d.name}`, `${T("الجوال", "Mobile")}: ${d.phone}`,
         `${T("الخدمة", "Service")}: ${svc}`, `${T("الموعد", "Date")}: ${day}`, `${T("الوقت", "Time")}: ${d.slot}`,
-        `${T("العنوان", "Address")}: ${d.address}`, d.notes && `${T("ملاحظات", "Notes")}: ${d.notes}`]);
+        `${T("العنوان", "Address")}: ${d.address}`, d.notes && `${T("ملاحظات", "Notes")}: ${d.notes}`], "visit", d);
     });
   }
 })();

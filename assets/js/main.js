@@ -49,6 +49,7 @@
       <button class="menu-toggle" aria-label="${T("القائمة", "Menu")}" aria-expanded="false">☰</button>
       <nav class="menu">
         ${nav.map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>`).join("")}
+        <a href="${BASE}account.html" class="account-link"${page === "account" || page === "admin" ? ' aria-current="page"' : ""}>${T("حسابي", "My account")}</a>
         <a href="${langSwitchHref()}" class="lang-switch" hreflang="${T("en", "ar")}" lang="${T("en", "ar")}">${T("English", "العربية")}</a>
         <a href="contact.html#quote" class="btn btn-sm">${T("طلب عرض سعر", "Request a quote")}</a>
       </nav>
@@ -226,6 +227,7 @@
         d.details && `${T("التفاصيل", "Details")}: ${d.details}`
       ].filter(Boolean).join("\n");
       window.open(wa(msg), "_blank");
+      saveRequest("quote", d, msg.split("\n"));
     });
   }
 

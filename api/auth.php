@@ -1,0 +1,116 @@
+<?php
+/* Accounts: register, login, logout, current user, profile, password reset. */
+declare(strict_types=1);
+require __DIR__ . '/_lib.php';
+
+$a = $_GET['a'] ?? '';
+
+if ($a === 'me') {
+    out(['ok' => true, 'user' => current_user()]);
+}
+
+if ($a === 'register') {
+    $d = input();
+    $name = str($d, 'name', 120); $email = strtolower(str($d, 'email', 190));
+    $phone = norm_phone(str($d, 'phone', 30)); $company = str($d, 'company', 160);
+    $pass = isset($d['password']) && is_string($d['password']) ? $d['password'] : '';
+    if ($name === '' || !valid_email($email)) fail(422, 'invalid_input');
+    if (mb_strlen($pass) < 8 || mb_strlen($pass) > 200) fail(422, 'weak_password');
+    if (too_many('register', client_ip(), 5, 60)) fail(429, 'too_many');
+    note_attempt('register', client_ip());
+    $st = db()->prepare("SELECT 1 FROM users WHERE email=?"); $st->execute([$email]);
+    if ($st->fetchColumn()) fail(409, 'email_taken');
+    $role = 'customer';
+    /* First admin: only with the one-time setup code from the server config, and only while no admin exists. */
+    $setup = str($d, 'setup', 100); $code = (string)(cfg()['admin_setup_code'] ?? '');
+    if ($setup !== '' && $code !== '' && hash_equals($code, $setup)
+        && !db()->query("SELECT 1 FROM users WHERE role='admin' LIMIT 1")->fetchColumn()) $role = 'admin';
+    db()->prepare("INSERT INTO users (name,email,phone,company,password_hash,role) VALUES (?,?,?,?,?,?)")
+        ->execute([$name, $email, $phone, $company, password_hash($pass, PASSWORD_DEFAULT), $role]);
+    $uid = (int)db()->lastInsertId();
+    link_requests($uid, $email);
+    start_session(); session_regenerate_id(true); $_SESSION['uid'] = $uid;
+    out(['ok' => true, 'user' => current_user()]);
+}
+
+if ($a === 'login') {
+    $d = input();
+    $email = strtolower(str($d, 'email', 190));
+    $pass = isset($d['password']) && is_string($d['password']) ? $d['password'] : '';
+    if (too_many('login_ip', client_ip(), 20, 15) || too_many('login_email', $email, 8, 15)) fail(429, 'too_many');
+    $st = db()->prepare("SELECT id,email,password_hash FROM users WHERE email=?"); $st->execute([$email]);
+    $u = $st->fetch();
+    if (!$u || !password_verify($pass, $u['password_hash'])) {
+        note_attempt('login_ip', client_ip()); note_attempt('login_email', $email);
+        fail(401, 'wrong_credentials');
+    }
+    if (password_needs_rehash($u['password_hash'], PASSWORD_DEFAULT)) {
+        db()->prepare("UPDATE users SET password_hash=? WHERE id=?")->execute([password_hash($pass, PASSWORD_DEFAULT), $u['id']]);
+    }
+    db()->prepare("UPDATE users SET last_login_at=NOW() WHERE id=?")->execute([$u['id']]);
+    link_requests((int)$u['id'], $u['email']);
+    start_session(); session_regenerate_id(true); $_SESSION['uid'] = (int)$u['id'];
+    out(['ok' => true, 'user' => current_user()]);
+}
+
+if ($a === 'logout') {
+    input(); start_session();
+    $_SESSION = [];
+    $p = session_get_cookie_params();
+    setcookie(session_name(), '', ['expires' => time() - 3600, 'path' => $p['path'], 'secure' => $p['secure'], 'httponly' => true, 'samesite' => 'Lax']);
+    session_destroy();
+    out(['ok' => true]);
+}
+
+if ($a === 'profile') {
+    $u = require_user(); $d = input();
+    $name = str($d, 'name', 120); if ($name === '') fail(422, 'invalid_input');
+    db()->prepare("UPDATE users SET name=?, phone=?, company=? WHERE id=?")
+        ->execute([$name, norm_phone(str($d, 'phone', 30)), str($d, 'company', 160), $u['id']]);
+    out(['ok' => true, 'user' => current_user()]);
+}
+
+if ($a === 'password') {
+    $u = require_user(); $d = input();
+    $cur = is_string($d['current'] ?? null) ? $d['current'] : ''; $new = is_string($d['new'] ?? null) ? $d['new'] : '';
+    $st = db()->prepare("SELECT password_hash FROM users WHERE id=?"); $st->execute([$u['id']]);
+    if (!password_verify($cur, (string)$st->fetchColumn())) fail(401, 'wrong_credentials');
+    if (mb_strlen($new) < 8 || mb_strlen($new) > 200) fail(422, 'weak_password');
+    db()->prepare("UPDATE users SET password_hash=? WHERE id=?")->execute([password_hash($new, PASSWORD_DEFAULT), $u['id']]);
+    session_regenerate_id(true);
+    out(['ok' => true]);
+}
+
+if ($a === 'forgot') {
+    $d = input(); $email = strtolower(str($d, 'email', 190));
+    if (too_many('forgot', client_ip(), 5, 60)) fail(429, 'too_many');
+    note_attempt('forgot', client_ip());
+    $st = db()->prepare("SELECT id,name FROM users WHERE email=?"); $st->execute([$email]);
+    if ($u = $st->fetch()) {
+        $token = bin2hex(random_bytes(32));
+        db()->prepare("DELETE FROM password_resets WHERE user_id=? OR expires_at < NOW()")->execute([$u['id']]);
+        db()->prepare("INSERT INTO password_resets (token_hash,user_id,expires_at) VALUES (?,?, NOW() + INTERVAL 1 HOUR)")
+            ->execute([hash('sha256', $token), $u['id']]);
+        $link = rtrim(cfg()['site_url'], '/') . '/reset.html#' . $token;
+        send_mail($email, 'إعادة تعيين كلمة المرور - الزين',
+            "مرحبًا {$u['name']}،\n\nلإعادة تعيين كلمة المرور افتح الرابط التالي (صالح لمدة ساعة):\n$link\n\nإذا لم تطلب ذلك، تجاهل هذه الرسالة.\n\nالزين");
+    }
+    out(['ok' => true]); // same answer whether or not the email exists
+}
+
+if ($a === 'reset') {
+    $d = input();
+    $token = str($d, 'token', 100); $pass = is_string($d['password'] ?? null) ? $d['password'] : '';
+    if (mb_strlen($pass) < 8 || mb_strlen($pass) > 200) fail(422, 'weak_password');
+    if (too_many('reset', client_ip(), 10, 60)) fail(429, 'too_many');
+    note_attempt('reset', client_ip());
+    $st = db()->prepare("SELECT user_id FROM password_resets WHERE token_hash=? AND expires_at > NOW()");
+    $st->execute([hash('sha256', $token)]);
+    $uid = $st->fetchColumn();
+    if (!$uid) fail(400, 'invalid_token');
+    db()->prepare("UPDATE users SET password_hash=? WHERE id=?")->execute([password_hash($pass, PASSWORD_DEFAULT), $uid]);
+    db()->prepare("DELETE FROM password_resets WHERE user_id=?")->execute([$uid]);
+    out(['ok' => true]);
+}
+
+fail(404, 'unknown_action');

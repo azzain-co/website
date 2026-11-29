@@ -1,0 +1,41 @@
+/* صفحات الحساب ولوحة التحكم */
+.auth-tabs{display:flex;gap:8px;margin-bottom:12px}
+.auth-tab{flex:1;padding:12px;border:2px solid var(--primary);background:#fff;color:var(--dark);border-radius:var(--radius);font:inherit;font-weight:700;cursor:pointer}
+.auth-tab.active{background:var(--primary);color:#fff}
+.link-btn{background:none;border:0;color:var(--primary-dark);font:inherit;font-weight:600;cursor:pointer;padding:0;justify-self:start;text-decoration:underline}
+.form-msg{min-height:1.2em;font-weight:600;margin:0}.form-msg.err{color:#b42318}.form-msg.ok{color:#067647}
+.small{font-size:.85rem}
+.btn-outline-dark{background:transparent;color:var(--dark);border-color:var(--dark)}
+.btn:disabled{opacity:.6;cursor:wait}
+.acc-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.req-list{display:grid;gap:16px;margin-bottom:32px}
+.req-card header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}
+.req-card header small{display:block}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:700;background:#eef2f1;color:var(--dark);white-space:nowrap}
+.st-new{background:#fff4e0;color:#8a5300}.st-contacted,.st-inspection,.st-quoted{background:#e8f1ff;color:#1849a9}
+.st-in_progress{background:#e7f6ef;color:#067647}.st-done{background:var(--dark);color:#fff}.st-cancelled{background:#f2f2f2;color:#777}
+.stages{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 10px;font-size:.8rem}
+.stages li{padding:4px 10px;border-radius:999px;background:#f1f1f1;color:#777}
+.stages li.done{background:#e7f6ef;color:#067647}.stages li.now{background:var(--primary);color:#fff;font-weight:700}
+.bar{height:8px;background:#eee;border-radius:99px;overflow:hidden;margin-bottom:12px}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--primary-dark))}
+.updates{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px}.updates time{color:var(--primary-dark);font-weight:700;margin-inline-end:6px;font-size:.85rem}
+.req-msg{white-space:pre-wrap;font-family:inherit;background:var(--alt);padding:12px;border-radius:8px;margin:8px 0;font-size:.92rem}
+.empty{text-align:center}.empty .btn{margin-top:10px}
+.acc-settings summary{cursor:pointer;font-weight:700;color:var(--dark)}.acc-settings form{padding:16px 0 0}
+.adm-filters{display:grid;gap:10px;margin-bottom:14px}
+.adm-filters input{padding:11px 12px;border:1px solid #ddd;border-radius:8px;font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid #ddd;background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}.chip.on{background:var(--dark);color:#fff;border-color:var(--dark)}
+.adm-table{overflow-x:auto;background:#fff;border-radius:var(--radius);box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.adm-table table{width:100%;border-collapse:collapse;font-size:.92rem}
+.adm-table th,.adm-table td{padding:10px 12px;border-bottom:1px solid #eee;text-align:start;white-space:nowrap}
+.adm-table th{background:var(--alt);color:var(--dark)}
+.adm-table tr[data-id]{cursor:pointer}.adm-table tr[data-id]:hover,.adm-table tr[data-id]:focus{background:#faf7ef;outline:none}
+.adm-table select{font:inherit;padding:4px}
+.tag{font-size:.72rem;background:#e7f6ef;color:#067647;border-radius:6px;padding:1px 6px}
+.adm-dialog{width:min(760px,calc(100vw - 32px));max-height:calc(100vh - 32px);border:0;border-radius:var(--radius);padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.adm-dialog::backdrop{background:rgba(5,36,29,.55)}
+.adm-dialog .quote-form{padding:12px 0}
+.dlg-close{position:sticky;top:0;text-align:end;height:0}.dlg-close button{background:#fff;border:1px solid #ddd;border-radius:50%;width:34px;height:34px;cursor:pointer}
+.account-link{font-weight:700}
+.adm-dialog{margin:auto;inset:0}
