@@ -1,0 +1,74 @@
+/* =========================================================
+   English content: loaded after data.js on pages inside en/
+   Keep ids, numbers and image paths in sync with data.js
+   ========================================================= */
+Object.assign(SITE, {
+  name: "Al-Zain Contracting",
+  city: "Riyadh · Dammam · Qassim, Saudi Arabia", // TODO: actual HQ address
+  hours: "Saturday to Thursday, 8 AM to 6 PM. Emergencies 24/7"
+});
+
+/* TODO: same real numbers as data.js */
+STATS.splice(0, STATS.length,
+  { value: "15+",  label: "Years of experience" },
+  { value: "250+", label: "Projects delivered" },
+  { value: "40+",  label: "Maintenance contracts" },
+  { value: "24/7", label: "Emergency response" }
+);
+
+const _svcEn = {
+  leaks: { title: "Water leak detection & repair", short: "Accurate electronic leak detection and repair with minimal demolition.",
+    points: ["Thermal and acoustic detection without breaking walls", "Water and drainage networks, tanks and pools", "Before-and-after photo report", "Written warranty on works"] },
+  electrical: { title: "Electrical works: rough-in & finishing", short: "Electrical rough-in and finishing for commercial and residential buildings, per the Saudi Building Code.",
+    points: ["Conduits, cabling, main and sub-distribution boards", "Indoor and outdoor lighting and low-current systems", "Load testing and panel maintenance", "Compliance with safety standards and the Saudi Building Code"] },
+  painting: { title: "Painting", short: "Interior and exterior painting for offices, compounds and facilities with approved materials.",
+    points: ["Professional surface preparation and putty", "Interior, exterior and moisture-resistant paints", "Epoxy coatings for warehouses and factories", "Fast delivery without disrupting operations"] },
+  plumbing: { title: "Plumbing", short: "Installation and renewal of water and drainage networks and sanitary fixtures.",
+    points: ["Full rough-in for new projects", "Renewal of old networks", "Pump and water-heater installation and maintenance"] },
+  insulation: { title: "Waterproofing & thermal insulation", short: "Insulating roofs, wet areas and tanks to protect buildings and cut energy use.",
+    points: ["Roof insulation with membranes and liquid coatings", "Ground and roof tank insulation", "Thermal insulation to reduce cooling loads"] },
+  finishing: { title: "Fit-out & preventive maintenance", short: "Fit-out for offices, branches and units, plus annual maintenance contracts.",
+    points: ["Office, branch and showroom fit-out", "Gypsum, flooring and decor works", "Annual contracts with scheduled visits"] }
+};
+SERVICES.forEach((s) => Object.assign(s, _svcEn[s.id] || {}));
+
+const _projEn = [
+  { title: "Full maintenance for an office complex", client: "Real estate company (example)", sector: "Offices", location: "Riyadh", desc: "Annual contract covering electrical, plumbing and painting for an 8-storey building." },
+  { title: "Hotel leak repair", client: "Hotel (example)", sector: "Hospitality", location: "Dammam", desc: "Leak detection and repair across 120 rooms without stopping operations." },
+  { title: "Retail branch electrical rough-in", client: "Retail chain (example)", sector: "Retail", location: "Qassim", desc: "Complete electrical rough-in and finishing, boards and lighting." },
+  { title: "Residential compound painting", client: "Developer (example)", sector: "Residential", location: "Riyadh", desc: "Exterior and interior painting for 6 buildings in the compound." },
+  { title: "Warehouse roof insulation", client: "Logistics company (example)", sector: "Industrial", location: "Al Khobar", desc: "Waterproofing and thermal insulation for 5,000 m² of roofs." },
+  { title: "School plumbing renewal", client: "Private schools (example)", sector: "Education", location: "Buraydah", desc: "Replacement of water and drainage networks and new sanitary fixtures." }
+];
+PROJECTS.forEach((p, i) => Object.assign(p, _projEn[i] || {}));
+
+SECTORS.splice(0, SECTORS.length, "Office complexes", "Hotels & serviced apartments", "Hospitals & clinics", "Schools & universities", "Factories & warehouses", "Malls & retail branches", "Real estate developers", "Facility management companies");
+CLIENTS.forEach((c, i) => { c.name = "Client " + (i + 1); });
+
+FAQ.splice(0, FAQ.length,
+  { q: "Do you work with companies on annual contracts?", a: "Yes. We offer annual maintenance contracts with scheduled preventive visits and emergency response, with a technical report after each visit." },
+  { q: "How do we get a quote for our facility?", a: "Send your facility details and scope from the quote page. An engineer will arrange a site visit, then we send a detailed technical and financial proposal." },
+  { q: "Can you work without disrupting our operations?", a: "Yes. We schedule work outside business hours or in phases to suit how your facility runs." },
+  { q: "Which areas do you cover?", a: "We cover Riyadh, Dammam and the Qassim region. Large projects in other cities can be arranged." },
+  { q: "Do you provide a warranty?", a: "Yes. The warranty is written into the contract per item, along with a documented handover report with photos." }
+);
+
+const _priceLabelEn = { leaks: "Facility area", electrical: "Rough-in area", painting: "Wall area", plumbing: "Facility area", insulation: "Roof area", finishing: "Fit-out area" };
+Object.keys(PRICING).forEach((k) => { PRICING[k].label = _priceLabelEn[k]; PRICING[k].unit = "m²"; });
+const _condEn = { new: "New / shell building", used: "Occupied building (renovation)", live: "Operating facility (after-hours work)" };
+PRICING_CONDITION.forEach((c) => { c.label = _condEn[c.id]; });
+
+const _baEn = ["Office building facade painting", "Damp and leak repair in hotel bathrooms"];
+BEFORE_AFTER.forEach((b, i) => { b.title = _baEn[i] || b.title; });
+VISIT_SLOTS.splice(0, VISIT_SLOTS.length, "9:00 - 11:00 AM", "11:00 AM - 1:00 PM", "1:00 - 3:00 PM", "3:00 - 5:00 PM");
+
+AUDIENCES.splice(0, AUDIENCES.length,
+  { icon: "🏢", title: "Office complexes", lead: "A workplace that is always ready.",
+    points: ["Scheduled preventive maintenance after hours", "Fast response to electrical faults and leaks", "Repainting without stopping work", "Regular reports for facility management"] },
+  { icon: "🏨", title: "Hotels & hospitals", lead: "Continuous operation, no interruptions.",
+    points: ["Leak detection without breaking or disturbing guests", "Work in phases based on occupancy", "24/7 emergency teams", "Strict safety and cleanliness standards"] },
+  { icon: "🏭", title: "Factories & warehouses", lead: "Protect assets and reduce downtime.",
+    points: ["Waterproofing and insulation for large roofs", "Electrical panel and load maintenance", "Epoxy floor coatings", "Schedules that fit operating shifts"] },
+  { icon: "🏗️", title: "Developers & facility managers", lead: "An execution partner you can rely on.",
+    points: ["Bulk fit-out and handover of units", "Maintenance contracts for whole portfolios", "Clear pricing per item", "A responsible engineer for every project"] }
+);

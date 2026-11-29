@@ -1,0 +1,151 @@
+/* =========================================================
+   بيانات الموقع: عدّل هنا بس، والصفحات كلها هتتحدث لوحدها
+   ========================================================= */
+const SITE = {
+  name: "الزين للمقاولات",
+  phone: "+966508804502",          // رقم الاتصال
+  phoneDisplay: "+966 50 880 4502",
+  whatsapp: "966508804502",        // من غير + ومن غير مسافات
+  email: "info@azzain.co",        // الإيميل الرسمي (Hostinger)
+  city: "الرياض · الدمام · القصيم، المملكة العربية السعودية", // TODO: عنوان المقر الفعلي
+  cr: "0000000000",                // TODO: رقم السجل التجاري
+  vat: "000000000000000",          // TODO: الرقم الضريبي
+  hours: "السبت إلى الخميس، 8 صباحًا إلى 6 مساءً، والطوارئ على مدار الساعة",
+  profilePdf: "",                  // TODO: مثلا "assets/docs/company-profile.pdf"
+  introVideo: "",                  // TODO: فيديو تعريفي، مثلا "assets/media/intro.mp4" (القسم بيختفي لو فاضي)
+  introPoster: "assets/img/hero.svg",
+  heroPhoto: "https://images.unsplash.com/photo-1712671593123-3b741e0f80bb?w=1800&q=70&fm=jpg&fit=crop", // TODO: صورة الهيرو (فاضي = من غير صورة)
+  googleReviewUrl: "",             // TODO: لينك "اكتب مراجعة" من Google Business Profile
+  siteUrl: "https://azzain.co"     // الدومين النهائي (مستخدم في السيو والمشاركة)
+};
+
+/* ===== صور افتراضية (للأفكار بس) =====
+   صور من Unsplash (ترخيص مجاني للاستخدام التجاري، بدون إلزام بذكر المصدر).
+   بتتحمل من موقع Unsplash في متصفح الزائر. لو صورة ماتحملتش، الموقع بيعرض الصورة المؤقتة المحلية تلقائيًا.
+   TODO: بدّلها بصور شغلكم الحقيقي: حط الصورة في assets/img وغيّر الرابط هنا لمسارها. */
+const PHOTOS = {
+  leaks: { src: "https://images.unsplash.com/photo-1569215736395-c72875f5679e?w=1200&q=75&fm=jpg&fit=crop", credit: "Kaspars Eglitis", page: "https://unsplash.com/photos/grayscale-photography-of-water-pouring-from-a-pipe-Rf8OCRWVubE" },
+  electrical: { src: "https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?w=1200&q=75&fm=jpg&fit=crop", credit: "Markus Spiske", page: "https://unsplash.com/photos/electrical-switch-box-with-circuit-breakers-kK7uPfb2YWU" },
+  painting: { src: "https://images.unsplash.com/photo-1688372199140-cade7ae820fe?w=1200&q=75&fm=jpg&fit=crop", credit: "Ali Mkumbwa", page: "https://unsplash.com/photos/a-man-painting-a-wall-with-yellow-paint-1iho4gvI4-g" },
+  plumbing: { src: "https://images.unsplash.com/photo-1768321916212-17ae334a3d63?w=1200&q=75&fm=jpg&fit=crop", credit: "Olek Buzunov", page: "https://unsplash.com/photos/plumbing-pipes-being-installed-in-a-brick-wall-H1N-8oZR69M" },
+  insulation: { src: "https://images.unsplash.com/photo-1548346835-0345c02743f2?w=1200&q=75&fm=jpg&fit=crop", credit: "Arjun Kapoor", page: "https://unsplash.com/photos/gray-roof-sheets-with-water-8r6USMoL_0s" },
+  finishing: { src: "https://images.unsplash.com/photo-1631193816258-28b44b21e78b?w=1200&q=75&fm=jpg&fit=crop", credit: "Petr", page: "https://unsplash.com/photos/office-workspace-with-rows-of-desks-Ugnm0F4e00U" },
+  hero: { src: "https://images.unsplash.com/photo-1712671593123-3b741e0f80bb?w=1200&q=75&fm=jpg&fit=crop", credit: "WillFly SA", page: "https://unsplash.com/photos/an-aerial-view-of-a-building-under-construction-yvSFEhBWejo" },
+  p1: { src: "https://images.unsplash.com/photo-1758304481667-71d545c91241?w=1200&q=75&fm=jpg&fit=crop", credit: "Alex Reynolds", page: "https://unsplash.com/photos/aerial-view-of-a-modern-office-building-complex-rHvi-_-0jUU" },
+  p2: { src: "https://images.unsplash.com/photo-1762779943673-fcb177e7fe56?w=1200&q=75&fm=jpg&fit=crop", credit: "Sébastien Lavalaye", page: "https://unsplash.com/photos/long-hotel-hallway-with-red-carpet-and-wall-lamps-W4GKYkt4vqk" },
+  p3: { src: "https://images.unsplash.com/photo-1764795849755-ab58c8fef307?w=1200&q=75&fm=jpg&fit=crop", credit: "Cova Software", page: "https://unsplash.com/photos/modern-retail-store-interior-with-display-cases-and-lighting-W0POSa8LjBk" },
+  p4: { src: "https://images.unsplash.com/photo-1775733924031-521cd86c69cc?w=1200&q=75&fm=jpg&fit=crop", credit: "Aalo Lens", page: "https://unsplash.com/photos/modern-apartment-building-with-balconies-and-greenery-otrBpvmVmNk" },
+  p5: { src: "https://images.unsplash.com/photo-1506071890253-834c8a93f835?w=1200&q=75&fm=jpg&fit=crop", credit: "Simone Hutsch", page: "https://unsplash.com/photos/photo-of-gray-and-teal-metal-warehouse-under-clear-sky-fEwUlxVTnfw" },
+  p6: { src: "https://images.unsplash.com/photo-1779682663979-df3179ce580d?w=1200&q=75&fm=jpg&fit=crop", credit: "Max von Rahmel", page: "https://unsplash.com/photos/long-empty-hallway-with-wooden-floor-and-bright-windows-eKrFTQtyy68" },
+  b1: { src: "https://images.unsplash.com/photo-1696531646934-8939d988ab0a?w=1200&q=75&fm=jpg&fit=crop", credit: "Veronica Lorine", page: "https://unsplash.com/photos/a-green-and-white-wall-with-peeling-paint-UwlKZcHoOt4" },
+  a1: { src: "https://images.unsplash.com/photo-1574693464259-4de81ffb9231?w=1200&q=75&fm=jpg&fit=crop", credit: "Leo wang", page: "https://unsplash.com/photos/white-painted-wall-rh_6iWC575A" },
+  b2: { src: "https://images.unsplash.com/photo-1692911436905-ec0f5a6cf910?w=1200&q=75&fm=jpg&fit=crop", credit: "Elias", page: "https://unsplash.com/photos/a-hole-in-the-wall-of-a-bathroom-KnZhqTdIZTA" },
+  a2: { src: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=1200&q=75&fm=jpg&fit=crop", credit: "Lotus Design N Print", page: "https://unsplash.com/photos/modern-bathroom-with-shower-and-vanity-g51F6-WYzyU" },
+};
+
+/* أرقام الإحصائيات (TODO: راجعها بالأرقام الحقيقية) */
+const STATS = [
+  { value: "+15",  label: "سنة خبرة" },
+  { value: "+250", label: "مشروع منفذ" },
+  { value: "+40",  label: "عقد صيانة مع شركات" },
+  { value: "24/7", label: "استجابة للطوارئ" }
+];
+
+/* الخدمات */
+const SERVICES = [
+  { id: "leaks", icon: "💧", title: "كشف وعلاج تسربات المياه", img: PHOTOS.leaks.src, fallback: "assets/img/services/leaks.svg",
+    short: "كشف إلكتروني دقيق لمصادر التسريب وإصلاحها بأقل تكسير ممكن.",
+    points: ["كشف بالأجهزة الحرارية والصوتية بدون تكسير", "شبكات المياه والصرف والخزانات والمسابح", "تقرير فني بالصور قبل وبعد الإصلاح", "ضمان مكتوب على الأعمال"] },
+  { id: "electrical", icon: "⚡", title: "الأعمال الكهربائية: تأسيس وتشطيب", img: PHOTOS.electrical.src, fallback: "assets/img/services/electrical.svg",
+    short: "تأسيس وتشطيب الشبكات الكهربائية للمباني التجارية والسكنية وفق الكود السعودي.",
+    points: ["تمديد المواسير والكابلات واللوحات الرئيسية والفرعية", "الإنارة الداخلية والخارجية وأنظمة التيار الخفيف", "فحص الأحمال وصيانة اللوحات", "التزام بمعايير السلامة والكود السعودي للبناء"] },
+  { id: "painting", icon: "🎨", title: "الدهانات", img: PHOTOS.painting.src, fallback: "assets/img/services/painting.svg",
+    short: "دهانات داخلية وخارجية للمكاتب والمجمعات والمنشآت بخامات معتمدة.",
+    points: ["معجون وتجهيز الأسطح باحترافية", "دهانات داخلية وخارجية ومقاومة للرطوبة", "دهانات إيبوكسي للمستودعات والمصانع", "تنفيذ سريع بدون تعطيل العمل في المنشأة"] },
+  { id: "plumbing", icon: "🔧", title: "السباكة", img: PHOTOS.plumbing.src, fallback: "assets/img/services/plumbing.svg",
+    short: "تأسيس وتجديد شبكات المياه والصرف وتركيب الأدوات الصحية.",
+    points: ["تأسيس كامل للمشاريع الجديدة", "تجديد الشبكات القديمة", "تركيب وصيانة المضخات والسخانات"] },
+  { id: "insulation", icon: "🛡️", title: "العزل المائي والحراري", img: PHOTOS.insulation.src, fallback: "assets/img/services/insulation.svg",
+    short: "عزل الأسطح ودورات المياه والخزانات لحماية المباني وتقليل استهلاك الطاقة.",
+    points: ["عزل أسطح بالرولات والمواد السائلة", "عزل الخزانات الأرضية والعلوية", "عزل حراري لتقليل أحمال التكييف"] },
+  { id: "finishing", icon: "🏢", title: "التشطيبات والصيانة الدورية", img: PHOTOS.finishing.src, fallback: "assets/img/services/finishing.svg",
+    short: "تشطيب المكاتب والفروع والوحدات، وعقود صيانة سنوية للمنشآت.",
+    points: ["تشطيب مكاتب وفروع ومعارض تجارية", "جبس وأرضيات وأعمال ديكور", "عقود صيانة سنوية بزيارات مجدولة"] }
+];
+
+/* المشروعات (معرض الأعمال): بدّل الصور بصور شغلك الحقيقي بنفس الاسم أو غيّر المسار
+   category لازم تكون واحدة من ids الخدمات فوق */
+const PROJECTS = [
+  { title: "صيانة شاملة لمجمع إداري", client: "شركة عقارية (مثال)", sector: "مكاتب إدارية", category: "finishing",  year: 2025, location: "الرياض", img: PHOTOS.p1.src, fallback: "assets/img/projects/p1.svg", desc: "عقد صيانة سنوي يشمل الكهرباء والسباكة والدهانات لمبنى من 8 أدوار." },
+  { title: "علاج تسربات فندق",          client: "فندق (مثال)",         sector: "ضيافة",       category: "leaks",      year: 2025, location: "الدمام", img: PHOTOS.p2.src, fallback: "assets/img/projects/p2.svg", desc: "كشف وإصلاح تسربات في 120 غرفة بدون إيقاف التشغيل." },
+  { title: "تأسيس كهرباء فرع تجاري",     client: "سلسلة متاجر (مثال)",  sector: "تجزئة",        category: "electrical", year: 2024, location: "القصيم", img: PHOTOS.p3.src, fallback: "assets/img/projects/p3.svg", desc: "تأسيس وتشطيب كامل للشبكة الكهربائية واللوحات والإنارة." },
+  { title: "دهانات مجمع سكني",           client: "شركة تطوير (مثال)",   sector: "سكني",          category: "painting",   year: 2024, location: "الرياض", img: PHOTOS.p4.src, fallback: "assets/img/projects/p4.svg", desc: "دهانات خارجية وداخلية لـ 6 عمائر داخل المجمع." },
+  { title: "عزل أسطح مستودعات",          client: "شركة لوجستية (مثال)", sector: "صناعي",          category: "insulation", year: 2024, location: "الخبر",   img: PHOTOS.p5.src, fallback: "assets/img/projects/p5.svg", desc: "عزل مائي وحراري لمساحة 5,000 م² من الأسطح." },
+  { title: "تجديد شبكة سباكة مدرسة",      client: "مدارس أهلية (مثال)",  sector: "تعليم",          category: "plumbing",   year: 2023, location: "بريدة", img: PHOTOS.p6.src, fallback: "assets/img/projects/p6.svg", desc: "استبدال شبكة المياه والصرف وتركيب أدوات صحية جديدة." }
+];
+
+/* القطاعات اللي بنخدمها */
+const SECTORS = ["المجمعات الإدارية والمكاتب", "الفنادق والشقق الفندقية", "المستشفيات والعيادات", "المدارس والجامعات", "المصانع والمستودعات", "المراكز التجارية والفروع", "شركات التطوير العقاري", "شركات إدارة المرافق"];
+
+/* العملاء: حط شعارات العملاء في assets/img/clients (بعد موافقتهم) */
+const CLIENTS = [
+  { name: "عميل 1", logo: "" }, { name: "عميل 2", logo: "" }, { name: "عميل 3", logo: "" },
+  { name: "عميل 4", logo: "" }, { name: "عميل 5", logo: "" }, { name: "عميل 6", logo: "" }
+];
+
+/* الأسئلة الشائعة */
+const FAQ = [
+  { q: "هل تتعاملون مع الشركات بعقود سنوية؟", a: "نعم، نقدم عقود صيانة سنوية للمنشآت تشمل زيارات دورية مجدولة واستجابة للطوارئ، مع تقارير فنية بعد كل زيارة." },
+  { q: "كيف نحصل على عرض سعر لمنشأتنا؟", a: "أرسل بيانات المنشأة ونطاق العمل من صفحة طلب عرض السعر، ويتواصل معك مهندس لترتيب زيارة معاينة ثم نرسل عرضًا فنيًا وماليًا مفصلًا." },
+  { q: "هل يمكن التنفيذ دون تعطيل العمل في المنشأة؟", a: "نعم، نجدول الأعمال خارج أوقات الدوام أو على مراحل بما يناسب طبيعة تشغيل منشأتك." },
+  { q: "ما المناطق التي تغطونها؟", a: "نغطي الرياض والدمام ومنطقة القصيم، ويمكن تنفيذ المشاريع الكبيرة في مدن أخرى حسب الاتفاق." },
+  { q: "هل تقدمون ضمانًا على الأعمال؟", a: "نعم، يُكتب الضمان في العقد حسب نوع البند، إضافة إلى تقرير تسليم موثق بالصور." }
+];
+
+/* ===== حاسبة التكلفة التقريبية =====
+   TODO: كل الأسعار دي أمثلة، حط أسعاركم الحقيقية (ريال سعودي)
+   unit: وحدة القياس، min/max: سعر الوحدة، minTotal: أقل قيمة للطلب */
+const PRICING = {
+  leaks:      { unit: "م²",  label: "مساحة المنشأة", min: 4,   max: 8,   minTotal: 1500 },
+  electrical: { unit: "م²",  label: "مساحة التأسيس", min: 60,  max: 110, minTotal: 5000 },
+  painting:   { unit: "م²",  label: "مساحة الحوائط", min: 18,  max: 35,  minTotal: 3000 },
+  plumbing:   { unit: "م²",  label: "مساحة المنشأة", min: 45,  max: 90,  minTotal: 4000 },
+  insulation: { unit: "م²",  label: "مساحة السطح",   min: 35,  max: 70,  minTotal: 3500 },
+  finishing:  { unit: "م²",  label: "مساحة التشطيب", min: 350, max: 900, minTotal: 20000 }
+};
+/* معامل حسب حالة الموقع */
+const PRICING_CONDITION = [
+  { id: "new",  label: "مبنى جديد / على العظم", factor: 1 },
+  { id: "used", label: "مبنى مستخدم (تجديد)",  factor: 1.15 },
+  { id: "live", label: "منشأة تعمل (تنفيذ خارج الدوام)", factor: 1.25 }
+];
+
+/* ===== معرض قبل وبعد =====
+   حط صورتين بنفس المقاس لكل مشروع */
+const BEFORE_AFTER = [
+  { title: "دهانات واجهة مبنى إداري", before: PHOTOS.b1.src, after: PHOTOS.a1.src, beforeFallback: "assets/img/before-after/1-before.svg", afterFallback: "assets/img/before-after/1-after.svg" },
+  { title: "علاج رطوبة وتسرب في حمامات فندق", before: PHOTOS.b2.src, after: PHOTOS.a2.src, beforeFallback: "assets/img/before-after/2-before.svg", afterFallback: "assets/img/before-after/2-after.svg" }
+];
+
+/* ===== حجز زيارة معاينة ===== */
+const VISIT_SLOTS = ["9:00 - 11:00 صباحًا", "11:00 صباحًا - 1:00 ظهرًا", "1:00 - 3:00 عصرًا", "3:00 - 5:00 مساءً"];
+const VISIT_OFF_DAYS = [5]; // 5 = الجمعة (0 = الأحد)
+
+/* ===== آراء العملاء =====
+   TODO: حط آراء حقيقية بس (بعد إذن العميل). القسم بيعرض "شاركنا تجربتك" لو القائمة فاضية.
+   مثال:
+   { name: "م. أحمد", role: "مدير المرافق", company: "شركة ...", stars: 5, text: "...", reply: "شكرًا لثقتكم" }
+*/
+const REVIEWS = [];
+
+/* ===== مصمم لقطاعك ===== */
+const AUDIENCES = [
+  { icon: "🏢", title: "المكاتب والمجمعات الإدارية", lead: "بيئة عمل جاهزة دائمًا.",
+    points: ["صيانة وقائية مجدولة خارج الدوام", "استجابة سريعة لأعطال الكهرباء والتسربات", "تجديد الدهانات بدون إيقاف العمل", "تقارير دورية لإدارة المرافق"] },
+  { icon: "🏨", title: "الفنادق والمستشفيات", lead: "تشغيل مستمر بلا انقطاع.",
+    points: ["كشف تسربات بدون تكسير ولا إزعاج للنزلاء", "العمل على مراحل حسب الإشغال", "فرق طوارئ على مدار الساعة", "التزام بمعايير السلامة والنظافة"] },
+  { icon: "🏭", title: "المصانع والمستودعات", lead: "حماية الأصول وتقليل التوقف.",
+    points: ["عزل الأسطح الكبيرة مائيًا وحراريًا", "صيانة اللوحات والأحمال الكهربائية", "دهانات إيبوكسي للأرضيات", "جداول تنفيذ تناسب ورديات التشغيل"] },
+  { icon: "🏗️", title: "شركات التطوير وإدارة المرافق", lead: "شريك تنفيذ تعتمد عليه.",
+    points: ["تشطيب وتسليم وحدات بالجملة", "عقود صيانة لكل محفظة العقارات", "تسعير واضح لكل بند", "مهندس مسؤول عن كل مشروع"] }
+];

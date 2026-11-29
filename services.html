@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="emerald">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>خدماتنا | الزين للمقاولات</title>
+  <meta name="description" content="خدمات الزين للمقاولات للشركات: كشف تسربات المياه، الكهرباء، الدهانات، السباكة، العزل وعقود الصيانة.">
+  <meta name="theme-color" content="#0b3b30">
+  <link rel="canonical" href="https://azzain.co/services.html">
+  <link rel="alternate" hreflang="ar" href="https://azzain.co/services.html">
+  <link rel="alternate" hreflang="en" href="https://azzain.co/en/services.html">
+  <link rel="alternate" hreflang="x-default" href="https://azzain.co/services.html">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_SA">
+  <meta property="og:site_name" content="الزين للمقاولات">
+  <meta property="og:title" content="خدماتنا | الزين للمقاولات">
+  <meta property="og:description" content="خدمات الزين للمقاولات للشركات: كشف تسربات المياه، الكهرباء، الدهانات، السباكة، العزل وعقود الصيانة.">
+  <meta property="og:url" content="https://azzain.co/services.html">
+  <meta property="og:image" content="https://azzain.co/assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/features.css">
+  <link rel="stylesheet" href="assets/css/art.css">
+  <link rel="stylesheet" href="assets/css/anim.css">
+  <link rel="stylesheet" href="assets/css/gradients.css">
+  <link rel="stylesheet" href="assets/css/extras.css">
+  <link rel="stylesheet" href="assets/css/ux.css">
+</head>
+<body data-page="services">
+  <header class="site-header" id="site-header"></header>
+
+  <section class="page-banner">
+    <div class="container"><h1>خدماتنا</h1><p>حلول متكاملة لصيانة وتشطيب منشأتك تحت سقف واحد</p></div>
+  </section>
+
+  <section class="section">
+    <div class="container" id="services-full"></div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>خدماتنا حسب المدينة</h2>
+      <div class="city-links" id="city-links"></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="calculator">
+    <div class="container">
+      <h2>حاسبة التكلفة التقريبية</h2>
+      <p class="muted" style="margin:-12px 0 24px">اختر الخدمة وأدخل المساحة لتعرف التكلفة المبدئية، ثم أرسلها لنا لترتيب المعاينة.</p>
+      <div class="tool-grid">
+        <form class="card form-card" id="calc-form">
+          <div class="row">
+            <label>الخدمة<select name="service"></select></label>
+            <label><span id="calc-area-label">المساحة</span><input name="area" type="number" min="1" step="1" inputmode="numeric" placeholder="مثال: 500"></label>
+          </div>
+          <label>حالة الموقع<select name="condition"></select></label>
+          <div class="row">
+            <label>اسم الشركة<input name="company" required></label>
+            <label>رقم الجوال<input name="phone" type="tel" dir="ltr" required placeholder="05xxxxxxxx"></label>
+          </div>
+          <button class="btn" type="submit">أرسل التسعير واطلب معاينة</button>
+        </form>
+        <div class="calc-result" id="calc-result" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contract">
+    <div class="container tool-grid">
+      <form class="card form-card" id="contract-form">
+        <h2>طلب عقد صيانة سنوي</h2>
+        <div class="row">
+          <label>اسم الشركة / المنشأة<input name="company" required></label>
+          <label>اسم المسؤول<input name="name" required></label>
+        </div>
+        <div class="row">
+          <label>المسمى الوظيفي<input name="role" placeholder="مثال: مدير المرافق"></label>
+          <label>رقم الجوال<input name="phone" type="tel" dir="ltr" required placeholder="05xxxxxxxx"></label>
+        </div>
+        <div class="row">
+          <label>البريد الإلكتروني<input name="email" type="email" dir="ltr"></label>
+          <label>عدد المواقع / الفروع<input name="sites" type="number" min="1" value="1" required></label>
+        </div>
+        <div class="row">
+          <label>المدن<input name="cities" required placeholder="مثال: الرياض، الدمام"></label>
+          <label>إجمالي المساحة التقريبية (م²)<input name="area" type="number" min="1"></label>
+        </div>
+        <fieldset><legend>أنواع المباني</legend><div class="check-grid" id="amc-buildings"></div></fieldset>
+        <fieldset><legend>الخدمات المطلوبة في العقد</legend><div class="check-grid" id="amc-services"></div></fieldset>
+        <div class="row">
+          <label>الزيارات الوقائية
+            <select name="frequency"><option>شهرية</option><option>كل 3 شهور</option><option>كل 6 شهور</option><option>حسب الطلب</option></select>
+          </label>
+          <label>تاريخ البدء المتوقع<input name="start" type="month"></label>
+        </div>
+        <label>ملاحظات<textarea name="notes" rows="3"></textarea></label>
+        <button class="btn" type="submit">إرسال طلب العقد عبر واتساب</button>
+      </form>
+      <div>
+        <h2>ليه عقد صيانة سنوي؟</h2>
+        <p>بدل ما تتعامل مع أكثر من مقاول، عقد واحد يغطي الكهرباء والسباكة والتسربات والدهانات لكل مواقع منشأتك.</p>
+        <ul class="checks"><li>زيارات وقائية مجدولة وتقرير فني بعد كل زيارة</li><li>أولوية استجابة للطوارئ على مدار الساعة</li><li>تكلفة سنوية ثابتة تسهل التخطيط للميزانية</li><li>مهندس مسؤول عن حسابك</li></ul>
+        <a data-site="profile" href="#" class="btn btn-ghost">طلب ملف الشركة</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <div><h2>تبحث عن مقاول موثوق لمنشأتك؟</h2><p>احصل على زيارة معاينة وعرض فني ومالي مفصل خلال 48 ساعة.</p></div>
+      <div class="cta-actions"><a href="contact.html#quote" class="btn">اطلب عرض سعر</a><a data-site="whatsapp" target="_blank" rel="noopener" class="btn btn-outline">واتساب</a></div>
+    </div>
+  </section>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/city-pages.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/features.js"></script>
+  <script src="assets/js/extras.js"></script>
+  <script>ICONS.run();</script>
+  <script src="assets/js/anim.js"></script>
+</body>
+</html>

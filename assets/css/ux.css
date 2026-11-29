@@ -1,0 +1,69 @@
+/* ===== تحسينات UI/UX ===== */
+
+/* أيقونات SVG */
+.ico.has-svg{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:14px;background:linear-gradient(140deg,color-mix(in srgb,var(--primary) 22%,#fff),color-mix(in srgb,var(--primary) 8%,#fff));color:var(--primary-dark);margin-bottom:14px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--primary) 30%,transparent)}
+.ico.has-svg .i{width:28px;height:28px}
+.aud-card .ico.has-svg{background:color-mix(in srgb,var(--primary) 18%,transparent);color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent)}
+.tool > span.has-svg{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 6px;border-radius:50%;background:var(--dark);color:var(--accent)}
+.tool > span.has-svg .i{width:26px;height:26px}
+.has-svg-inline{display:flex;align-items:center;gap:10px}
+.has-svg-inline .i{width:1.2em;height:1.2em;flex:none;color:var(--primary-dark)}
+.page-banner h1.has-svg-inline{justify-content:center}
+.page-banner h1.has-svg-inline .i{color:var(--accent)}
+.contact-info h3.has-svg-inline .i{width:20px;height:20px}
+.card:hover .ico.has-svg{transform:translateY(-3px) rotate(-4deg)}
+
+/* تباين أوضح للنصوص الذهبي على الخلفيات الفاتحة */
+:root{--gold-text:color-mix(in srgb,var(--primary-dark) 78%,#000)}
+.more,.contact-info a,.city-link span,.legal a{color:var(--gold-text)}
+.tag{color:var(--gold-text)}
+.section .muted,.muted{color:#5f6672}
+
+/* الكيبورد وإمكانية الوصول */
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:6px}
+.skip-link{position:absolute;inset-inline-start:12px;top:-60px;z-index:100;background:var(--dark);color:#fff;padding:10px 16px;border-radius:8px;transition:top .2s}
+.skip-link:focus{top:12px}
+
+/* الفوتر: مدن مجمعة */
+.city-group{margin-bottom:8px}
+.city-group b{display:block;color:#fff;font-weight:600;font-size:.92rem}
+.city-group a{display:inline!important;margin:0!important;font-size:.88rem;opacity:.85}
+.city-group a + a::before{content:" · ";opacity:.6}
+
+/* شريط الأكشن الثابت على الموبايل */
+.mobile-bar{display:none}
+@media (max-width:760px){
+  .mobile-bar{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;position:fixed;inset-inline:0;bottom:0;z-index:45;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--deep) 94%,transparent);backdrop-filter:blur(10px);box-shadow:0 -8px 24px rgba(0,0,0,.18)}
+  .mobile-bar a{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;padding:10px 6px;font-weight:700;font-size:.92rem;color:#fff;border:1px solid color-mix(in srgb,#fff 25%,transparent)}
+  .mobile-bar a .i{width:18px;height:18px}
+  .mobile-bar .mb-wa{background:#25d366;border-color:#25d366}
+  .mobile-bar .mb-quote{background:linear-gradient(135deg,var(--accent) -20%,var(--primary) 45%,var(--primary-dark));border-color:transparent;color:var(--deep)}
+  .wa-float{display:none}
+  body{padding-bottom:76px}
+}
+
+/* الموبايل: كروت بتتسحب بالعرض بدل صفحة طويلة */
+@media (max-width:760px){
+  .site-header .nav{height:70px}
+  .site-header{min-height:70px}
+  .site-header .menu{top:70px}
+  .site-header .mark{width:42px;height:42px}
+  .site-header .logo-text b{font-size:1.45rem}
+  .site-header .logo-text small{font-size:.8rem}
+  .site-header .menu a.lang-switch{align-self:flex-start}
+  #projects-featured,#services-grid,.aud-grid,#projects-related{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 16px 18px;margin-inline:-16px;scrollbar-width:none}
+  #projects-featured::-webkit-scrollbar,#services-grid::-webkit-scrollbar,.aud-grid::-webkit-scrollbar,#projects-related::-webkit-scrollbar{display:none}
+  #projects-featured > *,#services-grid > *,.aud-grid > *,#projects-related > *{flex:0 0 84%;scroll-snap-align:center}
+  .swipe-hint{display:block!important;font-size:.85rem;color:var(--muted);margin:-12px 0 12px}
+  .aud-section .swipe-hint{color:var(--deep);opacity:.75}
+  .section{padding:52px 0}
+  h2{font-size:1.5rem}
+  .hero{padding:90px 0 120px}
+  .tools{gap:10px}.tool{padding:14px 10px}
+  .stats{padding:22px 10px}.stats strong{font-size:2rem}
+  .project .meta{display:none}
+}
+.swipe-hint{display:none}
+
+/* صفحات المدن: 3 مدن لكل خدمة، فكل صف = خدمة واحدة */
+@media (min-width:761px){.city-links{grid-template-columns:repeat(3,1fr)}}
