@@ -7,3 +7,6 @@ RewriteRule ^(.*)$ https://azzain.co/$1 [R=301,L]
 <FilesMatch "^(README\.md|LICENSE)$">
   Require all denied
 </FilesMatch>
+
+# Server-only settings (database password etc.) — never served to visitors
+RedirectMatch 404 ^/_private(/|$)
