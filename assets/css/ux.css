@@ -67,3 +67,120 @@
 
 /* صفحات المدن: 3 مدن لكل خدمة، فكل صف = خدمة واحدة */
 @media (min-width:761px){.city-links{grid-template-columns:repeat(3,1fr)}}
+
+/* قائمة منسدلة: كشف تسربات المياه */
+.dd{position:relative;display:flex;align-items:center;gap:2px}
+.dd-btn,.dd-label{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:4px}
+.site-header .dd-btn{color:#e9edf3;font-size:.9rem}
+.dd-menu{display:none;position:absolute;top:100%;inset-inline-start:0;min-width:230px;background:var(--dark);border:1px solid var(--line);border-top:3px solid var(--primary);border-radius:0 0 10px 10px;padding:6px 0;box-shadow:0 14px 30px rgba(0,0,0,.28);z-index:60}
+.dd:hover>.dd-menu,.dd:focus-within>.dd-menu,.dd.open>.dd-menu{display:block}
+.site-header .dd-menu a:not(.btn),.dd-label{display:block;width:100%;text-align:start;padding:9px 16px;color:#e9edf3;white-space:nowrap;border-bottom:1px solid rgba(255,255,255,.06)}
+.site-header .dd-menu a:not(.btn)::after{display:none}
+.site-header .dd-menu a:not(.btn):hover,.site-header .dd-menu a.active,.dd-label:hover{background:var(--line);color:var(--accent)}
+.dd-label{display:flex;justify-content:space-between;gap:12px}
+.dd-sub>.dd-menu{top:-6px;inset-inline-start:100%;border-radius:10px;border-top:1px solid var(--line);border-inline-start:3px solid var(--primary)}
+@media (max-width:900px){
+  .dd{flex-wrap:wrap;justify-content:space-between}
+  .dd-menu,.dd-sub>.dd-menu{position:static;flex-basis:100%;min-width:0;box-shadow:none;border:0;border-inline-start:2px solid var(--primary);border-radius:0;margin-top:6px;padding:0}
+  .dd:hover>.dd-menu,.dd:focus-within>.dd-menu{display:none}
+  .dd.open>.dd-menu{display:block}
+  .dd-sub{display:block}
+}
+
+/* بانر صورة: صفحة كشف التسربات */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.leak-hero{background:var(--deep)}
+.leak-hero-pic{position:relative;max-width:1672px;margin:0 auto}
+.leak-hero-pic img{display:block;width:100%;height:auto}
+.leak-hero .hot{position:absolute;top:58.4%;height:12.4%;border-radius:14px}
+.leak-hero .hot-quote{left:71.6%;width:21.8%}
+.leak-hero .hot-visit{left:52.1%;width:18%}
+.leak-hero .hot:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.leak-hero-actions{display:none}
+@media (max-width:760px){
+  .leak-hero .hot{display:none}
+  .leak-hero-actions{display:flex;gap:10px;justify-content:center;padding:14px 16px 18px}
+  .leak-hero-actions .btn{flex:1;text-align:center}
+}
+/* قائمة كشف التسربات الكبيرة (3 أعمدة) */
+.mi{width:20px;height:20px;flex:0 0 20px;color:var(--primary)}
+.dd-mega .mega a .mi{order:-1}
+@media (min-width:901px){
+  .site-header .dd-mega{position:static}
+  .site-header .mega{inset-inline:0;top:100%;min-width:0;display:none;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;column-gap:0;padding:18px 10px;border:1px solid var(--primary);border-radius:16px;margin-top:2px;background:linear-gradient(160deg,var(--dark),var(--deep))}
+  .site-header .mega::before{content:"";position:absolute;inset-inline:0;top:-16px;height:16px}
+  .site-header .dd-mega:hover>.mega,.site-header .dd-mega:focus-within>.mega,.site-header .dd-mega.open>.mega{display:grid}
+  .mm-col{padding:0 14px;border-inline-start:1px solid rgba(255,255,255,.08)}
+  .mm-col:first-child{border-inline-start:0}
+  .mm-col:nth-child(1),.mm-col:nth-child(2){grid-row:1 / span 2}
+  .mm-head{all:unset;display:flex;align-items:center;gap:10px;color:var(--primary);font-weight:800;font-size:1.02rem;padding:4px 6px 12px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:4px;width:100%;box-sizing:border-box;cursor:default}
+  .mm-head .mi{width:24px;height:24px;flex-basis:24px}
+  .mm-head i{display:none}
+  .mm-cta{grid-column:3;margin:10px 14px 0}
+}
+.site-header .mega a:not(.btn){display:flex;align-items:center;gap:10px;white-space:normal;line-height:1.5;font-size:.93rem}
+.site-header .mega a.mm-all{justify-content:space-between;margin-top:10px;border:1px solid var(--primary);border-radius:10px;color:var(--accent);font-weight:700}
+.site-header .mega a.mm-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--primary);border-radius:14px;padding:12px 16px;background:rgba(207,169,94,.08)}
+.site-header .mega a.mm-cta b{display:block;color:var(--primary);font-size:1.05rem}
+.site-header .mega a.mm-cta small{display:block;color:#e9edf3;font-size:.88rem}
+.mm-cta .mi{width:40px;height:40px;flex-basis:40px;color:#0b2e25;background:var(--primary);border-radius:50%;padding:7px;box-sizing:border-box}
+@media (max-width:900px){
+  .site-header .menu.open{max-height:calc(100vh - 80px);overflow-y:auto;overscroll-behavior:contain}
+  .site-header .mega{display:none;padding:6px 0 0;border:0;background:none}
+  .site-header .dd-mega.open>.mega{display:block}
+  .mm-col{border:1px solid rgba(207,169,94,.35);border-radius:12px;margin-bottom:10px;overflow:hidden}
+  .mm-head{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;color:var(--primary);font-weight:800;cursor:pointer}
+  .mm-head i{margin-inline-start:auto;transition:transform .2s;font-style:normal}
+  .mm-col.open .mm-head i{transform:rotate(180deg)}
+  .mm-list{display:none;padding:0 6px 8px}
+  .mm-col.open .mm-list{display:block}
+  .site-header .mega a.mm-cta{margin:4px 0 6px}
+}
+
+/* سهم قائمة كشف التسربات: أوضح وملزوق في الكلمة */
+.site-header .dd-mega>.dd-btn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;margin-inline-start:-2px;border-radius:50%;color:var(--primary);background:rgba(207,169,94,.14);transition:transform .25s,background .25s}
+.site-header .dd-mega:hover>.dd-btn,.site-header .dd-mega:focus-within>.dd-btn,.site-header .dd-mega.open>.dd-btn{transform:rotate(180deg);background:var(--primary);color:var(--deep)}
+.site-header .dd-mega:hover>.dd-top{color:var(--accent)}
+.site-header .dd-mega{gap:6px}
+@media (max-width:900px){.site-header .dd-mega:hover>.dd-btn{transform:none;background:rgba(207,169,94,.14);color:var(--primary)}.site-header .dd-mega.open>.dd-btn{transform:rotate(180deg);background:var(--primary);color:var(--deep)}}
+/* زرار الاتصال وزرار الواتساب في صفحات كشف التسربات */
+.btn-call{white-space:nowrap}.btn-call span{font-weight:800;letter-spacing:.5px}
+.leak-hero .hot-quote{top:58%;height:13.2%;left:71.3%;width:22.4%;display:flex;align-items:center;justify-content:center;gap:.4em;background:linear-gradient(180deg,#ecd394,#c9a24a);color:#0b2e25;font-weight:800;font-size:min(1.9vw,1.9rem);white-space:nowrap;border-radius:clamp(6px,1vw,16px);box-shadow:0 4px 14px rgba(0,0,0,.25);text-decoration:none}
+/* اللوجو في نص الهيدر */
+@media (min-width:901px){
+  .site-header .nav,.site-header.scrolled .nav{flex-direction:column;justify-content:center;height:auto;padding:12px 0 10px;gap:8px}
+  .site-header .menu{justify-content:center;flex-wrap:wrap;row-gap:8px}
+}
+@media (max-width:900px){
+  .site-header .nav{justify-content:center}
+  .site-header .menu-toggle{position:absolute;left:0;top:50%;transform:translateY(-50%)}
+}
+@media (max-width:760px){.leak-hero .hot-quote{display:flex;font-size:2.3vw}.leak-hero-actions .btn{white-space:nowrap;padding-inline:10px;font-size:.95rem}}
+/* Hero موحد لصفحات مدن كشف التسربات: صورة + تدرج أخضر + نص HTML */
+.city-hero{position:relative;background:linear-gradient(135deg,var(--dark),var(--deep));color:#fff;overflow:hidden}
+.city-hero-media{display:block}
+.city-hero-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos-d,25% 50%)}
+.city-hero-body{position:relative;z-index:1}
+.city-hero h1{color:#fff;font-size:clamp(1.6rem,3.1vw,2.6rem);line-height:1.35;margin:.25em 0 .35em}
+.city-hero .crumbs{font-size:.9rem;opacity:.9}
+.city-hero .crumbs a{color:var(--accent)}
+.city-hero .city-tag{color:var(--accent);margin:0 0 .3em}
+.city-hero p{opacity:1}
+.city-hero .hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+@media (min-width:768px){
+  .city-hero{display:flex;align-items:center;min-height:clamp(420px,33.333vw,640px)}
+  .city-hero.no-media{min-height:320px}
+  .city-hero-media{position:absolute;inset:0}
+  .city-hero:not(.no-media)::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to left,rgba(5,36,29,.95) 0%,rgba(5,36,29,.85) 30%,rgba(5,36,29,.4) 50%,rgba(5,36,29,0) 64%)}
+  .city-hero-body{padding-block:40px}
+  .city-hero-copy{max-width:min(580px,48%)}
+}
+@media (max-width:767px){
+  .city-hero-media{position:relative;aspect-ratio:768/640}
+  .city-hero-media img{object-position:var(--pos-m,50% 50%)}
+  .city-hero-media::after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(to bottom,rgba(5,36,29,0),var(--deep))}
+  .city-hero{background:var(--deep)}
+  .city-hero-body{padding:4px 0 28px}
+  .city-hero.no-media .city-hero-body{padding-top:32px}
+  .city-hero .hero-actions .btn{flex:1 1 auto;text-align:center;white-space:nowrap}
+}

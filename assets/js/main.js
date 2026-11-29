@@ -29,8 +29,72 @@
     </svg>`;
   const logo = `<a href="index.html" class="logo">${mark}<span class="logo-text"><b>${T("الزين", "AZ ZAIN")}</b><small>${T("AZ ZAIN", "الزين")}</small></span></a>`;
 
+  /* قائمة كشف تسربات المياه المنسدلة (العربي بس): 3 أعمدة على الكمبيوتر، أكورديون على الموبايل */
+  const LEAK = "services/water-leak-detection";
+  const MI = {
+    pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    faucet: '<path d="M3 9h9a4 4 0 0 1 4 4v1"/><path d="M7 5h6M10 5v4"/><path d="M16 17v3"/><path d="M3 13h5"/>',
+    tools: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+    home: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+    shower: '<path d="M5 21V9a5 5 0 0 1 10 0"/><path d="M11 9h8"/><path d="M13 13v1M16 13v1M19 13v1M14.5 16.5v1M17.5 16.5v1"/>',
+    layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',
+    tank: '<rect x="4" y="7" width="16" height="12" rx="2"/><path d="M8 7V5h8v2M4 12h16"/>',
+    pool: '<path d="M3 18c2 0 2-1.5 4.5-1.5S10 18 12 18s2-1.5 4.5-1.5S19 18 21 18"/><path d="M8 14V6a2 2 0 0 1 4 0M16 14V6a2 2 0 0 0-4 0M8 10h8"/>',
+    tiles: '<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/>',
+    pipe: '<path d="M3 7h8a3 3 0 0 1 3 3v11"/><path d="M3 11h6a1 1 0 0 1 1 1v9"/><path d="M14 15h7"/>',
+    signal: '<circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.5 5.5a9.5 9.5 0 0 0 0 13M18.5 5.5a9.5 9.5 0 0 1 0 13"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M2.5 12h3M18.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/>',
+    drop: '<path d="M12 3c-3.5 4.6-6 8-6 11a6 6 0 0 0 12 0c0-3-2.5-6.4-6-11z"/>',
+    damp: '<path d="M12 3c-3 4-5 7-5 9.5a5 5 0 0 0 10 0C17 10 15 7 12 3z"/><path d="M4 21h16"/>',
+    shield: '<path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+    check: '<path d="M12 2.5c-4 5.2-7 9-7 12.3a7 7 0 0 0 14 0c0-3.3-3-7.1-7-12.3z"/><path d="m9 14.5 2.2 2.2 4-4"/>'
+  };
+  const mi = (n) => `<svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MI[n]}</svg>`;
+  const leakCities = [
+    ["riyadh", "أفضل وأرخص شركة كشف تسربات المياه بالرياض"],
+    ["dammam", "أفضل وأرخص شركة كشف تسربات المياه بالدمام والخبر"],
+    ["qassim", "أفضل وأرخص شركة كشف تسربات المياه ببريدة والقصيم"],
+    ["jeddah", "أفضل وأرخص شركة كشف تسربات المياه بجدة"],
+    ["makkah", "أفضل وأرخص شركة كشف تسربات المياه بمكة المكرمة"],
+    ["taif", "أفضل وأرخص شركة كشف تسربات المياه بالطائف"]
+  ].map(([s, t]) => [s, t, "pin"]);
+  const leakTypes = [
+    ["villas", "كشف تسربات المياه في الفلل والمنازل", "home"],
+    ["bathrooms-kitchens", "كشف تسربات الحمامات والمطابخ", "shower"],
+    ["roofs", "كشف تسربات الأسطح", "layers"],
+    ["tanks", "كشف تسربات الخزانات", "tank"],
+    ["pools", "كشف تسربات المسابح", "pool"],
+    ["under-tiles", "كشف تسربات المياه تحت البلاط", "tiles"],
+    ["pipes-walls", "كشف تسربات المواسير والجدران", "pipe"]
+  ];
+  const leakSvcs = [
+    ["no-demolition", "كشف تسربات المياه بدون تكسير", "signal"],
+    ["repair", "معالجة وإصلاح تسربات المياه", "gear"],
+    ["water-bill", "فحص أسباب ارتفاع فاتورة المياه", "drop"],
+    ["dampness", "معالجة الرطوبة وتسربات الجدران", "damp"],
+    ["waterproofing", "العزل المائي ومعالجة التسربات", "shield"]
+  ];
+  const here = location.pathname.replace(/\/$/, "");
+  const sub = (list) => list.map(([s, t, ic]) => `<a href="/${LEAK}/${s}"${here === `/${LEAK}/${s}` ? ' class="active" aria-current="page"' : ""}>${mi(ic)}<span>${t}</span></a>`).join("");
+  const col = (icon, title, list, extra = "") => `
+            <div class="mm-col">
+              <button type="button" class="mm-head" aria-expanded="false">${mi(icon)}<span>${title}</span><i aria-hidden="true">⌄</i></button>
+              <div class="mm-list">${sub(list)}${extra}</div>
+            </div>`;
+  const leakMenu = LANG !== "ar" ? "" : `
+        <div class="dd dd-mega">
+          <a href="/${LEAK}" class="dd-top${page === "leaks" ? " active" : ""}"${here === `/${LEAK}` ? ' aria-current="page"' : ""}>كشف تسربات المياه</a>
+          <button type="button" class="dd-btn" aria-expanded="false" aria-controls="leak-mega" aria-label="قائمة كشف تسربات المياه"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="dd-menu mega" id="leak-mega">
+            ${col("pin", "كشف تسربات المياه حسب المدينة", leakCities, `<a class="mm-all" href="/${LEAK}#cities"><span>عرض جميع المدن</span><i aria-hidden="true">‹</i></a>`)}
+            ${col("faucet", "كشف التسربات حسب النوع", leakTypes)}
+            ${col("tools", "خدمات الكشف والمعالجة", leakSvcs)}
+            <a class="mm-cta" href="/${LEAK}/no-demolition"><span><b>كشف وإصلاح التسربات</b><small>بأحدث الأجهزة وبدون تكسير</small></span>${mi("check")}</a>
+          </div>
+        </div>`;
+
   const header = $("#site-header");
-  if (header) header.innerHTML = `
+  if (header && !header.firstElementChild) header.innerHTML = `
     <svg class="art" viewBox="0 0 1440 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>${star("hs", 44, .13)}
         <linearGradient id="hg" x1="0" x2="1"><stop offset="0" stop-color="var(--primary)" stop-opacity="0"/><stop offset=".5" stop-color="var(--primary)"/><stop offset="1" stop-color="var(--primary)" stop-opacity="0"/></linearGradient>
@@ -48,7 +112,7 @@
       ${logo}
       <button class="menu-toggle" aria-label="${T("القائمة", "Menu")}" aria-expanded="false">☰</button>
       <nav class="menu">
-        ${nav.map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>`).join("")}
+        ${nav.map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>` + (id === "services" ? leakMenu : "")).join("")}
         <a href="${BASE}account.html" class="account-link"${page === "account" || page === "admin" ? ' aria-current="page"' : ""}>${T("حسابي", "My account")}</a>
         <a href="${langSwitchHref()}" class="lang-switch" hreflang="${T("en", "ar")}" lang="${T("en", "ar")}">${T("English", "العربية")}</a>
         <a href="contact.html#quote" class="btn btn-sm">${T("طلب عرض سعر", "Request a quote")}</a>
@@ -56,7 +120,7 @@
     </div>`;
 
   const footer = $("#site-footer");
-  if (footer) footer.innerHTML = `
+  if (footer && !footer.firstElementChild) footer.innerHTML = `
     <svg class="footer-horizon" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 70 C 180 20, 330 110, 520 60 S 860 0, 1040 50 S 1320 100, 1440 40 V140 H0Z" fill="var(--primary)" fill-opacity=".55"/>
       <path d="M0 95 C 220 45, 420 125, 640 80 S 1000 30, 1200 85 S 1380 100, 1440 70 V140 H0Z" fill="var(--line)"/>
@@ -75,15 +139,15 @@
           <a href="contact.html#quote" class="btn btn-sm">${T("طلب عرض سعر", "Request a quote")}</a>
         </div>
         <div>
-          <h4>${T("روابط", "Links")}</h4>
+          <h2 class="fh">${T("روابط", "Links")}</h2>
           ${nav.map(([, href, t]) => `<a href="${href}">${t}</a>`).join("")}
         </div>
         ${typeof CITY_PAGES !== "undefined" && LANG === "ar" ? `<div>
-          <h4>خدماتنا في المدن</h4>
+          <h2 class="fh">خدماتنا في المدن</h2>
           ${Object.entries(CITY_PAGES.reduce((g, c) => ((g[c.service] = g[c.service] || []).push(c), g), {})).map(([svc, list]) => `<div class="city-group"><b>${svc.split(":")[0]}</b>${list.map((c) => `<a href="${c.href}">${c.city}</a>`).join("")}</div>`).join("")}
         </div>` : ""}
         <div>
-          <h4>${T("تواصل", "Contact")}</h4>
+          <h2 class="fh">${T("تواصل", "Contact")}</h2>
           <a href="tel:${SITE.phone}" dir="ltr">${SITE.phoneDisplay}</a>
           <a href="mailto:${SITE.email}">${SITE.email}</a>
           <span>${SITE.city}</span>
@@ -92,14 +156,16 @@
         </div>
       </div>
       <div class="container footer-bottom">
-        <span>© ${new Date().getFullYear()} ${SITE.name}. ${T("جميع الحقوق محفوظة.", "All rights reserved.")}</span>
+        <span>© <span data-year>${new Date().getFullYear()}</span> ${SITE.name}. ${T("جميع الحقوق محفوظة.", "All rights reserved.")}</span>
         <span>${SITE.cr ? `${T("س.ت", "CR")}: ${SITE.cr} · ` : ""}${SITE.vat ? `${T("الرقم الضريبي", "VAT")}: ${SITE.vat} · ` : ""}<a href="privacy.html">${T("سياسة الخصوصية", "Privacy policy")}</a></span>
       </div>
     </div>`;
 
+  document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
+
   /* رابط تخطي للمحتوى (للكيبورد) */
-  const firstMain = document.querySelector(".hero, .page-banner");
-  if (firstMain) { firstMain.id = firstMain.id || "main"; document.body.insertAdjacentHTML("afterbegin", `<a class="skip-link" href="#${firstMain.id}">${T("تخطي إلى المحتوى", "Skip to content")}</a>`); }
+  const firstMain = document.querySelector("main") || document.querySelector(".hero, .page-banner, .city-hero, .leak-hero");
+  if (firstMain) { firstMain.id = firstMain.id || "main"; document.body.insertAdjacentHTML("afterbegin", `<a class="skip-link" href="${location.pathname}#${firstMain.id}">${T("تخطي إلى المحتوى", "Skip to content")}</a>`); }
 
   /* شريط الأكشن الثابت على الموبايل */
   const ic = (n) => (typeof ICONS !== "undefined" ? ICONS.svg(n) : "");
@@ -121,6 +187,14 @@
     const open = menu.classList.toggle("open");
     toggle.setAttribute("aria-expanded", open);
   });
+  document.querySelectorAll(".dd-btn, .dd-label, .mm-head").forEach((b) => b.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = b.parentElement.classList.toggle("open");
+    b.setAttribute("aria-expanded", open);
+  }));
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".dd")) document.querySelectorAll(".dd.open").forEach((d) => { d.classList.remove("open"); d.querySelector("button").setAttribute("aria-expanded", "false"); });
+  });
 
   /* عناصر بتتملي من البيانات */
   document.querySelectorAll("[data-site]").forEach((el) => {
@@ -136,6 +210,13 @@
 
   fill("stats", STATS.map((s) => `<li><strong>${s.value}</strong><span>${s.label}</span></li>`).join(""));
 
+  /* صور متجاوبة: unsplash بمقاسات متعددة، والصور المحلية من srcset في البيانات */
+  const imgSet = (p, sizes) => {
+    const src = asset(p.img || "");
+    let set = p.srcset ? p.srcset.split(",").map((x) => asset(x.trim())).join(", ") : "";
+    if (!set && /images\.unsplash\.com/.test(src)) set = [400, 600, 800, 1000].map((w) => src.replace(/([?&])w=\d+/, "$1w=" + w) + " " + w + "w").join(", ");
+    return `src="${src}"${set ? ` srcset="${set}" sizes="${sizes}"` : ""} width="800" height="533"`;
+  };
   const serviceCard = (s) => `
     <article class="card service">
       <div class="ico">${s.icon}</div>
@@ -147,7 +228,7 @@
 
   fill("services-full", SERVICES.map((s, i) => `
     <article class="service-row${i % 2 ? " flip" : ""}" id="${s.id}">
-      <img src="${asset(s.img)}" data-fallback="${asset(s.fallback || "")}" alt="${esc(s.title)}" loading="lazy">
+      <img ${imgSet(s, "(max-width: 900px) 92vw, 540px")} data-fallback="${asset(s.fallback || "")}" alt="${esc(s.title)}" loading="lazy" decoding="async">
       <div>
         <h2>${s.icon} ${s.title}</h2>
         <p>${s.short}</p>
@@ -159,7 +240,7 @@
   const catName = (id) => (SERVICES.find((s) => s.id === id) || {}).title || "";
   const projectCard = (p) => `
     <article class="card project" data-cat="${p.category}">
-      <img src="${asset(p.img)}" data-fallback="${asset(p.fallback || "")}" alt="${esc(p.title)}" loading="lazy">
+      <img ${imgSet(p, "(max-width: 760px) 84vw, (max-width: 1100px) 45vw, 360px")} data-fallback="${asset(p.fallback || "")}" alt="${esc(p.title)}" loading="lazy" decoding="async">
       <div class="project-body">
         <span class="tag">${catName(p.category)}</span>
         <h3>${p.title}</h3>
@@ -236,3 +317,14 @@
     window.addEventListener("load", () => navigator.serviceWorker.register(BASE + "sw.js").catch(() => {}));
   }
 })();
+/* قائمة كشف التسربات: Escape يقفلها ويرجع التركيز للزرار */
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  const d = document.querySelector(".dd-mega.open, .dd-mega:focus-within, .dd-mega:hover");
+  if (!d) return;
+  d.classList.remove("open"); d.classList.add("esc");
+  const b = d.querySelector(".dd-btn"); if (b) { b.setAttribute("aria-expanded", "false"); b.focus(); }
+});
+document.addEventListener("mouseover", (e) => { const d = document.querySelector(".dd-mega.esc"); if (d && !d.contains(e.target)) d.classList.remove("esc"); });
+document.addEventListener("focusin", (e) => { const d = document.querySelector(".dd-mega.esc"); if (d && !d.contains(e.target)) d.classList.remove("esc"); });
+document.addEventListener("click", (e) => { const d = document.querySelector(".dd-mega.esc"); if (d && e.target.closest(".dd-btn")) d.classList.remove("esc"); }, true);

@@ -10,3 +10,33 @@ RewriteRule ^(.*)$ https://azzain.co/$1 [R=301,L]
 
 # Server-only settings (database password etc.) — never served to visitors
 RedirectMatch 404 ^/_private(/|$)
+
+# صفحات كشف التسربات القديمة -> الروابط الجديدة
+RewriteRule ^leak-detection-(riyadh|dammam|qassim|jeddah|makkah|taif)\.html$ /services/water-leak-detection/$1 [R=301,L]
+
+# الملفات الفعلية في pages/ تتقفل على الرابط النظيف
+RewriteCond %{THE_REQUEST} \s/pages/water-leak-detection/(index\.html)?[\s?]
+RewriteRule ^ /services/water-leak-detection [R=301,L]
+RewriteCond %{THE_REQUEST} \s/pages/water-leak-detection/([a-z-]+)\.html[\s?]
+RewriteRule ^ /services/water-leak-detection/%1 [R=301,L]
+
+# الروابط النظيفة: /services/water-leak-detection[/مدينة أو نوع]
+RewriteRule ^services/water-leak-detection/?$ pages/water-leak-detection/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/pages/water-leak-detection/$1.html -f
+RewriteRule ^services/water-leak-detection/([a-z-]+)/?$ pages/water-leak-detection/$1.html [L]
+
+# Cache-Control: سنة كاملة للملفات اللي عليها رقم نسخة (?v=) والخطوط بس، وHTML دايمًا بيتحقق من الجديد
+<IfModule mod_headers.c>
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <If "%{QUERY_STRING} =~ /(^|&)v=/">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+</IfModule>
