@@ -92,7 +92,7 @@
       </div>
       <div class="container footer-bottom">
         <span>© ${new Date().getFullYear()} ${SITE.name}. ${T("جميع الحقوق محفوظة.", "All rights reserved.")}</span>
-        <span>${T("س.ت", "CR")}: ${SITE.cr} · ${T("الرقم الضريبي", "VAT")}: ${SITE.vat} · <a href="privacy.html">${T("سياسة الخصوصية", "Privacy policy")}</a></span>
+        <span>${SITE.cr ? `${T("س.ت", "CR")}: ${SITE.cr} · ` : ""}${SITE.vat ? `${T("الرقم الضريبي", "VAT")}: ${SITE.vat} · ` : ""}<a href="privacy.html">${T("سياسة الخصوصية", "Privacy policy")}</a></span>
       </div>
     </div>`;
 
