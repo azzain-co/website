@@ -6,7 +6,10 @@
 
   /* صورة خلفية الهيرو */
   const heroEl = document.querySelector(".hero");
-  if (heroEl && SITE.heroPhoto) heroEl.style.setProperty("--hero-photo", `url("${asset(SITE.heroPhoto)}")`);
+  if (heroEl && Array.isArray(SITE.heroCollage) && SITE.heroCollage.length >= 4) {
+    heroEl.classList.add("collage");
+    heroEl.style.setProperty("--hero-collage", SITE.heroCollage.slice(0, 4).map((u) => `url("${asset(u)}")`).join(","));
+  } else if (heroEl && SITE.heroPhoto) heroEl.style.setProperty("--hero-photo", `url("${asset(SITE.heroPhoto)}")`);
 
   /* شريط الخدمات المتحرك */
   const mq = $("marquee");

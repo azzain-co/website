@@ -130,3 +130,6 @@ details p{margin-top:8px}
   .stats{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:560px){.quote-form .row{grid-template-columns:1fr}.wa-float span{display:none}.wa-float{padding:14px}.section{padding:56px 0}}
+
+/* reserve space for the JS-built services list (stops the page jumping while it loads) */
+@media (min-width:900px){#services-full{min-height:2500px}}

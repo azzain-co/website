@@ -14,7 +14,15 @@ const SITE = {
   profilePdf: "",                  // TODO: مثلا "assets/docs/company-profile.pdf"
   introVideo: "",                  // TODO: فيديو تعريفي، مثلا "assets/media/intro.mp4" (القسم بيختفي لو فاضي)
   introPoster: "assets/img/hero.svg",
-  heroPhoto: "https://images.unsplash.com/photo-1712671593123-3b741e0f80bb?w=1800&q=70&fm=jpg&fit=crop", // TODO: صورة الهيرو (فاضي = من غير صورة)
+  heroPhoto: "https://images.unsplash.com/photo-1712671593123-3b741e0f80bb?w=1600&q=65&auto=format&fit=crop", // TODO: صورة الهيرو (فاضي = من غير صورة)
+  /* خلفية الهيرو كمجموعة صور شغل (2×2). لو فيها صور، بتظهر بدل heroPhoto.
+     TODO: بدّلها بصور شغلكم الحقيقي (كشف تسربات، تنظيف، ...) في assets/img/hero/ */
+  heroCollage: [
+    "https://images.unsplash.com/photo-1569215736395-c72875f5679e?w=1000&q=65&auto=format&fit=crop", // تسرب مياه من ماسورة
+    "https://images.unsplash.com/photo-1688372199140-cade7ae820fe?w=1000&q=65&auto=format&fit=crop", // عامل دهانات
+    "https://images.unsplash.com/photo-1768321916212-17ae334a3d63?w=1000&q=65&auto=format&fit=crop", // تأسيس سباكة
+    "https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?w=1000&q=65&auto=format&fit=crop"  // لوحة كهرباء
+  ],
   googleReviewUrl: "",             // TODO: لينك "اكتب مراجعة" من Google Business Profile
   siteUrl: "https://azzain.co"     // الدومين النهائي (مستخدم في السيو والمشاركة)
 };
@@ -24,23 +32,23 @@ const SITE = {
    بتتحمل من موقع Unsplash في متصفح الزائر. لو صورة ماتحملتش، الموقع بيعرض الصورة المؤقتة المحلية تلقائيًا.
    TODO: بدّلها بصور شغلكم الحقيقي: حط الصورة في assets/img وغيّر الرابط هنا لمسارها. */
 const PHOTOS = {
-  leaks: { src: "https://images.unsplash.com/photo-1569215736395-c72875f5679e?w=1200&q=75&fm=jpg&fit=crop", credit: "Kaspars Eglitis", page: "https://unsplash.com/photos/grayscale-photography-of-water-pouring-from-a-pipe-Rf8OCRWVubE" },
-  electrical: { src: "https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?w=1200&q=75&fm=jpg&fit=crop", credit: "Markus Spiske", page: "https://unsplash.com/photos/electrical-switch-box-with-circuit-breakers-kK7uPfb2YWU" },
-  painting: { src: "https://images.unsplash.com/photo-1688372199140-cade7ae820fe?w=1200&q=75&fm=jpg&fit=crop", credit: "Ali Mkumbwa", page: "https://unsplash.com/photos/a-man-painting-a-wall-with-yellow-paint-1iho4gvI4-g" },
-  plumbing: { src: "https://images.unsplash.com/photo-1768321916212-17ae334a3d63?w=1200&q=75&fm=jpg&fit=crop", credit: "Olek Buzunov", page: "https://unsplash.com/photos/plumbing-pipes-being-installed-in-a-brick-wall-H1N-8oZR69M" },
-  insulation: { src: "https://images.unsplash.com/photo-1548346835-0345c02743f2?w=1200&q=75&fm=jpg&fit=crop", credit: "Arjun Kapoor", page: "https://unsplash.com/photos/gray-roof-sheets-with-water-8r6USMoL_0s" },
-  finishing: { src: "https://images.unsplash.com/photo-1631193816258-28b44b21e78b?w=1200&q=75&fm=jpg&fit=crop", credit: "Petr", page: "https://unsplash.com/photos/office-workspace-with-rows-of-desks-Ugnm0F4e00U" },
-  hero: { src: "https://images.unsplash.com/photo-1712671593123-3b741e0f80bb?w=1200&q=75&fm=jpg&fit=crop", credit: "WillFly SA", page: "https://unsplash.com/photos/an-aerial-view-of-a-building-under-construction-yvSFEhBWejo" },
-  p1: { src: "https://images.unsplash.com/photo-1758304481667-71d545c91241?w=1200&q=75&fm=jpg&fit=crop", credit: "Alex Reynolds", page: "https://unsplash.com/photos/aerial-view-of-a-modern-office-building-complex-rHvi-_-0jUU" },
-  p2: { src: "https://images.unsplash.com/photo-1762779943673-fcb177e7fe56?w=1200&q=75&fm=jpg&fit=crop", credit: "Sébastien Lavalaye", page: "https://unsplash.com/photos/long-hotel-hallway-with-red-carpet-and-wall-lamps-W4GKYkt4vqk" },
-  p3: { src: "https://images.unsplash.com/photo-1764795849755-ab58c8fef307?w=1200&q=75&fm=jpg&fit=crop", credit: "Cova Software", page: "https://unsplash.com/photos/modern-retail-store-interior-with-display-cases-and-lighting-W0POSa8LjBk" },
-  p4: { src: "https://images.unsplash.com/photo-1775733924031-521cd86c69cc?w=1200&q=75&fm=jpg&fit=crop", credit: "Aalo Lens", page: "https://unsplash.com/photos/modern-apartment-building-with-balconies-and-greenery-otrBpvmVmNk" },
-  p5: { src: "https://images.unsplash.com/photo-1506071890253-834c8a93f835?w=1200&q=75&fm=jpg&fit=crop", credit: "Simone Hutsch", page: "https://unsplash.com/photos/photo-of-gray-and-teal-metal-warehouse-under-clear-sky-fEwUlxVTnfw" },
-  p6: { src: "https://images.unsplash.com/photo-1779682663979-df3179ce580d?w=1200&q=75&fm=jpg&fit=crop", credit: "Max von Rahmel", page: "https://unsplash.com/photos/long-empty-hallway-with-wooden-floor-and-bright-windows-eKrFTQtyy68" },
-  b1: { src: "https://images.unsplash.com/photo-1696531646934-8939d988ab0a?w=1200&q=75&fm=jpg&fit=crop", credit: "Veronica Lorine", page: "https://unsplash.com/photos/a-green-and-white-wall-with-peeling-paint-UwlKZcHoOt4" },
-  a1: { src: "https://images.unsplash.com/photo-1574693464259-4de81ffb9231?w=1200&q=75&fm=jpg&fit=crop", credit: "Leo wang", page: "https://unsplash.com/photos/white-painted-wall-rh_6iWC575A" },
-  b2: { src: "https://images.unsplash.com/photo-1692911436905-ec0f5a6cf910?w=1200&q=75&fm=jpg&fit=crop", credit: "Elias", page: "https://unsplash.com/photos/a-hole-in-the-wall-of-a-bathroom-KnZhqTdIZTA" },
-  a2: { src: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=1200&q=75&fm=jpg&fit=crop", credit: "Lotus Design N Print", page: "https://unsplash.com/photos/modern-bathroom-with-shower-and-vanity-g51F6-WYzyU" },
+  leaks: { src: "https://images.unsplash.com/photo-1569215736395-c72875f5679e?w=800&q=70&auto=format&fit=crop", credit: "Kaspars Eglitis", page: "https://unsplash.com/photos/grayscale-photography-of-water-pouring-from-a-pipe-Rf8OCRWVubE" },
+  electrical: { src: "https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?w=800&q=70&auto=format&fit=crop", credit: "Markus Spiske", page: "https://unsplash.com/photos/electrical-switch-box-with-circuit-breakers-kK7uPfb2YWU" },
+  painting: { src: "https://images.unsplash.com/photo-1688372199140-cade7ae820fe?w=800&q=70&auto=format&fit=crop", credit: "Ali Mkumbwa", page: "https://unsplash.com/photos/a-man-painting-a-wall-with-yellow-paint-1iho4gvI4-g" },
+  plumbing: { src: "https://images.unsplash.com/photo-1768321916212-17ae334a3d63?w=800&q=70&auto=format&fit=crop", credit: "Olek Buzunov", page: "https://unsplash.com/photos/plumbing-pipes-being-installed-in-a-brick-wall-H1N-8oZR69M" },
+  insulation: { src: "https://images.unsplash.com/photo-1548346835-0345c02743f2?w=800&q=70&auto=format&fit=crop", credit: "Arjun Kapoor", page: "https://unsplash.com/photos/gray-roof-sheets-with-water-8r6USMoL_0s" },
+  finishing: { src: "https://images.unsplash.com/photo-1631193816258-28b44b21e78b?w=800&q=70&auto=format&fit=crop", credit: "Petr", page: "https://unsplash.com/photos/office-workspace-with-rows-of-desks-Ugnm0F4e00U" },
+  hero: { src: "https://images.unsplash.com/photo-1712671593123-3b741e0f80bb?w=800&q=70&auto=format&fit=crop", credit: "WillFly SA", page: "https://unsplash.com/photos/an-aerial-view-of-a-building-under-construction-yvSFEhBWejo" },
+  p1: { src: "https://images.unsplash.com/photo-1758304481667-71d545c91241?w=800&q=70&auto=format&fit=crop", credit: "Alex Reynolds", page: "https://unsplash.com/photos/aerial-view-of-a-modern-office-building-complex-rHvi-_-0jUU" },
+  p2: { src: "https://images.unsplash.com/photo-1762779943673-fcb177e7fe56?w=800&q=70&auto=format&fit=crop", credit: "Sébastien Lavalaye", page: "https://unsplash.com/photos/long-hotel-hallway-with-red-carpet-and-wall-lamps-W4GKYkt4vqk" },
+  p3: { src: "https://images.unsplash.com/photo-1764795849755-ab58c8fef307?w=800&q=70&auto=format&fit=crop", credit: "Cova Software", page: "https://unsplash.com/photos/modern-retail-store-interior-with-display-cases-and-lighting-W0POSa8LjBk" },
+  p4: { src: "https://images.unsplash.com/photo-1775733924031-521cd86c69cc?w=800&q=70&auto=format&fit=crop", credit: "Aalo Lens", page: "https://unsplash.com/photos/modern-apartment-building-with-balconies-and-greenery-otrBpvmVmNk" },
+  p5: { src: "https://images.unsplash.com/photo-1506071890253-834c8a93f835?w=800&q=70&auto=format&fit=crop", credit: "Simone Hutsch", page: "https://unsplash.com/photos/photo-of-gray-and-teal-metal-warehouse-under-clear-sky-fEwUlxVTnfw" },
+  p6: { src: "https://images.unsplash.com/photo-1779682663979-df3179ce580d?w=800&q=70&auto=format&fit=crop", credit: "Max von Rahmel", page: "https://unsplash.com/photos/long-empty-hallway-with-wooden-floor-and-bright-windows-eKrFTQtyy68" },
+  b1: { src: "https://images.unsplash.com/photo-1696531646934-8939d988ab0a?w=800&q=70&auto=format&fit=crop", credit: "Veronica Lorine", page: "https://unsplash.com/photos/a-green-and-white-wall-with-peeling-paint-UwlKZcHoOt4" },
+  a1: { src: "https://images.unsplash.com/photo-1574693464259-4de81ffb9231?w=800&q=70&auto=format&fit=crop", credit: "Leo wang", page: "https://unsplash.com/photos/white-painted-wall-rh_6iWC575A" },
+  b2: { src: "https://images.unsplash.com/photo-1692911436905-ec0f5a6cf910?w=800&q=70&auto=format&fit=crop", credit: "Elias", page: "https://unsplash.com/photos/a-hole-in-the-wall-of-a-bathroom-KnZhqTdIZTA" },
+  a2: { src: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=70&auto=format&fit=crop", credit: "Lotus Design N Print", page: "https://unsplash.com/photos/modern-bathroom-with-shower-and-vanity-g51F6-WYzyU" },
 };
 
 /* أرقام الإحصائيات (TODO: راجعها بالأرقام الحقيقية) */

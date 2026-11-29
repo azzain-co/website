@@ -1,6 +1,6 @@
 /* Service worker: بيخلي الموقع يشتغل كتطبيق ويفتح صفحة "غير متصل" من غير نت.
    غيّر رقم الإصدار كل ما ترفع تعديلات عشان الزوار ياخدوا النسخة الجديدة */
-const VERSION = "azzain-v7";
+const VERSION = "azzain-v8";
 const CORE = ["./", "index.html", "offline.html", "manifest.webmanifest",
   "assets/css/style.css", "assets/css/features.css", "assets/css/art.css", "assets/css/anim.css", "assets/css/gradients.css", "assets/css/extras.css", "assets/css/ux.css",
   "assets/js/i18n.js", "assets/js/icons.js", "assets/js/data.js", "assets/js/city-pages.js", "assets/js/main.js", "assets/js/features.js", "assets/js/extras.js", "assets/js/anim.js",
