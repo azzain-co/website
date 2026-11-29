@@ -1,0 +1,4 @@
+# Redirect www.azzain.co to azzain.co (one address for search engines)
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.azzain\.co$ [NC]
+RewriteRule ^(.*)$ https://azzain.co/$1 [R=301,L]
