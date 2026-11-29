@@ -2,3 +2,8 @@
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.azzain\.co$ [NC]
 RewriteRule ^(.*)$ https://azzain.co/$1 [R=301,L]
+
+# Hide repository files that are not part of the website
+<FilesMatch "^(README\.md|LICENSE)$">
+  Require all denied
+</FilesMatch>
