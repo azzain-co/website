@@ -14,14 +14,20 @@ const SITE = {
   profilePdf: "",                  // TODO: مثلا "assets/docs/company-profile.pdf"
   introVideo: "",                  // TODO: فيديو تعريفي، مثلا "assets/media/intro.mp4" (القسم بيختفي لو فاضي)
   introPoster: "assets/img/hero.svg",
-  heroPhoto: "https://images.unsplash.com/photo-1712671593123-3b741e0f80bb?w=1600&q=65&auto=format&fit=crop", // TODO: صورة الهيرو (فاضي = من غير صورة)
+  heroPhoto: "assets/img/home/hero-collage-1.webp?v=20261201a", // TODO: صورة الهيرو (فاضي = من غير صورة)
   /* خلفية الهيرو كمجموعة صور شغل (2×2). لو فيها صور، بتظهر بدل heroPhoto.
      TODO: بدّلها بصور شغلكم الحقيقي (كشف تسربات، تنظيف، ...) في assets/img/hero/ */
   heroCollage: [
-    "https://images.unsplash.com/photo-1569215736395-c72875f5679e?w=1000&q=65&auto=format&fit=crop", // تسرب مياه من ماسورة
-    "https://images.unsplash.com/photo-1688372199140-cade7ae820fe?w=1000&q=65&auto=format&fit=crop", // عامل دهانات
-    "https://images.unsplash.com/photo-1768321916212-17ae334a3d63?w=1000&q=65&auto=format&fit=crop", // تأسيس سباكة
-    "https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?w=1000&q=65&auto=format&fit=crop"  // لوحة كهرباء
+    "assets/img/home/hero-collage-1.webp?v=20261201a",
+    "assets/img/home/hero-collage-2.webp?v=20261201a",
+    "assets/img/home/hero-collage-3.webp?v=20261201a",
+    "assets/img/home/hero-collage-4.webp?v=20261201a"
+  ],
+  heroCollageMobile: [
+    "assets/img/home/hero-collage-1-mobile.webp?v=20261201a",
+    "assets/img/home/hero-collage-2-mobile.webp?v=20261201a",
+    "assets/img/home/hero-collage-3-mobile.webp?v=20261201a",
+    "assets/img/home/hero-collage-4-mobile.webp?v=20261201a"
   ],
   googleReviewUrl: "",             // TODO: لينك "اكتب مراجعة" من Google Business Profile
   siteUrl: "https://azzain.co"     // الدومين النهائي (مستخدم في السيو والمشاركة)

@@ -328,3 +328,10 @@ document.addEventListener("keydown", (e) => {
 document.addEventListener("mouseover", (e) => { const d = document.querySelector(".dd-mega.esc"); if (d && !d.contains(e.target)) d.classList.remove("esc"); });
 document.addEventListener("focusin", (e) => { const d = document.querySelector(".dd-mega.esc"); if (d && !d.contains(e.target)) d.classList.remove("esc"); });
 document.addEventListener("click", (e) => { const d = document.querySelector(".dd-mega.esc"); if (d && e.target.closest(".dd-btn")) d.classList.remove("esc"); }, true);
+/* الحركات الزخرفية المستمرة بتبدأ بعد أول تفاعل أو بعد 7 ثواني، علشان أول ظهور للصفحة يبقى ثابت وسريع */
+(function () {
+  var d = document.documentElement, ev = ["pointerdown", "keydown", "touchstart", "scroll", "pointermove"];
+  var on = function () { d.classList.add("motion-on"); ev.forEach(function (e) { removeEventListener(e, on); }); };
+  ev.forEach(function (e) { addEventListener(e, on, { passive: true }); });
+  setTimeout(on, 7000);
+})();

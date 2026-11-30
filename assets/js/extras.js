@@ -8,7 +8,8 @@
   const heroEl = document.querySelector(".hero");
   if (heroEl && Array.isArray(SITE.heroCollage) && SITE.heroCollage.length >= 4) {
     heroEl.classList.add("collage");
-    heroEl.style.setProperty("--hero-collage", SITE.heroCollage.slice(0, 4).map((u) => `url("${asset(u)}")`).join(","));
+    const set = (window.matchMedia("(max-width: 767px)").matches && SITE.heroCollageMobile) || SITE.heroCollage;
+    heroEl.style.setProperty("--hero-collage", set.slice(0, 4).map((u) => `url("${asset(u)}")`).join(","));
   } else if (heroEl && SITE.heroPhoto) heroEl.style.setProperty("--hero-photo", `url("${asset(SITE.heroPhoto)}")`);
 
   /* شريط الخدمات المتحرك */
