@@ -75,11 +75,11 @@
     ["waterproofing", "العزل المائي ومعالجة التسربات", "shield"]
   ];
   const here = location.pathname.replace(/\/$/, "");
-  const sub = (list) => list.map(([s, t, ic]) => `<a href="/${LEAK}/${s}"${here === `/${LEAK}/${s}` ? ' class="active" aria-current="page"' : ""}>${mi(ic)}<span>${t}</span></a>`).join("");
-  const col = (icon, title, list, extra = "") => `
+  const sub = (list, base = LEAK) => list.map(([s, t, ic]) => `<a href="/${base}/${s}"${here === `/${base}/${s}` ? ' class="active" aria-current="page"' : ""}>${mi(ic)}<span>${t}</span></a>`).join("");
+  const col = (icon, title, list, extra = "", base = LEAK) => `
             <div class="mm-col">
               <button type="button" class="mm-head" aria-expanded="false">${mi(icon)}<span>${title}</span><i aria-hidden="true">⌄</i></button>
-              <div class="mm-list">${sub(list)}${extra}</div>
+              <div class="mm-list">${sub(list, base)}${extra}</div>
             </div>`;
   const leakMenu = LANG !== "ar" ? "" : `
         <div class="dd dd-mega">
@@ -90,6 +90,61 @@
             ${col("faucet", "كشف التسربات حسب النوع", leakTypes)}
             ${col("tools", "خدمات الكشف والمعالجة", leakSvcs)}
             <a class="mm-cta" href="/${LEAK}/no-demolition"><span><b>كشف وإصلاح التسربات</b><small>بأحدث الأجهزة وبدون تكسير</small></span>${mi("check")}</a>
+          </div>
+        </div>`;
+
+  /* قائمة خدمات العزل المنسدلة: نفس تصميم قائمة التسربات */
+  const INS = "services/insulation";
+  Object.assign(MI, {
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    warehouse: '<path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-7h10v7M7 17h10"/>',
+    base: '<path d="M3 10h18M3 15h18M3 20h18"/><path d="M8 10v5M16 10v5M12 15v5"/>',
+    sound: '<path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>',
+    spray: '<rect x="5" y="9" width="8" height="12" rx="2"/><path d="M7 9V6h4v3M13 6h2M17 4v1M19 6h1M17 8v1"/>',
+    roll: '<circle cx="7" cy="8" r="4"/><path d="M7 12h13v6H7M7 4h13v4"/>',
+    brush: '<path d="M14 3l7 7-6 6-7-7z"/><path d="M8 9l-5 5v7h7l5-5"/>',
+    cube: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>',
+    wool: '<path d="M4 7c3-3 5 3 8 0s5 3 8 0M4 12c3-3 5 3 8 0s5 3 8 0M4 17c3-3 5 3 8 0s5 3 8 0"/>',
+    slope: '<path d="M3 19h18L3 9z"/><path d="M8 14h3"/>'
+  });
+  const insCities = [
+    ["riyadh", "عزل الأسطح والخزانات بالرياض"],
+    ["jeddah", "عزل الأسطح والخزانات بجدة"],
+    ["dammam", "عزل الأسطح والخزانات بالدمام والخبر"],
+    ["makkah", "عزل الأسطح والخزانات بمكة المكرمة"],
+    ["madinah", "عزل الأسطح والخزانات بالمدينة المنورة"],
+    ["taif", "عزل الأسطح والخزانات بالطائف"]
+  ].map(([s, t]) => [s, t, "pin"]);
+  const insTypes = [
+    ["roofs", "عزل الأسطح", "home"],
+    ["waterproofing", "العزل المائي", "drop"],
+    ["thermal", "العزل الحراري", "sun"],
+    ["water-tanks", "عزل خزانات المياه", "tank"],
+    ["bathrooms-kitchens", "عزل الحمامات والمطابخ", "shower"],
+    ["sheds-warehouses", "عزل الشينكو والهناجر والمستودعات", "warehouse"],
+    ["pools", "عزل المسابح", "pool"],
+    ["foundations-basements", "عزل الأساسات والبدرومات", "base"],
+    ["acoustic", "العزل الصوتي", "sound"]
+  ];
+  const insMats = [
+    ["polyurethane-foam", "عزل الفوم بولي يوريثان", "spray"],
+    ["bitumen-membranes", "عزل الرولات والبيتومين", "roll"],
+    ["epoxy", "عزل الإيبوكسي", "brush"],
+    ["cementitious", "العزل الأسمنتي", "cube"],
+    ["rubber-acrylic", "العزل المطاطي والأكريليك", "layers"],
+    ["rock-wool", "العزل بالصوف الصخري", "wool"],
+    ["foam-concrete-slopes", "الصبة الرغوية وعمل الميول", "slope"],
+    ["old-insulation-repair", "معالجة وإصلاح العزل القديم", "gear"]
+  ];
+  const insMenu = LANG !== "ar" ? "" : `
+        <div class="dd dd-mega">
+          <a href="/${INS}" class="dd-top${page === "insulation" ? " active" : ""}"${here === `/${INS}` ? ' aria-current="page"' : ""}>خدمات العزل</a>
+          <button type="button" class="dd-btn" aria-expanded="false" aria-controls="ins-mega" aria-label="قائمة خدمات العزل"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="dd-menu mega" id="ins-mega">
+            ${col("pin", "خدمات العزل حسب المدينة", insCities, `<a class="mm-all" href="/${INS}#cities"><span>عرض جميع المدن</span><i aria-hidden="true">‹</i></a>`, INS)}
+            ${col("shield", "خدمات العزل حسب النوع", insTypes, "", INS)}
+            ${col("layers", "مواد وتقنيات العزل", insMats, "", INS)}
+            <a class="mm-cta" href="/${INS}#request"><span><b>اطلب خدمة العزل</b><small>معاينة وتحديد المادة المناسبة لمبناك</small></span>${mi("check")}</a>
           </div>
         </div>`;
 
@@ -112,7 +167,7 @@
       ${logo}
       <button class="menu-toggle" aria-label="${T("القائمة", "Menu")}" aria-expanded="false">☰</button>
       <nav class="menu">
-        ${nav.map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>` + (id === "services" ? leakMenu : "")).join("")}
+        ${nav.map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>` + (id === "services" ? leakMenu + insMenu : "")).join("")}
         <a href="${BASE}account.html" class="account-link"${page === "account" || page === "admin" ? ' aria-current="page"' : ""}>${T("حسابي", "My account")}</a>
         <a href="${langSwitchHref()}" class="lang-switch" hreflang="${T("en", "ar")}" lang="${T("en", "ar")}">${T("English", "العربية")}</a>
         <a href="contact.html#quote" class="btn btn-sm">${T("طلب عرض سعر", "Request a quote")}</a>
@@ -189,6 +244,8 @@
   });
   document.querySelectorAll(".dd-btn, .dd-label, .mm-head").forEach((b) => b.addEventListener("click", (e) => {
     e.stopPropagation();
+    /* فتح قائمة يقفل أي قائمة تانية مفتوحة (التسربات / العزل) */
+    document.querySelectorAll(".dd.open").forEach((d) => { if (!d.contains(b)) { d.classList.remove("open"); d.querySelector("button").setAttribute("aria-expanded", "false"); } });
     const open = b.parentElement.classList.toggle("open");
     b.setAttribute("aria-expanded", open);
   }));
@@ -317,7 +374,7 @@
     window.addEventListener("load", () => navigator.serviceWorker.register(BASE + "sw.js").catch(() => {}));
   }
 })();
-/* قائمة كشف التسربات: Escape يقفلها ويرجع التركيز للزرار */
+/* القوائم الكبيرة (التسربات والعزل): Escape يقفلها ويرجع التركيز للزرار */
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
   const d = document.querySelector(".dd-mega.open, .dd-mega:focus-within, .dd-mega:hover");
@@ -325,9 +382,10 @@ document.addEventListener("keydown", (e) => {
   d.classList.remove("open"); d.classList.add("esc");
   const b = d.querySelector(".dd-btn"); if (b) { b.setAttribute("aria-expanded", "false"); b.focus(); }
 });
-document.addEventListener("mouseover", (e) => { const d = document.querySelector(".dd-mega.esc"); if (d && !d.contains(e.target)) d.classList.remove("esc"); });
-document.addEventListener("focusin", (e) => { const d = document.querySelector(".dd-mega.esc"); if (d && !d.contains(e.target)) d.classList.remove("esc"); });
-document.addEventListener("click", (e) => { const d = document.querySelector(".dd-mega.esc"); if (d && e.target.closest(".dd-btn")) d.classList.remove("esc"); }, true);
+const unEsc = (keep) => document.querySelectorAll(".dd-mega.esc").forEach((d) => { if (keep(d)) d.classList.remove("esc"); });
+document.addEventListener("mouseover", (e) => unEsc((d) => !d.contains(e.target)));
+document.addEventListener("focusin", (e) => unEsc((d) => !d.contains(e.target)));
+document.addEventListener("click", (e) => { if (e.target.closest(".dd-btn")) unEsc(() => true); }, true);
 /* الحركات الزخرفية المستمرة بتبدأ بعد أول تفاعل أو بعد 7 ثواني، علشان أول ظهور للصفحة يبقى ثابت وسريع */
 (function () {
   var d = document.documentElement, ev = ["pointerdown", "keydown", "touchstart", "scroll", "pointermove"];

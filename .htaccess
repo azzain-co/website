@@ -25,6 +25,15 @@ RewriteRule ^services/water-leak-detection/?$ pages/water-leak-detection/index.h
 RewriteCond %{DOCUMENT_ROOT}/pages/water-leak-detection/$1.html -f
 RewriteRule ^services/water-leak-detection/([a-z-]+)/?$ pages/water-leak-detection/$1.html [L]
 
+# Insulation section: pages/insulation files redirect to clean URLs, then clean URLs serve the files
+RewriteCond %{THE_REQUEST} \s/pages/insulation/(index\.html)?[\s?]
+RewriteRule ^ /services/insulation [R=301,L]
+RewriteCond %{THE_REQUEST} \s/pages/insulation/([a-z-]+)\.html[\s?]
+RewriteRule ^ /services/insulation/%1 [R=301,L]
+RewriteRule ^services/insulation/?$ pages/insulation/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/pages/insulation/$1.html -f
+RewriteRule ^services/insulation/([a-z-]+)/?$ pages/insulation/$1.html [L]
+
 # Cache-Control: سنة كاملة للملفات اللي عليها رقم نسخة (?v=) والخطوط بس، وHTML دايمًا بيتحقق من الجديد
 <IfModule mod_headers.c>
   <FilesMatch "\.woff2$">
