@@ -14,20 +14,20 @@ const SITE = {
   profilePdf: "",                  // TODO: مثلا "assets/docs/company-profile.pdf"
   introVideo: "",                  // TODO: فيديو تعريفي، مثلا "assets/media/intro.mp4" (القسم بيختفي لو فاضي)
   introPoster: "assets/img/hero.svg",
-  heroPhoto: "assets/img/home/hero-collage-1.webp?v=20261201a", // TODO: صورة الهيرو (فاضي = من غير صورة)
+  heroPhoto: "/assets/img/home/hero-collage-1.webp?v=20261201a", // TODO: صورة الهيرو (فاضي = من غير صورة)
   /* خلفية الهيرو كمجموعة صور شغل (2×2). لو فيها صور، بتظهر بدل heroPhoto.
      TODO: بدّلها بصور شغلكم الحقيقي (كشف تسربات، تنظيف، ...) في assets/img/hero/ */
   heroCollage: [
-    "assets/img/home/hero-collage-1.webp?v=20261201a",
-    "assets/img/home/hero-collage-2.webp?v=20261201a",
-    "assets/img/home/hero-collage-3.webp?v=20261201a",
-    "assets/img/home/hero-collage-4.webp?v=20261201a"
+    "/assets/img/home/hero-collage-1.webp?v=20261201a",
+    "/assets/img/home/hero-collage-2.webp?v=20261201a",
+    "/assets/img/home/hero-collage-3.webp?v=20261201a",
+    "/assets/img/home/hero-collage-4.webp?v=20261201a"
   ],
   heroCollageMobile: [
-    "assets/img/home/hero-collage-1-mobile.webp?v=20261201a",
-    "assets/img/home/hero-collage-2-mobile.webp?v=20261201a",
-    "assets/img/home/hero-collage-3-mobile.webp?v=20261201a",
-    "assets/img/home/hero-collage-4-mobile.webp?v=20261201a"
+    "/assets/img/home/hero-collage-1-mobile.webp?v=20261201a",
+    "/assets/img/home/hero-collage-2-mobile.webp?v=20261201a",
+    "/assets/img/home/hero-collage-3-mobile.webp?v=20261201a",
+    "/assets/img/home/hero-collage-4-mobile.webp?v=20261201a"
   ],
   googleReviewUrl: "",             // TODO: لينك "اكتب مراجعة" من Google Business Profile
   siteUrl: "https://azzain.co"     // الدومين النهائي (مستخدم في السيو والمشاركة)
