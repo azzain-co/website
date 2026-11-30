@@ -30,8 +30,10 @@
 
   /* الهيدر يصغر مع السكرول */
   const header = document.querySelector(".site-header");
-  const onScroll = () => header && header.classList.toggle("scrolled", window.scrollY > 40);
-  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  let ticking = false, last = null;
+  const apply = () => { ticking = false; const on = window.scrollY > 40; if (on !== last) { last = on; if (header) header.classList.toggle("scrolled", on); } };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(apply); } };
+  window.addEventListener("scroll", onScroll, { passive: true }); requestAnimationFrame(apply);
 
   /* عدّاد الأرقام */
   const count = (el) => {

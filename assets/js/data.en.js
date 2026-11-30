@@ -5,7 +5,7 @@
 Object.assign(SITE, {
   name: "Az Zain",
   city: "Riyadh · Dammam · Qassim, Saudi Arabia", // TODO: actual HQ address
-  hours: "Saturday to Thursday, 8 AM to 6 PM. Emergencies 24/7"
+  hours: "24 hours a day, 7 days a week"
 });
 
 /* TODO: same real numbers as data.js */
@@ -34,7 +34,7 @@ SERVICES.forEach((s) => Object.assign(s, _svcEn[s.id] || {}));
 
 const _projEn = [
   { title: "Full maintenance for an office complex", client: "Real estate company (example)", sector: "Offices", location: "Riyadh", desc: "Annual contract covering electrical, plumbing and painting for an 8-storey building." },
-  { title: "Hotel leak repair", client: "Hotel (example)", sector: "Hospitality", location: "Dammam", desc: "Leak detection and repair across 120 rooms without stopping operations." },
+  { title: "Villa leak detection & repair", client: "Residential villa (example)", sector: "Villas", location: "Dammam", desc: "Leak detection with equipment and no demolition, spot repair and a photo report." },
   { title: "Retail branch electrical rough-in", client: "Retail chain (example)", sector: "Retail", location: "Qassim", desc: "Complete electrical rough-in and finishing, boards and lighting." },
   { title: "Residential compound painting", client: "Developer (example)", sector: "Residential", location: "Riyadh", desc: "Exterior and interior painting for 6 buildings in the compound." },
   { title: "Warehouse roof insulation", client: "Logistics company (example)", sector: "Industrial", location: "Al Khobar", desc: "Waterproofing and thermal insulation for 5,000 m² of roofs." },
