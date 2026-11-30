@@ -1,6 +1,6 @@
 /* Service worker: بيخلي الموقع يشتغل كتطبيق ويفتح صفحة "غير متصل" من غير نت.
    غيّر رقم الإصدار كل ما ترفع تعديلات عشان الزوار ياخدوا النسخة الجديدة */
-const VERSION = "azzain-v15";
+const VERSION = "azzain-v16";
 const CORE = ["./", "index.html", "offline.html", "manifest.webmanifest",
   "assets/css/site.css",
   "assets/js/i18n.js", "assets/js/icons.js", "assets/js/data.js", "assets/js/city-pages.js", "assets/js/main.js", "assets/js/features.js", "assets/js/extras.js", "assets/js/anim.js",
@@ -12,18 +12,24 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
+/* الحسابات والـ API: من النت دايمًا ومش بتتخزن أبدًا (بيانات شخصية وحالة تسجيل الدخول) */
+const NO_CACHE = /^\/(api\/|_private\/|account\.html|admin\.html|login\.html|reset\.html)/;
+const cacheable = (res) => res && res.ok && res.type === "basic";
+
 self.addEventListener("fetch", (e) => {
   const req = e.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
+  const url = new URL(req.url);
+  if (req.method !== "GET" || url.origin !== location.origin) return;
+  if (NO_CACHE.test(url.pathname)) return;
   if (req.mode === "navigate") {
     /* الصفحات: من النت الأول، ولو مفيش نت من الكاش أو صفحة غير متصل */
-    e.respondWith(fetch(req).then((res) => { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); return res; })
+    e.respondWith(fetch(req).then((res) => { if (cacheable(res)) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); } return res; })
       .catch(() => caches.match(req).then((r) => r || caches.match("offline.html"))));
     return;
   }
   /* الملفات الثابتة: من الكاش وبعدين يتحدث في الخلفية */
   e.respondWith(caches.match(req).then((cached) => {
-    const net = fetch(req).then((res) => { if (res.ok) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); } return res; }).catch(() => cached);
+    const net = fetch(req).then((res) => { if (cacheable(res)) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(req, copy)); } return res; }).catch(() => cached);
     return cached || net;
   }));
 });

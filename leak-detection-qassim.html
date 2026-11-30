@@ -35,6 +35,7 @@
   <link rel="stylesheet" href="assets/css/ux.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "هل يحتاج الكشف إلى تكسير؟", "acceptedAnswer": {"@type": "Answer", "text": "لا، يتم الكشف بالأجهزة دون تكسير، ويقتصر التكسير على موقع التسرب بالضبط وبأقل مساحة ممكنة."}}, {"@type": "Question", "name": "هل تعملون والمنشأة في وقت التشغيل؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، نرتب مواعيد الكشف والإصلاح بما لا يعطل التشغيل."}}, {"@type": "Question", "name": "هل يوجد ضمان على الإصلاح؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، ويُحدد الضمان في العقد حسب نوع الإصلاح."}}]}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "كشف وعلاج تسربات المياه في القصيم", "provider": {"@id": "https://azzain.co/#business"}}</script>
+  <script>document.documentElement.classList.add("js-anim")</script>
 </head>
 <body data-page="services">
   <header class="site-header" id="site-header"></header>
@@ -116,15 +117,15 @@
   </section>
 
   <footer class="site-footer" id="site-footer"></footer>
-  <script src="assets/js/i18n.js"></script>
-  <script src="assets/js/icons.js"></script>
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/api.js"></script>
-  <script src="assets/js/city-pages.js"></script>
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/features.js"></script>
-  <script src="assets/js/extras.js"></script>
-  <script>ICONS.run();</script>
-  <script src="assets/js/anim.js"></script>
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/icons.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/api.js" defer></script>
+  <script src="assets/js/city-pages.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/features.js" defer></script>
+  <script src="assets/js/extras.js" defer></script>
+  <script>document.addEventListener("DOMContentLoaded",function(){ICONS.run()});</script>
+  <script src="assets/js/anim.js" defer></script>
 </body>
 </html>
