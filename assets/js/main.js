@@ -115,18 +115,18 @@
     ["madinah", "عزل الأسطح والخزانات بالمدينة المنورة"],
     ["taif", "عزل الأسطح والخزانات بالطائف"]
   ].map(([s, t]) => [s, t, "pin"]);
-  const insTypes = [
+  const insPlaces = [
     ["roofs", "عزل الأسطح", "home"],
-    ["waterproofing", "العزل المائي", "drop"],
-    ["thermal", "العزل الحراري", "sun"],
     ["water-tanks", "عزل خزانات المياه", "tank"],
     ["bathrooms-kitchens", "عزل الحمامات والمطابخ", "shower"],
     ["sheds-warehouses", "عزل الشينكو والهناجر والمستودعات", "warehouse"],
     ["pools", "عزل المسابح", "pool"],
-    ["foundations-basements", "عزل الأساسات والبدرومات", "base"],
-    ["acoustic", "العزل الصوتي", "sound"]
+    ["foundations-basements", "عزل الأساسات والبدرومات", "base"]
   ];
-  const insMats = [
+  const insKinds = [
+    ["waterproofing", "العزل المائي", "drop"],
+    ["thermal", "العزل الحراري", "sun"],
+    ["acoustic", "العزل الصوتي", "sound"],
     ["polyurethane-foam", "عزل الفوم بولي يوريثان", "spray"],
     ["bitumen-membranes", "عزل الرولات والبيتومين", "roll"],
     ["epoxy", "عزل الإيبوكسي", "brush"],
@@ -141,9 +141,9 @@
           <a href="/${INS}" class="dd-top${page === "insulation" ? " active" : ""}"${here === `/${INS}` ? ' aria-current="page"' : ""}>خدمات العزل</a>
           <button type="button" class="dd-btn" aria-expanded="false" aria-controls="ins-mega" aria-label="قائمة خدمات العزل"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           <div class="dd-menu mega" id="ins-mega">
-            ${col("pin", "خدمات العزل حسب المدينة", insCities, `<a class="mm-all" href="/${INS}#cities"><span>عرض جميع المدن</span><i aria-hidden="true">‹</i></a>`, INS)}
-            ${col("shield", "خدمات العزل حسب النوع", insTypes, "", INS)}
-            ${col("layers", "مواد وتقنيات العزل", insMats, "", INS)}
+            ${col("home", "العزل حسب المكان", insPlaces, "", INS)}
+            ${col("layers", "العزل حسب النوع والمواد", insKinds, "", INS)}
+            ${col("pin", "العزل حسب المدينة", insCities, `<a class="mm-all" href="/${INS}#cities"><span>عرض جميع المدن</span><i aria-hidden="true">‹</i></a>`, INS)}
             <a class="mm-cta" href="/${INS}#request"><span><b>اطلب خدمة العزل</b><small>معاينة وتحديد المادة المناسبة لمبناك</small></span>${mi("check")}</a>
           </div>
         </div>`;
