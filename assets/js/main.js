@@ -50,14 +50,7 @@
     check: '<path d="M12 2.5c-4 5.2-7 9-7 12.3a7 7 0 0 0 14 0c0-3.3-3-7.1-7-12.3z"/><path d="m9 14.5 2.2 2.2 4-4"/>'
   };
   const mi = (n) => `<svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MI[n]}</svg>`;
-  const leakCities = [
-    ["riyadh", "أفضل وأرخص شركة كشف تسربات المياه بالرياض"],
-    ["dammam", "أفضل وأرخص شركة كشف تسربات المياه بالدمام والخبر"],
-    ["qassim", "أفضل وأرخص شركة كشف تسربات المياه ببريدة والقصيم"],
-    ["jeddah", "أفضل وأرخص شركة كشف تسربات المياه بجدة"],
-    ["makkah", "أفضل وأرخص شركة كشف تسربات المياه بمكة المكرمة"],
-    ["taif", "أفضل وأرخص شركة كشف تسربات المياه بالطائف"]
-  ].map(([s, t]) => [s, t, "pin"]);
+  /* القوائم بتعرض الخدمات الفرعية بس؛ المدن ليها قسم موحد في الصفحة الرئيسية */
   const leakTypes = [
     ["villas", "كشف تسربات المياه في الفلل والمنازل", "home"],
     ["bathrooms-kitchens", "كشف تسربات الحمامات والمطابخ", "shower"],
@@ -85,8 +78,7 @@
         <div class="dd dd-mega">
           <a href="/${LEAK}" class="dd-top${page === "leaks" ? " active" : ""}"${here === `/${LEAK}` ? ' aria-current="page"' : ""}>كشف تسربات المياه</a>
           <button type="button" class="dd-btn" aria-expanded="false" aria-controls="leak-mega" aria-label="قائمة كشف تسربات المياه"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-          <div class="dd-menu mega" id="leak-mega">
-            ${col("pin", "كشف تسربات المياه حسب المدينة", leakCities, `<a class="mm-all" href="/${LEAK}#cities"><span>عرض جميع المدن</span><i aria-hidden="true">‹</i></a>`)}
+          <div class="dd-menu mega mega-2" id="leak-mega">
             ${col("faucet", "كشف التسربات حسب النوع", leakTypes)}
             ${col("tools", "خدمات الكشف والمعالجة", leakSvcs)}
             <a class="mm-cta" href="/${LEAK}/no-demolition"><span><b>كشف وإصلاح التسربات</b><small>بأحدث الأجهزة وبدون تكسير</small></span>${mi("check")}</a>
@@ -107,14 +99,6 @@
     wool: '<path d="M4 7c3-3 5 3 8 0s5 3 8 0M4 12c3-3 5 3 8 0s5 3 8 0M4 17c3-3 5 3 8 0s5 3 8 0"/>',
     slope: '<path d="M3 19h18L3 9z"/><path d="M8 14h3"/>'
   });
-  const insCities = [
-    ["riyadh", "عزل الأسطح والخزانات بالرياض"],
-    ["jeddah", "عزل الأسطح والخزانات بجدة"],
-    ["dammam", "عزل الأسطح والخزانات بالدمام والخبر"],
-    ["makkah", "عزل الأسطح والخزانات بمكة المكرمة"],
-    ["madinah", "عزل الأسطح والخزانات بالمدينة المنورة"],
-    ["taif", "عزل الأسطح والخزانات بالطائف"]
-  ].map(([s, t]) => [s, t, "pin"]);
   const insPlaces = [
     ["roofs", "عزل الأسطح", "home"],
     ["water-tanks", "عزل خزانات المياه", "tank"],
@@ -127,23 +111,25 @@
     ["waterproofing", "العزل المائي", "drop"],
     ["thermal", "العزل الحراري", "sun"],
     ["acoustic", "العزل الصوتي", "sound"],
+    ["foam-concrete-slopes", "الصبة الرغوية وعمل الميول", "slope"],
+    ["old-insulation-repair", "معالجة وإصلاح العزل القديم", "gear"]
+  ];
+  const insMats = [
     ["polyurethane-foam", "عزل الفوم بولي يوريثان", "spray"],
     ["bitumen-membranes", "عزل الرولات والبيتومين", "roll"],
     ["epoxy", "عزل الإيبوكسي", "brush"],
     ["cementitious", "العزل الأسمنتي", "cube"],
     ["rubber-acrylic", "العزل المطاطي والأكريليك", "layers"],
-    ["rock-wool", "العزل بالصوف الصخري", "wool"],
-    ["foam-concrete-slopes", "الصبة الرغوية وعمل الميول", "slope"],
-    ["old-insulation-repair", "معالجة وإصلاح العزل القديم", "gear"]
+    ["rock-wool", "العزل بالصوف الصخري", "wool"]
   ];
   const insMenu = LANG !== "ar" ? "" : `
         <div class="dd dd-mega">
           <a href="/${INS}" class="dd-top${page === "insulation" ? " active" : ""}"${here === `/${INS}` ? ' aria-current="page"' : ""}>خدمات العزل</a>
           <button type="button" class="dd-btn" aria-expanded="false" aria-controls="ins-mega" aria-label="قائمة خدمات العزل"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-          <div class="dd-menu mega" id="ins-mega">
+          <div class="dd-menu mega mega-3" id="ins-mega">
             ${col("home", "العزل حسب المكان", insPlaces, "", INS)}
-            ${col("layers", "العزل حسب النوع والمواد", insKinds, "", INS)}
-            ${col("pin", "العزل حسب المدينة", insCities, `<a class="mm-all" href="/${INS}#cities"><span>عرض جميع المدن</span><i aria-hidden="true">‹</i></a>`, INS)}
+            ${col("shield", "أنواع العزل والمعالجة", insKinds, "", INS)}
+            ${col("layers", "مواد وتقنيات العزل", insMats, "", INS)}
             <a class="mm-cta" href="/${INS}#request"><span><b>اطلب خدمة العزل</b><small>معاينة وتحديد المادة المناسبة لمبناك</small></span>${mi("check")}</a>
           </div>
         </div>`;
@@ -197,9 +183,12 @@
           <h2 class="fh">${T("روابط", "Links")}</h2>
           ${nav.map(([, href, t]) => `<a href="${href}">${t}</a>`).join("")}
         </div>
-        ${typeof CITY_PAGES !== "undefined" && LANG === "ar" ? `<div>
-          <h2 class="fh">خدماتنا في المدن</h2>
-          ${Object.entries(CITY_PAGES.reduce((g, c) => ((g[c.service] = g[c.service] || []).push(c), g), {})).map(([svc, list]) => `<div class="city-group"><b>${svc.split(":")[0]}</b>${list.map((c) => `<a href="${c.href}">${c.city}</a>`).join("")}</div>`).join("")}
+        ${LANG === "ar" ? `<div>
+          <h2 class="fh">أقسامنا</h2>
+          <a href="/${LEAK}">كشف تسربات المياه</a>
+          <a href="/${INS}">خدمات العزل</a>
+          <a href="services.html">جميع الخدمات</a>
+          <a href="index.html#service-areas">مناطق تقديم خدماتنا</a>
         </div>` : ""}
         <div>
           <h2 class="fh">${T("تواصل", "Contact")}</h2>

@@ -5,3 +5,31 @@
 .city-hero .hero-actions .btn{min-height:44px}
 /* بعد إضافة قائمة العزل: الهيدر يفضل سطر واحد على شاشات اللابتوب الصغيرة */
 @media (min-width:901px) and (max-width:1180px){.site-header .menu{column-gap:13px}.site-header .menu>a,.site-header .menu .dd-top{font-size:15px}}
+/* قسم مناطق تقديم خدماتنا في الصفحة الرئيسية */
+.areas-intro{max-width:720px;margin:0 auto 28px;text-align:center}
+.areas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.area-card{background:#fff;border:1px solid #eee;border-top:4px solid var(--primary);border-radius:16px;padding:20px 20px 16px;box-shadow:0 6px 18px rgba(0,0,0,.04);transition:transform .3s,box-shadow .3s}
+.area-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.08)}
+.area-card h3{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:1.15rem;color:var(--dark)}
+.area-card h3 svg{width:22px;height:22px;flex:0 0 22px;color:var(--primary)}
+.area-card ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.area-card a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:10px;background:var(--bg-alt,#f6f8f7);color:var(--dark);font-size:.93rem;line-height:1.5}
+.area-card a::after{content:"‹";color:var(--gold-text,var(--primary));font-weight:700}
+.area-card a:hover,.area-card a:focus-visible{background:var(--primary);color:#0b2e25}
+.area-card a:hover::after{color:#0b2e25}
+#service-areas h2{text-align:center}
+/* القوائم الكبيرة: الخدمات الفرعية بس (من غير مدن). عمودين: الأول طويل والتاني تحته زرار الطلب. تلاتة: زرار الطلب صف كامل تحت */
+@media (min-width:901px){
+.site-header .mega.mega-2{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr}
+.site-header .mega.mega-2>.mm-col:first-of-type{grid-row:1/3}
+.site-header .mega.mega-2>.mm-cta{grid-column:2;grid-row:2;align-self:end;margin:12px 14px 0}
+.site-header .mega.mega-3{grid-template-columns:1fr 1fr 1fr}
+.site-header .mega.mega-3>.mm-cta{grid-column:1/-1;margin:14px 14px 0}
+}
+/* مناطق تقديم الخدمة: أسماء مدن ثابتة (مش روابط) + زرار واحد */
+.svc-areas{text-align:center}
+.svc-areas p.areas-intro{margin:0 auto 22px}
+.area-list{list-style:none;margin:0 auto 24px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;max-width:860px}
+.area-list li{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:12px;background:#fff;border:1px solid rgba(0,0,0,.07);color:var(--dark);font-weight:700;font-size:.98rem;cursor:default}
+.area-list li svg{width:18px;height:18px;flex:0 0 18px;color:var(--gold-text,var(--primary))}
+.svc-areas .btn{min-height:46px}
