@@ -76,7 +76,8 @@ const SERVICES = [
   { id: "painting", icon: "🎨", title: "الدهانات", img: PHOTOS.painting.src, fallback: "assets/img/services/painting.svg",
     short: "دهانات داخلية وخارجية للمكاتب والمجمعات والمنشآت بخامات معتمدة.",
     points: ["معجون وتجهيز الأسطح باحترافية", "دهانات داخلية وخارجية ومقاومة للرطوبة", "دهانات إيبوكسي للمستودعات والمصانع", "تنفيذ سريع بدون تعطيل العمل في المنشأة"] },
-  { id: "plumbing", icon: "🔧", title: "السباكة", img: PHOTOS.plumbing.src, fallback: "assets/img/services/plumbing.svg",
+  /* hub: رابط القسم الكامل للخدمة (اختياري)، بيظهر كزرار في صفحة «خدماتنا» للنسخة العربية بس */
+  { id: "plumbing", icon: "🔧", title: "السباكة", hub: "services/plumbing", img: PHOTOS.plumbing.src, fallback: "assets/img/services/plumbing.svg",
     short: "تأسيس وتجديد شبكات المياه والصرف وتركيب الأدوات الصحية.",
     points: ["تأسيس كامل للمشاريع الجديدة", "تجديد الشبكات القديمة", "تركيب وصيانة المضخات والسخانات"] },
   { id: "insulation", icon: "🛡️", title: "العزل المائي والحراري", img: PHOTOS.insulation.src, fallback: "assets/img/services/insulation.svg",
