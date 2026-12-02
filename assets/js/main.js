@@ -315,6 +315,7 @@
         <p>${s.short}</p>
         <ul class="checks">${s.points.map((p) => `<li>${p}</li>`).join("")}</ul>
         <a class="btn" href="contact.html?service=${s.id}#quote">${T("اطلب عرض سعر لهذه الخدمة", "Request a quote for this service")}</a>
+        ${s.hub && LANG !== "en" ? `<a class="btn btn-ghost" href="/${s.hub}">كل خدمات ${s.title} ←</a>` : ""}
       </div>
     </article>`).join(""));
 
