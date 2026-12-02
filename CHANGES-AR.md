@@ -143,3 +143,9 @@
 - `water-leak-detection-makkah.webp` و`water-leak-detection-makkah-mobile.webp`: صورة مكة الأصلية مبقتش موجودة في Downloads.
 - `water-leak-detection-dammam-khobar.webp` و`water-leak-detection-dammam-khobar-mobile.webp`: صورة الدمام والخبر موصلتش.
 - صور تقييمات العملاء الحقيقية: موصلتش، والقسم ممعمولش علشان مفيش تقييمات مخترعة.
+
+## branch ‏fix-about-image (2 ديسمبر 2026)
+- صورة صفحة «من نحن» (عربي وإنجليزي) بقت على الموقع نفسه بدل رابط Unsplash الخارجي: `assets/img/about/construction-building-scaffolding-aerial-{480,768,1200,1600}.webp` (المصدر: unsplash.com/photos/ ‏`1712671593123-3b741e0f80bb`، رخصة Unsplash).
+- `srcset` و`sizes` وأبعاد صريحة، والنسبة الأصلية من غير قص. الصورة هي الـ LCP على الكمبيوتر، فاتشال منها `loading="lazy"` وخدت `fetchpriority="high"`.
+- النص البديل بقى بيوصف الصورة بالظبط بدل «الزين».
+- مفيش تعديل CSS أو JS، فرقم `?v=` و`VERSION` في `sw.js` زي ما هم.
