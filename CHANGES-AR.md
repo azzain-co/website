@@ -2,6 +2,12 @@
 
 - صورة رئيسية (Hero): `assets/img/hero/septic-tank-pumping-hero.webp` (1920×640) و`septic-tank-pumping-hero-mobile.webp` (768×640)، بـ `fetchpriority="high"` ومن غير lazy.
 - صورتين داخليتين جنب بعض تحت «المعدات والمواد»: `septic-tank-vacuum-truck` و`residential-septic-tank-pumping` (480 و768 و1200)، lazy، ومكتوب تحتهم «صورة توضيحية».
+
+# صور صفحة تمديدات شبكات الصرف الصحي (فرع plumbing-sewer-network-images، 3 ديسمبر 2026)
+
+- صورة رئيسية (Hero) جديدة: `assets/img/hero/sewer-network-hero.webp` (1920×640) و`sewer-network-hero-mobile.webp` (768×640)، بـ `fetchpriority="high"` ومن غير lazy.
+  - جزء الصورة اللي عليه النص والأيقونات اتشال من نسخة الكمبيوتر، لأن عنوان الصفحة الحقيقي (H1) بيظهر في المكان ده.
+- صورتين داخليتين جنب بعض تحت «ماذا تشمل الخدمة؟»: `internal-sewer-pipes` و`sewer-inspection-chamber` (480 و750)، lazy، ومكتوب تحتهم «صورة توضيحية».
 - مفيش تغيير في النصوص ولا CSS ولا JS.
 
 # تغيير رقم التواصل إلى +966 50 137 9697 (فرع contact-number-update، 3 ديسمبر 2026)
