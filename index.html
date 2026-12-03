@@ -27,7 +27,15 @@
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="preload" href="assets/fonts/cairo-arabic-v31.woff2?v=20261201a" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/cairo-latin-v31.woff2?v=20261201a" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261203a">
+  <link rel="preload" as="image" href="/assets/img/home/hero-collage-1-mobile.webp?v=20261201a" fetchpriority="high" media="(max-width: 767px)">
+  <link rel="preload" as="image" href="/assets/img/home/hero-collage-2-mobile.webp?v=20261201a" fetchpriority="high" media="(max-width: 767px)">
+  <link rel="preload" as="image" href="/assets/img/home/hero-collage-3-mobile.webp?v=20261201a" fetchpriority="high" media="(max-width: 767px)">
+  <link rel="preload" as="image" href="/assets/img/home/hero-collage-4-mobile.webp?v=20261201a" fetchpriority="high" media="(max-width: 767px)">
+  <link rel="preload" as="image" href="/assets/img/home/hero-collage-1.webp?v=20261201a" fetchpriority="high" media="(min-width: 768px)">
+  <link rel="preload" as="image" href="/assets/img/home/hero-collage-2.webp?v=20261201a" fetchpriority="high" media="(min-width: 768px)">
+  <link rel="preload" as="image" href="/assets/img/home/hero-collage-3.webp?v=20261201a" fetchpriority="high" media="(min-width: 768px)">
+  <link rel="preload" as="image" href="/assets/img/home/hero-collage-4.webp?v=20261201a" fetchpriority="high" media="(min-width: 768px)">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261203b">
   <script>document.documentElement.classList.add("js-anim")</script>
 </head>
 <body data-page="home">
@@ -127,7 +135,23 @@
     </div></header>
   <main id="main">
 
-  <section class="hero">
+  <section class="hero collage">
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice">
+          <defs><pattern id="hp" width="56" height="56" patternUnits="userSpaceOnUse"><g fill="none" stroke="var(--primary)" stroke-opacity=".05"><rect x="14" y="14" width="28" height="28"/><rect x="14" y="14" width="28" height="28" transform="rotate(45 28 28)"/></g></pattern>
+          <radialGradient id="hm" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          <mask id="hmask"><rect width="1440" height="700" fill="url(#hm)"/></mask></defs>
+          <rect width="1440" height="700" fill="url(#hp)" mask="url(#hmask)"/>
+          <g fill="none" stroke="var(--primary)" stroke-width="1.5">
+            <g class="spin" stroke-opacity=".25"><rect x="1120" y="80" width="180" height="180"/><rect x="1120" y="80" width="180" height="180" transform="rotate(45 1210 170)"/><circle cx="1210" cy="170" r="128"/></g>
+            <rect class="float" x="180" y="120" width="54" height="54" transform="rotate(45 207 147)" stroke-opacity=".5"/>
+            <circle class="float f2" cx="300" cy="520" r="22" stroke-opacity=".45"/>
+            <rect class="float f3" x="1050" y="500" width="34" height="34" stroke-opacity=".5"/>
+            <path class="float f2" d="M110 380 l18 -30 l18 30z" stroke-opacity=".45"/>
+          </g>
+          <path d="M0 640 C 320 580, 620 690, 940 630 S 1300 590, 1440 620 V700 H0Z" fill="var(--deep)" fill-opacity=".5"/>
+        </svg>
+      </div>
     <div class="container">
       <span class="eyebrow">مقاولات · صيانة · تشطيبات للمنشآت</span>
       <h1 class="brand-title"><span class="hl">الزين</span></h1>
@@ -141,10 +165,10 @@
   </section>
 
   <section class="stats-band">
-    <div class="container"><ul class="stats" id="stats"></ul></div>
+    <div class="container"><ul class="stats" id="stats"><li><strong>+15</strong><span>سنة خبرة</span></li><li><strong>+250</strong><span>مشروع منفذ</span></li><li><strong>+40</strong><span>عقد صيانة مع شركات</span></li><li><strong>24/7</strong><span>استجابة للطوارئ</span></li></ul></div>
   </section>
 
-  <div class="marquee" id="marquee" aria-label="خدماتنا"></div>
+  <div class="marquee" id="marquee" aria-label="خدماتنا"><div class="marquee-track"><div class="marquee-group"><span>كشف وعلاج تسربات المياه</span><i aria-hidden="true">◆</i><span>الأعمال الكهربائية: تأسيس وتشطيب</span><i aria-hidden="true">◆</i><span>الدهانات</span><i aria-hidden="true">◆</i><span>السباكة</span><i aria-hidden="true">◆</i><span>العزل المائي والحراري</span><i aria-hidden="true">◆</i><span>التشطيبات والصيانة الدورية</span><i aria-hidden="true">◆</i></div><div class="marquee-group" aria-hidden="true"><span>كشف وعلاج تسربات المياه</span><i aria-hidden="true">◆</i><span>الأعمال الكهربائية: تأسيس وتشطيب</span><i aria-hidden="true">◆</i><span>الدهانات</span><i aria-hidden="true">◆</i><span>السباكة</span><i aria-hidden="true">◆</i><span>العزل المائي والحراري</span><i aria-hidden="true">◆</i><span>التشطيبات والصيانة الدورية</span><i aria-hidden="true">◆</i></div></div></div>
 
   <section class="tools-band">
     <div class="container tools">
@@ -293,10 +317,10 @@
   <script src="assets/js/data.js?v=20261203a" defer></script>
   <script src="assets/js/api.js?v=20261201a" defer></script>
   <script src="assets/js/city-pages.js?v=20261201a" defer></script>
-  <script src="assets/js/main.js?v=20261202c" defer></script>
+  <script src="assets/js/main.js?v=20261203a" defer></script>
   <script src="assets/js/features.js?v=20261201a" defer></script>
   <script src="assets/js/extras.js?v=20261201a" defer></script>
   <script>document.addEventListener("DOMContentLoaded",function(){ICONS.run()});</script>
-  <script src="assets/js/anim.js?v=20261201a" defer></script>
+  <script src="assets/js/anim.js?v=20261203a" defer></script>
 </body>
 </html>

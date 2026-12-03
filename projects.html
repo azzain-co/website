@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="preload" href="assets/fonts/cairo-arabic-v31.woff2?v=20261201a" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/cairo-latin-v31.woff2?v=20261201a" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261203a">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261203b">
   <script>document.documentElement.classList.add("js-anim")</script>
 </head>
 <body data-page="projects">
@@ -131,8 +131,61 @@
 
   <section class="section">
     <div class="container">
-      <h2 class="sr-only">قائمة المشاريع</h2><div class="filters" id="project-filters"></div>
-      <div class="cards projects" id="projects-all"></div>
+      <h2 class="sr-only">قائمة المشاريع</h2><div class="filters" id="project-filters"><button class="chip active" data-f="all">الكل</button><button class="chip" data-f="finishing">التشطيبات والصيانة الدورية</button><button class="chip" data-f="leaks">كشف وعلاج تسربات المياه</button><button class="chip" data-f="electrical">الأعمال الكهربائية: تأسيس وتشطيب</button><button class="chip" data-f="painting">الدهانات</button><button class="chip" data-f="insulation">العزل المائي والحراري</button><button class="chip" data-f="plumbing">السباكة</button></div>
+      <div class="cards projects" id="projects-all"><article class="card project reveal" data-cat="finishing" style="--d: 0s;">
+      <img src="https://images.unsplash.com/photo-1758304481667-71d545c91241?w=800&amp;q=70&amp;auto=format&amp;fit=crop" srcset="https://images.unsplash.com/photo-1758304481667-71d545c91241?w=400&amp;q=70&amp;auto=format&amp;fit=crop 400w, https://images.unsplash.com/photo-1758304481667-71d545c91241?w=600&amp;q=70&amp;auto=format&amp;fit=crop 600w, https://images.unsplash.com/photo-1758304481667-71d545c91241?w=800&amp;q=70&amp;auto=format&amp;fit=crop 800w, https://images.unsplash.com/photo-1758304481667-71d545c91241?w=1000&amp;q=70&amp;auto=format&amp;fit=crop 1000w" sizes="(max-width: 760px) 84vw, (max-width: 1100px) 45vw, 360px" width="800" height="533" data-fallback="assets/img/projects/p1.svg" alt="صيانة شاملة لمجمع إداري" loading="lazy" decoding="async">
+      <div class="project-body">
+        <span class="tag">التشطيبات والصيانة الدورية</span>
+        <h3>صيانة شاملة لمجمع إداري</h3>
+        <p>عقد صيانة سنوي يشمل الكهرباء والسباكة والدهانات لمبنى من 8 أدوار.</p>
+        <dl class="meta"><div><dt>العميل</dt><dd>شركة عقارية (مثال)</dd></div><div><dt>القطاع</dt><dd>مكاتب إدارية</dd></div><div><dt>الموقع</dt><dd>الرياض · 2025</dd></div></dl>
+      </div>
+    </article>
+    <article class="card project reveal" data-cat="leaks" style="--d: 0.09s;">
+      <img src="assets/img/projects/villa-leak-detection-800.webp?v=20261130f" srcset="assets/img/projects/villa-leak-detection-480.webp?v=20261130f 480w, assets/img/projects/villa-leak-detection-800.webp?v=20261130f 800w" sizes="(max-width: 760px) 84vw, (max-width: 1100px) 45vw, 360px" width="800" height="533" data-fallback="assets/img/projects/p2.svg" alt="كشف وعلاج تسربات فلل" loading="lazy" decoding="async">
+      <div class="project-body">
+        <span class="tag">كشف وعلاج تسربات المياه</span>
+        <h3>كشف وعلاج تسربات فلل</h3>
+        <p>كشف التسربات بالأجهزة دون تكسير، وإصلاح موضعي مع تقرير مصور.</p>
+        <dl class="meta"><div><dt>العميل</dt><dd>فيلا سكنية (مثال)</dd></div><div><dt>القطاع</dt><dd>فلل</dd></div><div><dt>الموقع</dt><dd>الدمام · 2025</dd></div></dl>
+      </div>
+    </article>
+    <article class="card project reveal" data-cat="electrical" style="--d: 0.18s;">
+      <img src="https://images.unsplash.com/photo-1764795849755-ab58c8fef307?w=800&amp;q=70&amp;auto=format&amp;fit=crop" srcset="https://images.unsplash.com/photo-1764795849755-ab58c8fef307?w=400&amp;q=70&amp;auto=format&amp;fit=crop 400w, https://images.unsplash.com/photo-1764795849755-ab58c8fef307?w=600&amp;q=70&amp;auto=format&amp;fit=crop 600w, https://images.unsplash.com/photo-1764795849755-ab58c8fef307?w=800&amp;q=70&amp;auto=format&amp;fit=crop 800w, https://images.unsplash.com/photo-1764795849755-ab58c8fef307?w=1000&amp;q=70&amp;auto=format&amp;fit=crop 1000w" sizes="(max-width: 760px) 84vw, (max-width: 1100px) 45vw, 360px" width="800" height="533" data-fallback="assets/img/projects/p3.svg" alt="تأسيس كهرباء فرع تجاري" loading="lazy" decoding="async">
+      <div class="project-body">
+        <span class="tag">الأعمال الكهربائية: تأسيس وتشطيب</span>
+        <h3>تأسيس كهرباء فرع تجاري</h3>
+        <p>تأسيس وتشطيب كامل للشبكة الكهربائية واللوحات والإنارة.</p>
+        <dl class="meta"><div><dt>العميل</dt><dd>سلسلة متاجر (مثال)</dd></div><div><dt>القطاع</dt><dd>تجزئة</dd></div><div><dt>الموقع</dt><dd>القصيم · 2024</dd></div></dl>
+      </div>
+    </article>
+    <article class="card project reveal" data-cat="painting" style="--d: 0.27s;">
+      <img src="https://images.unsplash.com/photo-1775733924031-521cd86c69cc?w=800&amp;q=70&amp;auto=format&amp;fit=crop" srcset="https://images.unsplash.com/photo-1775733924031-521cd86c69cc?w=400&amp;q=70&amp;auto=format&amp;fit=crop 400w, https://images.unsplash.com/photo-1775733924031-521cd86c69cc?w=600&amp;q=70&amp;auto=format&amp;fit=crop 600w, https://images.unsplash.com/photo-1775733924031-521cd86c69cc?w=800&amp;q=70&amp;auto=format&amp;fit=crop 800w, https://images.unsplash.com/photo-1775733924031-521cd86c69cc?w=1000&amp;q=70&amp;auto=format&amp;fit=crop 1000w" sizes="(max-width: 760px) 84vw, (max-width: 1100px) 45vw, 360px" width="800" height="533" data-fallback="assets/img/projects/p4.svg" alt="دهانات مجمع سكني" loading="lazy" decoding="async">
+      <div class="project-body">
+        <span class="tag">الدهانات</span>
+        <h3>دهانات مجمع سكني</h3>
+        <p>دهانات خارجية وداخلية لـ 6 عمائر داخل المجمع.</p>
+        <dl class="meta"><div><dt>العميل</dt><dd>شركة تطوير (مثال)</dd></div><div><dt>القطاع</dt><dd>سكني</dd></div><div><dt>الموقع</dt><dd>الرياض · 2024</dd></div></dl>
+      </div>
+    </article>
+    <article class="card project reveal" data-cat="insulation" style="--d: 0.36s;">
+      <img src="https://images.unsplash.com/photo-1506071890253-834c8a93f835?w=800&amp;q=70&amp;auto=format&amp;fit=crop" srcset="https://images.unsplash.com/photo-1506071890253-834c8a93f835?w=400&amp;q=70&amp;auto=format&amp;fit=crop 400w, https://images.unsplash.com/photo-1506071890253-834c8a93f835?w=600&amp;q=70&amp;auto=format&amp;fit=crop 600w, https://images.unsplash.com/photo-1506071890253-834c8a93f835?w=800&amp;q=70&amp;auto=format&amp;fit=crop 800w, https://images.unsplash.com/photo-1506071890253-834c8a93f835?w=1000&amp;q=70&amp;auto=format&amp;fit=crop 1000w" sizes="(max-width: 760px) 84vw, (max-width: 1100px) 45vw, 360px" width="800" height="533" data-fallback="assets/img/projects/p5.svg" alt="عزل أسطح مستودعات" loading="lazy" decoding="async">
+      <div class="project-body">
+        <span class="tag">العزل المائي والحراري</span>
+        <h3>عزل أسطح مستودعات</h3>
+        <p>عزل مائي وحراري لمساحة 5,000 م² من الأسطح.</p>
+        <dl class="meta"><div><dt>العميل</dt><dd>شركة لوجستية (مثال)</dd></div><div><dt>القطاع</dt><dd>صناعي</dd></div><div><dt>الموقع</dt><dd>الخبر · 2024</dd></div></dl>
+      </div>
+    </article>
+    <article class="card project reveal" data-cat="plumbing" style="--d: 0.44999999999999996s;">
+      <img src="https://images.unsplash.com/photo-1779682663979-df3179ce580d?w=800&amp;q=70&amp;auto=format&amp;fit=crop" srcset="https://images.unsplash.com/photo-1779682663979-df3179ce580d?w=400&amp;q=70&amp;auto=format&amp;fit=crop 400w, https://images.unsplash.com/photo-1779682663979-df3179ce580d?w=600&amp;q=70&amp;auto=format&amp;fit=crop 600w, https://images.unsplash.com/photo-1779682663979-df3179ce580d?w=800&amp;q=70&amp;auto=format&amp;fit=crop 800w, https://images.unsplash.com/photo-1779682663979-df3179ce580d?w=1000&amp;q=70&amp;auto=format&amp;fit=crop 1000w" sizes="(max-width: 760px) 84vw, (max-width: 1100px) 45vw, 360px" width="800" height="533" data-fallback="assets/img/projects/p6.svg" alt="تجديد شبكة سباكة مدرسة" loading="lazy" decoding="async">
+      <div class="project-body">
+        <span class="tag">السباكة</span>
+        <h3>تجديد شبكة سباكة مدرسة</h3>
+        <p>استبدال شبكة المياه والصرف وتركيب أدوات صحية جديدة.</p>
+        <dl class="meta"><div><dt>العميل</dt><dd>مدارس أهلية (مثال)</dd></div><div><dt>القطاع</dt><dd>تعليم</dd></div><div><dt>الموقع</dt><dd>بريدة · 2023</dd></div></dl>
+      </div>
+    </article></div>
     </div>
   </section>
 
@@ -220,10 +273,10 @@
   <script src="assets/js/data.js?v=20261203a" defer></script>
   <script src="assets/js/api.js?v=20261201a" defer></script>
   <script src="assets/js/city-pages.js?v=20261201a" defer></script>
-  <script src="assets/js/main.js?v=20261202c" defer></script>
+  <script src="assets/js/main.js?v=20261203a" defer></script>
   <script src="assets/js/features.js?v=20261201a" defer></script>
   <script src="assets/js/extras.js?v=20261201a" defer></script>
   <script>document.addEventListener("DOMContentLoaded",function(){ICONS.run()});</script>
-  <script src="assets/js/anim.js?v=20261201a" defer></script>
+  <script src="assets/js/anim.js?v=20261203a" defer></script>
 </body>
 </html>
