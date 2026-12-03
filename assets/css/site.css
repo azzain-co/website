@@ -64,3 +64,6 @@
 .site-header .menu a,.site-header .lang-m{transition:scale .15s ease}
 .site-header .menu a:active,.site-header .menu button:active,.site-header .menu-toggle:active,.site-header .lang-m:active{scale:.96}}
 @media (max-width:900px) and (prefers-reduced-motion:reduce){.site-header .menu,.site-header .menu.open,.site-header .dd-mega>.dd-menu.mega,.site-header .dd-mega.open>.dd-menu.mega,.site-header .dd-mega>.dd-btn,.site-header .menu-toggle,.site-header .menu a,.site-header .lang-m{transition:none}.site-header .menu{transform:none}}
+/* رابط صفحة القسم جوه خدماته: على الموبايل بس */
+.site-header .mega a.mm-section:not(.btn){display:none}
+@media (max-width:900px){.site-header .dd-mega{cursor:pointer}.site-header .dd-mega>.dd-top:not(.active):hover::after{transform:scaleX(0)}.site-header .mega a.mm-section:not(.btn){display:flex;margin:0 0 10px;padding:11px 14px}}

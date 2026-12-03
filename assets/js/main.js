@@ -281,6 +281,20 @@
     const open = b.parentElement.classList.toggle("open");
     b.setAttribute("aria-expanded", open);
   }));
+  /* قائمة الموبايل: السطر كله (اسم القسم والسهم والمسافة بينهم) بيفتح ويقفل خدمات القسم،
+     وأول سطر جوه الخدمات رابط لصفحة القسم نفسها (نفس الرابط الحالي). الكمبيوتر زي ما هو */
+  const mobileMenu = window.matchMedia("(max-width: 900px)");
+  document.querySelectorAll(".site-header .dd-mega").forEach((dd) => {
+    const top = dd.querySelector(":scope > .dd-top"), btn = dd.querySelector(":scope > .dd-btn"), list = dd.querySelector(":scope > .mega");
+    if (!top || !btn || !list) return;
+    const en = document.documentElement.lang === "en";
+    list.insertAdjacentHTML("afterbegin", `<a class="mm-all mm-section" href="${top.getAttribute("href")}"><span>${en ? top.textContent.trim() + " page" : "صفحة " + top.textContent.trim()}</span><span aria-hidden="true">${en ? "→" : "←"}</span></a>`);
+    dd.addEventListener("click", (e) => {
+      if (!mobileMenu.matches || list.contains(e.target) || btn.contains(e.target)) return;
+      e.preventDefault();
+      btn.click();
+    });
+  });
   document.addEventListener("click", (e) => {
     if (!e.target.closest(".dd")) document.querySelectorAll(".dd.open").forEach((d) => { d.classList.remove("open"); d.querySelector("button").setAttribute("aria-expanded", "false"); });
   });
