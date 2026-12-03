@@ -266,7 +266,15 @@
     const open = menu.classList.toggle("open");
     toggle.setAttribute("aria-expanded", open);
   });
-  document.querySelectorAll(".dd-btn, .dd-label, .mm-head").forEach((b) => b.addEventListener("click", (e) => {
+  /* الضغط في أي مكان برّه القائمة بيقفلها */
+  document.addEventListener("click", (e) => {
+    if (!menu || !menu.classList.contains("open") || menu.contains(e.target) || (toggle && toggle.contains(e.target))) return;
+    menu.classList.remove("open");
+    if (toggle) toggle.setAttribute("aria-expanded", "false");
+  });
+  /* عناوين المجموعات جوه القائمة ثابتة مفتوحة (الخدمات كلها ظاهرة ورا بعض) */
+  document.querySelectorAll(".mm-head").forEach((h) => h.removeAttribute("aria-expanded"));
+  document.querySelectorAll(".dd-btn, .dd-label").forEach((b) => b.addEventListener("click", (e) => {
     e.stopPropagation();
     /* فتح قائمة يقفل أي قائمة تانية مفتوحة (التسربات / العزل) */
     document.querySelectorAll(".dd.open").forEach((d) => { if (!d.contains(b)) { d.classList.remove("open"); d.querySelector("button").setAttribute("aria-expanded", "false"); } });
