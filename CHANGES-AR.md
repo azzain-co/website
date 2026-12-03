@@ -1,3 +1,9 @@
+# صور صفحة السخانات الشمسية (فرع plumbing-solar-heater-hero، 3 ديسمبر 2026)
+
+- صورة رئيسية (Hero): `assets/img/hero/solar-water-heater-hero.webp` (1920×640) و`solar-water-heater-hero-mobile.webp` (768×640)، بـ `fetchpriority="high"` ومن غير lazy.
+- صورتين داخليتين جنب بعض تحت «مراحل التنفيذ»: `solar-water-heater-maintenance` و`solar-water-heater-installation` بنسبة 16:9، lazy، ومكتوب تحتهم «صورة توضيحية».
+- مفيش تغيير في النصوص ولا CSS ولا JS.
+
 # تغيير رقم التواصل إلى +966 50 137 9697 (فرع contact-number-update، 3 ديسمبر 2026)
 
 - الرقم القديم +966 50 880 4502 اتشال من كل الموقع (97 ملف) واتحط مكانه الرقم الجديد بكل أشكاله:
