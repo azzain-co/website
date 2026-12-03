@@ -3,9 +3,9 @@
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.documentElement.classList.add("js-anim");
 
-  /* زخارف الهيرو */
+  /* زخارف الهيرو (في الصفحة الرئيسية مكتوبة جاهزة في الـ HTML علشان صورة الخلفية تظهر بدري) */
   const hero = document.querySelector(".hero");
-  if (hero) {
+  if (hero && !hero.querySelector(".hero-art")) {
     hero.insertAdjacentHTML("afterbegin", `
       <div class="hero-art" aria-hidden="true">
         <svg viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice">

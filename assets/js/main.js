@@ -309,7 +309,7 @@
 
   fill("services-full", SERVICES.map((s, i) => `
     <article class="service-row${i % 2 ? " flip" : ""}" id="${s.id}">
-      <img ${imgSet(s, "(max-width: 900px) 92vw, 540px")} data-fallback="${asset(s.fallback || "")}" alt="${esc(s.title)}" loading="lazy" decoding="async">
+      <img ${imgSet(s, "(max-width: 900px) 92vw, 540px")} data-fallback="${asset(s.fallback || "")}" alt="${esc(s.title)}" ${i ? 'loading="lazy" ' : ""}decoding="async">
       <div>
         <h2>${s.icon} ${s.title}</h2>
         <p>${s.short}</p>

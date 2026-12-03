@@ -39,3 +39,10 @@
 
 /* مسار الصفحة: خط تحت الروابط علشان تبان من غير الاعتماد على اللون بس (Accessibility) */
 .crumbs a{text-decoration:underline;text-underline-offset:3px}
+
+/* خلفية الهيرو في الرئيسية: الصور متعرفة هنا مباشرة (مش بعد الـ JS) علشان تبدأ تتحمّل بدري، ونفس الروابط اللي عليها preload */
+.hero.collage{--hero-collage:url("/assets/img/home/hero-collage-1.webp?v=20261201a"),url("/assets/img/home/hero-collage-2.webp?v=20261201a"),url("/assets/img/home/hero-collage-3.webp?v=20261201a"),url("/assets/img/home/hero-collage-4.webp?v=20261201a")}
+@media (max-width:767px){.hero.collage{--hero-collage:url("/assets/img/home/hero-collage-1-mobile.webp?v=20261201a"),url("/assets/img/home/hero-collage-2-mobile.webp?v=20261201a"),url("/assets/img/home/hero-collage-3-mobile.webp?v=20261201a"),url("/assets/img/home/hero-collage-4-mobile.webp?v=20261201a")}}
+
+/* زرار واتساب في شريط الموبايل: النص غامق على الأخضر علشان التباين يبقى كفاية للقراءة (الخلفية زي ما هي) */
+.mobile-bar .mb-wa{color:#0b3b30}
