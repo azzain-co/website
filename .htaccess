@@ -10,6 +10,8 @@ RewriteRule ^(.*)$ https://azzain.co/$1 [R=301,L]
 
 # Server-only settings (database password etc.) — never served to visitors
 RedirectMatch 404 ^/_private(/|$)
+# GitHub check scripts: not part of the website
+RedirectMatch 404 ^/\.github(/|$)
 
 # صفحة «خدماتنا» اتحذفت (ديسمبر 2026): الأقسام ظاهرة في الهيدر والرئيسية
 RewriteRule ^services\.html$ / [R=301,L]
