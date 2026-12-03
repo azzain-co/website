@@ -67,3 +67,7 @@
 /* رابط صفحة القسم جوه خدماته: على الموبايل بس */
 .site-header .mega a.mm-section:not(.btn){display:none}
 @media (max-width:900px){.site-header .dd-mega{cursor:pointer}.site-header .dd-mega>.dd-top:not(.active):hover::after{transform:scaleX(0)}.site-header .mega a.mm-section:not(.btn){display:flex;margin:0 0 10px;padding:11px 14px}}
+/* منع حركة الصفحة (CLS) لو المتصفح رسم قبل ما يخلّص قراءة الهيدر أو الهيرو (بتحصل على الكمبيوتر):
+   قائمة الهيدر بتفضل مستخبية لحد ما الهيدر يتقري كله (المتصفحات القديمة بتتجاهل القاعدة)، والهيرو في الرئيسية واخد ارتفاعه النهائي من الأول (نفس ارتفاعه الحالي بالظبط) */
+.site-header:not(:has(~ *)) .menu{visibility:hidden}
+@media (min-width:901px){html[lang="ar"] .hero.collage{min-height:clamp(661px,661px + (100vw - 901px) * .15,695px)}html[lang="en"] .hero.collage{min-height:clamp(640px,640px + (100vw - 901px) * .113,676px)}}
