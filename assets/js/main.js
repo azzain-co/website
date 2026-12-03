@@ -252,7 +252,7 @@
     <nav class="mobile-bar" aria-label="${T("تواصل سريع", "Quick contact")}">
       <a href="tel:${SITE.phone}" class="mb-call">${ic("phone")}${T("اتصال", "Call")}</a>
       <a href="${wa(T("مرحبًا، أرغب في التواصل بخصوص خدمات الصيانة والتشطيبات لمنشأتنا.", "Hello, I would like to discuss maintenance and fit-out services for our facility."))}" target="_blank" rel="noopener" class="mb-wa">${ic("chat")}${T("واتساب", "WhatsApp")}</a>
-      <a href="contact.html#quote" class="mb-quote">${ic("clipboard")}${T("طلب عرض سعر", "Get a quote")}</a>
+      <a href="contact.html#quote" class="mb-quote">${ic("calendar")}${T("احجز معاينة", "Book a visit")}</a>
     </nav>`);
 
   document.body.insertAdjacentHTML("beforeend", `
