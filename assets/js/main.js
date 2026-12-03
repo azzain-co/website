@@ -333,15 +333,23 @@
         <dl class="meta"><div><dt>${T("العميل", "Client")}</dt><dd>${p.client}</dd></div><div><dt>${T("القطاع", "Sector")}</dt><dd>${p.sector}</dd></div><div><dt>${T("الموقع", "Location")}</dt><dd>${p.location} · ${p.year}</dd></div></dl>
       </div>
     </article>`;
-  /* صور المشاريع اللي بيرسمها الـ JS تحت أول شاشة: تحميلها بيبدأ بعد ما الصفحة تخلص (load)،
-     عشان ما تزاحمش صورة الهيرو على الشبكة وتأخر الـ LCP */
+  /* صور المشاريع اللي بيرسمها الـ JS تحت أول شاشة: بتتحمل لما الزائر يقرب منها بالتمرير
+     (قبلها بحوالي 200px)، عشان ما تزاحمش صورة الهيرو على الشبكة وتأخر الـ LCP */
   const later = (html) => html.replace(/ (src|srcset)="/g, ' data-$1="');
-  const loadLater = () => document.querySelectorAll("img[data-src]").forEach((img) => {
+  const show = (img) => {
     if (img.dataset.srcset) img.srcset = img.dataset.srcset;
     img.src = img.dataset.src;
     img.removeAttribute("data-src");
     img.removeAttribute("data-srcset");
-  });
+  };
+  const loadLater = () => {
+    const imgs = document.querySelectorAll("img[data-src]");
+    if (!("IntersectionObserver" in window)) return imgs.forEach(show);
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { io.unobserve(e.target); show(e.target); }
+    }), { rootMargin: "200px" });
+    imgs.forEach((img) => io.observe(img));
+  };
   if (document.readyState === "complete") setTimeout(loadLater);
   else addEventListener("load", () => setTimeout(loadLater), { once: true });
 
