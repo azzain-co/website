@@ -14,7 +14,7 @@
 
   /* شريط الخدمات المتحرك */
   const mq = $("marquee");
-  if (mq) {
+  if (mq && !mq.firstElementChild) {
     const items = SERVICES.map((s) => `<span>${s.title}</span><i aria-hidden="true">◆</i>`).join("");
     mq.innerHTML = `<div class="marquee-track"><div class="marquee-group">${items}</div><div class="marquee-group" aria-hidden="true">${items}</div></div>`;
   }
