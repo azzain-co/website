@@ -47,7 +47,8 @@
     drop: '<path d="M12 3c-3.5 4.6-6 8-6 11a6 6 0 0 0 12 0c0-3-2.5-6.4-6-11z"/>',
     damp: '<path d="M12 3c-3 4-5 7-5 9.5a5 5 0 0 0 10 0C17 10 15 7 12 3z"/><path d="M4 21h16"/>',
     shield: '<path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
-    check: '<path d="M12 2.5c-4 5.2-7 9-7 12.3a7 7 0 0 0 14 0c0-3.3-3-7.1-7-12.3z"/><path d="m9 14.5 2.2 2.2 4-4"/>'
+    check: '<path d="M12 2.5c-4 5.2-7 9-7 12.3a7 7 0 0 0 14 0c0-3.3-3-7.1-7-12.3z"/><path d="m9 14.5 2.2 2.2 4-4"/>',
+    flame: '<path d="M12 3c.5 3 4.5 5 4.5 10a4.5 4.5 0 0 1-9 0c0-2.4 1.2-4 2.5-5.2.2 1.8 1 2.9 2 3.2-.4-2.8-.6-5.3 0-8z"/>'
   };
   const mi = (n) => `<svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MI[n]}</svg>`;
   /* القوائم بتعرض الخدمات الفرعية بس؛ المدن ليها قسم موحد في الصفحة الرئيسية */
@@ -154,7 +155,8 @@
     ["water-heaters", "سخانات المياه", "drop"],
     ["solar-water-heaters", "السخانات الشمسية", "sun"],
     ["water-pumps", "المضخات والغطاسات", "gear"],
-    ["commercial-plumbing", "عقود صيانة المنشآت", "warehouse"]
+    ["commercial-plumbing", "عقود صيانة المنشآت", "warehouse"],
+    ["gas-pipe-installation", "تمديدات الغاز", "flame"]
   ];
   const plbMenu = LANG !== "ar" ? "" : `
         <div class="dd dd-mega">

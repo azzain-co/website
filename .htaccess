@@ -35,8 +35,6 @@ RewriteCond %{DOCUMENT_ROOT}/pages/insulation/$1.html -f
 RewriteRule ^services/insulation/([a-z-]+)/?$ pages/insulation/$1.html [L]
 
 # Plumbing section: same pattern as insulation
-# Gas page is prepared but stays unpublished (404) until the licences are confirmed
-RewriteRule ^(services|pages)/plumbing/gas-pipe-installation(\.html)?/?$ - [R=404,L]
 RewriteCond %{THE_REQUEST} \s/pages/plumbing/(index\.html)?[\s?]
 RewriteRule ^ /services/plumbing [R=301,L]
 RewriteCond %{THE_REQUEST} \s/pages/plumbing/([a-z-]+)\.html[\s?]
