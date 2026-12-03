@@ -419,10 +419,7 @@
 
   /* PWA: تسجيل الـ service worker (بيشتغل على https أو localhost بس) */
   if ("serviceWorker" in navigator && /^https:|^http:\/\/localhost/.test(location.href)) {
-    const regSW = () => navigator.serviceWorker.register(BASE + "sw.js").catch(() => {});
-    /* الرئيسية بتحمّل السكربتات بعد أول رسم، فممكن يكون الـ load حصل خلاص */
-    if (document.readyState === "complete") regSW();
-    else window.addEventListener("load", regSW, { once: true });
+    window.addEventListener("load", () => navigator.serviceWorker.register(BASE + "sw.js").catch(() => {}));
   }
 })();
 /* القوائم الكبيرة (التسربات والعزل): Escape يقفلها ويرجع التركيز للزرار */
