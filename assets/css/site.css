@@ -49,12 +49,14 @@
 .lang-m{display:none}@media (max-width:900px){.site-header .lang-m{position:absolute;right:0;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 12px;border:1px solid color-mix(in srgb,var(--primary) 60%,transparent);border-radius:999px;color:#fff;font-weight:700;font-size:.9rem;line-height:1;letter-spacing:.04em}.site-header .lang-m svg{color:var(--primary);flex:none}.site-header .lang-m:hover{background:color-mix(in srgb,var(--primary) 20%,transparent)}.site-header .menu a.lang-switch{display:none}}
 /* قائمة الموبايل: كل خدمات القسم ظاهرة ورا بعض، وحركات فتح وقفل ناعمة (180ms) */
 @media (max-width:900px){.site-header .mm-list{display:block}.site-header .mm-head{cursor:default}.site-header .mm-head i{display:none}
-.site-header .menu,.site-header .menu.open{display:flex;max-height:calc(100vh - 80px);overflow-y:auto;overscroll-behavior:contain}
-.site-header .menu{visibility:hidden;opacity:0;transform:translateY(-12px);clip-path:inset(0 0 100% 0);pointer-events:none;transition:opacity .18s ease,transform .18s ease,clip-path .18s ease,visibility 0s linear .18s}
-.site-header .menu.open{visibility:visible;opacity:1;transform:none;clip-path:inset(0 0 -40px 0);pointer-events:auto;transition:opacity .18s ease,transform .18s ease,clip-path .18s ease,visibility 0s}
+.site-header .menu.open{display:flex;max-height:calc(100vh - 80px);overflow-y:auto;overscroll-behavior:contain}
+.site-header .menu{opacity:0;transform:translateY(-12px);clip-path:inset(0 0 100% 0);transition:opacity .18s ease,transform .18s ease,clip-path .18s ease,display .18s allow-discrete}
+.site-header .menu.open{opacity:1;transform:none;clip-path:inset(0 0 -40px 0)}
+@starting-style{.site-header .menu.open{opacity:0;transform:translateY(-12px);clip-path:inset(0 0 100% 0)}}
 .site-header .dd-mega{row-gap:0}
-.site-header .dd-mega>.dd-menu.mega{display:block;height:0;overflow:hidden;visibility:hidden;opacity:0;margin-top:0;padding-top:0;interpolate-size:allow-keywords;transition:height .18s ease,opacity .18s ease,margin-top .18s ease,padding-top .18s ease,visibility 0s linear .18s}
-.site-header .dd-mega.open>.dd-menu.mega{height:auto;visibility:visible;opacity:1;margin-top:12px;padding-top:6px;transition:height .18s ease,opacity .18s ease,margin-top .18s ease,padding-top .18s ease,visibility 0s}
+.site-header .dd-mega>.dd-menu.mega{display:none;height:0;overflow:hidden;opacity:0;margin-top:0;padding-top:0;interpolate-size:allow-keywords;transition:height .18s ease,opacity .18s ease,margin-top .18s ease,padding-top .18s ease,display .18s allow-discrete}
+.site-header .dd-mega.open>.dd-menu.mega{display:block;height:auto;opacity:1;margin-top:12px;padding-top:6px}
+@starting-style{.site-header .dd-mega.open>.dd-menu.mega{height:0;opacity:0;margin-top:0;padding-top:0}}
 .site-header .dd-mega>.dd-btn{transition:transform .18s ease,background .18s ease,scale .15s ease}
 .site-header .menu-toggle{display:flex;align-items:center;justify-content:center;width:44px;height:44px;line-height:1;transition:transform .18s ease,scale .15s ease}
 .site-header .menu-toggle[aria-expanded="true"]{font-size:0;transform:translateY(-50%) rotate(90deg)}
