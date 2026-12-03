@@ -230,28 +230,16 @@
         <span><a href="privacy.html">Privacy policy</a></span>
       </div>
     <div class="footer-wordmark" aria-hidden="true">Az Zain</div></div></footer>
-  <script>
-  /* السكربتات بتتحمل بعد أول رسم للصفحة: المحتوى كله مكتوب في الـ HTML، فالصفحة بتظهر من غير ما تستنى الـ JS.
-     بتتنفذ بنفس الترتيب، وICONS.run بعد extras.js زي الأول */
-  (function () {
-    var list = ["../assets/js/i18n.js?v=20261201a","../assets/js/icons.js?v=20261201a","../assets/js/data.js?v=20261203b","../assets/js/api.js?v=20261201a","../assets/js/data.en.js?v=20261201a","../assets/js/city-pages.js?v=20261201a","../assets/js/main.js?v=20261203f","../assets/js/features.js?v=20261201a","../assets/js/extras.js?v=20261203b","../assets/js/anim.js?v=20261203a"];
-    var started = false;
-    function go() {
-      if (started) return;
-      started = true;
-      list.forEach(function (src) {
-        var s = document.createElement("script");
-        s.src = src; s.async = false;
-        if (/extras\.js/.test(src)) s.onload = function () { ICONS.run(); };
-        document.body.appendChild(s);
-      });
-    }
-    /* الصفحة المخفية (تبويب في الخلفية) مفيهاش رسم، فبتحمّل على طول */
-    if (document.visibilityState === "hidden") setTimeout(go, 0);
-    else requestAnimationFrame(function () { setTimeout(go, 0); });
-    /* احتياطي: لو مفيش رسم خلال 3 ثواني لأي سبب، بتتحمل برضه */
-    setTimeout(go, 3000);
-  })();
-  </script>
+  <script src="../assets/js/i18n.js?v=20261201a" defer></script>
+  <script src="../assets/js/icons.js?v=20261201a" defer></script>
+  <script src="../assets/js/data.js?v=20261203b" defer></script>
+  <script src="../assets/js/api.js?v=20261201a" defer></script>
+  <script src="../assets/js/data.en.js?v=20261201a" defer></script>
+  <script src="../assets/js/city-pages.js?v=20261201a" defer></script>
+  <script src="../assets/js/main.js?v=20261203e" defer></script>
+  <script src="../assets/js/features.js?v=20261201a" defer></script>
+  <script src="../assets/js/extras.js?v=20261203b" defer></script>
+  <script>document.addEventListener("DOMContentLoaded",function(){ICONS.run()});</script>
+  <script src="../assets/js/anim.js?v=20261203a" defer></script>
 </body>
 </html>
