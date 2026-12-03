@@ -1,3 +1,8 @@
+# صور صفحة شفط البيارات (فرع plumbing-septic-pumping-images، 3 ديسمبر 2026)
+
+- صورة رئيسية (Hero): `assets/img/hero/septic-tank-pumping-hero.webp` (1920×640) و`septic-tank-pumping-hero-mobile.webp` (768×640)، بـ `fetchpriority="high"` ومن غير lazy.
+- صورتين داخليتين جنب بعض تحت «المعدات والمواد»: `septic-tank-vacuum-truck` و`residential-septic-tank-pumping` (480 و768 و1200)، lazy، ومكتوب تحتهم «صورة توضيحية».
+
 # صور صفحة تمديدات شبكات الصرف الصحي (فرع plumbing-sewer-network-images، 3 ديسمبر 2026)
 
 - صورة رئيسية (Hero) جديدة: `assets/img/hero/sewer-network-hero.webp` (1920×640) و`sewer-network-hero-mobile.webp` (768×640)، بـ `fetchpriority="high"` ومن غير lazy.
