@@ -186,7 +186,7 @@
     </svg>
     <div class="container nav">
       ${logo}
-      <button class="menu-toggle" aria-label="${T("القائمة", "Menu")}" aria-expanded="false">☰</button>
+      <a href="${langSwitchHref()}" class="lang-m" hreflang="${T("en", "ar")}" lang="${T("en", "ar")}" aria-label="${T("Switch to English", "التبديل إلى العربية")}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg><span>${T("EN", "AR")}</span></a><button class="menu-toggle" aria-label="${T("القائمة", "Menu")}" aria-expanded="false">☰</button>
       <nav class="menu">
         ${nav.filter(([id]) => id !== "contact").map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>` + (id === "about" ? leakMenu + insMenu + plbMenu : "")).join("")}
         <a href="${BASE}account.html" class="account-link"${page === "account" || page === "admin" ? ' aria-current="page"' : ""}>${T("حسابي", "My account")}</a>
