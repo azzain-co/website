@@ -333,14 +333,26 @@
         <dl class="meta"><div><dt>${T("العميل", "Client")}</dt><dd>${p.client}</dd></div><div><dt>${T("القطاع", "Sector")}</dt><dd>${p.sector}</dd></div><div><dt>${T("الموقع", "Location")}</dt><dd>${p.location} · ${p.year}</dd></div></dl>
       </div>
     </article>`;
+  /* صور المشاريع اللي بيرسمها الـ JS تحت أول شاشة: تحميلها بيبدأ بعد ما الصفحة تخلص (load)،
+     عشان ما تزاحمش صورة الهيرو على الشبكة وتأخر الـ LCP */
+  const later = (html) => html.replace(/ (src|srcset)="/g, ' data-$1="');
+  const loadLater = () => document.querySelectorAll("img[data-src]").forEach((img) => {
+    if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+    img.src = img.dataset.src;
+    img.removeAttribute("data-src");
+    img.removeAttribute("data-srcset");
+  });
+  if (document.readyState === "complete") setTimeout(loadLater);
+  else addEventListener("load", () => setTimeout(loadLater), { once: true });
+
   const featured = document.getElementById("projects-featured");
-  if (featured) featured.innerHTML = PROJECTS.slice(0, 3).map(projectCard).join("");
+  if (featured) featured.innerHTML = later(PROJECTS.slice(0, 3).map(projectCard).join(""));
 
   const related = document.getElementById("projects-related");
   if (related) {
     const cat = related.dataset.cat;
     const list = PROJECTS.filter((p) => p.category === cat);
-    related.innerHTML = (list.length ? list : PROJECTS).slice(0, 3).map(projectCard).join("");
+    related.innerHTML = later((list.length ? list : PROJECTS).slice(0, 3).map(projectCard).join(""));
   }
 
   const cityLinks = document.getElementById("city-links");
