@@ -134,6 +134,40 @@
           </div>
         </div>`;
 
+  /* قائمة السباكة والأعمال الصحية: تمديدات الغاز مش ظاهرة لحد اعتماد التراخيص */
+  const PLB = "services/plumbing";
+  const plbBuild = [
+    ["plumbing-installation", "تأسيس وتشطيب السباكة", "pipe"],
+    ["water-pipe-installation", "تمديدات المياه", "faucet"],
+    ["sanitary-fixtures", "تركيب الأدوات الصحية", "shower"],
+    ["water-tank-installation", "تركيب الخزانات والعوامات", "tank"],
+    ["bathroom-kitchen-plumbing", "تجديد الحمامات والمطابخ", "home"]
+  ];
+  const plbDrain = [
+    ["drain-cleaning", "تسليك المجاري بالضغط", "drop"],
+    ["sewer-network", "شبكات الصرف الصحي", "base"],
+    ["septic-tank-pumping", "شفط البيارات", "tank"],
+    ["sewer-camera-inspection", "فحص المجاري بالكاميرا", "signal"],
+    ["emergency-plumbing", "صيانة وطوارئ السباكة", "tools"]
+  ];
+  const plbSystems = [
+    ["water-heaters", "سخانات المياه", "drop"],
+    ["solar-water-heaters", "السخانات الشمسية", "sun"],
+    ["water-pumps", "المضخات والغطاسات", "gear"],
+    ["commercial-plumbing", "عقود صيانة المنشآت", "warehouse"]
+  ];
+  const plbMenu = LANG !== "ar" ? "" : `
+        <div class="dd dd-mega">
+          <a href="/${PLB}" class="dd-top${page === "plumbing" ? " active" : ""}"${here === `/${PLB}` ? ' aria-current="page"' : ""}>السباكة</a>
+          <button type="button" class="dd-btn" aria-expanded="false" aria-controls="plb-mega" aria-label="قائمة السباكة والأعمال الصحية"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="dd-menu mega mega-3" id="plb-mega">
+            ${col("tools", "التأسيس والتركيب", plbBuild, "", PLB)}
+            ${col("pipe", "الصرف والصيانة", plbDrain, "", PLB)}
+            ${col("gear", "الأنظمة المتخصصة", plbSystems, "", PLB)}
+            <a class="mm-cta" href="/${PLB}#request"><span><b>اطلب خدمة السباكة</b><small>معاينة وتشخيص قبل أي إصلاح</small></span>${mi("check")}</a>
+          </div>
+        </div>`;
+
   const header = $("#site-header");
   if (header && !header.firstElementChild) header.innerHTML = `
     <svg class="art" viewBox="0 0 1440 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -153,7 +187,7 @@
       ${logo}
       <button class="menu-toggle" aria-label="${T("القائمة", "Menu")}" aria-expanded="false">☰</button>
       <nav class="menu">
-        ${nav.map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>` + (id === "services" ? leakMenu + insMenu : "")).join("")}
+        ${nav.map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>` + (id === "services" ? leakMenu + insMenu + plbMenu : "")).join("")}
         <a href="${BASE}account.html" class="account-link"${page === "account" || page === "admin" ? ' aria-current="page"' : ""}>${T("حسابي", "My account")}</a>
         <a href="${langSwitchHref()}" class="lang-switch" hreflang="${T("en", "ar")}" lang="${T("en", "ar")}">${T("English", "العربية")}</a>
         <a href="contact.html#quote" class="btn btn-sm">${T("طلب عرض سعر", "Request a quote")}</a>
@@ -187,6 +221,7 @@
           <h2 class="fh">أقسامنا</h2>
           <a href="/${LEAK}">كشف تسربات المياه</a>
           <a href="/${INS}">خدمات العزل</a>
+          <a href="/${PLB}">السباكة والأعمال الصحية</a>
           <a href="services.html">جميع الخدمات</a>
           <a href="index.html#service-areas">مناطق تقديم خدماتنا</a>
         </div>` : ""}
@@ -280,6 +315,7 @@
         <p>${s.short}</p>
         <ul class="checks">${s.points.map((p) => `<li>${p}</li>`).join("")}</ul>
         <a class="btn" href="contact.html?service=${s.id}#quote">${T("اطلب عرض سعر لهذه الخدمة", "Request a quote for this service")}</a>
+        ${s.hub && LANG !== "en" ? `<a class="btn btn-ghost" href="/${s.hub}">كل خدمات ${s.title} ←</a>` : ""}
       </div>
     </article>`).join(""));
 
