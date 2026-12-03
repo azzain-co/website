@@ -46,3 +46,4 @@
 
 /* زرار واتساب في شريط الموبايل: النص غامق على الأخضر علشان التباين يبقى كفاية للقراءة (الخلفية زي ما هي) */
 .mobile-bar .mb-wa{color:#0b3b30}
+.lang-m{display:none}@media (max-width:900px){.site-header .lang-m{position:absolute;right:0;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 12px;border:1px solid color-mix(in srgb,var(--primary) 60%,transparent);border-radius:999px;color:#fff;font-weight:700;font-size:.9rem;line-height:1;letter-spacing:.04em}.site-header .lang-m svg{color:var(--primary);flex:none}.site-header .lang-m:hover{background:color-mix(in srgb,var(--primary) 20%,transparent)}.site-header .menu a.lang-switch{display:none}}
