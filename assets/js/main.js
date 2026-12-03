@@ -289,7 +289,8 @@
     else el.textContent = SITE[k];
   });
 
-  const fill = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+  /* المحتوى المكتوب جاهز في الـ HTML (prerender) مش بيترسم تاني */
+  const fill = (id, html) => { const el = document.getElementById(id); if (el && !el.firstElementChild) el.innerHTML = html; };
 
   fill("stats", STATS.map((s) => `<li><strong>${s.value}</strong><span>${s.label}</span></li>`).join(""));
 
@@ -349,7 +350,7 @@
 
   const all = document.getElementById("projects-all");
   if (all) {
-    all.innerHTML = PROJECTS.map(projectCard).join("");
+    if (!all.firstElementChild) all.innerHTML = PROJECTS.map(projectCard).join("");
     const cats = [...new Set(PROJECTS.map((p) => p.category))];
     fill("project-filters", `<button class="chip active" data-f="all">${T("الكل", "All")}</button>` +
       cats.map((c) => `<button class="chip" data-f="${c}">${catName(c)}</button>`).join(""));
