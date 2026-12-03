@@ -8,7 +8,6 @@
   const nav = [
     ["home", "index.html", T("الرئيسية", "Home")],
     ["about", "about.html", T("من نحن", "About")],
-    ["services", "services.html", T("خدماتنا", "Services")],
     ["projects", "projects.html", T("مشاريعنا", "Projects")],
     ["contact", "contact.html", T("تواصل معنا", "Contact")]
   ];
@@ -189,7 +188,7 @@
       ${logo}
       <button class="menu-toggle" aria-label="${T("القائمة", "Menu")}" aria-expanded="false">☰</button>
       <nav class="menu">
-        ${nav.map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>` + (id === "services" ? leakMenu + insMenu + plbMenu : "")).join("")}
+        ${nav.filter(([id]) => id !== "contact").map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>` + (id === "about" ? leakMenu + insMenu + plbMenu : "")).join("")}
         <a href="${BASE}account.html" class="account-link"${page === "account" || page === "admin" ? ' aria-current="page"' : ""}>${T("حسابي", "My account")}</a>
         <a href="${langSwitchHref()}" class="lang-switch" hreflang="${T("en", "ar")}" lang="${T("en", "ar")}">${T("English", "العربية")}</a>
         <a href="contact.html#quote" class="btn btn-sm">${T("طلب عرض سعر", "Request a quote")}</a>
@@ -224,7 +223,6 @@
           <a href="/${LEAK}">كشف تسربات المياه</a>
           <a href="/${INS}">خدمات العزل</a>
           <a href="/${PLB}">السباكة والأعمال الصحية</a>
-          <a href="services.html">جميع الخدمات</a>
           <a href="index.html#service-areas">مناطق تقديم خدماتنا</a>
         </div>` : ""}
         <div>
@@ -306,8 +304,12 @@
       <div class="ico">${s.icon}</div>
       <h3>${s.title}</h3>
       <p>${s.short}</p>
-      <a class="more" href="services.html#${s.id}">${T("التفاصيل ←", "Details →")}</a>
+      ${SECTION_PAGES[s.id]
+        ? `<a class="more" href="${SECTION_PAGES[s.id]}">${T("التفاصيل ←", "Details →")}</a>`
+        : `<a class="more" href="contact.html?service=${s.id}#quote">${T("اطلب عرض سعر ←", "Get a quote →")}</a>`}
     </article>`;
+  /* الخدمات اللي ليها قسم كامل بتودي لصفحته، والباقي لنموذج طلب عرض السعر */
+  const SECTION_PAGES = { leaks: "/services/water-leak-detection", insulation: "/services/insulation", plumbing: "/services/plumbing" };
   fill("services-grid", SERVICES.map(serviceCard).join(""));
 
   fill("services-full", SERVICES.map((s, i) => `
