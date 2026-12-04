@@ -148,7 +148,8 @@
     ["sewer-network", "شبكات الصرف الصحي", "base"],
     ["septic-tank-pumping", "شفط البيارات", "tank"],
     ["sewer-camera-inspection", "فحص المجاري بالكاميرا", "signal"],
-    ["emergency-plumbing", "صيانة وطوارئ السباكة", "tools"]
+    ["emergency-plumbing", "صيانة وطوارئ السباكة", "tools"],
+    ["water-tank-cleaning", "تنظيف وتعقيم الخزانات", "tank"]
   ];
   const plbSystems = [
     ["water-heaters", "سخانات المياه", "drop"],
