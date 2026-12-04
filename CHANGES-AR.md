@@ -1,3 +1,10 @@
+# صور صفحة تمديدات المياه وتغيير المواسير (فرع plumbing-water-pipe-images، 4 ديسمبر 2026)
+
+- الخدمة موجودة بالفعل في `pages/plumbing/water-pipe-installation.html`، فاتضافت الصور ليها من غير صفحة جديدة.
+- صورة رئيسية (Hero): `water-pipe-installation-hero`، كمبيوتر 1920×640 وموبايل 768×640، بـ `fetchpriority="high"` ومن غير lazy.
+- صورتين داخليتين جنب بعض تحت «المعدات والمواد»: `ppr-water-pipe-installation` و`water-pipe-network-inspection`، بنسبة 4:3، lazy، ومكتوب تحتهم «صورة توضيحية».
+- مفيش تغيير في النصوص ولا CSS ولا JS.
+
 # تطوير صفحة تركيب وصيانة خزانات المياه والعوامات (فرع plumbing-water-tanks-page-upgrade، 4 ديسمبر 2026)
 
 - **مفيش صفحة جديدة:** الخدمة موجودة بالفعل في `pages/plumbing/water-tank-installation.html`. عمل صفحة تانية كان هيعمل تكرار وتنافس على نفس الكلمة المفتاحية، فاتطورت الصفحة الموجودة ورابطها فضل زي ما هو.
