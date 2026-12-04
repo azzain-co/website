@@ -1,3 +1,18 @@
+# قسم جديد: تركيب الرخام والسيراميك (فرع marble-ceramic-section، 4 ديسمبر 2026)
+
+- الهيكل والكلمات المفتاحية اعتمدهم صاحب الموقع قبل التنفيذ.
+- 4 صفحات جديدة في `pages/marble-ceramic/` على الروابط النظيفة `/services/marble-ceramic`:
+  - الرئيسية «تركيب الرخام والسيراميك» (الكلمة: تركيب رخام وسيراميك): صورة رئيسية `marble-ceramic-installation-hero` وصورتين جنب بعض `marble-staircase-finishing` و`ceramic-floor-tile-installation`.
+  - `marble-installation` «تركيب الرخام» (الكلمة: تركيب رخام): من غير صور لحد ما توصل صور ليها.
+  - `marble-stairs` «تركيب رخام الدرج»: صورة تشطيب الدرج.
+  - `ceramic-porcelain` «تركيب السيراميك والبورسلان» (الكلمات: تركيب سيراميك، معلم بلاط): صورة تركيب البلاط.
+- كل صفحة: H1 واحد، Canonical، Schema من نوع Service وBreadcrumbList، قسم «مناطق تقديم الخدمة» بزرار واحد، والصور «صورة توضيحية».
+- القائمة «الرخام والسيراميك» اتضافت بعد السباكة في 89 صفحة وفي `main.js`، ورابط القسم اتضاف في الفوتر.
+- `main.js?v=20261204b` و`site.css?v=20261204a` في كل الصفحات، و`sw.js` بقى `azzain-v40`.
+- `site.css`: مسافة أصغر بين عناصر القائمة من 901 لـ 940 بكسل علشان القائمة تفضل سطر واحد.
+- `.htaccess` و`sitemap.xml` و`.github/scripts/check-site.mjs`: إضافة روابط القسم.
+- مفيش أسعار ولا ضمان ولا صفحات مدن، ومفيش خدمة جلي وتلميع الرخام.
+
 # صور صفحة السخانات الشمسية (فرع plumbing-solar-heater-hero، 3 ديسمبر 2026)
 
 - صورة رئيسية (Hero): `assets/img/hero/solar-water-heater-hero.webp` (1920×640) و`solar-water-heater-hero-mobile.webp` (768×640)، بـ `fetchpriority="high"` ومن غير lazy.

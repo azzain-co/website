@@ -38,7 +38,7 @@ for (const p of pages) {
 const resolve = (u) => {
   u = decodeURIComponent(u.replace(/^\//, ""));
   if (u === "" || u.endsWith("/")) return [u + "index.html"];
-  const m = u.match(/^services\/(water-leak-detection|insulation|plumbing)(?:\/([a-z-]+))?\/?$/);
+  const m = u.match(/^services\/(water-leak-detection|insulation|plumbing|marble-ceramic)(?:\/([a-z-]+))?\/?$/);
   if (m) return [`pages/${m[1]}/${m[2] || "index"}.html`];
   if (/^(en\/)?services\.html$/.test(u) || /^leak-detection-[a-z]+\.html$/.test(u)) return null; // 301 redirects in .htaccess
   return [u];

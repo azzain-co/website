@@ -48,6 +48,14 @@ RewriteRule ^ /services/plumbing/%1 [R=301,L]
 RewriteRule ^services/plumbing/?$ pages/plumbing/index.html [L]
 RewriteCond %{DOCUMENT_ROOT}/pages/plumbing/$1.html -f
 RewriteRule ^services/plumbing/([a-z-]+)/?$ pages/plumbing/$1.html [L]
+# Marble & ceramic section: same pattern as plumbing
+RewriteCond %{THE_REQUEST} \s/pages/marble-ceramic/(index\.html)?[\s?]
+RewriteRule ^ /services/marble-ceramic [R=301,L]
+RewriteCond %{THE_REQUEST} \s/pages/marble-ceramic/([a-z-]+)\.html[\s?]
+RewriteRule ^ /services/marble-ceramic/%1 [R=301,L]
+RewriteRule ^services/marble-ceramic/?$ pages/marble-ceramic/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/pages/marble-ceramic/$1.html -f
+RewriteRule ^services/marble-ceramic/([a-z-]+)/?$ pages/marble-ceramic/$1.html [L]
 
 # Cache-Control: سنة كاملة للملفات اللي عليها رقم نسخة (?v=) والخطوط بس، وHTML دايمًا بيتحقق من الجديد
 <IfModule mod_headers.c>
