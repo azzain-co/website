@@ -1,3 +1,10 @@
+# صور صفحة تمديدات المياه وتغيير المواسير (فرع plumbing-water-pipe-images، 4 ديسمبر 2026)
+
+- الخدمة موجودة بالفعل في `pages/plumbing/water-pipe-installation.html`، فاتضافت الصور ليها من غير صفحة جديدة.
+- صورة رئيسية (Hero): `water-pipe-installation-hero`، كمبيوتر 1920×640 وموبايل 768×640، بـ `fetchpriority="high"` ومن غير lazy.
+- صورتين داخليتين جنب بعض تحت «المعدات والمواد»: `ppr-water-pipe-installation` و`water-pipe-network-inspection`، بنسبة 4:3، lazy، ومكتوب تحتهم «صورة توضيحية».
+- مفيش تغيير في النصوص ولا CSS ولا JS.
+
 # صور صفحة السخانات الشمسية (فرع plumbing-solar-heater-hero، 3 ديسمبر 2026)
 
 - صورة رئيسية (Hero): `assets/img/hero/solar-water-heater-hero.webp` (1920×640) و`solar-water-heater-hero-mobile.webp` (768×640)، بـ `fetchpriority="high"` ومن غير lazy.
