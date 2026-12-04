@@ -399,6 +399,13 @@
 - `water-leak-detection-makkah.webp` و`water-leak-detection-makkah-mobile.webp`: صورة مكة الأصلية مبقتش موجودة في Downloads.
 - `water-leak-detection-dammam-khobar.webp` و`water-leak-detection-dammam-khobar-mobile.webp`: صورة الدمام والخبر موصلتش.
 - صور تقييمات العملاء الحقيقية: موصلتش، والقسم ممعمولش علشان مفيش تقييمات مخترعة.
+
+## branch ‏fix-about-image (2 ديسمبر 2026)
+- صورة صفحة «من نحن» (عربي وإنجليزي) بقت على الموقع نفسه بدل رابط Unsplash الخارجي: `assets/img/about/construction-building-scaffolding-aerial-{480,768,1200,1600}.webp` (المصدر: unsplash.com/photos/ ‏`1712671593123-3b741e0f80bb`، رخصة Unsplash).
+- `srcset` و`sizes` وأبعاد صريحة، والنسبة الأصلية من غير قص. الصورة هي الـ LCP على الكمبيوتر، فاتشال منها `loading="lazy"` وخدت `fetchpriority="high"`.
+- النص البديل بقى بيوصف الصورة بالظبط بدل «الزين».
+- مفيش تعديل CSS أو JS، فرقم `?v=` و`VERSION` في `sw.js` زي ما هم.
+
 ## branch ‏feature/plumbing-services (2 ديسمبر 2026)
 - **قسم جديد: السباكة والأعمال الصحية** على `/services/plumbing`: صفحة رئيسية و14 صفحة فرعية في `pages/plumbing/`، بنفس قالب قسم العزل. كل صفحة ليها Title وDescription وH1 خاصين بيها، وCanonical وBreadcrumbs وOG/Twitter، وSchema من نوع Service وBreadcrumbList. مفيش أسعار ولا تقييمات ولا ضمان.
 - **صفحة تمديدات الغاز** (`gas-pipe-installation.html`): جاهزة بس **مش منشورة**. عليها `noindex`، ومش موجودة في القائمة ولا الـ Sitemap ولا أي رابط، و`.htaccess` بيرجّع 404 لرابطها لحد ما التراخيص تتأكد.
