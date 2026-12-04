@@ -1,3 +1,9 @@
+# صور صفحة فحص المجاري بالكاميرا (فرع plumbing-sewer-camera-images، 4 ديسمبر 2026)
+
+- صورتين جنب بعض تحت «المعدات والمواد»: `sewer-camera-pipe-inspection` و`sewer-camera-manhole-inspection`، بنسبة 3:2 ومقاسات 480 و768 و1200، lazy، ومكتوب تحتهم «صورة توضيحية».
+- الشعار المولّد على الزي اتشال واتحط مكانه الشعار الرسمي.
+- مفيش صورة رئيسية (Hero) للصفحة لأن القص العريض كان بيشيل الكاميرا أو غرفة التفتيش.
+
 # صور صفحة السخانات الشمسية (فرع plumbing-solar-heater-hero، 3 ديسمبر 2026)
 
 - صورة رئيسية (Hero): `assets/img/hero/solar-water-heater-hero.webp` (1920×640) و`solar-water-heater-hero-mobile.webp` (768×640)، بـ `fetchpriority="high"` ومن غير lazy.
