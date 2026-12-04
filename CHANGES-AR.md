@@ -1,3 +1,8 @@
+# صورة حقيقية لعزل خزان في صفحة عزل خزانات المياه (فرع insulation-water-tanks-real-image، 4 ديسمبر 2026)
+
+- صورة حقيقية من صاحب الموقع لدهان خزان خرساني من الداخل بطبقة عزل زرقاء: `water-tank-blue-coating-application` بمقاسات 480 و768 و1200، بنسبتها الأصلية 3:4.
+- اتحطت في «مراحل التنفيذ بالصور» قبل صور الخزانات بعد العزل، lazy ومن غير «صورة توضيحية» لأنها حقيقية.
+
 # صور صفحة السخانات الشمسية (فرع plumbing-solar-heater-hero، 3 ديسمبر 2026)
 
 - صورة رئيسية (Hero): `assets/img/hero/solar-water-heater-hero.webp` (1920×640) و`solar-water-heater-hero-mobile.webp` (768×640)، بـ `fetchpriority="high"` ومن غير lazy.
