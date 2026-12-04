@@ -1,3 +1,11 @@
+# صور صفحة تمديدات الغاز المركزي (فرع plumbing-gas-images، 4 ديسمبر 2026)
+
+- الخدمة موجودة بالفعل في `pages/plumbing/gas-pipe-installation.html`، فاتضافت الصور ليها من غير صفحة جديدة.
+- صورة رئيسية (Hero): `gas-pipe-installation-hero`، كمبيوتر 1920×640 وموبايل 768×640، بـ `fetchpriority="high"` ومن غير lazy.
+- صورتين داخليتين جنب بعض تحت «ماذا تشمل الخدمة؟»: `central-gas-pipe-installation` و`gas-network-safety-inspection`، بنسبة 16:9، lazy، ومكتوب تحتهم «صورة توضيحية».
+- لوجو الموقع الرسمي (`assets/icons/icon.svg`) اتحط على الصور التلاتة.
+- مفيش أي ادعاء بترخيص أو اعتماد، ومفيش تغيير في النصوص ولا CSS ولا JS.
+
 # صور صفحة السخانات الشمسية (فرع plumbing-solar-heater-hero، 3 ديسمبر 2026)
 
 - صورة رئيسية (Hero): `assets/img/hero/solar-water-heater-hero.webp` (1920×640) و`solar-water-heater-hero-mobile.webp` (768×640)، بـ `fetchpriority="high"` ومن غير lazy.
