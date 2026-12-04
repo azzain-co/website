@@ -35,7 +35,7 @@
 .svc-areas .btn{min-height:46px}
 /* قائمة السباكة: مسافات أضيق شوية على الشاشات المتوسطة علشان القائمة تفضل سطر واحد */
 @media (min-width:901px) and (max-width:1120px){.site-header .menu{column-gap:9px}.site-header .menu>a,.site-header .menu .dd-top{font-size:14px}}
-@media (min-width:901px) and (max-width:960px){.site-header .menu{column-gap:6px}.site-header .menu>a,.site-header .menu .dd-top{font-size:13.5px}}
+@media (min-width:901px) and (max-width:960px){.site-header .menu{column-gap:6px}.site-header .menu>a,.site-header .menu .dd-top{font-size:13.5px}}@media (min-width:901px) and (max-width:940px){.site-header .menu{column-gap:4px}}
 
 /* مسار الصفحة: خط تحت الروابط علشان تبان من غير الاعتماد على اللون بس (Accessibility) */
 .crumbs a{text-decoration:underline;text-underline-offset:3px}

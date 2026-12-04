@@ -170,6 +170,24 @@
           </div>
         </div>`;
 
+  /* قائمة تركيب الرخام والسيراميك: عمود واحد، وجلي وتلميع الرخام مش ظاهر لحد اعتماد الإدارة */
+  const MRB = "services/marble-ceramic";
+  MI.stairs = '<path d="M3 20h5v-5h5v-5h5V5h3"/>';
+  const mrbSvcs = [
+    ["marble-installation", "تركيب الرخام", "layers"],
+    ["marble-stairs", "تركيب رخام الدرج", "stairs"],
+    ["ceramic-porcelain", "تركيب السيراميك والبورسلان", "tiles"]
+  ];
+  const mrbMenu = LANG !== "ar" ? "" : `
+        <div class="dd dd-mega">
+          <a href="/${MRB}" class="dd-top${page === "marble" ? " active" : ""}"${here === `/${MRB}` ? ' aria-current="page"' : ""}>الرخام والسيراميك</a>
+          <button type="button" class="dd-btn" aria-expanded="false" aria-controls="mrb-mega" aria-label="قائمة تركيب الرخام والسيراميك"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="dd-menu mega mega-2" id="mrb-mega">
+            ${col("tiles", "خدمات الرخام والسيراميك", mrbSvcs, "", MRB)}
+            <a class="mm-cta" href="/${MRB}#request"><span><b>اطلب تركيب الرخام والسيراميك</b><small>معاينة الموقع وتجهيز الأرضية قبل التركيب</small></span>${mi("check")}</a>
+          </div>
+        </div>`;
+
   const header = $("#site-header");
   if (header && !header.firstElementChild) header.innerHTML = `
     <svg class="art" viewBox="0 0 1440 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -189,7 +207,7 @@
       ${logo}
       <a href="${langSwitchHref()}" class="lang-m" hreflang="${T("en", "ar")}" lang="${T("en", "ar")}" aria-label="${T("Switch to English", "التبديل إلى العربية")}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg><span>${T("EN", "AR")}</span></a><button class="menu-toggle" aria-label="${T("القائمة", "Menu")}" aria-expanded="false">☰</button>
       <nav class="menu">
-        ${nav.filter(([id]) => id !== "contact").map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>` + (id === "about" ? leakMenu + insMenu + plbMenu : "")).join("")}
+        ${nav.filter(([id]) => id !== "contact").map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>` + (id === "about" ? leakMenu + insMenu + plbMenu + mrbMenu : "")).join("")}
         <a href="${BASE}account.html" class="account-link"${page === "account" || page === "admin" ? ' aria-current="page"' : ""}>${T("حسابي", "My account")}</a>
         <a href="${langSwitchHref()}" class="lang-switch" hreflang="${T("en", "ar")}" lang="${T("en", "ar")}">${T("English", "العربية")}</a>
         <a href="contact.html#quote" class="btn btn-sm">${T("طلب عرض سعر", "Request a quote")}</a>
@@ -224,6 +242,7 @@
           <a href="/${LEAK}">كشف تسربات المياه</a>
           <a href="/${INS}">خدمات العزل</a>
           <a href="/${PLB}">السباكة والأعمال الصحية</a>
+          <a href="/${MRB}">تركيب الرخام والسيراميك</a>
           <a href="index.html#service-areas">مناطق تقديم خدماتنا</a>
         </div>` : ""}
         <div>
