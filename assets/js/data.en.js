@@ -4,7 +4,7 @@
    ========================================================= */
 Object.assign(SITE, {
   name: "Az Zain",
-  city: "Riyadh · Dammam · Qassim, Saudi Arabia", // TODO: actual HQ address
+  city: "Riyadh · Dammam · Qassim · Makkah · Jeddah · Taif, Saudi Arabia", // TODO: actual HQ address
   hours: "24 hours a day, 7 days a week"
 });
 
@@ -49,7 +49,7 @@ FAQ.splice(0, FAQ.length,
   { q: "Do you work with companies on annual contracts?", a: "Yes. We offer annual maintenance contracts with scheduled preventive visits and emergency response, with a technical report after each visit." },
   { q: "How do we get a quote for our facility?", a: "Send your facility details and scope from the quote page. An engineer will arrange a site visit, then we send a detailed technical and financial proposal." },
   { q: "Can you work without disrupting our operations?", a: "Yes. We schedule work outside business hours or in phases to suit how your facility runs." },
-  { q: "Which areas do you cover?", a: "We cover Riyadh, Dammam and the Qassim region. Large projects in other cities can be arranged." },
+  { q: "Which areas do you cover?", a: "We cover Riyadh, Dammam, the Qassim region, Makkah, Jeddah and Taif. Large projects in other cities can be arranged by agreement." },
   { q: "Do you provide a warranty?", a: "Yes. The warranty is written into the contract per item, along with a documented handover report with photos." }
 );
 
