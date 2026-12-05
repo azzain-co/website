@@ -174,9 +174,11 @@
   const MRB = "services/marble-ceramic";
   MI.stairs = '<path d="M3 20h5v-5h5v-5h5V5h3"/>';
   MI.wall = '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9.3h18M3 14.7h18M9 4v5.3M15 9.3v5.4M9 14.7V20"/>';
+  MI.counter = '<path d="M3 11h18v3H3z"/><path d="M5 14v7h14v-7M12 14v7"/><path d="M15 11V6a2 2 0 0 1 4 0"/>';
   const mrbSvcs = [
     ["marble-installation", "تركيب الرخام", "layers"],
     ["marble-walls", "تركيب رخام الجدران", "wall"],
+    ["marble-kitchen-countertops", "تركيب رخام المطابخ", "counter"],
     ["marble-stairs", "تركيب رخام الدرج", "stairs"],
     ["ceramic-porcelain", "تركيب السيراميك والبورسلان", "tiles"]
   ];
