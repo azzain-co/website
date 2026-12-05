@@ -350,11 +350,12 @@
       <div class="ico">${s.icon}</div>
       <h3>${s.title}</h3>
       <p>${s.short}</p>
-      ${SECTION_PAGES[s.id]
-        ? `<a class="more" href="${SECTION_PAGES[s.id]}">${T("التفاصيل ←", "Details →")}</a>`
+      ${SECTION_PAGES[s.id] && LANG !== "en"
+        ? `<a class="more" href="${SECTION_PAGES[s.id]}">التفاصيل ←</a>`
         : `<a class="more" href="contact.html?service=${s.id}#quote">${T("اطلب عرض سعر ←", "Get a quote →")}</a>`}
     </article>`;
-  /* الخدمات اللي ليها قسم كامل بتودي لصفحته، والباقي لنموذج طلب عرض السعر */
+  /* الخدمات اللي ليها قسم كامل بتودي لصفحته، والباقي لنموذج طلب عرض السعر.
+     صفحات الأقسام عربي بس، فالنسخة الإنجليزي بتودي لطلب عرض السعر بدل ما توديه لصفحة عربي */
   const SECTION_PAGES = { leaks: "/services/water-leak-detection", insulation: "/services/insulation", plumbing: "/services/plumbing" };
   fill("services-grid", SERVICES.map(serviceCard).join(""));
 
