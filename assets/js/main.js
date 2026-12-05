@@ -173,8 +173,10 @@
   /* قائمة تركيب الرخام والسيراميك: عمود واحد، وجلي وتلميع الرخام مش ظاهر لحد اعتماد الإدارة */
   const MRB = "services/marble-ceramic";
   MI.stairs = '<path d="M3 20h5v-5h5v-5h5V5h3"/>';
+  MI.wall = '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9.3h18M3 14.7h18M9 4v5.3M15 9.3v5.4M9 14.7V20"/>';
   const mrbSvcs = [
     ["marble-installation", "تركيب الرخام", "layers"],
+    ["marble-walls", "تركيب رخام الجدران", "wall"],
     ["marble-stairs", "تركيب رخام الدرج", "stairs"],
     ["ceramic-porcelain", "تركيب السيراميك والبورسلان", "tiles"]
   ];
