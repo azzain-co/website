@@ -26,7 +26,7 @@
       <rect x="14" y="14" width="20" height="20" rx="2" transform="rotate(45 24 24)" fill="var(--primary)" fill-opacity=".18"/>
       <path d="M18 31 V23 A6 6 0 0 1 30 23 V31 M15.5 31 H32.5 M24 17 V14" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`;
-  const logo = `<a href="index.html" class="logo">${mark}<span class="logo-text"><b>${T("الزين", "AZ ZAIN")}</b><small>${T("AZ ZAIN", "الزين")}</small></span></a>`;
+  const logo = `<a href="index.html" class="logo">${mark}<span class="logo-text"><b>${T("زينوفا", "ZAINOVA")}</b><small>${T("ZAINOVA", "زينوفا")}</small></span></a>`;
 
   /* قائمة كشف تسربات المياه المنسدلة (العربي بس): 3 أعمدة على الكمبيوتر، أكورديون على الموبايل */
   const LEAK = "services/water-leak-detection";
