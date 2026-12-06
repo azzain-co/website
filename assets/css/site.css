@@ -75,3 +75,76 @@
 @media (min-width:1181px){html[lang="ar"] .site-header .menu{column-gap:16px}}
 @media (min-width:901px) and (max-width:940px){html[lang="ar"] .site-header .menu{column-gap:3px}html[lang="ar"] .site-header .menu>a,html[lang="ar"] .site-header .menu .dd-top{font-size:13px}}
 @media (min-width:941px) and (max-width:1000px){html[lang="ar"] .site-header .menu{column-gap:5px}html[lang="ar"] .site-header .menu>a,html[lang="ar"] .site-header .menu .dd-top{font-size:13px}}
+
+/* ===== قائمة الموبايل الزجاجية (Glassmorphism) — الموبايل والتابلت بس، الكمبيوتر زي ما هو ===== */
+@media (max-width:900px){
+.site-header .menu{--mm-r:22px;inset-inline:12px;margin-top:10px;padding:10px;gap:0;border:1px solid rgba(207,169,94,.62);border-radius:var(--mm-r);background:rgba(8,44,36,.72);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:opacity .17s ease,transform .17s cubic-bezier(.2,.8,.2,1),clip-path .17s ease,display .17s allow-discrete}
+.site-header .menu.open{max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);clip-path:inset(-70px -70px -70px -70px round var(--mm-r));scrollbar-width:none}
+.site-header .menu.open::-webkit-scrollbar{display:none}
+@starting-style{.site-header .menu.open{opacity:0;transform:translateY(-12px);clip-path:inset(0 0 100% 0 round var(--mm-r))}}
+/* سطور القائمة: مش بتنضغط لما القائمة تطول (الخدمات الفرعية بتتمرر جوه القائمة) */
+.site-header .menu>*{flex-shrink:0}
+.site-header .menu>a:not(.btn):not(.lang-switch),.site-header .menu>.dd-mega{position:relative;display:flex;align-items:center;min-height:54px;margin:0;padding:0 10px;border-radius:15px;box-shadow:inset 0 -1px 0 rgba(255,255,255,.075)}
+.site-header .menu>a:not(.btn):not(.lang-switch),.site-header .menu>.dd-mega>.dd-top{gap:14px;font-size:1.04rem;font-weight:600;color:#eef3f0;line-height:1.3}
+.site-header .menu>.dd-mega{flex-wrap:wrap;align-content:center;padding-block:0}
+.site-header .menu>.dd-mega>.dd-top{display:flex;align-items:center;flex:1;min-height:54px;padding:0}
+.site-header .menu>a:not(.btn):not(.lang-switch)::after,.site-header .menu>.dd-mega>.dd-top::after{display:none}
+/* الأيقونات */
+.site-header .menu>a:not(.btn):not(.lang-switch)::before,.site-header .menu>.dd-mega>.dd-top::before{content:"";flex:none;width:36px;height:36px;border-radius:12px;border:1px solid rgba(207,169,94,.38);background:rgba(207,169,94,.09) var(--mi) center/20px 20px no-repeat;transition:background-color .17s ease,border-color .17s ease}
+.site-header .menu>a:nth-of-type(1){--mi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23CFA95E%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2011%2012%204l9%207%27%2F%3E%3Cpath%20d%3D%27M5%2010v10h14V10%27%2F%3E%3Cpath%20d%3D%27M10%2020v-5h4v5%27%2F%3E%3C%2Fsvg%3E")}
+.site-header .menu>a:nth-of-type(2){--mi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23CFA95E%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%279%27%20cy%3D%278%27%20r%3D%273%27%2F%3E%3Cpath%20d%3D%27M3%2019.5c0-3.3%202.7-5.5%206-5.5s6%202.2%206%205.5%27%2F%3E%3Ccircle%20cx%3D%2717%27%20cy%3D%279%27%20r%3D%272.4%27%2F%3E%3Cpath%20d%3D%27M16.5%2014.2c2.6.2%204.5%202%204.5%204.8%27%2F%3E%3C%2Fsvg%3E")}
+.site-header .menu>.dd-mega:nth-of-type(1)>.dd-top{--mi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23CFA95E%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203c-3.5%204.6-6%208-6%2011a6%206%200%200%200%2012%200c0-3-2.5-6.4-6-11z%27%2F%3E%3Cpath%20d%3D%27M9.5%2015a2.5%202.5%200%200%200%202.5%202.5%27%2F%3E%3C%2Fsvg%3E")}
+.site-header .menu>.dd-mega:nth-of-type(2)>.dd-top{--mi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23CFA95E%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27m12%203%209%205-9%205-9-5z%27%2F%3E%3Cpath%20d%3D%27m3%2012.5%209%205%209-5%27%2F%3E%3Cpath%20d%3D%27m3%2016.5%209%205%209-5%27%2F%3E%3C%2Fsvg%3E")}
+.site-header .menu>.dd-mega:nth-of-type(3)>.dd-top{--mi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23CFA95E%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M14.7%206.3a4%204%200%200%200-5.4%205.2L3%2017.8V21h3.2l6.3-6.3a4%204%200%200%200%205.2-5.4l-2.6%202.6-2.4-.6-.6-2.4z%27%2F%3E%3C%2Fsvg%3E")}
+.site-header .menu>.dd-mega:nth-of-type(4)>.dd-top{--mi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23CFA95E%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273.5%27%20y%3D%273.5%27%20width%3D%277%27%20height%3D%277%27%20rx%3D%271.2%27%2F%3E%3Crect%20x%3D%2713.5%27%20y%3D%273.5%27%20width%3D%277%27%20height%3D%277%27%20rx%3D%271.2%27%2F%3E%3Crect%20x%3D%273.5%27%20y%3D%2713.5%27%20width%3D%277%27%20height%3D%277%27%20rx%3D%271.2%27%2F%3E%3Crect%20x%3D%2713.5%27%20y%3D%2713.5%27%20width%3D%277%27%20height%3D%277%27%20rx%3D%271.2%27%2F%3E%3C%2Fsvg%3E")}
+.site-header .menu>a:nth-of-type(3){--mi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23CFA95E%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%277%27%20width%3D%2718%27%20height%3D%2713%27%20rx%3D%272%27%2F%3E%3Cpath%20d%3D%27M9%207V5a1%201%200%200%201%201-1h4a1%201%200%200%201%201%201v2%27%2F%3E%3Cpath%20d%3D%27M3%2012.5h18%27%2F%3E%3Cpath%20d%3D%27M11%2012.5v1.5h2v-1.5%27%2F%3E%3C%2Fsvg%3E")}
+.site-header .menu>a:nth-of-type(4){--mi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23CFA95E%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%275%27%20y%3D%272.5%27%20width%3D%2714%27%20height%3D%2719%27%20rx%3D%272%27%2F%3E%3Crect%20x%3D%278%27%20y%3D%275.5%27%20width%3D%278%27%20height%3D%274%27%20rx%3D%27.5%27%2F%3E%3Cpath%20d%3D%27M8.5%2013h.01M12%2013h.01M15.5%2013h.01M8.5%2016.5h.01M12%2016.5h.01M15.5%2016.5h.01%27%2F%3E%3C%2Fsvg%3E")}
+/* القسم النشط: خلفية دهبي شفافة */
+.site-header .menu>a.active:not(.btn),.site-header .menu>.dd-mega:has(>.dd-top.active)::before{background:linear-gradient(to left,rgba(207,169,94,.46),rgba(207,169,94,.16));box-shadow:inset 0 0 0 1px rgba(207,169,94,.7),0 6px 18px rgba(0,0,0,.18)}
+.site-header .menu>.dd-mega:has(>.dd-top.active)::before{content:"";position:absolute;inset-inline:0;top:0;height:54px;border-radius:15px;pointer-events:none}
+.site-header .menu>a.active:not(.btn),.site-header .menu>.dd-mega>.dd-top.active{color:#fff}
+.site-header .menu>a.active:not(.btn)::before,.site-header .menu>.dd-mega>.dd-top.active::before{background-color:rgba(207,169,94,.24);border-color:rgba(243,212,138,.8)}
+html[lang="en"] .site-header .menu>a.active:not(.btn),html[lang="en"] .site-header .menu>.dd-mega:has(>.dd-top.active)::before{background:linear-gradient(to right,rgba(207,169,94,.46),rgba(207,169,94,.16))}
+.site-header .menu>a:not(.btn):not(.lang-switch):active,.site-header .menu>.dd-mega>.dd-top:active{background:transparent}
+/* السهم وعدد الخدمات */
+.site-header .menu>.dd-mega>.dd-btn{position:relative;width:38px;height:38px;flex:none;margin:0;border:1px solid rgba(207,169,94,.75);background:rgba(8,44,36,.35);color:var(--primary)}
+.site-header .menu>.dd-mega>.dd-btn svg{width:18px;height:18px}
+.site-header .menu>.dd-mega>.mm-count{flex:none;margin-inline:8px;min-width:24px;height:22px;padding:0 7px;border-radius:999px;font-size:.78rem;font-weight:700;line-height:22px;text-align:center;color:var(--accent);background:rgba(207,169,94,.14);border:1px solid rgba(207,169,94,.3)}
+.site-header .menu>.dd-mega>.mm-count::before{content:attr(data-n)}
+/* الخدمات الفرعية: لوح زجاجي جوه القائمة */
+.site-header .menu>.dd-mega>.dd-menu.mega{flex-basis:100%;border-radius:16px}
+.site-header .menu>.dd-mega.open>.dd-menu.mega{margin-top:4px;margin-bottom:10px;padding:8px;background:rgba(0,0,0,.16);box-shadow:inset 0 0 0 1px rgba(207,169,94,.22)}
+.site-header .menu .mm-col{border-color:rgba(207,169,94,.24);background:rgba(255,255,255,.03)}
+.site-header .menu .mm-list a:not(.btn){border-color:rgba(255,255,255,.07)}
+/* زرار طلب عرض سعر */
+.site-header .menu>a.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;margin:14px 8px 2px;border-radius:999px;font-size:1.06rem;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.35)}
+.site-header .menu>a.btn::before{content:"";width:22px;height:22px;flex:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%230B2E25%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M14%203H6a1%201%200%200%200-1%201v16a1%201%200%200%200%201%201h12a1%201%200%200%200%201-1V8z%27%2F%3E%3Cpath%20d%3D%27M14%203v5h5%27%2F%3E%3Cpath%20d%3D%27M8.5%2012.5h7M8.5%2016h4%27%2F%3E%3Cpath%20d%3D%27m15%2017.5%203.5-3.5%201.5%201.5-3.5%203.5H15z%27%2F%3E%3C%2Fsvg%3E") center/22px no-repeat}
+/* الموجة الدهبي تحت القائمة */
+.site-header .menu::after{content:"";order:99;flex:none;height:30px;margin:6px -10px -10px;border-radius:0 0 var(--mm-r) var(--mm-r);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%2040%27%20preserveAspectRatio%3D%27none%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20x2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23CFA95E%27%20stop-opacity%3D%270%27%2F%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%23CFA95E%27%20stop-opacity%3D%27.9%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23F3D48A%27%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%27f%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23CFA95E%27%20stop-opacity%3D%27.22%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23CFA95E%27%20stop-opacity%3D%270%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%27M0%2038C120%2038%20210%2010%20400%208V40H0z%27%20fill%3D%27url(%23f)%27%2F%3E%3Cpath%20d%3D%27M0%2038C120%2038%20210%2010%20400%208%27%20fill%3D%27none%27%20stroke%3D%27url(%23g)%27%20stroke-width%3D%273%27%2F%3E%3C%2Fsvg%3E") bottom/100% 100% no-repeat;pointer-events:none}
+html[lang="en"] .site-header .menu::after{transform:scaleX(-1)}
+}
+/* الشاشات الصغيرة (360 وأقل): مسافات أصغر علشان أسماء الأقسام تفضل سطر واحد */
+@media (max-width:360px){
+.site-header .menu{inset-inline:8px;padding:6px}
+.site-header .menu>a:not(.btn):not(.lang-switch),.site-header .menu>.dd-mega{padding:0 6px}
+.site-header .menu>a:not(.btn):not(.lang-switch),.site-header .menu>.dd-mega>.dd-top{gap:10px;font-size:.97rem}
+.site-header .menu>a:not(.btn):not(.lang-switch)::before,.site-header .menu>.dd-mega>.dd-top::before{width:32px;height:32px;border-radius:10px;background-size:18px 18px}
+.site-header .menu>.dd-mega>.dd-btn{width:34px;height:34px}
+.site-header .menu>.dd-mega>.mm-count{margin-inline:6px;min-width:22px;padding:0 5px}
+.site-header .menu>.dd-mega.open>.dd-menu.mega{padding:5px}
+.site-header .menu::after{margin:6px -6px -6px}
+}
+@media (max-width:340px){.site-header .menu>.dd-mega>.mm-count{display:none}}
+/* الخدمات الفرعية: ظهور بتلاشي وحركة خفيفة لتحت (170ms) بدل تحريك الارتفاع،
+   لأن تحريك الارتفاع لـ auto بيتأخر على Safari (الآيفون) لحد ثانية قبل ما الخدمات تظهر */
+@keyframes mm-sub-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (max-width:900px){
+.site-header .menu>.dd-mega>.dd-menu.mega{height:auto;transition:none}
+.site-header .menu>.dd-mega.open>.dd-menu.mega{opacity:1;animation:mm-sub-in .17s cubic-bezier(.2,.8,.2,1)}
+}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){.site-header .menu>.dd-mega.open>.dd-menu.mega{animation:none}}
+/* بديل للمتصفحات اللي مش بتدعم الشفافية الزجاجية */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){@media (max-width:900px){.site-header .menu{background:rgba(8,44,36,.97)}}}
+/* عدد الخدمات بيظهر في الموبايل بس */
+@media (min-width:901px){.site-header .menu .mm-count{display:none}}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){.site-header .menu,.site-header .menu.open{transition:none}}
