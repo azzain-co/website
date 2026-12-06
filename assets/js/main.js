@@ -160,8 +160,8 @@
   ];
   const plbMenu = LANG !== "ar" ? "" : `
         <div class="dd dd-mega">
-          <a href="/${PLB}" class="dd-top${page === "plumbing" ? " active" : ""}"${here === `/${PLB}` ? ' aria-current="page"' : ""}>السباكة</a>
-          <button type="button" class="dd-btn" aria-expanded="false" aria-controls="plb-mega" aria-label="قائمة السباكة والأعمال الصحية"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <a href="/${PLB}" class="dd-top${page === "plumbing" ? " active" : ""}"${here === `/${PLB}` ? ' aria-current="page"' : ""}>السباكة الصحية</a>
+          <button type="button" class="dd-btn" aria-expanded="false" aria-controls="plb-mega" aria-label="قائمة السباكة الصحية"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           <div class="dd-menu mega mega-3" id="plb-mega">
             ${col("tools", "التأسيس والتركيب", plbBuild, "", PLB)}
             ${col("pipe", "الصرف والصيانة", plbDrain, "", PLB)}
@@ -245,7 +245,7 @@
           <h2 class="fh">أقسامنا</h2>
           <a href="/${LEAK}">كشف تسربات المياه</a>
           <a href="/${INS}">خدمات العزل</a>
-          <a href="/${PLB}">السباكة والأعمال الصحية</a>
+          <a href="/${PLB}">السباكة الصحية</a>
           <a href="/${MRB}">تركيب الرخام والسيراميك</a>
           <a href="index.html#service-areas">مناطق تقديم خدماتنا</a>
         </div>` : ""}
