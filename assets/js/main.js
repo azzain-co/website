@@ -290,12 +290,15 @@
     const open = menu.classList.toggle("open");
     toggle.setAttribute("aria-expanded", open);
   });
-  /* الضغط في أي مكان برّه القائمة بيقفلها */
-  document.addEventListener("click", (e) => {
+  /* الضغط في أي مكان برّه القائمة بيقفلها.
+     pointerdown كمان علشان Safari على الآيفون مش بيبعت click لما اللمس يكون على مساحة فاضية */
+  const closeOutside = (e) => {
     if (!menu || !menu.classList.contains("open") || menu.contains(e.target) || (toggle && toggle.contains(e.target))) return;
     menu.classList.remove("open");
     if (toggle) toggle.setAttribute("aria-expanded", "false");
-  });
+  };
+  document.addEventListener("click", closeOutside);
+  document.addEventListener("pointerdown", closeOutside);
   /* عناوين المجموعات جوه القائمة ثابتة مفتوحة (الخدمات كلها ظاهرة ورا بعض) */
   document.querySelectorAll(".mm-head").forEach((h) => h.removeAttribute("aria-expanded"));
   document.querySelectorAll(".dd-btn, .dd-label").forEach((b) => b.addEventListener("click", (e) => {
@@ -323,7 +326,7 @@
     if (!e.target.closest(".dd")) document.querySelectorAll(".dd.open").forEach((d) => { d.classList.remove("open"); d.querySelector("button").setAttribute("aria-expanded", "false"); });
   });
   /* قائمة الموبايل الزجاجية: عدد خدمات كل قسم جنب السهم (رقم من CSS مش نص في الصفحة، فمش بيأثر على الأرشفة)،
-     وقفل تمرير الصفحة ورا القائمة وهي مفتوحة، وزرار Esc بيقفلها */
+     وزرار Esc بيقفلها */
   document.querySelectorAll(".site-header .dd-mega").forEach((dd) => {
     const btn = dd.querySelector(":scope > .dd-btn"), list = dd.querySelector(":scope > .mega");
     if (!btn || !list || dd.querySelector(":scope > .mm-count")) return;
@@ -331,9 +334,6 @@
     if (n) btn.insertAdjacentHTML("beforebegin", `<span class="mm-count" data-n="${n}" aria-hidden="true"></span>`);
   });
   if (menu) {
-    const lock = () => document.documentElement.classList.toggle("mm-lock", menu.classList.contains("open") && mobileMenu.matches);
-    new MutationObserver(lock).observe(menu, { attributes: true, attributeFilter: ["class"] });
-    mobileMenu.addEventListener("change", lock);
     document.addEventListener("keydown", (e) => {
       if (e.key !== "Escape" || !menu.classList.contains("open") || !mobileMenu.matches) return;
       menu.classList.remove("open");

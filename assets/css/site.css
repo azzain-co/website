@@ -78,7 +78,7 @@
 
 /* ===== قائمة الموبايل الزجاجية (Glassmorphism) — الموبايل والتابلت بس، الكمبيوتر زي ما هو ===== */
 @media (max-width:900px){
-.site-header .menu{--mm-r:22px;inset-inline:12px;margin-top:10px;padding:10px;gap:0;border:1px solid rgba(207,169,94,.55);border-radius:var(--mm-r);background:rgba(8,44,36,.72);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);box-shadow:0 24px 50px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.10);transition:opacity .17s ease,transform .17s cubic-bezier(.2,.8,.2,1),clip-path .17s ease,display .17s allow-discrete}
+.site-header .menu{--mm-r:22px;inset-inline:12px;margin-top:10px;padding:10px;gap:0;border:1px solid rgba(207,169,94,.62);border-radius:var(--mm-r);background:rgba(8,44,36,.72);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:opacity .17s ease,transform .17s cubic-bezier(.2,.8,.2,1),clip-path .17s ease,display .17s allow-discrete}
 .site-header .menu.open{max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);clip-path:inset(-70px -70px -70px -70px round var(--mm-r));scrollbar-width:none}
 .site-header .menu.open::-webkit-scrollbar{display:none}
 @starting-style{.site-header .menu.open{opacity:0;transform:translateY(-12px);clip-path:inset(0 0 100% 0 round var(--mm-r))}}
@@ -122,8 +122,6 @@ html[lang="en"] .site-header .menu>a.active:not(.btn),html[lang="en"] .site-head
 /* الموجة الدهبي تحت القائمة */
 .site-header .menu::after{content:"";order:99;flex:none;height:30px;margin:6px -10px -10px;border-radius:0 0 var(--mm-r) var(--mm-r);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20400%2040%27%20preserveAspectRatio%3D%27none%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20x2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23CFA95E%27%20stop-opacity%3D%270%27%2F%3E%3Cstop%20offset%3D%27.55%27%20stop-color%3D%27%23CFA95E%27%20stop-opacity%3D%27.9%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23F3D48A%27%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%27f%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23CFA95E%27%20stop-opacity%3D%27.22%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23CFA95E%27%20stop-opacity%3D%270%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%27M0%2038C120%2038%20210%2010%20400%208V40H0z%27%20fill%3D%27url(%23f)%27%2F%3E%3Cpath%20d%3D%27M0%2038C120%2038%20210%2010%20400%208%27%20fill%3D%27none%27%20stroke%3D%27url(%23g)%27%20stroke-width%3D%273%27%2F%3E%3C%2Fsvg%3E") bottom/100% 100% no-repeat;pointer-events:none}
 html[lang="en"] .site-header .menu::after{transform:scaleX(-1)}
-/* قفل تمرير الصفحة ورا القائمة وهي مفتوحة */
-html.mm-lock,html.mm-lock body{overflow:hidden}
 }
 /* الشاشات الصغيرة (360 وأقل): مسافات أصغر علشان أسماء الأقسام تفضل سطر واحد */
 @media (max-width:360px){
@@ -137,6 +135,14 @@ html.mm-lock,html.mm-lock body{overflow:hidden}
 .site-header .menu::after{margin:6px -6px -6px}
 }
 @media (max-width:340px){.site-header .menu>.dd-mega>.mm-count{display:none}}
+/* الخدمات الفرعية: ظهور بتلاشي وحركة خفيفة لتحت (170ms) بدل تحريك الارتفاع،
+   لأن تحريك الارتفاع لـ auto بيتأخر على Safari (الآيفون) لحد ثانية قبل ما الخدمات تظهر */
+@keyframes mm-sub-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (max-width:900px){
+.site-header .menu>.dd-mega>.dd-menu.mega{height:auto;transition:none}
+.site-header .menu>.dd-mega.open>.dd-menu.mega{opacity:1;animation:mm-sub-in .17s cubic-bezier(.2,.8,.2,1)}
+}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){.site-header .menu>.dd-mega.open>.dd-menu.mega{animation:none}}
 /* بديل للمتصفحات اللي مش بتدعم الشفافية الزجاجية */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){@media (max-width:900px){.site-header .menu{background:rgba(8,44,36,.97)}}}
 /* عدد الخدمات بيظهر في الموبايل بس */
