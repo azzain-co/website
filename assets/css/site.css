@@ -71,3 +71,7 @@
    قائمة الهيدر بتفضل مستخبية لحد ما الهيدر يتقري كله (المتصفحات القديمة بتتجاهل القاعدة)، والهيرو في الرئيسية واخد ارتفاعه النهائي من الأول (نفس ارتفاعه الحالي بالظبط) */
 .site-header:not(:has(~ *)) .menu{visibility:hidden}
 @media (min-width:901px){html[lang="ar"] .hero.collage{min-height:clamp(661px,661px + (100vw - 901px) * .15,695px)}html[lang="en"] .hero.collage{min-height:clamp(640px,640px + (100vw - 901px) * .113,676px)}}
+/* «السباكة الصحية» أطول من «السباكة»: مسافة أقل بين عناصر القائمة علشان الهيدر يفضل سطر واحد */
+@media (min-width:1181px){html[lang="ar"] .site-header .menu{column-gap:16px}}
+@media (min-width:901px) and (max-width:940px){html[lang="ar"] .site-header .menu{column-gap:3px}html[lang="ar"] .site-header .menu>a,html[lang="ar"] .site-header .menu .dd-top{font-size:13px}}
+@media (min-width:941px) and (max-width:1000px){html[lang="ar"] .site-header .menu{column-gap:5px}html[lang="ar"] .site-header .menu>a,html[lang="ar"] .site-header .menu .dd-top{font-size:13px}}
