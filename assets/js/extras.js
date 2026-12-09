@@ -40,7 +40,7 @@
   if (rv) {
     const reviewBtn = SITE.googleReviewUrl
       ? `<a class="btn" href="${SITE.googleReviewUrl}" target="_blank" rel="noopener">${T("اكتب تقييمك على جوجل", "Review us on Google")}</a>`
-      : `<a class="btn" href="${wa(T("مرحبًا، أحب أشارك تقييمي لتجربتنا مع الزين:", "Hello, I would like to share our review of working with Az Zain:"))}" target="_blank" rel="noopener">${T("شاركنا تقييمك", "Share your review")}</a>`;
+      : `<a class="btn" href="${wa(T("مرحبًا، أحب أشارك تقييمي لتجربتنا مع زينوفا:", "Hello, I would like to share our review of working with Zainova:"))}" target="_blank" rel="noopener">${T("شاركنا تقييمك", "Share your review")}</a>`;
     if (!REVIEWS.length) {
       rv.innerHTML = `<div class="rv-empty card"><div class="ico">⭐</div><h3>${T("رأيك يهمنا", "Your feedback matters")}</h3><p>${T("تعاملت معنا؟ شاركنا تجربتك وساعد الشركات الأخرى في اختيار شريكها.", "Worked with us? Share your experience and help other companies choose their partner.")}</p>${reviewBtn}</div>`;
     } else {
@@ -53,7 +53,7 @@
             <span class="st">${stars(r.stars || 5)}</span>
             <p class="rt">${esc(r.text)}</p>
             <div class="rmeta"><b>${esc(r.name)}</b>${r.role ? " · " + esc(r.role) : ""}${r.company ? " · " + esc(r.company) : ""}</div>
-            ${r.reply ? `<div class="rreply"><b>${T("رد الزين:", "Reply from Az Zain:")}</b> ${esc(r.reply)}</div>` : ""}
+            ${r.reply ? `<div class="rreply"><b>${T("رد زينوفا:", "Reply from Zainova:")}</b> ${esc(r.reply)}</div>` : ""}
           </article>`).join("")}</div>`;
     }
   }

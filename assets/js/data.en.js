@@ -3,7 +3,7 @@
    Keep ids, numbers and image paths in sync with data.js
    ========================================================= */
 Object.assign(SITE, {
-  name: "Az Zain",
+  name: "Zainova",
   city: "Riyadh · Dammam · Qassim · Makkah · Jeddah · Taif, Saudi Arabia", // TODO: actual HQ address
   hours: "24 hours a day, 7 days a week"
 });
