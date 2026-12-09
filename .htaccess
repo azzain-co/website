@@ -40,6 +40,15 @@ RewriteRule ^en/services/water-leak-detection/?$ en/pages/water-leak-detection/i
 RewriteCond %{DOCUMENT_ROOT}/en/pages/water-leak-detection/$1.html -f
 RewriteRule ^en/services/water-leak-detection/([a-z-]+)/?$ en/pages/water-leak-detection/$1.html [L]
 
+# English insulation: same pattern as English water leak detection
+RewriteCond %{THE_REQUEST} \s/en/pages/insulation/(index\.html)?[\s?]
+RewriteRule ^ /en/services/insulation [R=301,L]
+RewriteCond %{THE_REQUEST} \s/en/pages/insulation/([a-z-]+)\.html[\s?]
+RewriteRule ^ /en/services/insulation/%1 [R=301,L]
+RewriteRule ^en/services/insulation/?$ en/pages/insulation/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/en/pages/insulation/$1.html -f
+RewriteRule ^en/services/insulation/([a-z-]+)/?$ en/pages/insulation/$1.html [L]
+
 # Insulation section: pages/insulation files redirect to clean URLs, then clean URLs serve the files
 RewriteCond %{THE_REQUEST} \s/pages/insulation/(index\.html)?[\s?]
 RewriteRule ^ /services/insulation [R=301,L]
