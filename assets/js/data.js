@@ -2,10 +2,10 @@
    بيانات الموقع: عدّل هنا بس، والصفحات كلها هتتحدث لوحدها
    ========================================================= */
 const SITE = {
-  name: "الزين",
-  phone: "+966508804502",          // رقم الاتصال
-  phoneDisplay: "+966 50 880 4502",
-  whatsapp: "966508804502",        // من غير + ومن غير مسافات
+  name: "زينوفا",
+  phone: "+966501379697",          // رقم الاتصال
+  phoneDisplay: "+966 50 137 9697",
+  whatsapp: "966501379697",        // من غير + ومن غير مسافات
   email: "info@azzain.co",        // الإيميل الرسمي (Hostinger)
   city: "الرياض · الدمام · القصيم · مكة المكرمة · جدة · الطائف، المملكة العربية السعودية", // TODO: عنوان المقر الفعلي
   cr: "",                          // رقم السجل التجاري (فاضي = مش بيظهر)
@@ -15,20 +15,10 @@ const SITE = {
   introVideo: "",                  // TODO: فيديو تعريفي، مثلا "assets/media/intro.mp4" (القسم بيختفي لو فاضي)
   introPoster: "assets/img/hero.svg",
   heroPhoto: "/assets/img/home/hero-collage-1.webp?v=20261201a", // TODO: صورة الهيرو (فاضي = من غير صورة)
-  /* خلفية الهيرو كمجموعة صور شغل (2×2). لو فيها صور، بتظهر بدل heroPhoto.
+  /* خلفية الهيرو: صورة واحدة فيها 4 صور شغل (2×2)، أبيض وأسود لأنها بتظهر بـ luminosity. لو موجودة، بتظهر بدل heroPhoto.
      TODO: بدّلها بصور شغلكم الحقيقي (كشف تسربات، تنظيف، ...) في assets/img/hero/ */
-  heroCollage: [
-    "/assets/img/home/hero-collage-1.webp?v=20261201a",
-    "/assets/img/home/hero-collage-2.webp?v=20261201a",
-    "/assets/img/home/hero-collage-3.webp?v=20261201a",
-    "/assets/img/home/hero-collage-4.webp?v=20261201a"
-  ],
-  heroCollageMobile: [
-    "/assets/img/home/hero-collage-1-mobile.webp?v=20261201a",
-    "/assets/img/home/hero-collage-2-mobile.webp?v=20261201a",
-    "/assets/img/home/hero-collage-3-mobile.webp?v=20261201a",
-    "/assets/img/home/hero-collage-4-mobile.webp?v=20261201a"
-  ],
+  heroCollage: "/assets/img/home/hero-collage.webp?v=20261203a",
+  heroCollageMobile: "/assets/img/home/hero-collage-mobile.webp?v=20261203a",
   googleReviewUrl: "",             // TODO: لينك "اكتب مراجعة" من Google Business Profile
   siteUrl: "https://azzain.co"     // الدومين النهائي (مستخدم في السيو والمشاركة)
 };
@@ -92,7 +82,7 @@ const SERVICES = [
    category لازم تكون واحدة من ids الخدمات فوق */
 const PROJECTS = [
   { title: "صيانة شاملة لمجمع إداري", client: "شركة عقارية (مثال)", sector: "مكاتب إدارية", category: "finishing",  year: 2025, location: "الرياض", img: PHOTOS.p1.src, fallback: "assets/img/projects/p1.svg", desc: "عقد صيانة سنوي يشمل الكهرباء والسباكة والدهانات لمبنى من 8 أدوار." },
-  { title: "كشف وعلاج تسربات فلل",      client: "فيلا سكنية (مثال)",   sector: "فلل",         category: "leaks",      year: 2025, location: "الدمام", img: "assets/img/projects/villa-leak-detection-800.webp?v=20261130f", srcset: "assets/img/projects/villa-leak-detection-480.webp?v=20261130f 480w, assets/img/projects/villa-leak-detection-800.webp?v=20261130f 800w", fallback: "assets/img/projects/p2.svg", desc: "كشف التسربات بالأجهزة دون تكسير، وإصلاح موضعي مع تقرير مصور." },
+  { title: "كشف وعلاج تسربات فلل",      client: "فيلا سكنية (مثال)",   sector: "فلل",         category: "leaks",      year: 2025, location: "الدمام", img: "assets/img/projects/villa-leak-detection-800.webp?v=20261209b", srcset: "assets/img/projects/villa-leak-detection-480.webp?v=20261209b 480w, assets/img/projects/villa-leak-detection-800.webp?v=20261209b 800w", fallback: "assets/img/projects/p2.svg", desc: "كشف التسربات بالأجهزة دون تكسير، وإصلاح موضعي مع تقرير مصور." },
   { title: "تأسيس كهرباء فرع تجاري",     client: "سلسلة متاجر (مثال)",  sector: "تجزئة",        category: "electrical", year: 2024, location: "القصيم", img: PHOTOS.p3.src, fallback: "assets/img/projects/p3.svg", desc: "تأسيس وتشطيب كامل للشبكة الكهربائية واللوحات والإنارة." },
   { title: "دهانات مجمع سكني",           client: "شركة تطوير (مثال)",   sector: "سكني",          category: "painting",   year: 2024, location: "الرياض", img: PHOTOS.p4.src, fallback: "assets/img/projects/p4.svg", desc: "دهانات خارجية وداخلية لـ 6 عمائر داخل المجمع." },
   { title: "عزل أسطح مستودعات",          client: "شركة لوجستية (مثال)", sector: "صناعي",          category: "insulation", year: 2024, location: "الخبر",   img: PHOTOS.p5.src, fallback: "assets/img/projects/p5.svg", desc: "عزل مائي وحراري لمساحة 5,000 م² من الأسطح." },

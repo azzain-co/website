@@ -10,6 +10,12 @@ RewriteRule ^(.*)$ https://azzain.co/$1 [R=301,L]
 
 # Server-only settings (database password etc.) — never served to visitors
 RedirectMatch 404 ^/_private(/|$)
+# GitHub check scripts: not part of the website
+RedirectMatch 404 ^/\.github(/|$)
+
+# صفحة «خدماتنا» اتحذفت (ديسمبر 2026): الأقسام ظاهرة في الهيدر والرئيسية
+RewriteRule ^services\.html$ / [R=301,L]
+RewriteRule ^en/services\.html$ /en/ [R=301,L]
 
 # صفحات كشف التسربات القديمة -> الروابط الجديدة
 RewriteRule ^leak-detection-(riyadh|dammam|qassim|jeddah|makkah|taif)\.html$ /services/water-leak-detection/$1 [R=301,L]
@@ -35,8 +41,6 @@ RewriteCond %{DOCUMENT_ROOT}/pages/insulation/$1.html -f
 RewriteRule ^services/insulation/([a-z-]+)/?$ pages/insulation/$1.html [L]
 
 # Plumbing section: same pattern as insulation
-# Gas page is prepared but stays unpublished (404) until the licences are confirmed
-RewriteRule ^(services|pages)/plumbing/gas-pipe-installation(\.html)?/?$ - [R=404,L]
 RewriteCond %{THE_REQUEST} \s/pages/plumbing/(index\.html)?[\s?]
 RewriteRule ^ /services/plumbing [R=301,L]
 RewriteCond %{THE_REQUEST} \s/pages/plumbing/([a-z-]+)\.html[\s?]
@@ -44,6 +48,14 @@ RewriteRule ^ /services/plumbing/%1 [R=301,L]
 RewriteRule ^services/plumbing/?$ pages/plumbing/index.html [L]
 RewriteCond %{DOCUMENT_ROOT}/pages/plumbing/$1.html -f
 RewriteRule ^services/plumbing/([a-z-]+)/?$ pages/plumbing/$1.html [L]
+# Marble & ceramic section: same pattern as plumbing
+RewriteCond %{THE_REQUEST} \s/pages/marble-ceramic/(index\.html)?[\s?]
+RewriteRule ^ /services/marble-ceramic [R=301,L]
+RewriteCond %{THE_REQUEST} \s/pages/marble-ceramic/([a-z-]+)\.html[\s?]
+RewriteRule ^ /services/marble-ceramic/%1 [R=301,L]
+RewriteRule ^services/marble-ceramic/?$ pages/marble-ceramic/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/pages/marble-ceramic/$1.html -f
+RewriteRule ^services/marble-ceramic/([a-z-]+)/?$ pages/marble-ceramic/$1.html [L]
 
 # Cache-Control: سنة كاملة للملفات اللي عليها رقم نسخة (?v=) والخطوط بس، وHTML دايمًا بيتحقق من الجديد
 <IfModule mod_headers.c>
@@ -59,4 +71,5 @@ RewriteRule ^services/plumbing/([a-z-]+)/?$ pages/plumbing/$1.html [L]
 </IfModule>
 <IfModule mod_mime.c>
   AddType font/woff2 .woff2
+  AddType image/avif .avif
 </IfModule>

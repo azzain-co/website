@@ -4,7 +4,7 @@ const LANG = document.documentElement.lang === "en" ? "en" : "ar";
 const T = (ar, en) => (LANG === "en" ? en : ar);
 const BASE = LANG === "en" ? "../" : "";               // مسار الجذر من الصفحة الحالية
 const asset = (p) => (!p || /^(https?:|data:|\/)/.test(p) ? p : BASE + p);
-const EN_PAGES = ["index.html", "about.html", "services.html", "projects.html", "contact.html", "privacy.html", "track.html"];
+const EN_PAGES = ["index.html", "about.html", "projects.html", "contact.html", "privacy.html", "track.html"];
 const langSwitchHref = () => {
   const file = location.pathname.split("/").pop() || "index.html";
   if (LANG === "en") return "../" + file;

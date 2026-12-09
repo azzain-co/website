@@ -8,7 +8,6 @@
   const nav = [
     ["home", "index.html", T("الرئيسية", "Home")],
     ["about", "about.html", T("من نحن", "About")],
-    ["services", "services.html", T("خدماتنا", "Services")],
     ["projects", "projects.html", T("مشاريعنا", "Projects")],
     ["contact", "contact.html", T("تواصل معنا", "Contact")]
   ];
@@ -27,7 +26,7 @@
       <rect x="14" y="14" width="20" height="20" rx="2" transform="rotate(45 24 24)" fill="var(--primary)" fill-opacity=".18"/>
       <path d="M18 31 V23 A6 6 0 0 1 30 23 V31 M15.5 31 H32.5 M24 17 V14" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`;
-  const logo = `<a href="index.html" class="logo">${mark}<span class="logo-text"><b>${T("الزين", "AZ ZAIN")}</b><small>${T("AZ ZAIN", "الزين")}</small></span></a>`;
+  const logo = `<a href="index.html" class="logo">${mark}<span class="logo-text"><b>${T("زينوفا", "ZAINOVA")}</b><small>${T("ZAINOVA", "زينوفا")}</small></span></a>`;
 
   /* قائمة كشف تسربات المياه المنسدلة (العربي بس): 3 أعمدة على الكمبيوتر، أكورديون على الموبايل */
   const LEAK = "services/water-leak-detection";
@@ -47,7 +46,8 @@
     drop: '<path d="M12 3c-3.5 4.6-6 8-6 11a6 6 0 0 0 12 0c0-3-2.5-6.4-6-11z"/>',
     damp: '<path d="M12 3c-3 4-5 7-5 9.5a5 5 0 0 0 10 0C17 10 15 7 12 3z"/><path d="M4 21h16"/>',
     shield: '<path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
-    check: '<path d="M12 2.5c-4 5.2-7 9-7 12.3a7 7 0 0 0 14 0c0-3.3-3-7.1-7-12.3z"/><path d="m9 14.5 2.2 2.2 4-4"/>'
+    check: '<path d="M12 2.5c-4 5.2-7 9-7 12.3a7 7 0 0 0 14 0c0-3.3-3-7.1-7-12.3z"/><path d="m9 14.5 2.2 2.2 4-4"/>',
+    flame: '<path d="M12 3c.5 3 4.5 5 4.5 10a4.5 4.5 0 0 1-9 0c0-2.4 1.2-4 2.5-5.2.2 1.8 1 2.9 2 3.2-.4-2.8-.6-5.3 0-8z"/>'
   };
   const mi = (n) => `<svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MI[n]}</svg>`;
   /* القوائم بتعرض الخدمات الفرعية بس؛ المدن ليها قسم موحد في الصفحة الرئيسية */
@@ -148,23 +148,47 @@
     ["sewer-network", "شبكات الصرف الصحي", "base"],
     ["septic-tank-pumping", "شفط البيارات", "tank"],
     ["sewer-camera-inspection", "فحص المجاري بالكاميرا", "signal"],
-    ["emergency-plumbing", "صيانة وطوارئ السباكة", "tools"]
+    ["emergency-plumbing", "صيانة وطوارئ السباكة", "tools"],
+    ["water-tank-cleaning", "تنظيف وتعقيم الخزانات", "tank"]
   ];
   const plbSystems = [
     ["water-heaters", "سخانات المياه", "drop"],
     ["solar-water-heaters", "السخانات الشمسية", "sun"],
     ["water-pumps", "المضخات والغطاسات", "gear"],
-    ["commercial-plumbing", "عقود صيانة المنشآت", "warehouse"]
+    ["commercial-plumbing", "عقود صيانة المنشآت", "warehouse"],
+    ["gas-pipe-installation", "تمديدات الغاز", "flame"]
   ];
   const plbMenu = LANG !== "ar" ? "" : `
         <div class="dd dd-mega">
-          <a href="/${PLB}" class="dd-top${page === "plumbing" ? " active" : ""}"${here === `/${PLB}` ? ' aria-current="page"' : ""}>السباكة</a>
-          <button type="button" class="dd-btn" aria-expanded="false" aria-controls="plb-mega" aria-label="قائمة السباكة والأعمال الصحية"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <a href="/${PLB}" class="dd-top${page === "plumbing" ? " active" : ""}"${here === `/${PLB}` ? ' aria-current="page"' : ""}>السباكة الصحية</a>
+          <button type="button" class="dd-btn" aria-expanded="false" aria-controls="plb-mega" aria-label="قائمة السباكة الصحية"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           <div class="dd-menu mega mega-3" id="plb-mega">
             ${col("tools", "التأسيس والتركيب", plbBuild, "", PLB)}
             ${col("pipe", "الصرف والصيانة", plbDrain, "", PLB)}
             ${col("gear", "الأنظمة المتخصصة", plbSystems, "", PLB)}
             <a class="mm-cta" href="/${PLB}#request"><span><b>اطلب خدمة السباكة</b><small>معاينة وتشخيص قبل أي إصلاح</small></span>${mi("check")}</a>
+          </div>
+        </div>`;
+
+  /* قائمة تركيب الرخام والسيراميك: عمود واحد، وجلي وتلميع الرخام مش ظاهر لحد اعتماد الإدارة */
+  const MRB = "services/marble-ceramic";
+  MI.stairs = '<path d="M3 20h5v-5h5v-5h5V5h3"/>';
+  MI.wall = '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9.3h18M3 14.7h18M9 4v5.3M15 9.3v5.4M9 14.7V20"/>';
+  MI.counter = '<path d="M3 11h18v3H3z"/><path d="M5 14v7h14v-7M12 14v7"/><path d="M15 11V6a2 2 0 0 1 4 0"/>';
+  const mrbSvcs = [
+    ["marble-installation", "تركيب الرخام", "layers"],
+    ["marble-walls", "تركيب رخام الجدران", "wall"],
+    ["marble-kitchen-countertops", "تركيب رخام المطابخ", "counter"],
+    ["marble-stairs", "تركيب رخام الدرج", "stairs"],
+    ["ceramic-porcelain", "تركيب السيراميك والبورسلان", "tiles"]
+  ];
+  const mrbMenu = LANG !== "ar" ? "" : `
+        <div class="dd dd-mega">
+          <a href="/${MRB}" class="dd-top${page === "marble" ? " active" : ""}"${here === `/${MRB}` ? ' aria-current="page"' : ""}>الرخام والسيراميك</a>
+          <button type="button" class="dd-btn" aria-expanded="false" aria-controls="mrb-mega" aria-label="قائمة تركيب الرخام والسيراميك"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="dd-menu mega mega-2" id="mrb-mega">
+            ${col("tiles", "خدمات الرخام والسيراميك", mrbSvcs, "", MRB)}
+            <a class="mm-cta" href="/${MRB}#request"><span><b>اطلب تركيب الرخام والسيراميك</b><small>معاينة الموقع وتجهيز الأرضية قبل التركيب</small></span>${mi("check")}</a>
           </div>
         </div>`;
 
@@ -185,9 +209,9 @@
     </svg>
     <div class="container nav">
       ${logo}
-      <button class="menu-toggle" aria-label="${T("القائمة", "Menu")}" aria-expanded="false">☰</button>
+      <a href="${langSwitchHref()}" class="lang-m" hreflang="${T("en", "ar")}" lang="${T("en", "ar")}" aria-label="${T("Switch to English", "التبديل إلى العربية")}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg><span>${T("EN", "AR")}</span></a><button class="menu-toggle" aria-label="${T("القائمة", "Menu")}" aria-expanded="false">☰</button>
       <nav class="menu">
-        ${nav.map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>` + (id === "services" ? leakMenu + insMenu + plbMenu : "")).join("")}
+        ${nav.filter(([id]) => id !== "contact").map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>` + (id === "about" ? leakMenu + insMenu + plbMenu + mrbMenu : "")).join("")}
         <a href="${BASE}account.html" class="account-link"${page === "account" || page === "admin" ? ' aria-current="page"' : ""}>${T("حسابي", "My account")}</a>
         <a href="${langSwitchHref()}" class="lang-switch" hreflang="${T("en", "ar")}" lang="${T("en", "ar")}">${T("English", "العربية")}</a>
         <a href="contact.html#quote" class="btn btn-sm">${T("طلب عرض سعر", "Request a quote")}</a>
@@ -221,8 +245,8 @@
           <h2 class="fh">أقسامنا</h2>
           <a href="/${LEAK}">كشف تسربات المياه</a>
           <a href="/${INS}">خدمات العزل</a>
-          <a href="/${PLB}">السباكة والأعمال الصحية</a>
-          <a href="services.html">جميع الخدمات</a>
+          <a href="/${PLB}">السباكة الصحية</a>
+          <a href="/${MRB}">تركيب الرخام والسيراميك</a>
           <a href="index.html#service-areas">مناطق تقديم خدماتنا</a>
         </div>` : ""}
         <div>
@@ -252,7 +276,7 @@
     <nav class="mobile-bar" aria-label="${T("تواصل سريع", "Quick contact")}">
       <a href="tel:${SITE.phone}" class="mb-call">${ic("phone")}${T("اتصال", "Call")}</a>
       <a href="${wa(T("مرحبًا، أرغب في التواصل بخصوص خدمات الصيانة والتشطيبات لمنشأتنا.", "Hello, I would like to discuss maintenance and fit-out services for our facility."))}" target="_blank" rel="noopener" class="mb-wa">${ic("chat")}${T("واتساب", "WhatsApp")}</a>
-      <a href="contact.html#quote" class="mb-quote">${ic("clipboard")}${T("طلب عرض سعر", "Get a quote")}</a>
+      <a href="contact.html#quote" class="mb-quote">${ic("calendar")}${T("احجز معاينة", "Book a visit")}</a>
     </nav>`);
 
   document.body.insertAdjacentHTML("beforeend", `
@@ -266,16 +290,56 @@
     const open = menu.classList.toggle("open");
     toggle.setAttribute("aria-expanded", open);
   });
-  document.querySelectorAll(".dd-btn, .dd-label, .mm-head").forEach((b) => b.addEventListener("click", (e) => {
+  /* الضغط في أي مكان برّه القائمة بيقفلها.
+     pointerdown كمان علشان Safari على الآيفون مش بيبعت click لما اللمس يكون على مساحة فاضية */
+  const closeOutside = (e) => {
+    if (!menu || !menu.classList.contains("open") || menu.contains(e.target) || (toggle && toggle.contains(e.target))) return;
+    menu.classList.remove("open");
+    if (toggle) toggle.setAttribute("aria-expanded", "false");
+  };
+  document.addEventListener("click", closeOutside);
+  document.addEventListener("pointerdown", closeOutside);
+  /* عناوين المجموعات جوه القائمة ثابتة مفتوحة (الخدمات كلها ظاهرة ورا بعض) */
+  document.querySelectorAll(".mm-head").forEach((h) => h.removeAttribute("aria-expanded"));
+  document.querySelectorAll(".dd-btn, .dd-label").forEach((b) => b.addEventListener("click", (e) => {
     e.stopPropagation();
     /* فتح قائمة يقفل أي قائمة تانية مفتوحة (التسربات / العزل) */
     document.querySelectorAll(".dd.open").forEach((d) => { if (!d.contains(b)) { d.classList.remove("open"); d.querySelector("button").setAttribute("aria-expanded", "false"); } });
     const open = b.parentElement.classList.toggle("open");
     b.setAttribute("aria-expanded", open);
   }));
+  /* قائمة الموبايل: السطر كله (اسم القسم والسهم والمسافة بينهم) بيفتح ويقفل خدمات القسم،
+     وأول سطر جوه الخدمات رابط لصفحة القسم نفسها (نفس الرابط الحالي). الكمبيوتر زي ما هو */
+  const mobileMenu = window.matchMedia("(max-width: 900px)");
+  document.querySelectorAll(".site-header .dd-mega").forEach((dd) => {
+    const top = dd.querySelector(":scope > .dd-top"), btn = dd.querySelector(":scope > .dd-btn"), list = dd.querySelector(":scope > .mega");
+    if (!top || !btn || !list) return;
+    const en = document.documentElement.lang === "en";
+    list.insertAdjacentHTML("afterbegin", `<a class="mm-all mm-section" href="${top.getAttribute("href")}"><span>${en ? top.textContent.trim() + " page" : "صفحة " + top.textContent.trim()}</span><span aria-hidden="true">${en ? "→" : "←"}</span></a>`);
+    dd.addEventListener("click", (e) => {
+      if (!mobileMenu.matches || list.contains(e.target) || btn.contains(e.target)) return;
+      e.preventDefault();
+      btn.click();
+    });
+  });
   document.addEventListener("click", (e) => {
     if (!e.target.closest(".dd")) document.querySelectorAll(".dd.open").forEach((d) => { d.classList.remove("open"); d.querySelector("button").setAttribute("aria-expanded", "false"); });
   });
+  /* قائمة الموبايل الزجاجية: عدد خدمات كل قسم جنب السهم (رقم من CSS مش نص في الصفحة، فمش بيأثر على الأرشفة)،
+     وزرار Esc بيقفلها */
+  document.querySelectorAll(".site-header .dd-mega").forEach((dd) => {
+    const btn = dd.querySelector(":scope > .dd-btn"), list = dd.querySelector(":scope > .mega");
+    if (!btn || !list || dd.querySelector(":scope > .mm-count")) return;
+    const n = list.querySelectorAll("a:not(.mm-all):not(.mm-cta)").length;
+    if (n) btn.insertAdjacentHTML("beforebegin", `<span class="mm-count" data-n="${n}" aria-hidden="true"></span>`);
+  });
+  if (menu) {
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape" || !menu.classList.contains("open") || !mobileMenu.matches) return;
+      menu.classList.remove("open");
+      if (toggle) { toggle.setAttribute("aria-expanded", "false"); toggle.focus(); }
+    });
+  }
 
   /* عناصر بتتملي من البيانات */
   document.querySelectorAll("[data-site]").forEach((el) => {
@@ -287,7 +351,8 @@
     else el.textContent = SITE[k];
   });
 
-  const fill = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+  /* المحتوى المكتوب جاهز في الـ HTML (prerender) مش بيترسم تاني */
+  const fill = (id, html) => { const el = document.getElementById(id); if (el && !el.firstElementChild) el.innerHTML = html; };
 
   fill("stats", STATS.map((s) => `<li><strong>${s.value}</strong><span>${s.label}</span></li>`).join(""));
 
@@ -303,13 +368,18 @@
       <div class="ico">${s.icon}</div>
       <h3>${s.title}</h3>
       <p>${s.short}</p>
-      <a class="more" href="services.html#${s.id}">${T("التفاصيل ←", "Details →")}</a>
+      ${SECTION_PAGES[s.id] && LANG !== "en"
+        ? `<a class="more" href="${SECTION_PAGES[s.id]}">التفاصيل ←</a>`
+        : `<a class="more" href="contact.html?service=${s.id}#quote">${T("اطلب عرض سعر ←", "Get a quote →")}</a>`}
     </article>`;
+  /* الخدمات اللي ليها قسم كامل بتودي لصفحته، والباقي لنموذج طلب عرض السعر.
+     صفحات الأقسام عربي بس، فالنسخة الإنجليزي بتودي لطلب عرض السعر بدل ما توديه لصفحة عربي */
+  const SECTION_PAGES = { leaks: "/services/water-leak-detection", insulation: "/services/insulation", plumbing: "/services/plumbing" };
   fill("services-grid", SERVICES.map(serviceCard).join(""));
 
   fill("services-full", SERVICES.map((s, i) => `
     <article class="service-row${i % 2 ? " flip" : ""}" id="${s.id}">
-      <img ${imgSet(s, "(max-width: 900px) 92vw, 540px")} data-fallback="${asset(s.fallback || "")}" alt="${esc(s.title)}" loading="lazy" decoding="async">
+      <img ${imgSet(s, "(max-width: 900px) 92vw, 540px")} data-fallback="${asset(s.fallback || "")}" alt="${esc(s.title)}" ${i ? 'loading="lazy" ' : ""}decoding="async">
       <div>
         <h2>${s.icon} ${s.title}</h2>
         <p>${s.short}</p>
@@ -330,14 +400,34 @@
         <dl class="meta"><div><dt>${T("العميل", "Client")}</dt><dd>${p.client}</dd></div><div><dt>${T("القطاع", "Sector")}</dt><dd>${p.sector}</dd></div><div><dt>${T("الموقع", "Location")}</dt><dd>${p.location} · ${p.year}</dd></div></dl>
       </div>
     </article>`;
+  /* صور المشاريع اللي بيرسمها الـ JS تحت أول شاشة: بتتحمل لما الزائر يقرب منها بالتمرير
+     (قبلها بحوالي 200px)، عشان ما تزاحمش صورة الهيرو على الشبكة وتأخر الـ LCP */
+  const later = (html) => html.replace(/ (src|srcset)="/g, ' data-$1="');
+  const show = (img) => {
+    if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+    img.src = img.dataset.src;
+    img.removeAttribute("data-src");
+    img.removeAttribute("data-srcset");
+  };
+  const loadLater = () => {
+    const imgs = document.querySelectorAll("img[data-src]");
+    if (!("IntersectionObserver" in window)) return imgs.forEach(show);
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { io.unobserve(e.target); show(e.target); }
+    }), { rootMargin: "200px" });
+    imgs.forEach((img) => io.observe(img));
+  };
+  if (document.readyState === "complete") setTimeout(loadLater);
+  else addEventListener("load", () => setTimeout(loadLater), { once: true });
+
   const featured = document.getElementById("projects-featured");
-  if (featured) featured.innerHTML = PROJECTS.slice(0, 3).map(projectCard).join("");
+  if (featured) featured.innerHTML = later(PROJECTS.slice(0, 3).map(projectCard).join(""));
 
   const related = document.getElementById("projects-related");
   if (related) {
     const cat = related.dataset.cat;
     const list = PROJECTS.filter((p) => p.category === cat);
-    related.innerHTML = (list.length ? list : PROJECTS).slice(0, 3).map(projectCard).join("");
+    related.innerHTML = later((list.length ? list : PROJECTS).slice(0, 3).map(projectCard).join(""));
   }
 
   const cityLinks = document.getElementById("city-links");
@@ -347,7 +437,7 @@
 
   const all = document.getElementById("projects-all");
   if (all) {
-    all.innerHTML = PROJECTS.map(projectCard).join("");
+    if (!all.firstElementChild) all.innerHTML = PROJECTS.map(projectCard).join("");
     const cats = [...new Set(PROJECTS.map((p) => p.category))];
     fill("project-filters", `<button class="chip active" data-f="all">${T("الكل", "All")}</button>` +
       cats.map((c) => `<button class="chip" data-f="${c}">${catName(c)}</button>`).join(""));

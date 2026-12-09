@@ -6,15 +6,13 @@
 
   /* صورة خلفية الهيرو */
   const heroEl = document.querySelector(".hero");
-  if (heroEl && Array.isArray(SITE.heroCollage) && SITE.heroCollage.length >= 4) {
-    heroEl.classList.add("collage");
-    const set = (window.matchMedia("(max-width: 767px)").matches && SITE.heroCollageMobile) || SITE.heroCollage;
-    heroEl.style.setProperty("--hero-collage", set.slice(0, 4).map((u) => `url("${asset(u)}")`).join(","));
+  if (heroEl && heroEl.classList.contains("collage")) {
+    /* الصورة متعرفة في site.css ومعمولها preload في الصفحة */
   } else if (heroEl && SITE.heroPhoto) heroEl.style.setProperty("--hero-photo", `url("${asset(SITE.heroPhoto)}")`);
 
   /* شريط الخدمات المتحرك */
   const mq = $("marquee");
-  if (mq) {
+  if (mq && !mq.firstElementChild) {
     const items = SERVICES.map((s) => `<span>${s.title}</span><i aria-hidden="true">◆</i>`).join("");
     mq.innerHTML = `<div class="marquee-track"><div class="marquee-group">${items}</div><div class="marquee-group" aria-hidden="true">${items}</div></div>`;
   }
@@ -42,7 +40,7 @@
   if (rv) {
     const reviewBtn = SITE.googleReviewUrl
       ? `<a class="btn" href="${SITE.googleReviewUrl}" target="_blank" rel="noopener">${T("اكتب تقييمك على جوجل", "Review us on Google")}</a>`
-      : `<a class="btn" href="${wa(T("مرحبًا، أحب أشارك تقييمي لتجربتنا مع الزين:", "Hello, I would like to share our review of working with Az Zain:"))}" target="_blank" rel="noopener">${T("شاركنا تقييمك", "Share your review")}</a>`;
+      : `<a class="btn" href="${wa(T("مرحبًا، أحب أشارك تقييمي لتجربتنا مع زينوفا:", "Hello, I would like to share our review of working with Zainova:"))}" target="_blank" rel="noopener">${T("شاركنا تقييمك", "Share your review")}</a>`;
     if (!REVIEWS.length) {
       rv.innerHTML = `<div class="rv-empty card"><div class="ico">⭐</div><h3>${T("رأيك يهمنا", "Your feedback matters")}</h3><p>${T("تعاملت معنا؟ شاركنا تجربتك وساعد الشركات الأخرى في اختيار شريكها.", "Worked with us? Share your experience and help other companies choose their partner.")}</p>${reviewBtn}</div>`;
     } else {
@@ -55,7 +53,7 @@
             <span class="st">${stars(r.stars || 5)}</span>
             <p class="rt">${esc(r.text)}</p>
             <div class="rmeta"><b>${esc(r.name)}</b>${r.role ? " · " + esc(r.role) : ""}${r.company ? " · " + esc(r.company) : ""}</div>
-            ${r.reply ? `<div class="rreply"><b>${T("رد الزين:", "Reply from Az Zain:")}</b> ${esc(r.reply)}</div>` : ""}
+            ${r.reply ? `<div class="rreply"><b>${T("رد زينوفا:", "Reply from Zainova:")}</b> ${esc(r.reply)}</div>` : ""}
           </article>`).join("")}</div>`;
     }
   }
