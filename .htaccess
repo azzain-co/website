@@ -75,7 +75,9 @@ RewriteRule ^services/marble-ceramic/?$ pages/marble-ceramic/index.html [L]
 RewriteCond %{DOCUMENT_ROOT}/pages/marble-ceramic/$1.html -f
 RewriteRule ^services/marble-ceramic/([a-z-]+)/?$ pages/marble-ceramic/$1.html [L]
 
-# Cache-Control: سنة كاملة للملفات اللي عليها رقم نسخة (?v=) والخطوط بس، وHTML دايمًا بيتحقق من الجديد
+# Cache-Control: سنة كاملة للملفات اللي عليها رقم نسخة (?v=) والخطوط بس.
+# HTML: المتصفح دايمًا بيتحقق من الجديد (max-age=0)، وشبكة Hostinger (CDN) تحفظ الصفحة 5 دقايق بس (s-maxage=300)
+# عشان تفتح من أقرب سيرفر. صفحات الحساب والدخول والإدارة ما تنحفظ في الـ CDN أبدًا.
 <IfModule mod_headers.c>
   <FilesMatch "\.woff2$">
     Header set Cache-Control "public, max-age=31536000, immutable"
@@ -84,7 +86,10 @@ RewriteRule ^services/marble-ceramic/([a-z-]+)/?$ pages/marble-ceramic/$1.html [
     Header set Cache-Control "public, max-age=31536000, immutable"
   </If>
   <FilesMatch "\.html$">
-    Header set Cache-Control "no-cache"
+    Header set Cache-Control "public, max-age=0, must-revalidate, s-maxage=300"
+  </FilesMatch>
+  <FilesMatch "^(account|admin|login|reset|track)\.html$">
+    Header set Cache-Control "private, no-cache"
   </FilesMatch>
 </IfModule>
 <IfModule mod_mime.c>
