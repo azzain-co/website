@@ -192,6 +192,25 @@
           </div>
         </div>`;
 
+  /* قائمة «عن زينوفا»: من نحن ومشاريعنا والضمان والتواصل تحت قائمة واحدة، و«حسابي» أيقونة (العربي والإنجليزي) */
+  MI.about = "<path d=\"M3 21h18\"/><path d=\"M5 21V7l7-4 7 4v14\"/><path d=\"M9 21v-5h6v5\"/><path d=\"M9 10h.01M15 10h.01\"/>";
+  MI.projects = "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18\"/>";
+  MI.warranty = "<path d=\"M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z\"/><path d=\"m9 12 2 2 4-4\"/>";
+  MI.contact = "<path d=\"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z\"/>";
+  MI.user = "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>";
+  const aboutItems = [["about", "about.html", T("من نحن", "About us")], ["projects", "projects.html", T("مشاريعنا", "Our projects")], ["warranty", "work-warranty.html", T("ضمان الأعمال", "Work warranty")], ["contact", "contact.html", T("تواصل معنا", "Contact us")]];
+  const aboutMenu = `
+        <div class="dd dd-mega dd-about">
+          <a href="about.html" class="dd-top${aboutItems.some(([id]) => id === page) ? " active" : ""}">${T("عن زينوفا", "About Zainova")}</a>
+          <button type="button" class="dd-btn" aria-expanded="false" aria-controls="about-mega" aria-label="${T("قائمة عن زينوفا", "About Zainova menu")}"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="dd-menu mega mega-1" id="about-mega">
+            <div class="mm-col">
+              <div class="mm-list">${aboutItems.map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${mi(id)}<span>${t}</span></a>`).join("")}</div>
+            </div>
+          </div>
+        </div>`;
+  const accountLink = `<a href="${BASE}account.html" class="account-link account-ico"${page === "account" || page === "admin" ? ' aria-current="page"' : ""} aria-label="${T("حسابي", "My account")}" title="${T("حسابي", "My account")}">${mi("user")}<span>${T("حسابي", "My account")}</span></a>`;
+
   const header = $("#site-header");
   if (header && !header.firstElementChild) header.innerHTML = `
     <svg class="art" viewBox="0 0 1440 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -211,8 +230,8 @@
       ${logo}
       <a href="${langSwitchHref()}" class="lang-m" hreflang="${T("en", "ar")}" lang="${T("en", "ar")}" aria-label="${T("Switch to English", "التبديل إلى العربية")}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg><span>${T("EN", "AR")}</span></a><button class="menu-toggle" aria-label="${T("القائمة", "Menu")}" aria-expanded="false">☰</button>
       <nav class="menu">
-        ${nav.filter(([id]) => id !== "contact").map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>` + (id === "about" ? leakMenu + insMenu + plbMenu + mrbMenu : "")).join("")}
-        <a href="${BASE}account.html" class="account-link"${page === "account" || page === "admin" ? ' aria-current="page"' : ""}>${T("حسابي", "My account")}</a>
+        ${nav.filter(([id]) => id !== "contact" && id !== "about" && id !== "projects").map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>` + (id === "home" ? leakMenu + insMenu + plbMenu + mrbMenu + aboutMenu : "")).join("")}
+        ${accountLink}
         <a href="${langSwitchHref()}" class="lang-switch" hreflang="${T("en", "ar")}" lang="${T("en", "ar")}">${T("English", "العربية")}</a>
         <a href="contact.html#quote" class="btn btn-sm">${T("طلب عرض سعر", "Request a quote")}</a>
       </nav>
@@ -315,7 +334,8 @@
     const top = dd.querySelector(":scope > .dd-top"), btn = dd.querySelector(":scope > .dd-btn"), list = dd.querySelector(":scope > .mega");
     if (!top || !btn || !list) return;
     const en = document.documentElement.lang === "en";
-    list.insertAdjacentHTML("afterbegin", `<a class="mm-all mm-section" href="${top.getAttribute("href")}"><span>${en ? top.textContent.trim() + " page" : "صفحة " + top.textContent.trim()}</span><span aria-hidden="true">${en ? "→" : "←"}</span></a>`);
+    /* «عن زينوفا» مش محتاجة سطر «صفحة …» لأن «من نحن» أول بند فيها */
+    if (!dd.classList.contains("dd-about")) list.insertAdjacentHTML("afterbegin", `<a class="mm-all mm-section" href="${top.getAttribute("href")}"><span>${en ? top.textContent.trim() + " page" : "صفحة " + top.textContent.trim()}</span><span aria-hidden="true">${en ? "→" : "←"}</span></a>`);
     dd.addEventListener("click", (e) => {
       if (!mobileMenu.matches || list.contains(e.target) || btn.contains(e.target)) return;
       e.preventDefault();
