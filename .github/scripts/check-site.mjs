@@ -38,8 +38,8 @@ for (const p of pages) {
 const resolve = (u) => {
   u = decodeURIComponent(u.replace(/^\//, ""));
   if (u === "" || u.endsWith("/")) return [u + "index.html"];
-  const m = u.match(/^services\/(water-leak-detection|insulation|plumbing|marble-ceramic)(?:\/([a-z-]+))?\/?$/);
-  if (m) return [`pages/${m[1]}/${m[2] || "index"}.html`];
+  const m = u.match(/^(en\/)?services\/(water-leak-detection|insulation|plumbing|marble-ceramic)(?:\/([a-z-]+))?\/?$/);
+  if (m) return [`${m[1] || ""}pages/${m[2]}/${m[3] || "index"}.html`];
   if (/^(en\/)?services\.html$/.test(u) || /^leak-detection-[a-z]+\.html$/.test(u)) return null; // 301 redirects in .htaccess
   return [u];
 };
@@ -59,7 +59,7 @@ const SKIP = /^(https?:|mailto:|tel:|javascript:|data:|#|\/\/|\{|\$)/i;
 for (const p of pages) {
   const html = read(p);
   const base = (html.match(/<base\s+href=["']([^"']+)["']/i) || [])[1];
-  const dir = base === "/" ? "" : path.posix.dirname(p) === "." ? "" : path.posix.dirname(p) + "/";
+  const dir = base && base.startsWith("/") ? base.slice(1) : path.posix.dirname(p) === "." ? "" : path.posix.dirname(p) + "/";
   const refs = new Set();
   for (const m of html.matchAll(/\s(?:href|src)=["']([^"']+)["']/gi)) refs.add(m[1]);
   for (const m of html.matchAll(/\ssrcset=["']([^"']+)["']/gi)) m[1].split(",").forEach((s) => refs.add(s.trim().split(/\s+/)[0]));
