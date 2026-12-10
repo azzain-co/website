@@ -79,6 +79,9 @@ const SERVICES = [
   { id: "pest", icon: "🪳", title: "مكافحة الحشرات والتعقيم", hub: "services/pest-control", img: "assets/img/hero/pest-control-hero-tablet.webp", fallback: "assets/img/services/finishing.svg",
     short: "مكافحة الصراصير وبق الفراش والنمل الأبيض والقوارض، وتعقيم المنازل والمنشآت، وعقود رش دوري.",
     points: ["مكافحة الصراصير وبق الفراش والنمل", "مكافحة النمل الأبيض ورش الدفان قبل البناء", "مكافحة القوارض والزواحف وتركيب طارد الحمام", "تعقيم المنازل والمنشآت وعقود الرش الدوري"] },
+  { id: "moving", icon: "🚚", title: "نقل العفش والأثاث", hub: "services/furniture-moving", img: "assets/img/hero/furniture-moving-hero-tablet.webp", fallback: "assets/img/services/finishing.svg",
+    short: "نقل عفش الشقق والفلل والمكاتب، مع التغليف وفك وتركيب الأثاث والمكيفات، وونش رفع الأثاث.",
+    points: ["نقل عفش الشقق والفلل داخل المدينة وبين المدن", "تغليف الأثاث وفك وتركيبه", "فك وتركيب المكيفات عند النقل", "ونش رفع الأثاث ونقل المكاتب والشركات"] },
   { id: "finishing", icon: "🏢", title: "التشطيبات والصيانة الدورية", img: PHOTOS.finishing.src, fallback: "assets/img/services/finishing.svg",
     short: "تشطيب المكاتب والفروع والوحدات، وعقود صيانة سنوية للمنشآت.",
     points: ["تشطيب مكاتب وفروع ومعارض تجارية", "جبس وأرضيات وأعمال ديكور", "عقود صيانة سنوية بزيارات مجدولة"] }
