@@ -179,7 +179,11 @@
       </nav>
     </div></header>
   <main id="main">
-  <section class="city-hero no-media">
+  <section class="city-hero" style="--pos-d:50% 50%;--pos-m:50% 50%">
+    <picture class="city-hero-media">
+      <source media="(max-width: 767px)" type="image/avif" srcset="assets/img/hero/pest-control-hero-mobile.avif?v=20261210a" width="768" height="640"><source media="(max-width: 767px)" srcset="assets/img/hero/pest-control-hero-mobile.webp?v=20261210a" width="768" height="640">
+      <source media="(max-width: 1199px)" type="image/avif" srcset="assets/img/hero/pest-control-hero-tablet.avif?v=20261210a" width="1280" height="427"><source media="(max-width: 1199px)" srcset="assets/img/hero/pest-control-hero-tablet.webp?v=20261210a" width="1280" height="427"><source type="image/avif" srcset="assets/img/hero/pest-control-hero.avif?v=20261210a" width="1920" height="640"><img src="assets/img/hero/pest-control-hero.webp?v=20261210a" width="1920" height="640" alt="فني مكافحة حشرات يرش مبيدًا على أطراف خزائن مطبخ فيلا حديثة" title="مكافحة الحشرات والتعقيم – زينوفا للخدمات المتكاملة" fetchpriority="high" loading="eager">
+    </picture>
     <div class="container city-hero-body"><div class="city-hero-copy">
       <p class="crumbs"><a href="index.html">الرئيسية</a> / مكافحة الحشرات والتعقيم</p>
       <h1>مكافحة الحشرات والتعقيم</h1>
@@ -230,35 +234,42 @@
     </div>
   </section>
 
-  <section class="section alt">
+  <section id="gallery" class="section alt">
+    <div class="container">
+      <h2>صور من خدمات مكافحة الحشرات</h2>
+      <div class="ins-gallery" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:1100px;margin:24px auto 0"><figure><picture><source type="image/webp" srcset="assets/img/pest-control/bed-bugs-mattress-inspection-480.webp?v=20261210a 480w, assets/img/pest-control/bed-bugs-mattress-inspection-768.webp?v=20261210a 768w, assets/img/pest-control/bed-bugs-mattress-inspection-1200.webp?v=20261210a 1200w" sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1040px) calc(50vw - 30px), 340px"><img src="assets/img/pest-control/bed-bugs-mattress-inspection-768.webp?v=20261210a" width="768" height="576" alt="فني يفحص حواف مرتبة سرير بكشاف بحثًا عن بق الفراش في غرفة نوم" title="فحص بق الفراش" loading="lazy" decoding="async"></picture><figcaption>صورة توضيحية: نفحص حواف المراتب والأسرّة عند الاشتباه ببق الفراش.</figcaption></figure><figure><picture><source type="image/webp" srcset="assets/img/pest-control/termite-pre-construction-soil-480.webp?v=20261210a 480w, assets/img/pest-control/termite-pre-construction-soil-768.webp?v=20261210a 768w, assets/img/pest-control/termite-pre-construction-soil-1200.webp?v=20261210a 1200w" sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1040px) calc(50vw - 30px), 340px"><img src="assets/img/pest-control/termite-pre-construction-soil-768.webp?v=20261210a" width="768" height="576" alt="عامل يرش التربة داخل حفر أساسات مبنى جديد قبل صب الخرسانة للوقاية من النمل الأبيض" title="رش الدفان قبل البناء" loading="lazy" decoding="async"></picture><figcaption>صورة توضيحية: رش الدفان يحمي التربة من النمل الأبيض قبل صب الأساسات.</figcaption></figure><figure><picture><source type="image/webp" srcset="assets/img/pest-control/pigeon-spikes-window-ac-480.webp?v=20261210a 480w, assets/img/pest-control/pigeon-spikes-window-ac-768.webp?v=20261210a 768w, assets/img/pest-control/pigeon-spikes-window-ac-1200.webp?v=20261210a 1200w" sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1040px) calc(50vw - 30px), 340px"><img src="assets/img/pest-control/pigeon-spikes-window-ac-768.webp?v=20261210a" width="768" height="576" alt="أشواك طارد الحمام من الستانلس ستيل مركبة على حافة نافذة وفوق وحدة مكيف خارجية" title="تركيب طارد الحمام" loading="lazy" decoding="async"></picture><figcaption>صورة توضيحية: أشواك تمنع الحمام من الوقوف على الشبابيك والمكيفات.</figcaption></figure></div>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="container">
       <h2>مراحل مكافحة الحشرات</h2>
       <ol class="steps"><li><strong>التفاصيل</strong><span>ترسل لنا المدينة والحي ونوع المكان ووش تلاحظ ووين</span></li><li><strong>المعاينة</strong><span>نحدد نوع الحشرة ومصدرها والأماكن المصابة</span></li><li><strong>خطة المعالجة</strong><span>نوضح لك طريقة المعالجة والتجهيز المطلوب قبل البدء</span></li><li><strong>التنفيذ</strong><span>ننفّذ المعالجة ونسد الفتحات اللي تدخل منها الحشرات</span></li><li><strong>المتابعة</strong><span>زيارة متابعة إذا كانت الحالة تحتاجها، مثل البق والصراصير الألمانية</span></li></ol>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section alt">
     <div class="container narrow">
       <h2>أسئلة شائعة عن مكافحة الحشرات</h2>
       <details><summary>وش الفرق بين رش الحشرات والتعقيم؟</summary><p>الرش يستهدف الحشرات نفسها وأماكن اختبائها وتكاثرها، والتعقيم يستهدف الجراثيم على الأسطح والغرف. تقدر تطلب الاثنين مع بعض أو كل وحدة لحالها.</p></details><details><summary>هل الرش يشمل البيت كامل؟</summary><p>الفني يحدد الأماكن بعد المعاينة حسب أماكن ظهور الحشرات ونوعها. إذا تلاحظها في أكثر من مكان، اذكرها كلها في طلبك.</p></details><details><summary>عندي أطفال أو حيوانات أليفة، متى نرجع للمكان؟</summary><p>بلّغ الفريق قبل الموعد. الفني يحدد وقت الخروج والتهوية والرجوع حسب المادة المستخدمة وتعليماتها، ويوضحها لك قبل ما يبدأ.</p></details><details><summary>رجعت الحشرات بعد الرش، وش أسوي؟</summary><p>تواصل معنا واذكر وين ظهرت ومتى. بعض الحشرات مثل البق والصراصير الألمانية تحتاج أكثر من زيارة، ويوضح لك الفريق خطة المتابعة.</p></details><details><summary>تسوون عقود رش دوري للمطاعم والعمائر؟</summary><p>إيه، نسوي عقود رش دوري للمطاعم والمطابخ التجارية والمحلات والمستودعات والعمائر، وللفلل والشقق بعد.</p></details><details><summary>تخدمون البيوت ولا المنشآت بس؟</summary><p>الاثنين: الشقق والفلل والعمائر، والمطاعم والمكاتب والمحلات والمستودعات.</p></details>
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section">
     <div class="container">
       <h2>خدمات مرتبطة</h2>
       <div class="cards three"><a class="card symptom" href="services/plumbing/drain-cleaning"><h3>🚿 تسليك المجاري والبالوعات</h3><p>إذا الصراصير تطلع من الصفايات ومعها ريحة صرف أو انسداد</p><span class="more">التفاصيل ←</span></a><a class="card symptom" href="services/plumbing/water-tank-cleaning"><h3>🪣 تنظيف وتعقيم خزانات المياه</h3><p>تنظيف الخزانات الأرضية والعلوية وتعقيمها</p><span class="more">التفاصيل ←</span></a><a class="card symptom" href="services/water-leak-detection/dampness"><h3>💧 معالجة الرطوبة وتسربات الجدران</h3><p>الرطوبة في الجدران والخشب تجذب الأرضة والحشرات</p><span class="more">التفاصيل ←</span></a></div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section alt">
     <div class="container">
       <h2>من أقسامنا الأخرى</h2>
       <div class="cards three"><a class="card symptom" href="services/water-leak-detection"><h3>💧 كشف تسربات المياه</h3><p>كشف تسربات الفلل والخزانات والحمامات والأسطح</p><span class="more">التفاصيل ←</span></a><a class="card symptom" href="services/insulation"><h3>🛡️ خدمات العزل</h3><p>عزل الأسطح والخزانات والحمامات والأساسات</p><span class="more">التفاصيل ←</span></a><a class="card symptom" href="services/plumbing"><h3>🔧 السباكة الصحية</h3><p>تأسيس وصيانة شبكات المياه والصرف</p><span class="more">التفاصيل ←</span></a></div>
     </div>
   </section>
 
-  <section class="section alt svc-areas" id="service-areas">
+  <section class="section svc-areas" id="service-areas">
     <div class="container">
       <h2>مناطق تقديم مكافحة الحشرات</h2>
       <p class="areas-intro">نقدم خدمات مكافحة الحشرات والتعقيم في المدن التالية. أرسل لنا اسم الحي ونوع المكان ووش تلاحظ، ونرتّب موعد المعاينة.</p>
