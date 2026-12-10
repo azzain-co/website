@@ -201,13 +201,15 @@
   MI.wrench = '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.3-.6-.6-2.3z"/>';
   MI.ac = '<rect x="3" y="5" width="18" height="8" rx="2"/><path d="M7 10h10M8 17l-1 2M12 16v3M16 17l1 2"/>';
   MI.intercom = '<rect x="6" y="2" width="12" height="20" rx="2"/><circle cx="12" cy="8" r="2.5"/><path d="M9 14h6M9 17h6"/>';
+  MI.ev = '<rect x="4" y="3" width="10" height="18" rx="2"/><path d="M14 8h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V9l-2-2"/><path d="m9.5 7-2.5 5h4l-2.5 5"/>';
   const elcSvcs = [
     ["installation", "تأسيس وتمديد الكهرباء", "plug"],
     ["repairs", "صيانة الكهرباء وإصلاح الأعطال", "wrench"],
     ["panels", "لوحات الكهرباء والقواطع", "panel"],
     ["lighting", "الإنارة والأفياش والمفاتيح", "bulb"],
     ["ac-wiring", "تمديدات كهرباء المكيفات", "ac"],
-    ["intercom", "الإنتركم وجرس الباب", "intercom"]
+    ["intercom", "الإنتركم وجرس الباب", "intercom"],
+    ["ev-charger-installation", "شاحن السيارة الكهربائية", "ev"]
   ];
   const elcMenu = LANG !== "ar" ? "" : `
         <div class="dd dd-mega">
