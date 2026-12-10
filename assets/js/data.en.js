@@ -27,8 +27,8 @@ const _svcEn = {
     points: ["Full rough-in for new projects", "Renewal of old networks", "Pump and water-heater installation and maintenance"] },
   insulation: { title: "Waterproofing & thermal insulation", short: "Insulating roofs, wet areas and tanks to protect buildings and cut energy use.",
     points: ["Roof insulation with membranes and liquid coatings", "Ground and roof tank insulation", "Thermal insulation to reduce cooling loads"] },
-  pools: { title: "Swimming pool services", short: "Pool leak detection and pool shell waterproofing, with a site visit to choose the right service.",
-    points: ["Finding why the pool water level drops", "Waterproofing or re-waterproofing the pool shell", "A site visit to define the work before starting"] },
+  pools: { title: "Swimming pool services", short: "Pool renovation and retiling, cleaning and maintenance, leak detection and pool shell waterproofing.",
+    points: ["Renovating old pools and replacing tiles and mosaic", "Pool cleaning and pump and filter maintenance", "Finding why the pool water level drops", "Waterproofing or re-waterproofing the pool shell"] },
   finishing: { title: "Fit-out & preventive maintenance", short: "Fit-out for offices, branches and units, plus annual maintenance contracts.",
     points: ["Office, branch and showroom fit-out", "Gypsum, flooring and decor works", "Annual contracts with scheduled visits"] }
 };
