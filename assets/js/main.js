@@ -192,6 +192,29 @@
           </div>
         </div>`;
 
+  /* قائمة أعمال الكهرباء: عمود واحد بأربع خدمات */
+  const ELC = "services/electrical";
+  MI.bolt = '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>';
+  MI.plug = '<path d="M9 2v6M15 2v6"/><path d="M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v5"/>';
+  MI.panel = '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h3M8 11h3M8 15h3M14 7v2M14 11v2M14 15v2"/>';
+  MI.bulb = '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>';
+  MI.wrench = '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.3-.6-.6-2.3z"/>';
+  const elcSvcs = [
+    ["installation", "تأسيس وتمديد الكهرباء", "plug"],
+    ["repairs", "صيانة الكهرباء وإصلاح الأعطال", "wrench"],
+    ["panels", "لوحات الكهرباء والقواطع", "panel"],
+    ["lighting", "الإنارة والأفياش والمفاتيح", "bulb"]
+  ];
+  const elcMenu = LANG !== "ar" ? "" : `
+        <div class="dd dd-mega">
+          <a href="/${ELC}" class="dd-top${page === "electrical" ? " active" : ""}"${here === `/${ELC}` ? ' aria-current="page"' : ""}>الكهرباء</a>
+          <button type="button" class="dd-btn" aria-expanded="false" aria-controls="elc-mega" aria-label="قائمة أعمال الكهرباء"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="dd-menu mega mega-2" id="elc-mega">
+            ${col("bolt", "خدمات الكهرباء", elcSvcs, "", ELC)}
+            <a class="mm-cta" href="/${ELC}#request"><span><b>احجز معاينة كهرباء</b><small>معاينة وتحديد نطاق العمل قبل التنفيذ</small></span>${mi("check")}</a>
+          </div>
+        </div>`;
+
   /* قائمة «عن زينوفا»: من نحن ومشاريعنا والضمان والتواصل تحت قائمة واحدة، و«حسابي» أيقونة (العربي والإنجليزي) */
   MI.about = "<path d=\"M3 21h18\"/><path d=\"M5 21V7l7-4 7 4v14\"/><path d=\"M9 21v-5h6v5\"/><path d=\"M9 10h.01M15 10h.01\"/>";
   MI.projects = "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18\"/>";
@@ -230,7 +253,7 @@
       ${logo}
       <a href="${langSwitchHref()}" class="lang-m" hreflang="${T("en", "ar")}" lang="${T("en", "ar")}" aria-label="${T("Switch to English", "التبديل إلى العربية")}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg><span>${T("EN", "AR")}</span></a><button class="menu-toggle" aria-label="${T("القائمة", "Menu")}" aria-expanded="false">☰</button>
       <nav class="menu">
-        ${nav.filter(([id]) => id !== "contact" && id !== "about" && id !== "projects").map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>` + (id === "home" ? leakMenu + insMenu + plbMenu + mrbMenu + aboutMenu : "")).join("")}
+        ${nav.filter(([id]) => id !== "contact" && id !== "about" && id !== "projects").map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>` + (id === "home" ? leakMenu + insMenu + plbMenu + mrbMenu + elcMenu + aboutMenu : "")).join("")}
         ${accountLink}
         <a href="${langSwitchHref()}" class="lang-switch" hreflang="${T("en", "ar")}" lang="${T("en", "ar")}">${T("English", "العربية")}</a>
         <a href="contact.html#quote" class="btn btn-sm">${T("طلب عرض سعر", "Request a quote")}</a>
