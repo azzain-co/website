@@ -1,3 +1,11 @@
+# صفحة تمديدات كهرباء المكيفات (فرع electrical-ac-wiring، 10 ديسمبر 2026)
+
+- صفحة جديدة `/services/electrical/ac-wiring` (`pages/electrical/ac-wiring.html`) بالكلمات المعتمدة في `ELECTRICAL-EXTRA-PLAN-AR.md`: الكلمة الأساسية «تمديدات مكيفات»، وأسئلة «قاطع مكيف كم امبير» و«سلك مكيف سبليت كم ملي» بإجابات عامة من غير أرقام.
+- من غير صور لحد ما توصل (خلفية خضراء ومن غير معرض).
+- الرابط في قائمة «الكهرباء» في كل الصفحات العربي وفي `main.js`، وكرت في صفحة القسم، ورابط من فقرة المكيف في صفحة التأسيس، وفي `sitemap.xml`.
+- ملف بحث الكلمات `ELECTRICAL-EXTRA-PLAN-AR.md` مقفول من المتصفح في `.htaccess`.
+- `main.js?v=20261210d` في كل الصفحات، و`VERSION` في `sw.js` بقى `azzain-v53`.
+
 # صور قسم الكهرباء: كل الصفحات الخمس (فرع electrical-installation-images، 10 ديسمبر 2026)
 
 - صورة رئيسية لصفحة `/services/electrical/installation` بمقاسات الكمبيوتر والتابلت والجوال، بصيغتي AVIF وWebP، و`fetchpriority="high"` من غير lazy.
