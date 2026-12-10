@@ -295,6 +295,7 @@
           <h2 class="fh">أقسامنا</h2>
           <a href="/${LEAK}">كشف تسربات المياه</a>
           <a href="/${INS}">خدمات العزل</a>
+          <a href="/services/pools">خدمات المسابح</a>
           <a href="/${PLB}">السباكة الصحية</a>
           <a href="/${MRB}">تركيب الرخام والسيراميك</a>
           <a href="/services/electrical">أعمال الكهرباء</a>
@@ -426,7 +427,7 @@
     </article>`;
   /* الخدمات اللي ليها قسم كامل بتودي لصفحته، والباقي لنموذج طلب عرض السعر.
      صفحات الأقسام عربي بس، فالنسخة الإنجليزي بتودي لطلب عرض السعر بدل ما توديه لصفحة عربي */
-  const SECTION_PAGES = { leaks: "/services/water-leak-detection", insulation: "/services/insulation", plumbing: "/services/plumbing", electrical: "/services/electrical" };
+  const SECTION_PAGES = { leaks: "/services/water-leak-detection", insulation: "/services/insulation", pools: "/services/pools", plumbing: "/services/plumbing", electrical: "/services/electrical" };
   fill("services-grid", SERVICES.map(serviceCard).join(""));
 
   fill("services-full", SERVICES.map((s, i) => `
