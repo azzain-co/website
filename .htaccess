@@ -93,6 +93,15 @@ RewriteRule ^services/pest-control/?$ pages/pest-control/index.html [L]
 RewriteCond %{DOCUMENT_ROOT}/pages/pest-control/$1.html -f
 RewriteRule ^services/pest-control/([a-z-]+)/?$ pages/pest-control/$1.html [L]
 
+# Furniture moving section: same pattern as pools
+RewriteCond %{THE_REQUEST} \s/pages/furniture-moving/(index\.html)?[\s?]
+RewriteRule ^ /services/furniture-moving [R=301,L]
+RewriteCond %{THE_REQUEST} \s/pages/furniture-moving/([a-z-]+)\.html[\s?]
+RewriteRule ^ /services/furniture-moving/%1 [R=301,L]
+RewriteRule ^services/furniture-moving/?$ pages/furniture-moving/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/pages/furniture-moving/$1.html -f
+RewriteRule ^services/furniture-moving/([a-z-]+)/?$ pages/furniture-moving/$1.html [L]
+
 # Electrical section: same pattern as marble-ceramic
 RewriteCond %{THE_REQUEST} \s/pages/electrical/(index\.html)?[\s?]
 RewriteRule ^ /services/electrical [R=301,L]
