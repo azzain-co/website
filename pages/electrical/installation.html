@@ -154,7 +154,11 @@
       </nav>
     </div></header>
   <main id="main">
-  <section class="city-hero no-media">
+  <section class="city-hero" style="--pos-d:50% 50%;--pos-m:50% 50%">
+    <picture class="city-hero-media">
+      <source media="(max-width: 767px)" type="image/avif" srcset="assets/img/hero/electrical-installation-hero-mobile.avif?v=20261210d" width="768" height="640"><source media="(max-width: 767px)" srcset="assets/img/hero/electrical-installation-hero-mobile.webp?v=20261210d" width="768" height="640">
+      <source media="(max-width: 1199px)" type="image/avif" srcset="assets/img/hero/electrical-installation-hero-tablet.avif?v=20261210d" width="1280" height="427"><source media="(max-width: 1199px)" srcset="assets/img/hero/electrical-installation-hero-tablet.webp?v=20261210d" width="1280" height="427"><source type="image/avif" srcset="assets/img/hero/electrical-installation-hero.avif?v=20261210d" width="1920" height="640"><img src="assets/img/hero/electrical-installation-hero.webp?v=20261210d" width="1920" height="640" alt="فني يمدد مواسير الكهرباء داخل جدران فيلا تحت الإنشاء في الرياض" title="تأسيس وتمديد الكهرباء – زينوفا للخدمات المتكاملة" fetchpriority="high" loading="eager">
+    </picture>
     <div class="container city-hero-body"><div class="city-hero-copy">
       <p class="crumbs"><a href="index.html">الرئيسية</a> / <a href="services/electrical">أعمال الكهرباء</a> / تأسيس وتمديد الكهرباء</p>
       <h1>تأسيس وتمديد الكهرباء</h1>
@@ -187,35 +191,42 @@
     </div>
   </section>
 
-  <section class="section">
+  <section id="gallery" class="section">
+    <div class="container">
+      <h2>صور من أعمال تأسيس الكهرباء</h2>
+      <div class="ins-gallery" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:1100px;margin:24px auto 0"><figure><picture><source type="image/webp" srcset="assets/img/electrical/electrical-wires-pulling-480.webp?v=20261210d 480w, assets/img/electrical/electrical-wires-pulling-768.webp?v=20261210d 768w, assets/img/electrical/electrical-wires-pulling-1200.webp?v=20261210d 1200w" sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1040px) calc(50vw - 30px), 340px"><img src="assets/img/electrical/electrical-wires-pulling-768.webp?v=20261210d" width="768" height="576" alt="سحب أسلاك الكهرباء داخل المواسير إلى علبة التوزيع" title="سحب أسلاك الكهرباء" loading="lazy" decoding="async"></picture><figcaption>صورة توضيحية: نسحب الأسلاك داخل المواسير بترتيب لين علبة التوزيع.</figcaption></figure><figure><picture><source type="image/webp" srcset="assets/img/electrical/electrical-conduits-wall-boxes-480.webp?v=20261210d 480w, assets/img/electrical/electrical-conduits-wall-boxes-768.webp?v=20261210d 768w, assets/img/electrical/electrical-conduits-wall-boxes-1200.webp?v=20261210d 1200w" sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1040px) calc(50vw - 30px), 340px"><img src="assets/img/electrical/electrical-conduits-wall-boxes-768.webp?v=20261210d" width="768" height="576" alt="مواسير كهرباء وعلب أفياش مثبتة في الجدار قبل التشطيب" title="مواسير وعلب الكهرباء قبل التشطيب" loading="lazy" decoding="async"></picture><figcaption>صورة توضيحية: النقاط مجهزة في الجدار على الارتفاعات الصح قبل اللياسة.</figcaption></figure><figure><picture><source type="image/webp" srcset="assets/img/electrical/electrical-line-testing-480.webp?v=20261210d 480w, assets/img/electrical/electrical-line-testing-768.webp?v=20261210d 768w, assets/img/electrical/electrical-line-testing-1200.webp?v=20261210d 1200w" sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1040px) calc(50vw - 30px), 340px"><img src="assets/img/electrical/electrical-line-testing-768.webp?v=20261210d" width="768" height="576" alt="فني يختبر خط كهرباء جديد بجهاز القياس الرقمي" title="اختبار خطوط الكهرباء" loading="lazy" decoding="async"></picture><figcaption>صورة توضيحية: نجرب كل خط بجهاز القياس قبل التشطيب ونسلّمك.</figcaption></figure></div>
+    </div>
+  </section>
+
+  <section class="section alt">
     <div class="container">
       <h2>مراحل تأسيس وتمديد الكهرباء</h2>
       <ol class="steps"><li><strong>المخطط</strong><span>نراجع المخطط الكهربائي ومرحلة البناء</span></li><li><strong>تحديد النقاط</strong><span>نحدد أماكن النقاط ومسار كل خط معك</span></li><li><strong>التمديد</strong><span>نمدّد المواسير ونسحب الأسلاك والكابلات</span></li><li><strong>الترتيب والترقيم</strong><span>نرتّب الخطوط ونرقّمها عند اللوحة</span></li><li><strong>التجربة</strong><span>نجرب الخطوط قبل التشطيب ونسلّمك</span></li></ol>
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section">
     <div class="container narrow">
       <h2>أسئلة شائعة عن تأسيس وتمديد الكهرباء</h2>
       <details><summary>متى أطلب تأسيس الكهرباء إذا المبنى للحين تحت الإنشاء؟</summary><p>أرسل المخطط ومرحلة البناء الحالية لتحديد توقيت المعاينة وتنسيق مسارات التمديد مع الأعمال القائمة.</p></details><details><summary>أقدر أضيف نقطة كهرباء في بيت جاهز؟</summary><p>تُحدَّد إمكانية الإضافة بعد مراجعة مسار التمديد وحالة الشبكة الحالية في الموقع.</p></details>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section alt">
     <div class="container">
       <h2>خدمات كهرباء مرتبطة</h2>
       <div class="cards three"><a class="card symptom" href="services/electrical/panels"><h3>🗄️ لوحات الكهرباء والقواطع</h3><p>تركيب طبلون الكهرباء وفحص اللوحات واستبدال القواطع وترقيم الدوائر</p><span class="more">التفاصيل ←</span></a><a class="card symptom" href="services/electrical/lighting"><h3>💡 الإنارة والأفياش والمفاتيح</h3><p>سبوت لايت وثريات وإنارة مخفية وخارجية، وتبديل الأفياش والمفاتيح</p><span class="more">التفاصيل ←</span></a><a class="card symptom" href="services/electrical/repairs"><h3>🛠️ صيانة الكهرباء وإصلاح الأعطال</h3><p>تشخيص فصل القاطع المتكرر وانقطاع الكهرباء عن جزء من المبنى</p><span class="more">التفاصيل ←</span></a></div>
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section">
     <div class="container">
       <h2>من أقسامنا الأخرى</h2>
       <div class="cards three"><a class="card symptom" href="services/plumbing/plumbing-installation"><h3>🔧 تأسيس وتشطيب السباكة</h3><p>تمديدات المياه والصرف في نفس مرحلة التأسيس</p><span class="more">التفاصيل ←</span></a><a class="card symptom" href="services/insulation/thermal"><h3>☀️ العزل الحراري</h3><p>تقليل حرارة الأدوار العليا وحمل المكيفات</p><span class="more">التفاصيل ←</span></a></div>
     </div>
   </section>
 
-  <section class="section svc-areas" id="service-areas">
+  <section class="section alt svc-areas" id="service-areas">
     <div class="container">
       <h2>مناطق تقديم خدمة تأسيس وتمديد الكهرباء</h2>
       <p class="areas-intro">نقدم تأسيس كهرباء الفلل والشقق والعمائر في المدن التالية، ونرتّب موعد المعاينة على حسب موقعك في المدينة.</p>
