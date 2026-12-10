@@ -73,6 +73,9 @@ const SERVICES = [
   { id: "insulation", icon: "🛡️", title: "العزل المائي والحراري", img: PHOTOS.insulation.src, fallback: "assets/img/services/insulation.svg",
     short: "عزل الأسطح ودورات المياه والخزانات لحماية المباني وتقليل استهلاك الطاقة.",
     points: ["عزل أسطح بالرولات والمواد السائلة", "عزل الخزانات الأرضية والعلوية", "عزل حراري لتقليل أحمال التكييف"] },
+  { id: "pools", icon: "🏊", title: "خدمات المسابح", hub: "services/pools", img: "assets/img/hero/pool-insulation-hero-tablet.webp", fallback: "assets/img/services/insulation.svg",
+    short: "كشف تسربات المسابح وعزل الحوض، مع معاينة تحدد الخدمة المناسبة لحالة المسبح.",
+    points: ["كشف أسباب نقص منسوب الماء في المسبح", "عزل حوض المسبح أو إعادة عزله", "معاينة تحدد الخدمة المناسبة قبل البدء"] },
   { id: "finishing", icon: "🏢", title: "التشطيبات والصيانة الدورية", img: PHOTOS.finishing.src, fallback: "assets/img/services/finishing.svg",
     short: "تشطيب المكاتب والفروع والوحدات، وعقود صيانة سنوية للمنشآت.",
     points: ["تشطيب مكاتب وفروع ومعارض تجارية", "جبس وأرضيات وأعمال ديكور", "عقود صيانة سنوية بزيارات مجدولة"] }
