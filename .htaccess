@@ -75,6 +75,15 @@ RewriteRule ^services/marble-ceramic/?$ pages/marble-ceramic/index.html [L]
 RewriteCond %{DOCUMENT_ROOT}/pages/marble-ceramic/$1.html -f
 RewriteRule ^services/marble-ceramic/([a-z-]+)/?$ pages/marble-ceramic/$1.html [L]
 
+# Electrical section: same pattern as marble-ceramic
+RewriteCond %{THE_REQUEST} \s/pages/electrical/(index\.html)?[\s?]
+RewriteRule ^ /services/electrical [R=301,L]
+RewriteCond %{THE_REQUEST} \s/pages/electrical/([a-z-]+)\.html[\s?]
+RewriteRule ^ /services/electrical/%1 [R=301,L]
+RewriteRule ^services/electrical/?$ pages/electrical/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/pages/electrical/$1.html -f
+RewriteRule ^services/electrical/([a-z-]+)/?$ pages/electrical/$1.html [L]
+
 # Cache-Control: سنة كاملة للملفات اللي عليها رقم نسخة (?v=) والخطوط بس.
 # HTML: المتصفح دايمًا بيتحقق من الجديد (max-age=0)، وشبكة Hostinger (CDN) تحفظ الصفحة 5 دقايق بس (s-maxage=300)
 # عشان تفتح من أقرب سيرفر. صفحات الحساب والدخول والإدارة ما تنحفظ في الـ CDN أبدًا.
