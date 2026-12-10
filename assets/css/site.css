@@ -152,3 +152,87 @@ html[lang="en"] .site-header .menu::after{transform:scaleX(-1)}
 @media (min-width:901px){.site-header .dd-about{position:relative}.site-header .dd-about>.mega.mega-1{inset-inline:auto;inset-inline-start:0;width:230px;grid-template-columns:1fr;grid-template-rows:auto;padding:10px 4px}.site-header .mega.mega-1>.mm-col{grid-row:auto;padding:0 6px}.site-header .menu>a.account-ico{display:inline-flex;align-items:center;justify-content:center;flex:none;width:36px;height:36px;padding:0;border-radius:50%;border:1px solid rgba(207,169,94,.55);color:var(--primary);transition:background-color .17s ease,color .17s ease}.site-header .menu>a.account-ico::after{display:none}.site-header .menu>a.account-ico .mi{width:19px;height:19px}.site-header .menu>a.account-ico span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.site-header .menu>a.account-ico:hover,.site-header .menu>a.account-ico[aria-current]{background:rgba(207,169,94,.16);color:var(--accent)}}
 @media (max-width:900px){.site-header .menu>.dd-mega.dd-about>.dd-top{--mi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23CFA95E%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2021h18%27%2F%3E%3Cpath%20d%3D%27M5%2021V7l7-4%207%204v14%27%2F%3E%3Cpath%20d%3D%27M9%2021v-5h6v5%27%2F%3E%3Cpath%20d%3D%27M9%2010h.01M15%2010h.01%27%2F%3E%3C%2Fsvg%3E")}.site-header .menu>a.account-ico{--mi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23CFA95E%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%278%27%20r%3D%274%27%2F%3E%3Cpath%20d%3D%27M4%2021a8%208%200%200%201%2016%200%27%2F%3E%3C%2Fsvg%3E")}.site-header .menu>a.account-ico>.mi{display:none}}
 @media (min-width:901px){.site-header .mega{background:rgba(8,44,36,.8);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border-color:rgba(207,169,94,.62)}}@media (min-width:1181px){html[lang="ar"] .site-header .menu{column-gap:11px}}@media (min-width:1121px) and (max-width:1180px){html[lang="ar"] .site-header .menu{column-gap:8px}}@media (min-width:1061px) and (max-width:1120px){html[lang="ar"] .site-header .menu{column-gap:4px}}@media (min-width:901px) and (max-width:1060px){html[lang="ar"] .site-header .menu{column-gap:3px}html[lang="ar"] .site-header .menu>a,html[lang="ar"] .site-header .menu .dd-top{font-size:.84rem}html[lang="ar"] .site-header .dd-mega>.dd-btn{width:20px;height:20px}}@media (min-width:901px) and (max-width:960px){html[lang="ar"] .site-header .menu{column-gap:1px}html[lang="ar"] .site-header .menu>a,html[lang="ar"] .site-header .menu .dd-top{font-size:.8rem}}
+/* هيدر الكمبيوتر: صفين أزرار */
+/* أيقونات الخدمات بالكلاس بدل الترتيب (عشان زرار المسابح ما يلخبطش أيقونات الجوال) */
+.site-header .menu>a:first-child{--mi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23CFA95E%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2011%2012%204l9%207%27%2F%3E%3Cpath%20d%3D%27M5%2010v10h14V10%27%2F%3E%3Cpath%20d%3D%27M10%2020v-5h4v5%27%2F%3E%3C%2Fsvg%3E")}
+.site-header .menu>.dd-mega.dd-leak>.dd-top{--mi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23CFA95E%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203c-3.5%204.6-6%208-6%2011a6%206%200%200%200%2012%200c0-3-2.5-6.4-6-11z%27%2F%3E%3Cpath%20d%3D%27M9.5%2015a2.5%202.5%200%200%200%202.5%202.5%27%2F%3E%3C%2Fsvg%3E")}
+.site-header .menu>.dd-mega.dd-ins>.dd-top{--mi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23CFA95E%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27m12%203%209%205-9%205-9-5z%27%2F%3E%3Cpath%20d%3D%27m3%2012.5%209%205%209-5%27%2F%3E%3Cpath%20d%3D%27m3%2016.5%209%205%209-5%27%2F%3E%3C%2Fsvg%3E")}
+.site-header .menu>.dd-mega.dd-pools>.dd-top{--mi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23CFA95E%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2018c2%200%202-1.5%204.5-1.5S10%2018%2012%2018s2-1.5%204.5-1.5S19%2018%2021%2018%27%2F%3E%3Cpath%20d%3D%27M8%2014V6a2%202%200%200%201%204%200M16%2014V6a2%202%200%200%200-4%200M8%2010h8%27%2F%3E%3C%2Fsvg%3E")}
+.site-header .menu>.dd-mega.dd-plb>.dd-top{--mi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23CFA95E%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M14.7%206.3a4%204%200%200%200-5.4%205.2L3%2017.8V21h3.2l6.3-6.3a4%204%200%200%200%205.2-5.4l-2.6%202.6-2.4-.6-.6-2.4z%27%2F%3E%3C%2Fsvg%3E")}
+.site-header .menu>.dd-mega.dd-mrb>.dd-top{--mi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23CFA95E%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273.5%27%20y%3D%273.5%27%20width%3D%277%27%20height%3D%277%27%20rx%3D%271.2%27%2F%3E%3Crect%20x%3D%2713.5%27%20y%3D%273.5%27%20width%3D%277%27%20height%3D%277%27%20rx%3D%271.2%27%2F%3E%3Crect%20x%3D%273.5%27%20y%3D%2713.5%27%20width%3D%277%27%20height%3D%277%27%20rx%3D%271.2%27%2F%3E%3Crect%20x%3D%2713.5%27%20y%3D%2713.5%27%20width%3D%277%27%20height%3D%277%27%20rx%3D%271.2%27%2F%3E%3C%2Fsvg%3E")}
+.site-header .menu>.dd-mega.dd-elc>.dd-top{--mi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23CFA95E%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M13%202%204%2014h7l-1%208%209-12h-7z%27%2F%3E%3C%2Fsvg%3E")}
+.site-header .menu>.dd-mega.dd-about>.dd-top{--mi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23CFA95E%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2021h18%27%2F%3E%3Cpath%20d%3D%27M5%2021V7l7-4%207%204v14%27%2F%3E%3Cpath%20d%3D%27M9%2021v-5h6v5%27%2F%3E%3Cpath%20d%3D%27M9%2010h.01M15%2010h.01%27%2F%3E%3C%2Fsvg%3E")}
+.site-header .menu>a.lang-switch{--mi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23CFA95E%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%279%27%2F%3E%3Cpath%20d%3D%27M3%2012h18M12%203a14%2014%200%200%201%200%2018M12%203a14%2014%200%200%200%200%2018%27%2F%3E%3C%2Fsvg%3E")}
+.site-header .menu>a.btn{--qi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23CFA95E%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M14%203H6a2%202%200%200%200-2%202v14a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2v-6%27%2F%3E%3Cpath%20d%3D%27M8%209h5M8%2013h4M8%2017h6%27%2F%3E%3Cpath%20d%3D%27m18.5%202.5%203%203L14%2013l-4%201%201-4z%27%2F%3E%3C%2Fsvg%3E")}
+@media (min-width:901px){
+html[lang="ar"] .site-header .nav,html[lang="ar"] .site-header.scrolled .nav{width:min(1400px,100% - 32px)}
+html[lang="ar"] .site-header .menu{column-gap:8px;row-gap:8px}
+/* الصف التاني: الرخام والكهرباء والخدمات الجاية، والخط الدهبي بين الصفين */
+html[lang="ar"] .site-header .menu::before{content:"";order:3;flex-basis:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(207,169,94,.5) 20%,rgba(243,212,138,.75) 50%,rgba(207,169,94,.5) 80%,transparent)}
+html[lang="ar"] .site-header .menu>a.account-ico{order:1}
+html[lang="ar"] .site-header .menu>a.btn{order:2}
+html[lang="ar"] .site-header .menu>.dd-mrb,html[lang="ar"] .site-header .menu>.dd-elc{order:4}
+html[lang="ar"] .site-header .menu>.dd-about{margin-inline-start:10px}
+/* الأزرار */
+html[lang="ar"] .site-header .menu>a:first-child,html[lang="ar"] .site-header .menu>.dd-mega{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid rgba(207,169,94,.62);border-radius:999px;background:rgba(5,36,29,.38);transition:background-color .2s,border-color .2s,box-shadow .2s}
+html[lang="ar"] .site-header .menu>.dd-mega{padding-inline-end:7px}
+html[lang="ar"] .site-header .menu>a:first-child,html[lang="ar"] .site-header .menu>.dd-mega>.dd-top{display:inline-flex;align-items:center;gap:8px;padding:0;font-size:14px;font-weight:700;color:#f1f4f2}
+html[lang="ar"] .site-header .menu>a:first-child::after,html[lang="ar"] .site-header .menu>.dd-mega>.dd-top::after{display:none}
+html[lang="ar"] .site-header .menu>a:first-child::before,html[lang="ar"] .site-header .menu>.dd-mega>.dd-top::before,html[lang="ar"] .site-header .menu>a.lang-switch::before,html[lang="ar"] .site-header .menu>a.btn::before{content:"";flex:none;width:19px;height:19px;background-color:var(--primary);-webkit-mask:var(--mi) center/contain no-repeat;mask:var(--mi) center/contain no-repeat}
+html[lang="ar"] .site-header .menu>.dd-mega>.dd-btn{width:22px;height:22px;margin:0;background:none;color:var(--primary)}
+html[lang="ar"] .site-header .menu>a:first-child:hover,html[lang="ar"] .site-header .menu>.dd-mega:hover,html[lang="ar"] .site-header .menu>.dd-mega:focus-within{border-color:#f3d48a;background:rgba(207,169,94,.14);box-shadow:0 0 12px rgba(207,169,94,.25)}
+html[lang="ar"] .site-header .menu>.dd-mega:hover>.dd-top{color:#fff}
+/* الصفحة الحالية: زرار دهبي */
+html[lang="ar"] .site-header .menu>a.active:first-child,html[lang="ar"] .site-header .menu>.dd-mega:has(>.dd-top.active){background:linear-gradient(180deg,#f6dc98,var(--primary));border-color:#f6dc98;box-shadow:0 0 16px rgba(243,212,138,.35)}
+html[lang="ar"] .site-header .menu>a.active:first-child,html[lang="ar"] .site-header .menu>.dd-mega>.dd-top.active,html[lang="ar"] .site-header .menu>.dd-mega:hover>.dd-top.active{color:#0b2e25}
+html[lang="ar"] .site-header .menu>a.active:first-child::before,html[lang="ar"] .site-header .menu>.dd-mega>.dd-top.active::before{background-color:#0b2e25}
+html[lang="ar"] .site-header .menu>.dd-mega:has(>.dd-top.active)>.dd-btn{color:#0b2e25}
+/* English وحسابي */
+html[lang="ar"] .site-header .menu>a.lang-switch{display:inline-flex;align-items:center;gap:6px;height:38px;border:0;padding:0 6px!important;font-size:14px;color:#f1f4f2}
+html[lang="ar"] .site-header .menu>a.lang-switch:hover{background:none;color:var(--accent)}
+html[lang="ar"] .site-header .menu>a.account-ico{width:auto;height:38px;gap:6px;padding:0 6px;border:0;border-radius:999px;color:var(--primary)}
+html[lang="ar"] .site-header .menu>a.account-ico .mi{width:20px;height:20px}
+html[lang="ar"] .site-header .menu>a.account-ico span{position:static;width:auto;height:auto;overflow:visible;clip:auto;font-size:14px;font-weight:700;color:#f1f4f2}
+html[lang="ar"] .site-header .menu>a.account-ico:hover,html[lang="ar"] .site-header .menu>a.account-ico[aria-current]{background:none}
+html[lang="ar"] .site-header .menu>a.account-ico:hover span{color:var(--accent)}
+/* طلب عرض سعر */
+html[lang="ar"] .site-header .menu>a.btn{--mi:var(--qi);display:inline-flex;align-items:center;gap:8px;height:40px;margin-inline-start:4px;padding:0 20px;border-radius:999px;border:1.5px solid #f3d48a;background:linear-gradient(180deg,rgba(11,59,48,.85),rgba(5,36,29,.95));color:#fff;font-size:14.5px;font-weight:800;box-shadow:0 0 0 1px rgba(243,212,138,.18),0 0 18px rgba(239,200,120,.5)}
+html[lang="ar"] .site-header .menu>a.btn:hover{background:linear-gradient(180deg,#f6dc98,var(--primary));color:#0b2e25}
+html[lang="ar"] .site-header .menu>a.btn:hover::before{background-color:#0b2e25}
+}
+/* الشاشات الكبيرة: أزرار أكبر شوية */
+@media (min-width:1600px){
+html[lang="ar"] .site-header .nav,html[lang="ar"] .site-header.scrolled .nav{width:min(1560px,100% - 32px)}
+html[lang="ar"] .site-header .menu{column-gap:10px;row-gap:10px}
+html[lang="ar"] .site-header .menu>a:first-child,html[lang="ar"] .site-header .menu>.dd-mega{height:40px;padding:0 16px}
+html[lang="ar"] .site-header .menu>.dd-mega{padding-inline-end:8px}
+html[lang="ar"] .site-header .menu>a:first-child,html[lang="ar"] .site-header .menu>.dd-mega>.dd-top,html[lang="ar"] .site-header .menu>a.lang-switch,html[lang="ar"] .site-header .menu>a.account-ico span{font-size:15px}
+html[lang="ar"] .site-header .menu>a:first-child::before,html[lang="ar"] .site-header .menu>.dd-mega>.dd-top::before,html[lang="ar"] .site-header .menu>a.lang-switch::before,html[lang="ar"] .site-header .menu>a.btn::before{width:20px;height:20px}
+html[lang="ar"] .site-header .menu>a.btn{height:44px;padding:0 24px;font-size:15.5px}
+}
+/* اللابتوب: English وحسابي أيقونات بس عشان الصف الأول يكفي */
+@media (min-width:901px) and (max-width:1439px){
+html[lang="ar"] .site-header .menu>a.account-ico span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html[lang="ar"] .site-header .menu>a.lang-switch{font-size:13px}
+}
+@media (min-width:901px) and (max-width:1365px){
+html[lang="ar"] .site-header .menu{column-gap:5px}
+html[lang="ar"] .site-header .menu>a:first-child,html[lang="ar"] .site-header .menu>.dd-mega{padding:0 10px}
+html[lang="ar"] .site-header .menu>a:first-child,html[lang="ar"] .site-header .menu>.dd-mega>.dd-top{font-size:13px;gap:6px}
+html[lang="ar"] .site-header .menu>a:first-child::before,html[lang="ar"] .site-header .menu>.dd-mega>.dd-top::before{width:16px;height:16px}
+html[lang="ar"] .site-header .menu>a.btn{padding:0 14px;font-size:13.5px}
+}
+/* الشاشات الأصغر: «عن زينوفا» ينزل للصف التاني، وEnglish أيقونة بس */
+@media (min-width:901px) and (max-width:1279px){
+html[lang="ar"] .site-header .menu>.dd-about{order:4;margin-inline-start:0}
+html[lang="ar"] .site-header .menu>a.lang-switch{font-size:0;gap:0}
+}
+@media (min-width:901px) and (max-width:1099px){
+html[lang="ar"] .site-header .menu>a:first-child,html[lang="ar"] .site-header .menu>.dd-mega{padding:0 9px}
+html[lang="ar"] .site-header .menu>a:first-child::before,html[lang="ar"] .site-header .menu>.dd-mega>.dd-top::before{display:none}
+}
+@media (min-width:901px) and (max-width:979px){
+html[lang="ar"] .site-header .menu{column-gap:4px}
+html[lang="ar"] .site-header .menu>a.btn{padding:0 12px}
+html[lang="ar"] .site-header .menu>a.btn::before{display:none}
+}
