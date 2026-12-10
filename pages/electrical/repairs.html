@@ -154,7 +154,11 @@
       </nav>
     </div></header>
   <main id="main">
-  <section class="city-hero no-media">
+  <section class="city-hero" style="--pos-d:50% 50%;--pos-m:50% 50%">
+    <picture class="city-hero-media">
+      <source media="(max-width: 767px)" type="image/avif" srcset="assets/img/hero/electrical-repairs-hero-mobile.avif?v=20261210e" width="768" height="640"><source media="(max-width: 767px)" srcset="assets/img/hero/electrical-repairs-hero-mobile.webp?v=20261210e" width="768" height="640">
+      <source media="(max-width: 1199px)" type="image/avif" srcset="assets/img/hero/electrical-repairs-hero-tablet.avif?v=20261210e" width="1280" height="427"><source media="(max-width: 1199px)" srcset="assets/img/hero/electrical-repairs-hero-tablet.webp?v=20261210e" width="1280" height="427"><source type="image/avif" srcset="assets/img/hero/electrical-repairs-hero.avif?v=20261210e" width="1920" height="640"><img src="assets/img/hero/electrical-repairs-hero.webp?v=20261210e" width="1920" height="640" alt="فني كهرباء يفحص فيش كهرباء في منزل بالرياض بجهاز القياس" title="صيانة الكهرباء وإصلاح الأعطال – زينوفا للخدمات المتكاملة" fetchpriority="high" loading="eager">
+    </picture>
     <div class="container city-hero-body"><div class="city-hero-copy">
       <p class="crumbs"><a href="index.html">الرئيسية</a> / <a href="services/electrical">أعمال الكهرباء</a> / صيانة الكهرباء وإصلاح الأعطال</p>
       <h1>صيانة الكهرباء وإصلاح الأعطال</h1>
@@ -187,35 +191,42 @@
     </div>
   </section>
 
-  <section class="section">
+  <section id="gallery" class="section">
+    <div class="container">
+      <h2>صور من أعمال صيانة الكهرباء</h2>
+      <div class="ins-gallery" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:1100px;margin:24px auto 0"><figure><picture><source type="image/webp" srcset="assets/img/electrical/circuit-breaker-tripping-check-480.webp?v=20261210e 480w, assets/img/electrical/circuit-breaker-tripping-check-768.webp?v=20261210e 768w, assets/img/electrical/circuit-breaker-tripping-check-1200.webp?v=20261210e 1200w" sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1040px) calc(50vw - 30px), 340px"><img src="assets/img/electrical/circuit-breaker-tripping-check-768.webp?v=20261210e" width="768" height="576" alt="فني يفحص قاطع كهرباء يفصل باستمرار داخل لوحة منزلية بجهاز القياس" title="فحص القاطع اللي يفصل" loading="lazy" decoding="async"></picture><figcaption>صورة توضيحية: القاطع يفصل كل شوي؟ نفحص اللوحة ونعرف السبب.</figcaption></figure><figure><picture><source type="image/webp" srcset="assets/img/electrical/wall-switch-wiring-repair-480.webp?v=20261210e 480w, assets/img/electrical/wall-switch-wiring-repair-768.webp?v=20261210e 768w, assets/img/electrical/wall-switch-wiring-repair-1200.webp?v=20261210e 1200w" sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1040px) calc(50vw - 30px), 340px"><img src="assets/img/electrical/wall-switch-wiring-repair-768.webp?v=20261210e" width="768" height="576" alt="فني يشد توصيلات مفتاح كهرباء في الجدار بمفك عازل" title="إصلاح توصيلات مفتاح الكهرباء" loading="lazy" decoding="async"></picture><figcaption>صورة توضيحية: نشيّك على التوصيلات المرتخية ونشدّها صح.</figcaption></figure><figure><picture><source type="image/webp" srcset="assets/img/electrical/electrical-repair-completed-480.webp?v=20261210e 480w, assets/img/electrical/electrical-repair-completed-768.webp?v=20261210e 768w, assets/img/electrical/electrical-repair-completed-1200.webp?v=20261210e 1200w" sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1040px) calc(50vw - 30px), 340px"><img src="assets/img/electrical/electrical-repair-completed-768.webp?v=20261210e" width="768" height="576" alt="فني يشغّل مفتاح الإنارة بعد إصلاح عطل الكهرباء في المنزل" title="تجربة الإنارة بعد الإصلاح" loading="lazy" decoding="async"></picture><figcaption>صورة توضيحية: رجعت الكهرب وتأكدنا إنها شغالة قبل ما نطلع.</figcaption></figure></div>
+    </div>
+  </section>
+
+  <section class="section alt">
     <div class="container">
       <h2>مراحل صيانة الكهرباء وإصلاح الأعطال</h2>
       <ol class="steps"><li><strong>الأعراض</strong><span>تشرح لنا العطل ومتى يظهر</span></li><li><strong>الفحص</strong><span>نفحص الدائرة أو الجزء المتأثر</span></li><li><strong>التشخيص</strong><span>نحدد سبب العطل ونوضّحه لك</span></li><li><strong>الإصلاح</strong><span>نصلح العطل بعد ما تتفق معنا على الإجراء</span></li><li><strong>التجربة</strong><span>نجرب الدائرة ونتأكد إنها تشتغل</span></li></ol>
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section">
     <div class="container narrow">
       <h2>أسئلة شائعة عن صيانة الكهرباء وإصلاح الأعطال</h2>
       <details><summary>القاطع يفصل كل شوي، تقدرون تفحصون السبب؟</summary><p>نعم، يفحص الفني الدائرة المرتبطة بالعطل ويحدد الإجراء بعد المعاينة.</p></details><details><summary>الكهرب طفت في غرفة وحدة، أقدر أطلب فحص؟</summary><p>نعم. اذكر الغرفة وهل العطل في الإنارة أو الأفياش أو الاثنين، عشان يتحدد نطاق الفحص.</p></details>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section alt">
     <div class="container">
       <h2>خدمات كهرباء مرتبطة</h2>
       <div class="cards three"><a class="card symptom" href="services/electrical/panels"><h3>🗄️ لوحات الكهرباء والقواطع</h3><p>تركيب طبلون الكهرباء وفحص اللوحات واستبدال القواطع وترقيم الدوائر</p><span class="more">التفاصيل ←</span></a><a class="card symptom" href="services/electrical/installation"><h3>🔌 تأسيس وتمديد الكهرباء</h3><p>تأسيس كهرباء المباني الجديدة وتمديد الأسلاك والكابلات وتجهيز النقاط</p><span class="more">التفاصيل ←</span></a><a class="card symptom" href="services/electrical/lighting"><h3>💡 الإنارة والأفياش والمفاتيح</h3><p>سبوت لايت وثريات وإنارة مخفية وخارجية، وتبديل الأفياش والمفاتيح</p><span class="more">التفاصيل ←</span></a></div>
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section">
     <div class="container">
       <h2>من أقسامنا الأخرى</h2>
       <div class="cards three"><a class="card symptom" href="services/water-leak-detection/water-bill"><h3>💧 فحص أسباب ارتفاع فاتورة المياه</h3><p>إذا كان عندك تسرب مياه قريب من نقاط أو تمديدات الكهرباء</p><span class="more">التفاصيل ←</span></a><a class="card symptom" href="services/plumbing/water-heaters"><h3>🔥 تركيب وصيانة سخانات المياه</h3><p>إذا كان العطل مرتبطًا بالسخان</p><span class="more">التفاصيل ←</span></a></div>
     </div>
   </section>
 
-  <section class="section svc-areas" id="service-areas">
+  <section class="section alt svc-areas" id="service-areas">
     <div class="container">
       <h2>مناطق تقديم خدمة صيانة الكهرباء وإصلاح الأعطال</h2>
       <p class="areas-intro">نقدم صيانة كهرباء المنازل والشقق في المدن التالية، ونرتّب موعد المعاينة على حسب موقعك في المدينة.</p>
