@@ -31,6 +31,8 @@ const _svcEn = {
     points: ["Cockroach, bed bug and ant control", "Termite control and pre-construction soil treatment", "Rodent and reptile control and pigeon deterrents", "Home and business disinfection and periodic spraying contracts"] },
   pools: { title: "Swimming pool services", short: "Pool renovation and retiling, cleaning and maintenance, leak detection and pool shell waterproofing.",
     points: ["Renovating old pools and replacing tiles and mosaic", "Pool cleaning and pump and filter maintenance", "Finding why the pool water level drops", "Waterproofing or re-waterproofing the pool shell"] },
+  moving: { title: "Furniture moving", short: "Moving for apartments, villas and offices, with packing, furniture and AC dismantling and installation, and a furniture lift.",
+    points: ["Apartment and villa moves within and between cities", "Furniture packing, dismantling and assembly", "AC unit removal and reinstallation", "Furniture lift and office relocation"] },
   finishing: { title: "Fit-out & preventive maintenance", short: "Fit-out for offices, branches and units, plus annual maintenance contracts.",
     points: ["Office, branch and showroom fit-out", "Gypsum, flooring and decor works", "Annual contracts with scheduled visits"] }
 };
