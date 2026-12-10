@@ -76,6 +76,9 @@ const SERVICES = [
   { id: "pools", icon: "🏊", title: "خدمات المسابح", hub: "services/pools", img: "assets/img/hero/pool-insulation-hero-tablet.webp", fallback: "assets/img/services/insulation.svg",
     short: "ترميم المسابح وتجديد بلاطها، وصيانتها وتنظيفها، وكشف تسرباتها وعزل الحوض.",
     points: ["ترميم المسابح القديمة وتغيير البلاط والموزاييك", "تنظيف المسابح وصيانة المضخات والفلاتر", "كشف أسباب نقص منسوب الماء في المسبح", "عزل حوض المسبح أو إعادة عزله"] },
+  { id: "pest", icon: "🪳", title: "مكافحة الحشرات والتعقيم", hub: "services/pest-control", img: "assets/img/hero/pest-control-hero-tablet.webp", fallback: "assets/img/services/finishing.svg",
+    short: "مكافحة الصراصير وبق الفراش والنمل الأبيض والقوارض، وتعقيم المنازل والمنشآت، وعقود رش دوري.",
+    points: ["مكافحة الصراصير وبق الفراش والنمل", "مكافحة النمل الأبيض ورش الدفان قبل البناء", "مكافحة القوارض والزواحف وتركيب طارد الحمام", "تعقيم المنازل والمنشآت وعقود الرش الدوري"] },
   { id: "finishing", icon: "🏢", title: "التشطيبات والصيانة الدورية", img: PHOTOS.finishing.src, fallback: "assets/img/services/finishing.svg",
     short: "تشطيب المكاتب والفروع والوحدات، وعقود صيانة سنوية للمنشآت.",
     points: ["تشطيب مكاتب وفروع ومعارض تجارية", "جبس وأرضيات وأعمال ديكور", "عقود صيانة سنوية بزيارات مجدولة"] }

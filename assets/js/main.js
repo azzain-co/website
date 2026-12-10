@@ -240,6 +240,29 @@
           </div>
         </div>`;
 
+  /* قائمة مكافحة الحشرات والتعقيم: الروابط لأقسام داخل صفحة القسم لحد ما كل خدمة تاخد صفحتها */
+  MI.pst_bug = "<rect x=\"7\" y=\"9\" width=\"10\" height=\"11\" rx=\"5\"/><path d=\"M8.5 9a3.5 3.5 0 0 1 7 0M12 9v11M3 13h4M17 13h4M4 8l3 2M20 8l-3 2M4 19l3-2M20 19l-3-2\"/>";
+  MI.pst_bed = "<path d=\"M3 19V7M21 19v-6a3 3 0 0 0-3-3h-8v5M3 13h18\"/><circle cx=\"6.5\" cy=\"10.5\" r=\"1.5\"/>";
+  MI.pst_wood = "<rect x=\"3\" y=\"7\" width=\"18\" height=\"10\" rx=\"5\"/><path d=\"M8 12h4M14 10.5h2M14 13.5h1\"/>";
+  MI.pst_mouse = "<path d=\"M3 17c0-4.4 3.1-8 7-8s7 3.6 7 8z\"/><circle cx=\"15.5\" cy=\"8.5\" r=\"2\"/><path d=\"M17 17c2.5 0 4 1 4 3\"/><path d=\"M7.5 13h.01\"/>";
+  MI.pst_bird = "<path d=\"M16 5.5h.01\"/><path d=\"M19 7l2 .5-2 1\"/><path d=\"M19 7.5c0 5-3.5 9-9 9H4l3-3\"/><path d=\"M19 7.5a3 3 0 0 0-6 0v2L7 13.5\"/>";
+  MI.pst_spray = "<path d=\"M8 10h7v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z\"/><path d=\"M9.5 10V6.5h4V10M13.5 6.5h3l2 2\"/><path d=\"M19 3h.01M21.5 5h.01M21.5 1.5h.01\"/>";
+  MI.pst_doc = "<path d=\"M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z\"/><path d=\"M14 3v6h6M8 13h8M8 17h5\"/>";
+  const PST = "services/pest-control";
+  const pstCol = (icon, title, list) => `
+            <div class="mm-col">
+              <button type="button" class="mm-head" aria-expanded="false">${mi(icon)}<span>${title}</span><i aria-hidden="true">⌄</i></button>
+              <div class="mm-list">${list.map(([h, t, ic]) => `<a href="/${PST}${h}">${mi(ic)}<span>${t}</span></a>`).join("")}</div>
+            </div>`;
+  const pstMenu = LANG !== "ar" ? "" : `
+        <div class="dd dd-mega dd-pest">
+          <a href="/${PST}" class="dd-top${page === "pest" ? " active" : ""}"${here === `/${PST}` ? ' aria-current="page"' : ""}>مكافحة الحشرات والتعقيم</a>
+          <button type="button" class="dd-btn" aria-expanded="false" aria-controls="pst-mega" aria-label="قائمة مكافحة الحشرات والتعقيم"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="dd-menu mega mega-2" id="pst-mega">${pstCol("pst_bug", "حسب الحشرة", [["#cockroaches", "مكافحة الصراصير", "pst_bug"], ["#bed-bugs", "مكافحة بق الفراش", "pst_bed"], ["#termites", "النمل الأبيض ورش الدفان", "pst_wood"], ["#rodents-reptiles", "مكافحة القوارض والزواحف", "pst_mouse"], ["#pigeon-control", "تركيب طارد الحمام", "pst_bird"]])}${pstCol("pst_spray", "خدمات المكافحة والتعقيم", [["#disinfection", "تعقيم المنازل والمنشآت", "pst_spray"], ["#contracts", "عقود مكافحة الحشرات", "pst_doc"]])}
+            <a class="mm-cta" href="/${PST}#request"><span><b>اطلب معاينة مكافحة</b><small>نحدد نوع الحشرة ومصدرها قبل المعالجة</small></span>${mi("check")}</a>
+          </div>
+        </div>`;
+
   /* قائمة «عن زينوفا»: من نحن ومشاريعنا والضمان والتواصل تحت قائمة واحدة، و«حسابي» أيقونة (العربي والإنجليزي) */
   MI.about = "<path d=\"M3 21h18\"/><path d=\"M5 21V7l7-4 7 4v14\"/><path d=\"M9 21v-5h6v5\"/><path d=\"M9 10h.01M15 10h.01\"/>";
   MI.projects = "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18\"/>";
@@ -278,7 +301,7 @@
       ${logo}
       <a href="${langSwitchHref()}" class="lang-m" hreflang="${T("en", "ar")}" lang="${T("en", "ar")}" aria-label="${T("Switch to English", "التبديل إلى العربية")}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg><span>${T("EN", "AR")}</span></a><button class="menu-toggle" aria-label="${T("القائمة", "Menu")}" aria-expanded="false">☰</button>
       <nav class="menu">
-        ${nav.filter(([id]) => id !== "contact" && id !== "about" && id !== "projects").map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>` + (id === "home" ? leakMenu + insMenu + polMenu + plbMenu + mrbMenu + elcMenu + aboutMenu : "")).join("")}
+        ${nav.filter(([id]) => id !== "contact" && id !== "about" && id !== "projects").map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>` + (id === "home" ? leakMenu + insMenu + polMenu + plbMenu + mrbMenu + pstMenu + elcMenu + aboutMenu : "")).join("")}
         ${accountLink}
         <a href="${langSwitchHref()}" class="lang-switch" hreflang="${T("en", "ar")}" lang="${T("en", "ar")}">${T("English", "العربية")}</a>
         <a href="contact.html#quote" class="btn btn-sm">${T("طلب عرض سعر", "Request a quote")}</a>
@@ -316,6 +339,7 @@
           <a href="/${PLB}">السباكة الصحية</a>
           <a href="/${MRB}">تركيب الرخام والسيراميك</a>
           <a href="/services/electrical">أعمال الكهرباء</a>
+          <a href="/services/pest-control">مكافحة الحشرات والتعقيم</a>
           <a href="index.html#service-areas">مناطق تقديم خدماتنا</a>
         </div>` : ""}
         <div>
@@ -444,7 +468,7 @@
     </article>`;
   /* الخدمات اللي ليها قسم كامل بتودي لصفحته، والباقي لنموذج طلب عرض السعر.
      صفحات الأقسام عربي بس، فالنسخة الإنجليزي بتودي لطلب عرض السعر بدل ما توديه لصفحة عربي */
-  const SECTION_PAGES = { leaks: "/services/water-leak-detection", insulation: "/services/insulation", pools: "/services/pools", plumbing: "/services/plumbing", electrical: "/services/electrical" };
+  const SECTION_PAGES = { leaks: "/services/water-leak-detection", insulation: "/services/insulation", pools: "/services/pools", pest: "/services/pest-control", plumbing: "/services/plumbing", electrical: "/services/electrical" };
   fill("services-grid", SERVICES.map(serviceCard).join(""));
 
   fill("services-full", SERVICES.map((s, i) => `

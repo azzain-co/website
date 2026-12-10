@@ -27,6 +27,8 @@ const _svcEn = {
     points: ["Full rough-in for new projects", "Renewal of old networks", "Pump and water-heater installation and maintenance"] },
   insulation: { title: "Waterproofing & thermal insulation", short: "Insulating roofs, wet areas and tanks to protect buildings and cut energy use.",
     points: ["Roof insulation with membranes and liquid coatings", "Ground and roof tank insulation", "Thermal insulation to reduce cooling loads"] },
+  pest: { title: "Pest control & disinfection", short: "Cockroach, bed bug, termite and rodent control, home and business disinfection, and periodic spraying contracts.",
+    points: ["Cockroach, bed bug and ant control", "Termite control and pre-construction soil treatment", "Rodent and reptile control and pigeon deterrents", "Home and business disinfection and periodic spraying contracts"] },
   pools: { title: "Swimming pool services", short: "Pool renovation and retiling, cleaning and maintenance, leak detection and pool shell waterproofing.",
     points: ["Renovating old pools and replacing tiles and mosaic", "Pool cleaning and pump and filter maintenance", "Finding why the pool water level drops", "Waterproofing or re-waterproofing the pool shell"] },
   finishing: { title: "Fit-out & preventive maintenance", short: "Fit-out for offices, branches and units, plus annual maintenance contracts.",
