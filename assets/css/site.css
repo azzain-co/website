@@ -240,3 +240,6 @@ html[lang="ar"] .site-header .menu{column-gap:4px}
 html[lang="ar"] .site-header .menu>a.btn{padding:0 12px}
 html[lang="ar"] .site-header .menu>a.btn::before{display:none}
 }
+/* زرار «الرئيسية» في هيدر الكمبيوتر: مسافة داخلية زي باقي خانات القائمة علشان يبان أعرض وأوضح */
+@media (min-width:901px){html[lang="ar"] .site-header .menu>a:first-child:not(.btn):not(.lang-switch){padding:0 20px;gap:9px}}
+@media (min-width:901px) and (max-width:1120px){html[lang="ar"] .site-header .menu>a:first-child:not(.btn):not(.lang-switch){padding:0 14px}}
