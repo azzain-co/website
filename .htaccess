@@ -4,7 +4,7 @@ RewriteCond %{HTTP_HOST} ^www\.azzain\.co$ [NC]
 RewriteRule ^(.*)$ https://azzain.co/$1 [R=301,L]
 
 # Hide repository files that are not part of the website
-<FilesMatch "^(README\.md|LICENSE|CHANGES-AR\.md|CLAUDE\.md|PLUMBING-PLAN-AR\.md|ELECTRICAL-EXTRA-PLAN-AR\.md|POOLS-PLAN-AR\.md)$">
+<FilesMatch "^(README\.md|LICENSE|CHANGES-AR\.md|CLAUDE\.md|PLUMBING-PLAN-AR\.md|ELECTRICAL-EXTRA-PLAN-AR\.md|POOLS-PLAN-AR\.md|PEST-PLAN-AR\.md)$">
   Require all denied
 </FilesMatch>
 
@@ -83,6 +83,15 @@ RewriteRule ^ /services/pools/%1 [R=301,L]
 RewriteRule ^services/pools/?$ pages/pools/index.html [L]
 RewriteCond %{DOCUMENT_ROOT}/pages/pools/$1.html -f
 RewriteRule ^services/pools/([a-z-]+)/?$ pages/pools/$1.html [L]
+
+# Pest control section: same pattern as pools
+RewriteCond %{THE_REQUEST} \s/pages/pest-control/(index\.html)?[\s?]
+RewriteRule ^ /services/pest-control [R=301,L]
+RewriteCond %{THE_REQUEST} \s/pages/pest-control/([a-z-]+)\.html[\s?]
+RewriteRule ^ /services/pest-control/%1 [R=301,L]
+RewriteRule ^services/pest-control/?$ pages/pest-control/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/pages/pest-control/$1.html -f
+RewriteRule ^services/pest-control/([a-z-]+)/?$ pages/pest-control/$1.html [L]
 
 # Electrical section: same pattern as marble-ceramic
 RewriteCond %{THE_REQUEST} \s/pages/electrical/(index\.html)?[\s?]
