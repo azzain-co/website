@@ -246,7 +246,7 @@ html[lang="ar"] .site-header .menu>a.btn::before{display:none}
 @media (min-width:901px) and (max-width:1120px){html[lang="ar"] .site-header .menu>a:first-child:not(.btn):not(.lang-switch){padding:0 14px}}
 /* قائمة الموبايل: اسم كل قسم في سطر واحد بعرض الخانة كلها (مسافات أقل حوالين الأيقونة والعدد والسهم، وخط بيصغر شوية على الشاشات الضيقة جدًا بس) */
 @media (max-width:900px){
-.site-header .menu>a:not(.btn):not(.lang-switch),.site-header .menu>.dd-mega>.dd-top{gap:10px;white-space:nowrap}
+.site-header .menu>a:not(.btn):not(.lang-switch),.site-header .menu>.dd-mega>.dd-top{gap:10px;white-space:nowrap;font-weight:800}
 .site-header .menu>.dd-mega>.dd-top{min-width:0;font-size:clamp(.88rem,4.1vw,1.04rem)}
 .site-header .menu>a:not(.btn):not(.lang-switch)::before,.site-header .menu>.dd-mega>.dd-top::before{width:32px;height:32px;border-radius:10px;background-size:18px 18px}
 .site-header .menu>.dd-mega{column-gap:6px;padding-inline-end:6px}
