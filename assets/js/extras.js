@@ -35,10 +35,9 @@
     } else vid.remove();
   }
 
-  /* آراء العملاء: القسم مخفي (hidden) ومش بيظهر غير لما يكون في REVIEWS تقييمات حقيقية معتمدة */
+  /* آراء العملاء: بتظهر بس التقييمات الحقيقية اللي اتراجعت واتضافت في REVIEWS. لو القائمة فاضية بيظهر زر «شاركنا تقييمك» بس */
   const rv = $("reviews");
-  const rvSec = $("testimonials");
-  if (rv && REVIEWS.length) {
+  if (rv) {
     const EN = document.documentElement.lang === "en";
     const pick = (r, k) => (EN && r[k + "_en"]) || r[k] || "";
     const quote = '<svg class="t-q" viewBox="0 0 32 32" aria-hidden="true"><path d="M13 7C7.5 8.6 4 13 4 18.5V25h9v-9H8.3c.4-3.3 2.4-5.6 5.7-6.6zm15 0c-5.5 1.6-9 6-9 11.5V25h9v-9h-4.7c.4-3.3 2.4-5.6 5.7-6.6z" fill="currentColor"/></svg>';
@@ -46,7 +45,9 @@
     const reviewBtn = SITE.googleReviewUrl
       ? `<a class="btn" href="${SITE.googleReviewUrl}" target="_blank" rel="noopener">${T("اكتب تقييمك على جوجل", "Review us on Google")}</a>`
       : `<a class="btn" href="${wa(T("مرحبًا، أحب أشارك تقييمي لتجربتنا مع زينوفا:", "Hello, I would like to share our review of working with Zainova:"))}" target="_blank" rel="noopener">${T("شاركنا تقييمك", "Share your review")}</a>`;
-    rv.innerHTML = `<div class="t-grid">${REVIEWS.map((r) => `
+    if (!REVIEWS.length) {
+      rv.innerHTML = `<div class="rv-empty card"><h3>${T("رأيك يهمنا", "Your feedback matters")}</h3><p>${T("تعاملت معنا؟ شاركنا تجربتك، ونراجع التقييمات قبل نشرها.", "Worked with us? Share your experience. We review every submission before publishing it.")}</p>${reviewBtn}</div>`;
+    } else rv.innerHTML = `<div class="t-grid">${REVIEWS.map((r) => `
       <article class="t-card">
         ${quote}
         ${r.stars ? `<span class="st" aria-label="${r.stars}/5">${"★".repeat(r.stars)}<i>${"★".repeat(5 - r.stars)}</i></span>` : ""}
@@ -59,7 +60,6 @@
         ${r.reply ? `<div class="rreply"><b>${T("رد زينوفا:", "Reply from Zainova:")}</b> ${esc(r.reply)}</div>` : ""}
       </article>`).join("")}</div>
       <div class="t-cta">${reviewBtn}</div>`;
-    if (rvSec) rvSec.hidden = false;
   }
 
   /* اسم الشركة ضخم في آخر الفوتر */
