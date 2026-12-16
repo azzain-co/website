@@ -35,27 +35,31 @@
     } else vid.remove();
   }
 
-  /* آراء العملاء */
+  /* آراء العملاء: القسم مخفي (hidden) ومش بيظهر غير لما يكون في REVIEWS تقييمات حقيقية معتمدة */
   const rv = $("reviews");
-  if (rv) {
+  const rvSec = $("testimonials");
+  if (rv && REVIEWS.length) {
+    const EN = document.documentElement.lang === "en";
+    const pick = (r, k) => (EN && r[k + "_en"]) || r[k] || "";
+    const quote = '<svg class="t-q" viewBox="0 0 32 32" aria-hidden="true"><path d="M13 7C7.5 8.6 4 13 4 18.5V25h9v-9H8.3c.4-3.3 2.4-5.6 5.7-6.6zm15 0c-5.5 1.6-9 6-9 11.5V25h9v-9h-4.7c.4-3.3 2.4-5.6 5.7-6.6z" fill="currentColor"/></svg>';
+    const pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
     const reviewBtn = SITE.googleReviewUrl
       ? `<a class="btn" href="${SITE.googleReviewUrl}" target="_blank" rel="noopener">${T("اكتب تقييمك على جوجل", "Review us on Google")}</a>`
       : `<a class="btn" href="${wa(T("مرحبًا، أحب أشارك تقييمي لتجربتنا مع زينوفا:", "Hello, I would like to share our review of working with Zainova:"))}" target="_blank" rel="noopener">${T("شاركنا تقييمك", "Share your review")}</a>`;
-    if (!REVIEWS.length) {
-      rv.innerHTML = `<div class="rv-empty card"><div class="ico">⭐</div><h3>${T("رأيك يهمنا", "Your feedback matters")}</h3><p>${T("تعاملت معنا؟ شاركنا تجربتك وساعد الشركات الأخرى في اختيار شريكها.", "Worked with us? Share your experience and help other companies choose their partner.")}</p>${reviewBtn}</div>`;
-    } else {
-      const avg = REVIEWS.reduce((a, r) => a + (r.stars || 5), 0) / REVIEWS.length;
-      const stars = (n) => "★".repeat(Math.round(n)) + `<i>${"★".repeat(5 - Math.round(n))}</i>`;
-      rv.innerHTML = `
-        <div class="rv-sum"><b>${avg.toFixed(1)}</b><span class="st">${stars(avg)}</span><span>${T("من", "from")} ${REVIEWS.length} ${T("تقييم", "reviews")}</span>${reviewBtn}</div>
-        <div class="rv-wall">${REVIEWS.map((r) => `
-          <article class="rcard card">
-            <span class="st">${stars(r.stars || 5)}</span>
-            <p class="rt">${esc(r.text)}</p>
-            <div class="rmeta"><b>${esc(r.name)}</b>${r.role ? " · " + esc(r.role) : ""}${r.company ? " · " + esc(r.company) : ""}</div>
-            ${r.reply ? `<div class="rreply"><b>${T("رد زينوفا:", "Reply from Zainova:")}</b> ${esc(r.reply)}</div>` : ""}
-          </article>`).join("")}</div>`;
-    }
+    rv.innerHTML = `<div class="t-grid">${REVIEWS.map((r) => `
+      <article class="t-card">
+        ${quote}
+        ${r.stars ? `<span class="st" aria-label="${r.stars}/5">${"★".repeat(r.stars)}<i>${"★".repeat(5 - r.stars)}</i></span>` : ""}
+        <p class="t-text">${esc(pick(r, "text"))}</p>
+        <div class="t-meta">
+          ${pick(r, "service") ? `<span class="t-svc">${esc(pick(r, "service"))}</span>` : ""}
+          ${pick(r, "city") ? `<span class="t-city">${pin}${esc(pick(r, "city"))}</span>` : ""}
+          ${r.name ? `<b class="t-name">${esc(pick(r, "name"))}</b>` : ""}
+        </div>
+        ${r.reply ? `<div class="rreply"><b>${T("رد زينوفا:", "Reply from Zainova:")}</b> ${esc(r.reply)}</div>` : ""}
+      </article>`).join("")}</div>
+      <div class="t-cta">${reviewBtn}</div>`;
+    if (rvSec) rvSec.hidden = false;
   }
 
   /* اسم الشركة ضخم في آخر الفوتر */
