@@ -170,11 +170,38 @@
     listEl.addEventListener("click", (e) => { const tr = e.target.closest("tr[data-id]"); if (tr) openReq(Number(tr.dataset.id)); });
     listEl.addEventListener("keydown", (e) => { const tr = e.target.closest("tr[data-id]"); if (tr && e.key === "Enter") openReq(Number(tr.dataset.id)); });
     $("#new-project").addEventListener("click", () => openReq(0));
+    /* التقييمات: بتوصل «قيد المراجعة»، ومش بتظهر في الموقع غير بعد «نشر» */
+    const RV = { pending: "قيد المراجعة", approved: "منشور", rejected: "مرفوض" };
+    let rvStatus = "pending";
+    async function loadReviews() {
+      const r = await API.call(`admin.php?a=reviews&status=${rvStatus}`), el = $("#adm-reviews");
+      if (!r.ok) { el.innerHTML = `<p class="form-msg err">${esc(apiError(r))}</p>`; return; }
+      $("#rv-pending-n").textContent = r.counts.pending ? `(${r.counts.pending})` : "";
+      $("#adm-rv-status").innerHTML = Object.keys(RV).map((k) => `<button type="button" class="chip${k === rvStatus ? " on" : ""}" data-rs="${k}">${RV[k]} <b>${r.counts[k] || 0}</b></button>`).join("");
+      el.innerHTML = r.reviews.length ? r.reviews.map((x) => `<article class="card adm-rv">
+          <div class="adm-rv-top"><span class="st">${"★".repeat(x.stars)}<i>${"★".repeat(5 - x.stars)}</i></span><span class="muted">${date(x.created_at)}</span></div>
+          <p>${esc(x.text)}</p>
+          <p class="muted">${[x.name, x.service, x.city].filter(Boolean).map(esc).join(" · ") || "بدون اسم"}${x.phone ? ` · <span dir="ltr">${esc(x.phone)}</span> (لا يظهر)` : ""}</p>
+          <div class="adm-rv-act">
+            ${x.status !== "approved" ? `<button type="button" class="btn btn-sm" data-rv="${x.id}" data-to="approved">نشر في الموقع</button>` : ""}
+            ${x.status !== "rejected" ? `<button type="button" class="btn btn-sm btn-outline-dark" data-rv="${x.id}" data-to="rejected">${x.status === "approved" ? "إخفاء من الموقع" : "رفض"}</button>` : ""}
+            <button type="button" class="link-btn" data-rv-del="${x.id}">حذف نهائي</button>
+          </div></article>`).join("") : `<p class="muted">مفيش تقييمات هنا.</p>`;
+    }
+    $("#adm-rv-status").addEventListener("click", (e) => { const b = e.target.closest("[data-rs]"); if (b) { rvStatus = b.dataset.rs; loadReviews(); } });
+    $("#adm-reviews").addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-rv]"), d = e.target.closest("[data-rv-del]");
+      if (b) { const r = await API.call("admin.php?a=review_set", { id: Number(b.dataset.rv), status: b.dataset.to }); if (!r.ok) alert(apiError(r)); loadReviews(); }
+      if (d) { if (!confirm("حذف التقييم نهائيًا؟ مش هينفع ترجعه.")) return; const r = await API.call("admin.php?a=review_delete", { id: Number(d.dataset.rvDel) }); if (!r.ok) alert(apiError(r)); loadReviews(); }
+    });
+
     $$("[data-view]").forEach((b) => b.addEventListener("click", () => {
       $$("[data-view]").forEach((x) => x.classList.toggle("btn-outline-dark", x !== b));
-      $("#view-requests").hidden = b.dataset.view !== "requests"; $("#view-users").hidden = b.dataset.view !== "users";
+      $("#view-requests").hidden = b.dataset.view !== "requests"; $("#view-users").hidden = b.dataset.view !== "users"; $("#view-reviews").hidden = b.dataset.view !== "reviews";
       if (b.dataset.view === "users") loadUsers();
+      if (b.dataset.view === "reviews") loadReviews();
     }));
+    API.call("admin.php?a=reviews&status=pending").then((r) => { if (r.ok && r.counts.pending) $("#rv-pending-n").textContent = `(${r.counts.pending})`; });
     loadList();
   }
 })();

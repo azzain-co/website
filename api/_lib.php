@@ -5,6 +5,7 @@ declare(strict_types=1);
 
 const STATUSES = ['new', 'contacted', 'inspection', 'quoted', 'in_progress', 'done', 'cancelled'];
 const REQUEST_TYPES = ['quote', 'estimate', 'contract', 'visit', 'other'];
+const REVIEW_STATUSES = ['pending', 'approved', 'rejected'];
 const STAGES_COUNT = 6; // matches TRACK_STAGES in assets/js/tracking-data.js
 
 function cfg(): array {
@@ -68,6 +69,19 @@ function migrate(PDO $pdo): void {
         text TEXT NOT NULL,
         created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
         INDEX (request_id)
+    ) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS reviews (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        name VARCHAR(80) NOT NULL DEFAULT '',
+        city VARCHAR(60) NOT NULL DEFAULT '',
+        service VARCHAR(80) NOT NULL DEFAULT '',
+        stars TINYINT UNSIGNED NOT NULL DEFAULT 5,
+        text TEXT NOT NULL,
+        phone VARCHAR(30) NOT NULL DEFAULT '',
+        status VARCHAR(12) NOT NULL DEFAULT 'pending',
+        created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        reviewed_at DATETIME NULL,
+        INDEX (status)
     ) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
     $pdo->exec("CREATE TABLE IF NOT EXISTS password_resets (
         token_hash CHAR(64) PRIMARY KEY,

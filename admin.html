@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="preload" href="assets/fonts/cairo-arabic-v31.woff2?v=20261201a" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/cairo-latin-v31.woff2?v=20261201a" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261216a">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261216b">
   <link rel="stylesheet" href="assets/css/account.css?v=20261201a">
   <script>document.documentElement.classList.add("js-anim")</script>
 </head>
@@ -184,13 +184,14 @@
   <main id="main">
 
   <section class="page-banner">
-    <div class="container"><h1>لوحة التحكم</h1><p>الطلبات والمشاريع والعملاء</p></div>
+    <div class="container"><h1>لوحة التحكم</h1><p>الطلبات والمشاريع والعملاء والتقييمات</p></div>
   </section>
   <section class="section">
     <div class="container">
       <div class="acc-bar">
         <button type="button" class="btn btn-sm" data-view="requests">الطلبات</button>
         <button type="button" class="btn btn-sm btn-outline-dark" data-view="users">العملاء</button>
+        <button type="button" class="btn btn-sm btn-outline-dark" data-view="reviews">التقييمات <b id="rv-pending-n"></b></button>
         <button type="button" class="btn btn-sm btn-outline-dark" id="new-project">+ مشروع جديد</button>
         <a href="account.html" class="btn btn-sm btn-outline-dark">حسابي</a>
       </div>
@@ -202,6 +203,7 @@
         <div id="adm-list" class="adm-table" aria-live="polite"></div>
       </div>
       <div id="view-users" hidden><div id="adm-users" class="adm-table"></div></div>
+      <div id="view-reviews" hidden><div id="adm-rv-status" class="chips"></div><div id="adm-reviews" class="adm-reviews"></div></div>
     </div>
   </section>
   <dialog id="req-dialog" class="adm-dialog">
@@ -277,8 +279,8 @@
   <script src="assets/js/city-pages.js?v=20261201a" defer></script>
   <script src="assets/js/main.js?v=20261211a" defer></script>
   <script src="assets/js/features.js?v=20261201a" defer></script>
-  <script src="assets/js/extras.js?v=20261216a" defer></script>
-  <script src="assets/js/account.js?v=20261201a" defer></script>
+  <script src="assets/js/extras.js?v=20261216b" defer></script>
+  <script src="assets/js/account.js?v=20261216a" defer></script>
   <script>document.addEventListener("DOMContentLoaded",function(){ICONS.run()});</script>
   <script src="assets/js/anim.js?v=20261203a" defer></script>
 </body>
