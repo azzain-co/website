@@ -1,7 +1,19 @@
 /* صفحات الحساب ولوحة التحكم */
-.auth-tabs{display:flex;gap:8px;margin-bottom:12px}
-.auth-tab{flex:1;padding:12px;border:2px solid var(--primary);background:#fff;color:var(--dark);border-radius:var(--radius);font:inherit;font-weight:700;cursor:pointer}
-.auth-tab.active{background:var(--primary);color:#fff}
+.auth-q{font-weight:700;color:var(--dark);margin:0 0 10px}
+.auth-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.auth-tab{position:relative;display:grid;justify-items:center;gap:4px;padding:16px 10px 14px;border:2px solid #e6dcc4;background:#fff;color:var(--dark);border-radius:var(--radius);font:inherit;cursor:pointer;text-align:center;transition:border-color .2s,box-shadow .2s,transform .2s}
+.auth-tab svg{width:30px;height:30px;fill:none;stroke:var(--primary-dark);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.auth-tab b{font-size:1rem;line-height:1.4}.auth-tab small{font-size:.8rem;color:#6b7280;font-weight:600}
+.auth-tab:hover{border-color:var(--primary);transform:translateY(-2px)}
+.auth-tab:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.auth-tab.active{background:linear-gradient(135deg,var(--dark),var(--deep));border-color:var(--dark);color:#fff;box-shadow:0 10px 24px rgba(11,59,48,.22)}
+.auth-tab.active svg{stroke:var(--primary)}.auth-tab.active small{color:#efdcab}
+.auth-tab.active::after{content:"✓";position:absolute;top:8px;inset-inline-start:8px;width:22px;height:22px;border-radius:50%;background:var(--primary);color:var(--dark);font-size:.8rem;font-weight:900;display:grid;place-items:center}
+.auth-h{font-size:1.25rem;color:var(--dark);margin:0}
+.auth-alt{margin:0;font-size:.92rem}
+.acc-banner{overflow:hidden}.acc-banner .container{position:relative;z-index:1}
+.acc-art{position:absolute;top:50%;left:50%;width:min(300px,70vw);height:auto;transform:translate(-50%,-50%);color:var(--primary);opacity:.16;pointer-events:none}
+@media (max-width:560px){.auth-tabs{gap:6px}.auth-tab{padding:12px 4px 10px}.auth-tab svg{width:24px;height:24px}.auth-tab b{font-size:.85rem}.auth-tab small{display:none}}
 .link-btn{background:none;border:0;color:var(--primary-dark);font:inherit;font-weight:600;cursor:pointer;padding:0;justify-self:start;text-decoration:underline}
 .form-msg{min-height:1.2em;font-weight:600;margin:0}.form-msg.err{color:#b42318}.form-msg.ok{color:#067647}
 .small{font-size:.85rem}
@@ -39,3 +51,4 @@
 .dlg-close{position:sticky;top:0;text-align:end;height:0}.dlg-close button{background:#fff;border:1px solid #ddd;border-radius:50%;width:34px;height:34px;cursor:pointer}
 .account-link{font-weight:700}
 .adm-dialog{margin:auto;inset:0}
+.auth-form[hidden]{display:none!important}
