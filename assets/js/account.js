@@ -42,7 +42,7 @@
     $("#register-form").addEventListener("submit", (e) => { e.preventDefault(); submit(e.target, "auth.php?a=register", { ...data(e.target), setup }, (r) => next(r.user)); });
     $("#forgot-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      submit(e.target, "auth.php?a=forgot", data(e.target), () => msg(e.target, "لو البريد مسجل عندنا، هيوصلك رابط خلال دقائق. راجع الرسائل غير المرغوب فيها (Spam) كمان.", true));
+      submit(e.target, "auth.php?a=forgot", data(e.target), () => msg(e.target, "إذا كان البريد مسجّلًا لدينا، فسيصلك رابط خلال دقائق. تحقّق أيضًا من مجلد الرسائل غير المرغوب فيها (Spam).", true));
     });
   }
 

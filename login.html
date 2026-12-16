@@ -15,7 +15,7 @@
   <link rel="preload" href="assets/fonts/cairo-arabic-v31.woff2?v=20261201a" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/cairo-latin-v31.woff2?v=20261201a" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css?v=20261216c">
-  <link rel="stylesheet" href="assets/css/account.css?v=20261201a">
+  <link rel="stylesheet" href="assets/css/account.css?v=20261216e">
   <script>document.documentElement.classList.add("js-anim")</script>
 </head>
 <body data-page="account">
@@ -183,23 +183,38 @@
     </div></header>
   <main id="main">
 
-  <section class="page-banner">
+  <section class="page-banner acc-banner">
+    <svg class="acc-art" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="45" y="45" width="150" height="150" rx="14" transform="rotate(45 120 120)" stroke-width="2"/>
+        <rect x="68" y="68" width="104" height="104" rx="10" transform="rotate(45 120 120)" stroke-width="1.2" stroke-dasharray="3 6"/>
+        <circle cx="120" cy="100" r="22" stroke-width="3"/>
+        <path d="M78 164a42 42 0 0 1 84 0" stroke-width="3"/>
+        <path d="M150 150l8 8 16-18" stroke-width="3"/>
+      </g>
+    </svg>
     <div class="container"><h1>حسابي</h1><p>تابع طلباتك ومشاريعك وتحديثات التنفيذ في مكان واحد</p></div>
   </section>
   <section class="section">
     <div class="container narrow">
-      <div class="auth-tabs" role="tablist">
-        <button type="button" class="auth-tab active" data-tab="login" role="tab" aria-selected="true">تسجيل الدخول</button>
-        <button type="button" class="auth-tab" data-tab="register" role="tab" aria-selected="false">حساب جديد</button>
+      <p class="auth-q">اختر ما يناسبك:</p>
+      <div class="auth-tabs" role="tablist" aria-label="خيارات الحساب">
+        <button type="button" class="auth-tab active" data-tab="login" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg><b>تسجيل الدخول</b><small>لديّ حساب مسبقًا</small></button>
+        <button type="button" class="auth-tab" data-tab="register" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg><b>حساب جديد</b><small>أول مرة أسجّل</small></button>
+        <button type="button" class="auth-tab" data-tab="forgot" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2M12 15v2"/></svg><b>نسيت كلمة المرور</b><small>استعادة الدخول</small></button>
       </div>
       <form class="quote-form card auth-form" id="login-form" data-panel="login">
+        <h2 class="auth-h">تسجيل الدخول</h2>
+        <p class="muted small">للعملاء الذين لديهم حساب. ادخل ببريدك وكلمة المرور.</p>
         <label>البريد الإلكتروني<input name="email" type="email" required dir="ltr" autocomplete="email"></label>
         <label>كلمة المرور<input name="password" type="password" required minlength="8" autocomplete="current-password"></label>
         <button class="btn" type="submit">دخول</button>
-        <button type="button" class="link-btn" data-show="forgot">نسيت كلمة المرور؟</button>
+        <p class="auth-alt">ليس لديك حساب؟ <button type="button" class="link-btn" data-show="register">أنشئ حسابًا جديدًا</button></p>
         <p class="form-msg" aria-live="polite"></p>
       </form>
       <form class="quote-form card auth-form" id="register-form" data-panel="register" hidden>
+        <h2 class="auth-h">إنشاء حساب جديد</h2>
+        <p class="muted small">أنشئ حسابك لمتابعة طلباتك ومراحل تنفيذ مشروعك.</p>
         <div class="row">
           <label>الاسم<input name="name" required autocomplete="name"></label>
           <label>الشركة / المنشأة<input name="company" autocomplete="organization"></label>
@@ -210,11 +225,13 @@
         </div>
         <label>كلمة المرور (8 أحرف على الأقل)<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
         <button class="btn" type="submit">إنشاء الحساب</button>
-        <p class="muted small">لو أرسلت طلبات قبل كده بنفس البريد، هتظهر في حسابك تلقائيًا.</p>
+        <p class="muted small">إذا أرسلت طلبات سابقة بالبريد نفسه، فستظهر في حسابك تلقائيًا.</p>
+        <p class="auth-alt">لديك حساب؟ <button type="button" class="link-btn" data-show="login">سجّل الدخول</button></p>
         <p class="form-msg" aria-live="polite"></p>
       </form>
       <form class="quote-form card auth-form" id="forgot-form" data-panel="forgot" hidden>
-        <p>اكتب بريدك وهنرسلك رابط لإعادة تعيين كلمة المرور.</p>
+        <h2 class="auth-h">استعادة كلمة المرور</h2>
+        <p class="muted small">اكتب بريدك المسجّل، وسنرسل إليك رابطًا لتعيين كلمة مرور جديدة.</p>
         <label>البريد الإلكتروني<input name="email" type="email" required dir="ltr" autocomplete="email"></label>
         <button class="btn" type="submit">إرسال الرابط</button>
         <button type="button" class="link-btn" data-show="login">رجوع لتسجيل الدخول</button>
@@ -292,7 +309,7 @@
   <script src="assets/js/main.js?v=20261216d" defer></script>
   <script src="assets/js/features.js?v=20261201a" defer></script>
   <script src="assets/js/extras.js?v=20261216c" defer></script>
-  <script src="assets/js/account.js?v=20261216a" defer></script>
+  <script src="assets/js/account.js?v=20261216e" defer></script>
   <script>document.addEventListener("DOMContentLoaded",function(){ICONS.run()});</script>
   <script src="assets/js/anim.js?v=20261203a" defer></script>
 </body>
