@@ -150,6 +150,9 @@ const VISIT_OFF_DAYS = [5]; // 5 = الجمعة (0 = الأحد)
    مثال:
    { name: "م. أحمد", role: "مدير المرافق", company: "شركة ...", stars: 5, text: "...", reply: "شكرًا لثقتكم" }
 */
+/* آراء العملاء: تقييمات حقيقية بس، بعد موافقة العميل. القسم بيفضل مخفي طول ما القائمة فاضية.
+   مثال: { text: "نص التقييم", service: "كشف تسربات المياه", city: "الرياض", stars: 5,
+           text_en: "", service_en: "Water leak detection", city_en: "Riyadh", name: "" } */
 const REVIEWS = [];
 
 /* ===== مصمم لقطاعك ===== */
