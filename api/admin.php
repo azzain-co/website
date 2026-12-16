@@ -1,5 +1,5 @@
 <?php
-/* Admin dashboard API: all requests, status/stage updates, customers. Admins only. */
+/* Admin dashboard API: all requests, status/stage updates, customers, review moderation. Admins only. */
 declare(strict_types=1);
 require __DIR__ . '/_lib.php';
 
@@ -84,6 +84,29 @@ if ($a === 'set_role') {
     if (!in_array($role, ['customer', 'admin'], true)) fail(422, 'bad_role');
     if ($id === $me['id'] && $role !== 'admin') fail(422, 'cannot_demote_self');
     db()->prepare("UPDATE users SET role=? WHERE id=?")->execute([$role, $id]);
+    out(['ok' => true]);
+}
+
+if ($a === 'reviews') {
+    $status = (string)($_GET['status'] ?? 'pending');
+    $args = [];
+    $sql = "SELECT id,name,city,service,stars,text,phone,status,created_at,reviewed_at FROM reviews";
+    if (in_array($status, REVIEW_STATUSES, true)) { $sql .= " WHERE status=?"; $args[] = $status; }
+    $st = db()->prepare($sql . " ORDER BY created_at DESC LIMIT 300"); $st->execute($args);
+    $counts = db()->query("SELECT status, COUNT(*) c FROM reviews GROUP BY status")->fetchAll(PDO::FETCH_KEY_PAIR);
+    out(['ok' => true, 'reviews' => $st->fetchAll(), 'counts' => $counts]);
+}
+
+if ($a === 'review_set') {
+    $d = input(); $id = (int)($d['id'] ?? 0); $status = str($d, 'status', 12);
+    if (!in_array($status, REVIEW_STATUSES, true)) fail(422, 'bad_status');
+    db()->prepare("UPDATE reviews SET status=?, reviewed_at=NOW() WHERE id=?")->execute([$status, $id]);
+    out(['ok' => true]);
+}
+
+if ($a === 'review_delete') {
+    $d = input();
+    db()->prepare("DELETE FROM reviews WHERE id=?")->execute([(int)($d['id'] ?? 0)]);
     out(['ok' => true]);
 }
 

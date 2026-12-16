@@ -35,19 +35,16 @@
     } else vid.remove();
   }
 
-  /* آراء العملاء: بتظهر بس التقييمات الحقيقية اللي اتراجعت واتضافت في REVIEWS. لو القائمة فاضية بيظهر زر «شاركنا تقييمك» بس */
+  /* آراء العملاء: التقييمات بتتبعت من فورم في الموقع وبتتحفظ «قيد المراجعة».
+     مفيش تقييم بيظهر غير بعد ما الإدارة توافق عليه من admin.html (تبويب التقييمات). */
   const rv = $("reviews");
   if (rv) {
     const EN = document.documentElement.lang === "en";
     const pick = (r, k) => (EN && r[k + "_en"]) || r[k] || "";
     const quote = '<svg class="t-q" viewBox="0 0 32 32" aria-hidden="true"><path d="M13 7C7.5 8.6 4 13 4 18.5V25h9v-9H8.3c.4-3.3 2.4-5.6 5.7-6.6zm15 0c-5.5 1.6-9 6-9 11.5V25h9v-9h-4.7c.4-3.3 2.4-5.6 5.7-6.6z" fill="currentColor"/></svg>';
     const pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
-    const reviewBtn = SITE.googleReviewUrl
-      ? `<a class="btn" href="${SITE.googleReviewUrl}" target="_blank" rel="noopener">${T("اكتب تقييمك على جوجل", "Review us on Google")}</a>`
-      : `<a class="btn" href="${wa(T("مرحبًا، أحب أشارك تقييمي لتجربتنا مع زينوفا:", "Hello, I would like to share our review of working with Zainova:"))}" target="_blank" rel="noopener">${T("شاركنا تقييمك", "Share your review")}</a>`;
-    if (!REVIEWS.length) {
-      rv.innerHTML = `<div class="rv-empty card"><h3>${T("رأيك يهمنا", "Your feedback matters")}</h3><p>${T("تعاملت معنا؟ شاركنا تجربتك، ونراجع التقييمات قبل نشرها.", "Worked with us? Share your experience. We review every submission before publishing it.")}</p>${reviewBtn}</div>`;
-    } else rv.innerHTML = `<div class="t-grid">${REVIEWS.map((r) => `
+    const btn = `<button type="button" class="btn" data-review-open>${T("شاركنا تقييمك", "Share your review")}</button>`;
+    const card = (r) => `
       <article class="t-card">
         ${quote}
         ${r.stars ? `<span class="st" aria-label="${r.stars}/5">${"★".repeat(r.stars)}<i>${"★".repeat(5 - r.stars)}</i></span>` : ""}
@@ -58,8 +55,64 @@
           ${r.name ? `<b class="t-name">${esc(pick(r, "name"))}</b>` : ""}
         </div>
         ${r.reply ? `<div class="rreply"><b>${T("رد زينوفا:", "Reply from Zainova:")}</b> ${esc(r.reply)}</div>` : ""}
-      </article>`).join("")}</div>
-      <div class="t-cta">${reviewBtn}</div>`;
+      </article>`;
+    const render = (list) => {
+      rv.innerHTML = list.length
+        ? `<div class="t-grid">${list.map(card).join("")}</div><div class="t-cta">${btn}</div>`
+        : `<div class="rv-empty card"><h3>${T("رأيك يهمنا", "Your feedback matters")}</h3><p>${T("تعاملت معنا؟ شاركنا تجربتك، ونراجع التقييمات قبل نشرها.", "Worked with us? Share your experience. We review every submission before publishing it.")}</p>${btn}</div>`;
+    };
+    render(REVIEWS);
+
+    /* التقييمات المعتمدة من السيرفر: بتتحمل بس لما الزائر يقرب من القسم علشان السرعة */
+    const load = () => {
+      if (typeof API === "undefined") return;
+      API.call("reviews.php?a=list").then((r) => { if (r.ok && r.reviews.length) render([...REVIEWS, ...r.reviews]); });
+    };
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: "600px" });
+      io.observe(rv);
+    } else load();
+
+    /* فورم التقييم: بيتبني بس لما حد يدوس على الزرار */
+    let dlg;
+    const openForm = () => {
+      if (!dlg) {
+        const svcs = SERVICES.map((x) => `<option>${esc(x.title)}</option>`).join("");
+        const cities = [T("الرياض", "Riyadh"), T("الدمام", "Dammam"), T("الخبر", "Khobar"), T("مدينة أخرى", "Other city")].map((c) => `<option>${c}</option>`).join("");
+        const starsIn = [5, 4, 3, 2, 1].map((n) => `<input type="radio" name="stars" id="rs${n}" value="${n}"${n === 5 ? " checked" : ""}><label for="rs${n}" title="${n}/5">★</label>`).join("");
+        document.body.insertAdjacentHTML("beforeend", `
+          <dialog class="modal rv-modal" id="review-dialog" aria-labelledby="rv-title">
+            <form method="dialog" class="modal-close-form"><button class="modal-x" aria-label="${T("إغلاق", "Close")}">×</button></form>
+            <h3 id="rv-title">${T("شاركنا تقييمك", "Share your review")}</h3>
+            <p class="muted">${T("تقييمك بيوصل للإدارة، ومش بيظهر على الموقع غير بعد المراجعة.", "Your review goes to our team and appears on the site only after it is reviewed.")}</p>
+            <form class="stack" id="review-form" novalidate>
+              <fieldset class="rv-stars"><legend>${T("تقييمك", "Your rating")}</legend><div class="rv-stars-in">${starsIn}</div></fieldset>
+              <label>${T("الخدمة", "Service")}<select name="service"><option value="">${T("اختر الخدمة", "Choose a service")}</option>${svcs}</select></label>
+              <label>${T("المدينة", "City")}<select name="city">${cities}</select></label>
+              <label>${T("تجربتك معنا", "Your experience")}<textarea name="text" rows="4" minlength="10" maxlength="800" required></textarea></label>
+              <label>${T("الاسم (اختياري، بيظهر مع التقييم)", "Name (optional, shown with the review)")}<input name="name" maxlength="80" autocomplete="given-name"></label>
+              <label>${T("الجوال (اختياري، للتأكد من التعامل ومش بيظهر)", "Mobile (optional, to verify the job; never shown)")}<input name="phone" type="tel" dir="ltr" maxlength="30" autocomplete="tel"></label>
+              <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+              <button class="btn" type="submit">${T("إرسال التقييم", "Send review")}</button>
+              <p class="form-msg" aria-live="polite"></p>
+            </form>
+          </dialog>`);
+        dlg = $("review-dialog");
+        const f = $("review-form"), msg = f.querySelector(".form-msg");
+        f.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const d = Object.fromEntries(new FormData(f));
+          if ((d.text || "").trim().length < 10) { msg.className = "form-msg err"; msg.textContent = T("اكتب تجربتك في جملة على الأقل.", "Please write at least one sentence."); return; }
+          const b = f.querySelector("[type=submit]"); b.disabled = true;
+          const r = await API.call("reviews.php?a=create", { ...d, stars: Number(d.stars) });
+          b.disabled = false;
+          if (r.ok) { f.reset(); f.hidden = true; dlg.querySelector(".muted").textContent = T("شكرًا لك! وصلنا تقييمك، وهيظهر على الموقع بعد المراجعة.", "Thank you! We received your review. It will appear on the site after review."); }
+          else { msg.className = "form-msg err"; msg.textContent = typeof apiError === "function" ? apiError(r) : T("حصل خطأ، حاول مرة أخرى.", "Something went wrong, please try again."); }
+        });
+      }
+      dlg.showModal();
+    };
+    rv.addEventListener("click", (e) => { if (e.target.closest("[data-review-open]")) openForm(); });
   }
 
   /* اسم الشركة ضخم في آخر الفوتر */
