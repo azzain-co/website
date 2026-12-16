@@ -7,8 +7,8 @@ const asset = (p) => (!p || /^(https?:|data:|\/)/.test(p) ? p : BASE + p);
 const EN_PAGES = ["index.html", "about.html", "projects.html", "contact.html", "privacy.html", "track.html", "work-warranty.html"];
 const langSwitchHref = () => {
   const file = location.pathname.split("/").pop() || "index.html";
-  if (LANG === "en") return "../" + file;
-  return "en/" + (EN_PAGES.includes(file) ? file : "index.html");
+  if (LANG === "en") return "/" + (file === "index.html" ? "" : file);
+  return "/en/" + (EN_PAGES.includes(file) && file !== "index.html" ? file : "");
 };
 
 /* لو صورة خارجية ماتحملتش، اعرض الصورة المؤقتة المحلية (data-fallback) */
