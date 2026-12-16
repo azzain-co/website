@@ -30,6 +30,7 @@ const API_ERRORS = {
   email_taken: T("البريد ده مسجل بالفعل، سجّل دخول أو استرجع كلمة المرور.", "This email is already registered. Log in or reset your password."),
   wrong_credentials: T("البريد أو كلمة المرور غير صحيحة.", "Wrong email or password."),
   too_many: T("محاولات كثيرة، انتظر شوية وحاول تاني.", "Too many attempts, please wait and try again."),
+  login_locked: T("أُوقف الدخول مؤقتًا لمدة 15 دقيقة بعد 3 محاولات خاطئة. يمكنك استخدام «نسيت كلمة المرور» الآن.", "Login is paused for 15 minutes after 3 wrong attempts. You can use “Forgot password” now."),
   invalid_token: T("رابط إعادة التعيين غير صالح أو انتهت صلاحيته.", "This reset link is invalid or expired."),
   login_required: T("سجّل دخول الأول.", "Please log in first."),
   admin_only: T("الصفحة دي للإدارة فقط.", "Admins only."),
