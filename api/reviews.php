@@ -39,7 +39,9 @@ if ($a === 'create') {
     $text = str($d, 'text', 800);
     $stars = (int)($d['stars'] ?? 0);
     $phone = norm_phone(str($d, 'phone', 30));
-    if (mb_strlen($text) < 10 || $stars < 1 || $stars > 5) fail(422, 'invalid_input');
+    $name_in = str($d, 'name', 80);
+    if (mb_strlen($text) < 10 || $stars < 1 || $stars > 5 || mb_strlen($name_in) < 2
+        || !preg_match('/^\+?\d{9,15}$/', $phone)) fail(422, 'invalid_input');
     note_attempt('review', client_ip());
     $name = str($d, 'name', 80); $city = str($d, 'city', 60); $service = str($d, 'service', 80);
     db()->prepare("INSERT INTO reviews (name,city,service,stars,text,phone) VALUES (?,?,?,?,?,?)")
