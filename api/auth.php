@@ -37,7 +37,9 @@ if ($a === 'login') {
     $d = input();
     $email = strtolower(str($d, 'email', 190));
     $pass = isset($d['password']) && is_string($d['password']) ? $d['password'] : '';
-    if (too_many('login_ip', client_ip(), 20, 15) || too_many('login_email', $email, 8, 15)) fail(429, 'too_many');
+    /* Lockout: 3 wrong passwords for one email (or 20 from one device) = 15 minutes without login.
+       A correct login or a password reset clears that email's counter. */
+    if (too_many('login_ip', client_ip(), 20, 15) || too_many('login_email', $email, 3, 15)) fail(429, 'login_locked');
     $st = db()->prepare("SELECT id,email,password_hash FROM users WHERE email=?"); $st->execute([$email]);
     $u = $st->fetch();
     if (!$u || !password_verify($pass, $u['password_hash'])) {
@@ -47,6 +49,7 @@ if ($a === 'login') {
     if (password_needs_rehash($u['password_hash'], PASSWORD_DEFAULT)) {
         db()->prepare("UPDATE users SET password_hash=? WHERE id=?")->execute([password_hash($pass, PASSWORD_DEFAULT), $u['id']]);
     }
+    db()->prepare("DELETE FROM attempts WHERE kind='login_email' AND k=?")->execute([$email]);
     db()->prepare("UPDATE users SET last_login_at=NOW() WHERE id=?")->execute([$u['id']]);
     link_requests((int)$u['id'], $u['email']);
     start_session(); session_regenerate_id(true); $_SESSION['uid'] = (int)$u['id'];
@@ -110,6 +113,8 @@ if ($a === 'reset') {
     if (!$uid) fail(400, 'invalid_token');
     db()->prepare("UPDATE users SET password_hash=? WHERE id=?")->execute([password_hash($pass, PASSWORD_DEFAULT), $uid]);
     db()->prepare("DELETE FROM password_resets WHERE user_id=?")->execute([$uid]);
+    $st = db()->prepare("SELECT email FROM users WHERE id=?"); $st->execute([$uid]);
+    db()->prepare("DELETE FROM attempts WHERE kind='login_email' AND k=?")->execute([(string)$st->fetchColumn()]);
     out(['ok' => true]);
 }
 
