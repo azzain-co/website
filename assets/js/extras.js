@@ -84,14 +84,14 @@
           <dialog class="modal rv-modal" id="review-dialog" aria-labelledby="rv-title">
             <form method="dialog" class="modal-close-form"><button class="modal-x" aria-label="${T("إغلاق", "Close")}">×</button></form>
             <h3 id="rv-title">${T("شاركنا تقييمك", "Share your review")}</h3>
-            <p class="muted">${T("تقييمك بيوصل للإدارة، ومش بيظهر على الموقع غير بعد المراجعة.", "Your review goes to our team and appears on the site only after it is reviewed.")}</p>
+            <p class="muted" hidden></p>
             <form class="stack" id="review-form" novalidate>
               <fieldset class="rv-stars"><legend>${T("تقييمك", "Your rating")}</legend><div class="rv-stars-in">${starsIn}</div></fieldset>
               <label>${T("الخدمة", "Service")}<select name="service"><option value="">${T("اختر الخدمة", "Choose a service")}</option>${svcs}</select></label>
               <label>${T("المدينة", "City")}<select name="city">${cities}</select></label>
               <label>${T("تجربتك معنا", "Your experience")}<textarea name="text" rows="4" minlength="10" maxlength="800" required></textarea></label>
-              <label>${T("الاسم (اختياري، بيظهر مع التقييم)", "Name (optional, shown with the review)")}<input name="name" maxlength="80" autocomplete="given-name"></label>
-              <label>${T("الجوال (اختياري، للتأكد من التعامل ومش بيظهر)", "Mobile (optional, to verify the job; never shown)")}<input name="phone" type="tel" dir="ltr" maxlength="30" autocomplete="tel"></label>
+              <label>${T("الاسم (يظهر مع التقييم)", "Name (shown with the review)")}<input name="name" minlength="2" maxlength="80" autocomplete="name" required></label>
+              <label>${T("رقم الجوال (للتأكد من التعامل، ولا يظهر للزوار)", "Mobile number (to verify the job; never shown)")}<input name="phone" type="tel" dir="ltr" inputmode="tel" minlength="9" maxlength="20" placeholder="05xxxxxxxx" autocomplete="tel" required></label>
               <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
               <button class="btn" type="submit">${T("إرسال التقييم", "Send review")}</button>
               <p class="form-msg" aria-live="polite"></p>
@@ -103,10 +103,12 @@
           e.preventDefault();
           const d = Object.fromEntries(new FormData(f));
           if ((d.text || "").trim().length < 10) { msg.className = "form-msg err"; msg.textContent = T("اكتب تجربتك في جملة على الأقل.", "Please write at least one sentence."); return; }
+          if ((d.name || "").trim().length < 2) { msg.className = "form-msg err"; msg.textContent = T("اكتب اسمك من فضلك.", "Please enter your name."); return; }
+          if (!/^\+?\d{9,15}$/.test((d.phone || "").replace(/[\s()-]/g, ""))) { msg.className = "form-msg err"; msg.textContent = T("اكتب رقم جوال صحيح، مثل 05xxxxxxxx.", "Please enter a valid mobile number."); return; }
           const b = f.querySelector("[type=submit]"); b.disabled = true;
           const r = await API.call("reviews.php?a=create", { ...d, stars: Number(d.stars) });
           b.disabled = false;
-          if (r.ok) { f.reset(); f.hidden = true; dlg.querySelector(".muted").textContent = T("شكرًا لك! وصلنا تقييمك، وهيظهر على الموقع بعد المراجعة.", "Thank you! We received your review. It will appear on the site after review."); }
+          if (r.ok) { f.reset(); f.hidden = true; f.style.display = "none"; const ok = dlg.querySelector(".muted"); ok.hidden = false; ok.className = "rv-done"; ok.textContent = T("جارٍ نشر تقييمك، ونحن ممتنون لك جدًا على تجربتك معنا.", "Your review is being published. Thank you so much for sharing your experience with us."); }
           else { msg.className = "form-msg err"; msg.textContent = typeof apiError === "function" ? apiError(r) : T("حصل خطأ، حاول مرة أخرى.", "Something went wrong, please try again."); }
         });
       }
