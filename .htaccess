@@ -3,6 +3,11 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.azzain\.co$ [NC]
 RewriteRule ^(.*)$ https://azzain.co/$1 [R=301,L]
 
+# الرابط الأساسي للرئيسية بدون index.html (عربي وإنجليزي): /index.html -> /  و  /en/index.html -> /en/
+# THE_REQUEST = اللي الزائر كتبه فعلًا، فالفتح الداخلي لـ / (DirectoryIndex) مش بيعمل حلقة توجيه
+RewriteCond %{THE_REQUEST} \s/(en/)?index\.html[\s?]
+RewriteRule ^ /%1 [R=301,L]
+
 # Hide repository files that are not part of the website
 <FilesMatch "^(README\.md|LICENSE|CHANGES-AR\.md|CLAUDE\.md|PLUMBING-PLAN-AR\.md|ELECTRICAL-EXTRA-PLAN-AR\.md|POOLS-PLAN-AR\.md|PEST-PLAN-AR\.md)$">
   Require all denied
