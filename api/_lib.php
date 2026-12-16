@@ -81,8 +81,14 @@ function migrate(PDO $pdo): void {
         status VARCHAR(12) NOT NULL DEFAULT 'pending',
         created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
         reviewed_at DATETIME NULL,
-        INDEX (status)
+        request_id INT UNSIGNED NULL,
+        verified TINYINT(1) NOT NULL DEFAULT 0,
+        INDEX (status), UNIQUE KEY uniq_request (request_id)
     ) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+    /* Added 2026-12: verified reviews from a private invite link (one review per request). */
+    if (!$pdo->query("SHOW COLUMNS FROM reviews LIKE 'verified'")->fetch()) {
+        $pdo->exec("ALTER TABLE reviews ADD request_id INT UNSIGNED NULL, ADD verified TINYINT(1) NOT NULL DEFAULT 0, ADD UNIQUE KEY uniq_request (request_id)");
+    }
     $pdo->exec("CREATE TABLE IF NOT EXISTS password_resets (
         token_hash CHAR(64) PRIMARY KEY,
         user_id INT UNSIGNED NOT NULL,
@@ -95,6 +101,29 @@ function migrate(PDO $pdo): void {
         at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
         INDEX (kind, k, at)
     ) DEFAULT CHARSET=utf8mb4");
+}
+
+/* ---------- Review invite links ----------
+   A private link per customer request: /?review=<request id>.<token>
+   The token is an HMAC keyed by server-only config, so it can't be guessed or changed to another request.
+   A review sent through it is marked verified and tied to the request (one review per request). */
+function invite_token(int $reqId, string $created): string {
+    $key = hash('sha256', 'review-invite|' . cfg()['db_pass'] . '|' . (cfg()['admin_setup_code'] ?? ''));
+    return substr(hash_hmac('sha256', $reqId . '|' . $created, $key), 0, 32);
+}
+function invite_url(int $reqId, string $created): string {
+    return rtrim(cfg()['site_url'] ?? 'https://azzain.co', '/') . '/?review=' . $reqId . '.' . invite_token($reqId, $created) . '#testimonials';
+}
+function invite_find(string $code): ?array { // null = wrong or missing link
+    if (!preg_match('/^(\d{1,10})\.([0-9a-f]{32})$/', $code, $m)) return null;
+    $st = db()->prepare("SELECT id,ref,name,title,type,created_at FROM requests WHERE id=?");
+    $st->execute([(int)$m[1]]);
+    $r = $st->fetch();
+    if (!$r || !hash_equals(invite_token((int)$r['id'], $r['created_at']), $m[2])) return null;
+    $st = db()->prepare("SELECT 1 FROM reviews WHERE request_id=?");
+    $st->execute([(int)$r['id']]);
+    $r['used'] = (bool)$st->fetchColumn();
+    return $r;
 }
 
 /* ---------- HTTP helpers ---------- */

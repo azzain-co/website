@@ -134,13 +134,29 @@
           <button class="btn" type="submit">حفظ</button>
           <p class="form-msg" aria-live="polite"></p>
         </form>
-        ${id ? `<h4>تحديثات تظهر للعميل</h4>
+        ${id ? `<div class="adm-inv"><h4>رابط تقييم خاص بالعميل</h4>
+          <p class="muted small">ابعته للعميل بعد انتهاء الشغل. التقييم اللي يوصل منه بيظهر عليه «عميل موثّق ✓». كل طلب له تقييم واحد بس.</p>
+          <button type="button" class="btn btn-sm" id="inv-make">إنشاء رابط التقييم</button><div id="inv-out"></div></div>
+          <h4>تحديثات تظهر للعميل</h4>
           <ul class="updates">${(x.updates || []).map((u) => `<li><time>${date(u.created_at)}</time> ${esc(u.text)} <button type="button" class="link-btn" data-del="${u.id}">حذف</button></li>`).join("") || '<li class="muted">لا توجد تحديثات بعد.</li>'}</ul>
           <form class="quote-form" id="upd-form"><label>تحديث جديد<input name="text" required maxlength="1000" placeholder="مثال: تم الانتهاء من أعمال الكهرباء في الدور الثالث"></label>
           <button class="btn btn-sm" type="submit">إضافة التحديث</button><p class="form-msg" aria-live="polite"></p></form>` : ""}`;
       $("#req-form", det).addEventListener("submit", (e) => {
         e.preventDefault();
         submit(e.target, "admin.php?a=save", { ...data(e.target), id }, (r) => { loadList(); openReq(r.id); });
+      });
+      const im = $("#inv-make", det);
+      if (im) im.addEventListener("click", async () => {
+        const r = await API.call(`admin.php?a=review_invite&id=${id}`), out = $("#inv-out", det);
+        if (!r.ok) { out.innerHTML = `<p class="form-msg err">${esc(apiError(r))}</p>`; return; }
+        const first = String(x.name || "").trim().split(/\s+/)[0] || "";
+        const txt = `مرحبًا${first ? " " + first : ""}، شكرًا لثقتك في زينوفا. يسعدنا تقييم تجربتك معنا من هذا الرابط:\n${r.url}`;
+        const ph = String(x.phone || "").replace(/\D/g, "").replace(/^00/, "").replace(/^0(5\d{8})$/, "966$1");
+        out.innerHTML = `${r.used ? '<p class="form-msg ok">العميل ده قيّم بالفعل ✓</p>' : ""}
+          <input class="inv-url" readonly dir="ltr" value="${esc(r.url)}">
+          <div class="adm-rv-act"><button type="button" class="btn btn-sm btn-outline-dark" id="inv-copy">نسخ الرابط</button>
+          ${ph.length >= 11 ? `<a class="btn btn-sm" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent(txt)}">إرسال واتساب</a>` : ""}</div>`;
+        $("#inv-copy", det).addEventListener("click", (e) => { const i = $(".inv-url", det); i.select(); (navigator.clipboard ? navigator.clipboard.writeText(r.url) : Promise.resolve(document.execCommand("copy"))).then(() => { e.target.textContent = "تم النسخ ✓"; }); });
       });
       const uf = $("#upd-form", det);
       if (uf) uf.addEventListener("submit", (e) => { e.preventDefault(); submit(uf, "admin.php?a=add_update", { id, text: data(uf).text }, () => openReq(id)); });
@@ -179,7 +195,7 @@
       $("#rv-pending-n").textContent = r.counts.pending ? `(${r.counts.pending})` : "";
       $("#adm-rv-status").innerHTML = Object.keys(RV).map((k) => `<button type="button" class="chip${k === rvStatus ? " on" : ""}" data-rs="${k}">${RV[k]} <b>${r.counts[k] || 0}</b></button>`).join("");
       el.innerHTML = r.reviews.length ? r.reviews.map((x) => `<article class="card adm-rv">
-          <div class="adm-rv-top"><span class="st">${"★".repeat(x.stars)}<i>${"★".repeat(5 - x.stars)}</i></span><span class="muted">${date(x.created_at)}</span></div>
+          <div class="adm-rv-top"><span class="st">${"★".repeat(x.stars)}<i>${"★".repeat(5 - x.stars)}</i></span>${Number(x.verified) ? `<span class="t-ver">✓ عميل موثّق${x.request_ref ? " · " + esc(x.request_ref) : ""}</span>` : ""}<span class="muted">${date(x.created_at)}</span></div>
           <p>${esc(x.text)}</p>
           <p class="muted">${[x.name, x.service, x.city].filter(Boolean).map(esc).join(" · ") || "بدون اسم"}${x.phone ? ` · <span dir="ltr">${esc(x.phone)}</span> (لا يظهر)` : ""}</p>
           <div class="adm-rv-act">

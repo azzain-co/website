@@ -53,6 +53,7 @@
           ${pick(r, "service") ? `<span class="t-svc">${esc(pick(r, "service"))}</span>` : ""}
           ${pick(r, "city") ? `<span class="t-city">${pin}${esc(pick(r, "city"))}</span>` : ""}
           ${r.name ? `<b class="t-name">${esc(pick(r, "name"))}</b>` : ""}
+          ${r.verified ? `<span class="t-ver" title="${T("تقييم من عميل نفّذنا له عملًا", "Review from a customer we did a job for")}">✓ ${T("عميل موثّق", "Verified customer")}</span>` : ""}
         </div>
         ${r.reply ? `<div class="rreply"><b>${T("رد زينوفا:", "Reply from Zainova:")}</b> ${esc(r.reply)}</div>` : ""}
       </article>`;
@@ -72,6 +73,11 @@
       const io = new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: "600px" });
       io.observe(rv);
     } else load();
+
+    /* رابط التقييم الخاص بالعميل: /?review=<رقم الطلب>.<توقيع> بيفتح الفورم على طول،
+       والتقييم اللي بيتبعت منه بيتعلّم «عميل موثّق». */
+    let invite = "", inviteName = "";
+    const code = new URLSearchParams(location.search).get("review") || "";
 
     /* فورم التقييم: بيتبني بس لما حد يدوس على الزرار */
     let dlg;
@@ -106,15 +112,27 @@
           if ((d.name || "").trim().length < 2) { msg.className = "form-msg err"; msg.textContent = T("اكتب اسمك من فضلك.", "Please enter your name."); return; }
           if (!/^\+?\d{9,15}$/.test((d.phone || "").replace(/[\s()-]/g, ""))) { msg.className = "form-msg err"; msg.textContent = T("اكتب رقم جوال صحيح، مثل 05xxxxxxxx.", "Please enter a valid mobile number."); return; }
           const b = f.querySelector("[type=submit]"); b.disabled = true;
-          const r = await API.call("reviews.php?a=create", { ...d, stars: Number(d.stars) });
+          const r = await API.call("reviews.php?a=create", { ...d, stars: Number(d.stars), ...(invite ? { invite } : {}) });
           b.disabled = false;
-          if (r.ok) { f.reset(); f.hidden = true; f.style.display = "none"; const ok = dlg.querySelector(".muted"); ok.hidden = false; ok.className = "rv-done"; ok.textContent = T("جارٍ نشر تقييمك، ونحن ممتنون لك جدًا على تجربتك معنا.", "Your review is being published. Thank you so much for sharing your experience with us."); }
+          if (r.ok) { invite = ""; f.reset(); f.hidden = true; f.style.display = "none"; const ok = dlg.querySelector(".muted"); ok.hidden = false; ok.className = "rv-done"; ok.textContent = T("جارٍ نشر تقييمك، ونحن ممتنون لك جدًا على تجربتك معنا.", "Your review is being published. Thank you so much for sharing your experience with us."); }
           else { msg.className = "form-msg err"; msg.textContent = typeof apiError === "function" ? apiError(r) : T("حصل خطأ، حاول مرة أخرى.", "Something went wrong, please try again."); }
         });
+      }
+      if (invite) {
+        $("rv-title").textContent = inviteName ? T(`مرحبًا ${inviteName}، قيّم تجربتك معنا`, `Hi ${inviteName}, rate your experience`) : T("قيّم تجربتك معنا", "Rate your experience");
+        const n = dlg.querySelector("[name=name]"); if (inviteName && !n.value) n.value = inviteName;
       }
       dlg.showModal();
     };
     rv.addEventListener("click", (e) => { if (e.target.closest("[data-review-open]")) openForm(); });
+    if (/^\d{1,10}\.[0-9a-f]{32}$/.test(code) && typeof API !== "undefined") {
+      history.replaceState(null, "", location.pathname + location.hash); // الرابط الخاص ما يفضلش ظاهر في الشريط
+      API.call("reviews.php?a=invite&code=" + code).then((r) => {
+        if (r.ok && !r.used) { invite = code; inviteName = r.name || ""; }
+        openForm();
+        if (!r.ok || r.used) { const m = dlg.querySelector(".form-msg"); m.className = "form-msg err"; m.textContent = apiError(r.ok ? { error: "already_reviewed" } : r); }
+      });
+    }
   }
 
   /* اسم الشركة ضخم في آخر الفوتر */
