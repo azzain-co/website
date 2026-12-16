@@ -52,3 +52,5 @@
 .account-link{font-weight:700}
 .adm-dialog{margin:auto;inset:0}
 .auth-form[hidden]{display:none!important}
+.adm-inv{border:1px dashed var(--primary);border-radius:var(--radius);padding:12px 14px;margin:14px 0;display:grid;gap:8px}.adm-inv h4{margin:0}
+.inv-url{width:100%;padding:9px 10px;border:1px solid #ddd;border-radius:8px;font:inherit;font-size:.85rem;margin:6px 0}

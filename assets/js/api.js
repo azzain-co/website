@@ -37,6 +37,8 @@ const API_ERRORS = {
   bad_ref: T("رقم المشروع: حروف إنجليزية كبيرة وأرقام وشرطة فقط (3-20).", "Project number: capital letters, digits and dashes (3-20)."),
   no_such_user: T("مفيش حساب بالبريد ده.", "No account with this email."),
   cannot_demote_self: T("مينفعش تشيل صلاحية الإدارة من حسابك.", "You can't remove your own admin role."),
+  bad_link: T("رابط التقييم غير صالح. يمكنك إرسال تقييمك من الفورم العام.", "This review link is not valid. You can still use the public form."),
+  already_reviewed: T("تم استلام تقييم لهذا الطلب مسبقًا. شكرًا لك.", "A review for this job was already received. Thank you."),
   not_configured: T("النظام لسه مش متجهز على السيرفر.", "The system is not configured on the server yet.")
 };
 const apiError = (r) => API_ERRORS[r && r.error] || T("حصل خطأ، حاول مرة أخرى.", "Something went wrong, please try again.");

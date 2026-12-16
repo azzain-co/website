@@ -90,11 +90,19 @@ if ($a === 'set_role') {
 if ($a === 'reviews') {
     $status = (string)($_GET['status'] ?? 'pending');
     $args = [];
-    $sql = "SELECT id,name,city,service,stars,text,phone,status,created_at,reviewed_at FROM reviews";
-    if (in_array($status, REVIEW_STATUSES, true)) { $sql .= " WHERE status=?"; $args[] = $status; }
-    $st = db()->prepare($sql . " ORDER BY created_at DESC LIMIT 300"); $st->execute($args);
+    $sql = "SELECT v.id,v.name,v.city,v.service,v.stars,v.text,v.phone,v.status,v.created_at,v.reviewed_at,v.verified,v.request_id,r.ref AS request_ref
+        FROM reviews v LEFT JOIN requests r ON r.id=v.request_id";
+    if (in_array($status, REVIEW_STATUSES, true)) { $sql .= " WHERE v.status=?"; $args[] = $status; }
+    $st = db()->prepare($sql . " ORDER BY v.created_at DESC LIMIT 300"); $st->execute($args);
     $counts = db()->query("SELECT status, COUNT(*) c FROM reviews GROUP BY status")->fetchAll(PDO::FETCH_KEY_PAIR);
     out(['ok' => true, 'reviews' => $st->fetchAll(), 'counts' => $counts]);
+}
+
+if ($a === 'review_invite') { // private review link for one request, to send to that customer
+    $st = db()->prepare("SELECT id,created_at FROM requests WHERE id=?");
+    $st->execute([(int)($_GET['id'] ?? 0)]); $r = $st->fetch(); if (!$r) fail(404, 'not_found');
+    $st = db()->prepare("SELECT 1 FROM reviews WHERE request_id=?"); $st->execute([(int)$r['id']]);
+    out(['ok' => true, 'url' => invite_url((int)$r['id'], $r['created_at']), 'used' => (bool)$st->fetchColumn()]);
 }
 
 if ($a === 'review_set') {

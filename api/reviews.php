@@ -15,7 +15,7 @@ function mod_token(int $id, string $created): string {
     return hash_hmac('sha256', $id . '|' . $created, $key);
 }
 function mod_find(int $id, string $t): ?array { // null = wrong, expired or missing link
-    $st = db()->prepare("SELECT id,name,city,service,stars,text,phone,status,created_at FROM reviews WHERE id=? AND created_at > (NOW() - INTERVAL " . MOD_DAYS . " DAY)");
+    $st = db()->prepare("SELECT id,name,city,service,stars,text,phone,status,created_at,verified FROM reviews WHERE id=? AND created_at > (NOW() - INTERVAL " . MOD_DAYS . " DAY)");
     $st->execute([$id]);
     $r = $st->fetch();
     if (!$r || $t === '' || !hash_equals(mod_token((int)$r['id'], $r['created_at']), $t)) return null;
@@ -27,9 +27,18 @@ function mod_url(int $id, string $created): string {
 }
 
 if ($a === 'list') { // public: approved reviews only
-    $rows = db()->query("SELECT name,city,service,stars,text FROM reviews WHERE status='approved' ORDER BY reviewed_at DESC, id DESC LIMIT 30")->fetchAll();
-    foreach ($rows as &$r) $r['stars'] = (int)$r['stars'];
+    $rows = db()->query("SELECT name,city,service,stars,text,verified FROM reviews WHERE status='approved' ORDER BY reviewed_at DESC, id DESC LIMIT 30")->fetchAll();
+    foreach ($rows as &$r) { $r['stars'] = (int)$r['stars']; $r['verified'] = (bool)$r['verified']; }
     out(['ok' => true, 'reviews' => $rows]);
+}
+
+if ($a === 'invite') { // checks a private invite link before the form opens; returns only the first name
+    if (too_many('review_inv', client_ip(), 30, 60)) fail(429, 'too_many');
+    note_attempt('review_inv', client_ip());
+    $r = invite_find((string)($_GET['code'] ?? ''));
+    if (!$r) fail(404, 'bad_link');
+    $first = preg_split('/\s+/u', trim((string)$r['name']))[0] ?? '';
+    out(['ok' => true, 'name' => $first, 'used' => $r['used']]);
 }
 
 if ($a === 'create') {
@@ -44,14 +53,26 @@ if ($a === 'create') {
         || !preg_match('/^\+?\d{9,15}$/', $phone)) fail(422, 'invalid_input');
     note_attempt('review', client_ip());
     $name = str($d, 'name', 80); $city = str($d, 'city', 60); $service = str($d, 'service', 80);
-    db()->prepare("INSERT INTO reviews (name,city,service,stars,text,phone) VALUES (?,?,?,?,?,?)")
-        ->execute([$name, $city, $service, $stars, $text, $phone]);
+    $inv = null;
+    if (str($d, 'invite', 60) !== '') {
+        $inv = invite_find(str($d, 'invite', 60));
+        if (!$inv) fail(422, 'bad_link');
+        if ($inv['used']) fail(409, 'already_reviewed');
+    }
+    try {
+        db()->prepare("INSERT INTO reviews (name,city,service,stars,text,phone,request_id,verified) VALUES (?,?,?,?,?,?,?,?)")
+            ->execute([$name, $city, $service, $stars, $text, $phone, $inv ? (int)$inv['id'] : null, $inv ? 1 : 0]);
+    } catch (PDOException $e) {
+        if ($e->getCode() === '23000') fail(409, 'already_reviewed');
+        throw $e;
+    }
     $id = (int)db()->lastInsertId();
     $notify = cfg()['notify_email'] ?? '';
     if ($notify !== '') {
         $created = (string)db()->query("SELECT created_at FROM reviews WHERE id=" . $id)->fetchColumn();
         $stars_txt = str_repeat('★', $stars) . str_repeat('☆', 5 - $stars);
-        $body = "وصل تقييم جديد على الموقع، ومش هيظهر غير لما توافق عليه.\n\n"
+        $body = ($inv ? "✓ عميل موثّق: التقييم جاي من رابط التقييم الخاص بطلب" . ($inv['ref'] ? ' ' . $inv['ref'] : ' رقم ' . $inv['id']) . " (" . $inv['name'] . ").\n\n" : "")
+            . "وصل تقييم جديد على الموقع، ومش هيظهر غير لما توافق عليه.\n\n"
             . "التقييم: $stars_txt ($stars/5)\n"
             . ($name !== '' ? "الاسم: $name\n" : '')
             . ($service !== '' ? "الخدمة: $service\n" : '')
@@ -60,7 +81,7 @@ if ($a === 'create') {
             . "\n«{$text}»\n\n"
             . "للنشر أو الرفض افتح الرابط ده (صالح " . MOD_DAYS . " يوم، ومتبعتهوش لحد):\n" . mod_url($id, $created) . "\n\n"
             . "أو من لوحة التحكم: " . rtrim(cfg()['site_url'] ?? 'https://azzain.co', '/') . "/admin.html (تبويب التقييمات)";
-        send_mail($notify, "تقييم جديد $stars/5 بانتظار موافقتك", $body);
+        send_mail($notify, ($inv ? '✓ عميل موثّق: ' : '') . "تقييم جديد $stars/5 بانتظار موافقتك", $body);
     }
     out(['ok' => true]);
 }
@@ -80,7 +101,7 @@ if ($a === 'moderate') {
     echo '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>مراجعة تقييم | زينوفا</title>'
         . '<style>body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#f5f1e8;color:#2b2b2b;margin:0;padding:24px}.c{max-width:520px;margin:auto;background:#fff;border-radius:16px;border-top:4px solid #cfa95e;padding:24px;box-shadow:0 10px 30px rgba(11,59,48,.1)}h1{color:#0b3b30;font-size:1.3rem;margin:0 0 12px}.st{color:#cfa95e;font-size:1.4rem;letter-spacing:2px}.t{font-size:1.1rem;line-height:1.9;margin:12px 0}.m{color:#6b7280;font-size:.95rem}.b{display:flex;gap:10px;margin-top:20px}button{flex:1;font:inherit;font-weight:700;border:0;border-radius:12px;padding:14px;cursor:pointer}.ok{background:#0b3b30;color:#efdcab}.no{background:#fff;color:#b42318;border:2px solid #b42318}.s{margin-top:16px;font-weight:700;color:#0b3b30}.err{color:#b42318}</style></head><body><div class="c">';
     if (!$r) { echo '<h1>مراجعة تقييم</h1><p class="err">' . $e($err) . '</p></div></body></html>'; exit; }
-    echo '<h1>مراجعة تقييم</h1><div class="st">' . str_repeat('★', (int)$r['stars']) . '<span style="color:#ddd">' . str_repeat('★', 5 - (int)$r['stars']) . '</span></div>'
+    echo '<h1>مراجعة تقييم</h1>' . (!empty($r['verified']) ? '<p class="s">✓ عميل موثّق (من رابط تقييم خاص بطلب حقيقي)</p>' : '') . '<div class="st">' . str_repeat('★', (int)$r['stars']) . '<span style="color:#ddd">' . str_repeat('★', 5 - (int)$r['stars']) . '</span></div>'
         . '<p class="t">«' . $e($r['text']) . '»</p>'
         . '<p class="m">' . $e(implode(' · ', array_filter([$r['name'], $r['service'], $r['city']])) ?: 'بدون اسم') . ($r['phone'] !== '' ? ' · <span dir="ltr">' . $e($r['phone']) . '</span> (لا يظهر)' : '') . '<br>' . $e(substr($r['created_at'], 0, 16)) . '</p>'
         . '<p class="s" id="s">الحالة الآن: ' . $e($labels[$r['status']] ?? $r['status']) . '</p>'
