@@ -286,6 +286,29 @@
           </div>
         </div>`;
 
+  /* قائمة الدهانات: صفحات القسم، وصفحة الإيبوكسي المشتركة مع العزل */
+  MI.pnt_roller = "<rect x=\"3\" y=\"3\" width=\"15\" height=\"6\" rx=\"1.5\"/><path d=\"M18 6h3v5h-9v3\"/><rect x=\"10.5\" y=\"14\" width=\"3\" height=\"7\" rx=\"1\"/>";
+  MI.pnt_room = "<path d=\"M3 11 12 4l9 7\"/><path d=\"M5 10v10h14V10\"/><path d=\"M10 20v-5h4v5\"/>";
+  MI.pnt_facade = "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"1\"/><path d=\"M8 7h2M14 7h2M8 11h2M14 11h2M10 21v-5h4v5\"/>";
+  MI.pnt_floor = "<path d=\"m12 4 9 5-9 5-9-5z\"/><path d=\"m3 14 9 5 9-5\"/>";
+  MI.pnt_deco = "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"1.5\"/><path d=\"M3 9c4 0 4 4 8 4s5-5 10-4M6 21c1-4 5-3 7-5\"/>";
+  MI.pnt_drop = "<path d=\"M12 2.5c-4 5.2-7 9-7 12.3a7 7 0 0 0 14 0c0-3.3-3-7.1-7-12.3z\"/><path d=\"M9 15.5a3 3 0 0 0 3 2.5\"/>";
+  MI.pnt_office = "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"1.5\"/><path d=\"M9 7V4h6v3M3 12h18\"/>";
+  const PNT = "services/painting";
+  const pntCol = (icon, title, list) => `
+            <div class="mm-col">
+              <button type="button" class="mm-head" aria-expanded="false">${mi(icon)}<span>${title}</span><i aria-hidden="true">⌄</i></button>
+              <div class="mm-list">${list.map(([h, t, ic]) => `<a href="${h}"${here === h && h.startsWith("/" + PNT) ? ' class="active" aria-current="page"' : ""}>${mi(ic)}<span>${t}</span></a>`).join("")}</div>
+            </div>`;
+  const pntMenu = LANG !== "ar" ? "" : `
+        <div class="dd dd-mega dd-pnt">
+          <a href="/${PNT}" class="dd-top${page === "painting" ? " active" : ""}"${here === `/${PNT}` ? ' aria-current="page"' : ""}>الدهانات</a>
+          <button type="button" class="dd-btn" aria-expanded="false" aria-controls="pnt-mega" aria-label="قائمة الدهانات"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="dd-menu mega mega-2" id="pnt-mega">${pntCol("pnt_roller", "خدمات الدهانات", [["/services/painting/interior", "الدهانات الداخلية", "pnt_room"], ["/services/painting/exterior-profile", "دهان الواجهات والبروفايل", "pnt_facade"], ["/services/insulation/epoxy", "إيبوكسي الأرضيات", "pnt_floor"]])}${pntCol("pnt_deco", "حسب الحالة", [["/services/painting/interior#decorative", "دهانات ديكورية وتأثير الرخام", "pnt_deco"], ["/services/painting/interior#damp", "معالجة تقشر الدهان والرطوبة", "pnt_drop"], ["/services/painting#offices", "دهان المكاتب والمنشآت", "pnt_office"]])}
+            <a class="mm-cta" href="/${PNT}#request"><span><b>اطلب معاينة دهان</b><small>أرسل صور الجدران والمدينة والحي</small></span>${mi("check")}</a>
+          </div>
+        </div>`;
+
   /* قائمة «عن زينوفا»: من نحن ومشاريعنا والضمان والتواصل تحت قائمة واحدة، و«حسابي» أيقونة (العربي والإنجليزي) */
   MI.about = "<path d=\"M3 21h18\"/><path d=\"M5 21V7l7-4 7 4v14\"/><path d=\"M9 21v-5h6v5\"/><path d=\"M9 10h.01M15 10h.01\"/>";
   MI.projects = "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18\"/>";
@@ -324,7 +347,7 @@
       ${logo}
       <a href="${langSwitchHref()}" class="lang-m" hreflang="${T("en", "ar")}" lang="${T("en", "ar")}" aria-label="${T("Switch to English", "التبديل إلى العربية")}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg><span>${T("EN", "AR")}</span></a><button class="menu-toggle" aria-label="${T("القائمة", "Menu")}" aria-expanded="false">☰</button>
       <nav class="menu">
-        ${nav.filter(([id]) => id !== "contact" && id !== "about" && id !== "projects").map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>` + (id === "home" ? leakMenu + insMenu + polMenu + plbMenu + mrbMenu + pstMenu + movMenu + elcMenu + aboutMenu : "")).join("")}
+        ${nav.filter(([id]) => id !== "contact" && id !== "about" && id !== "projects").map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>` + (id === "home" ? leakMenu + insMenu + polMenu + plbMenu + mrbMenu + pntMenu + pstMenu + movMenu + elcMenu + aboutMenu : "")).join("")}
         ${accountLink}
         <a href="${langSwitchHref()}" class="lang-switch" hreflang="${T("en", "ar")}" lang="${T("en", "ar")}">${T("English", "العربية")}</a>
         <a href="contact.html#quote" class="btn btn-sm">${T("طلب عرض سعر", "Request a quote")}</a>
@@ -361,6 +384,7 @@
           <a href="/services/pools">خدمات المسابح</a>
           <a href="/${PLB}">السباكة الصحية</a>
           <a href="/${MRB}">تركيب الرخام والسيراميك</a>
+          <a href="/services/painting">الدهانات</a>
           <a href="/services/electrical">أعمال الكهرباء</a>
           <a href="/services/pest-control">مكافحة الحشرات والتعقيم</a>
           <a href="/services/furniture-moving">نقل العفش والأثاث</a>
@@ -492,7 +516,7 @@
     </article>`;
   /* الخدمات اللي ليها قسم كامل بتودي لصفحته، والباقي لنموذج طلب عرض السعر.
      صفحات الأقسام عربي بس، فالنسخة الإنجليزي بتودي لطلب عرض السعر بدل ما توديه لصفحة عربي */
-  const SECTION_PAGES = { leaks: "/services/water-leak-detection", insulation: "/services/insulation", pools: "/services/pools", pest: "/services/pest-control", moving: "/services/furniture-moving", plumbing: "/services/plumbing", electrical: "/services/electrical" };
+  const SECTION_PAGES = { leaks: "/services/water-leak-detection", insulation: "/services/insulation", pools: "/services/pools", pest: "/services/pest-control", moving: "/services/furniture-moving", plumbing: "/services/plumbing", painting: "/services/painting", electrical: "/services/electrical" };
   fill("services-grid", SERVICES.map(serviceCard).join(""));
 
   fill("services-full", SERVICES.map((s, i) => `

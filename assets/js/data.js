@@ -63,9 +63,9 @@ const SERVICES = [
   { id: "electrical", icon: "⚡", title: "أعمال الكهرباء", hub: "services/electrical", img: PHOTOS.electrical.src, fallback: "assets/img/services/electrical.svg",
     short: "تأسيس وتمديد الكهرباء، وصيانة الأعطال، وتركيب لوحات التوزيع والإنارة والأفياش للبيوت والمنشآت.",
     points: ["تأسيس وتمديد المواسير والأسلاك وتجهيز النقاط", "تشخيص وإصلاح أعطال الكهرباء وفصل القواطع", "تركيب وفحص لوحات التوزيع واستبدال القواطع", "تركيب الإنارة الداخلية والخارجية والأفياش والمفاتيح"] },
-  { id: "painting", icon: "🎨", title: "الدهانات", img: PHOTOS.painting.src, fallback: "assets/img/services/painting.svg",
-    short: "دهانات داخلية وخارجية للمكاتب والمجمعات والمنشآت بخامات معتمدة.",
-    points: ["معجون وتجهيز الأسطح باحترافية", "دهانات داخلية وخارجية ومقاومة للرطوبة", "دهانات إيبوكسي للمستودعات والمصانع", "تنفيذ سريع بدون تعطيل العمل في المنشأة"] },
+  { id: "painting", icon: "🎨", title: "الدهانات", hub: "services/painting", img: "assets/img/painting/painting-color-samples-768.webp", fallback: "assets/img/services/painting.svg",
+    short: "دهانات داخلية وخارجية للفلل والشقق والمكاتب، ودهان واجهات وبروفايل، ومعالجة تقشر الدهان.",
+    points: ["تجهيز الجدران بالمعجون والصنفرة والأساس", "دهانات داخلية ومقاومة للرطوبة ودهانات ديكورية", "دهان واجهات وتشطيب بروفايل خارجي", "دهان المكاتب على مراحل أو خارج أوقات الدوام"] },
   /* hub: رابط القسم الكامل للخدمة (اختياري)، بيظهر كزرار في صفحة «خدماتنا» للنسخة العربية بس */
   { id: "plumbing", icon: "🔧", title: "السباكة", hub: "services/plumbing", img: PHOTOS.plumbing.src, fallback: "assets/img/services/plumbing.svg",
     short: "تأسيس وتجديد شبكات المياه والصرف وتركيب الأدوات الصحية.",
