@@ -83,7 +83,7 @@ try {
     assert.equal((await x.call("auth.php?a=verify", { token: old })).error, "invalid_verify");
     assert.equal((await x.call("auth.php?a=resend_verify", {})).ok, true);
     const fresh = verifyToken(); assert.notEqual(fresh, old);
-    await x.call("auth.php?a=resend_verify", {}); assert.equal((await x.call("auth.php?a=resend_verify", {})).ok, true);
+    assert.equal((await x.call("auth.php?a=resend_verify", {})).ok, true); // 3 an hour, counting the sign-up email
     assert.equal((await x.call("auth.php?a=resend_verify", {})).error, "too_many");
     assert.equal((await x.call("auth.php?a=verify", { token: verifyToken() })).ok, true); });
   await test("changing the password keeps this session and ends the others", async () => {
