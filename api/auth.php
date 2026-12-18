@@ -28,8 +28,9 @@ if ($a === 'register') {
     db()->prepare("INSERT INTO users (name,email,phone,company,password_hash,role) VALUES (?,?,?,?,?,?)")
         ->execute([$name, $email, $phone, $company, password_hash($pass, PASSWORD_DEFAULT), $role]);
     $uid = (int)db()->lastInsertId();
-    link_requests($uid, $email);
-    start_session(); session_regenerate_id(true); $_SESSION['uid'] = $uid;
+    note_attempt('verify_send', (string)$uid);
+    send_verification($uid, $email);
+    login_session($uid);
     out(['ok' => true, 'user' => current_user()]);
 }
 
@@ -52,8 +53,30 @@ if ($a === 'login') {
     db()->prepare("DELETE FROM attempts WHERE kind='login_email' AND k=?")->execute([$email]);
     db()->prepare("UPDATE users SET last_login_at=NOW() WHERE id=?")->execute([$u['id']]);
     link_requests((int)$u['id'], $u['email']);
-    start_session(); session_regenerate_id(true); $_SESSION['uid'] = (int)$u['id'];
+    login_session((int)$u['id']);
     out(['ok' => true, 'user' => current_user()]);
+}
+
+/* Confirm the email. The link works only inside the same account: otherwise someone could sign up
+   with another person's email and wait for them to open the link. */
+if ($a === 'verify') {
+    $u = require_user(); $d = input();
+    if (too_many('verify', client_ip(), 20, 60)) fail(429, 'too_many');
+    note_attempt('verify', client_ip());
+    $st = db()->prepare("SELECT 1 FROM email_verifications WHERE token_hash=? AND user_id=? AND expires_at > NOW()");
+    $st->execute([hash('sha256', str($d, 'token', 100)), $u['id']]);
+    if (!$st->fetchColumn()) fail(400, 'invalid_verify');
+    mark_verified($u['id']);
+    out(['ok' => true, 'user' => current_user()]);
+}
+
+if ($a === 'resend_verify') {
+    $u = require_user(); input();
+    if ($u['email_verified']) out(['ok' => true]);
+    if (too_many('verify_send', (string)$u['id'], 3, 60)) fail(429, 'too_many');
+    note_attempt('verify_send', (string)$u['id']);
+    if (!send_verification($u['id'], $u['email'])) fail(500, 'mail_failed');
+    out(['ok' => true]);
 }
 
 if ($a === 'logout') {
@@ -80,7 +103,7 @@ if ($a === 'password') {
     if (!password_verify($cur, (string)$st->fetchColumn())) fail(401, 'wrong_credentials');
     if (mb_strlen($new) < 8 || mb_strlen($new) > 200) fail(422, 'weak_password');
     db()->prepare("UPDATE users SET password_hash=? WHERE id=?")->execute([password_hash($new, PASSWORD_DEFAULT), $u['id']]);
-    session_regenerate_id(true);
+    login_session($u['id']);
     out(['ok' => true]);
 }
 
@@ -113,6 +136,7 @@ if ($a === 'reset') {
     if (!$uid) fail(400, 'invalid_token');
     db()->prepare("UPDATE users SET password_hash=? WHERE id=?")->execute([password_hash($pass, PASSWORD_DEFAULT), $uid]);
     db()->prepare("DELETE FROM password_resets WHERE user_id=?")->execute([$uid]);
+    mark_verified((int)$uid); // the reset link was opened from this mailbox
     $st = db()->prepare("SELECT email FROM users WHERE id=?"); $st->execute([$uid]);
     db()->prepare("DELETE FROM attempts WHERE kind='login_email' AND k=?")->execute([(string)$st->fetchColumn()]);
     out(['ok' => true]);
