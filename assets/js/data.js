@@ -47,13 +47,8 @@ const PHOTOS = {
   a2: { src: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=70&auto=format&fit=crop", credit: "Lotus Design N Print", page: "https://unsplash.com/photos/modern-bathroom-with-shower-and-vanity-g51F6-WYzyU" },
 };
 
-/* أرقام الإحصائيات (TODO: راجعها بالأرقام الحقيقية) */
-const STATS = [
-  { value: "+15",  label: "سنة خبرة" },
-  { value: "+250", label: "مشروع منفذ" },
-  { value: "+40",  label: "عقد صيانة مع شركات" },
-  { value: "24/7", label: "استجابة للطوارئ" }
-];
+/* أرقام الإحصائيات: فاضية لحد ما يبقى فيه أرقام حقيقية يمكن إثباتها */
+const STATS = [];
 
 /* الخدمات */
 const SERVICES = [
