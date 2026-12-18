@@ -84,9 +84,14 @@ const SERVICES = [
 
 /* المشروعات (معرض الأعمال): بدّل الصور بصور شغلك الحقيقي بنفس الاسم أو غيّر المسار
    category لازم تكون واحدة من ids الخدمات فوق */
-/* ممنوع مشاريع مثال: ضيف هنا أعمال منفذة فعلًا بس. مثال للشكل:
-  { title: "", client: "", sector: "", category: "leaks", year: 2027, location: "الرياض", img: "", fallback: "", desc: "" } */
-const PROJECTS = [];
+const PROJECTS = [
+  { title: "صيانة شاملة لمجمع إداري", client: "شركة عقارية (مثال)", sector: "مكاتب إدارية", category: "finishing",  year: 2025, location: "الرياض", img: PHOTOS.p1.src, fallback: "assets/img/projects/p1.svg", desc: "عقد صيانة سنوي يشمل الكهرباء والسباكة والدهانات لمبنى من 8 أدوار." },
+  { title: "كشف وعلاج تسربات فلل",      client: "فيلا سكنية (مثال)",   sector: "فلل",         category: "leaks",      year: 2025, location: "الدمام", img: "assets/img/projects/villa-leak-detection-800.webp?v=20261209b", srcset: "assets/img/projects/villa-leak-detection-480.webp?v=20261209b 480w, assets/img/projects/villa-leak-detection-800.webp?v=20261209b 800w", fallback: "assets/img/projects/p2.svg", desc: "كشف التسربات بالأجهزة دون تكسير، وإصلاح موضعي مع تقرير مصور." },
+  { title: "تأسيس كهرباء فرع تجاري",     client: "سلسلة متاجر (مثال)",  sector: "تجزئة",        category: "electrical", year: 2024, location: "القصيم", img: PHOTOS.p3.src, fallback: "assets/img/projects/p3.svg", desc: "تأسيس وتشطيب كامل للشبكة الكهربائية واللوحات والإنارة." },
+  { title: "دهانات مجمع سكني",           client: "شركة تطوير (مثال)",   sector: "سكني",          category: "painting",   year: 2024, location: "الرياض", img: PHOTOS.p4.src, fallback: "assets/img/projects/p4.svg", desc: "دهانات خارجية وداخلية لـ 6 عمائر داخل المجمع." },
+  { title: "عزل أسطح مستودعات",          client: "شركة لوجستية (مثال)", sector: "صناعي",          category: "insulation", year: 2024, location: "الخبر",   img: PHOTOS.p5.src, fallback: "assets/img/projects/p5.svg", desc: "عزل مائي وحراري لمساحة 5,000 م² من الأسطح." },
+  { title: "تجديد شبكة سباكة مدرسة",      client: "مدارس أهلية (مثال)",  sector: "تعليم",          category: "plumbing",   year: 2023, location: "بريدة", img: PHOTOS.p6.src, fallback: "assets/img/projects/p6.svg", desc: "استبدال شبكة المياه والصرف وتركيب أدوات صحية جديدة." }
+];
 
 /* القطاعات اللي بنخدمها */
 const SECTORS = ["المجمعات الإدارية والمكاتب", "الفنادق والشقق الفندقية", "المستشفيات والعيادات", "المدارس والجامعات", "المصانع والمستودعات", "المراكز التجارية والفروع", "شركات التطوير العقاري", "شركات إدارة المرافق"];
@@ -126,7 +131,10 @@ const PRICING_CONDITION = [
 
 /* ===== معرض قبل وبعد =====
    حط صورتين بنفس المقاس لكل مشروع */
-const BEFORE_AFTER = [];
+const BEFORE_AFTER = [
+  { title: "دهانات واجهة مبنى إداري", before: PHOTOS.b1.src, after: PHOTOS.a1.src, beforeFallback: "assets/img/before-after/1-before.svg", afterFallback: "assets/img/before-after/1-after.svg" },
+  { title: "علاج رطوبة وتسرب في حمامات فندق", before: PHOTOS.b2.src, after: PHOTOS.a2.src, beforeFallback: "assets/img/before-after/2-before.svg", afterFallback: "assets/img/before-after/2-after.svg" }
+];
 
 /* ===== حجز زيارة معاينة ===== */
 const VISIT_SLOTS = ["9:00 - 11:00 صباحًا", "11:00 صباحًا - 1:00 ظهرًا", "1:00 - 3:00 عصرًا", "3:00 - 5:00 مساءً"];

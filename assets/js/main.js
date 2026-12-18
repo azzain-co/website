@@ -569,9 +569,7 @@
   if (related) {
     const cat = related.dataset.cat;
     const list = PROJECTS.filter((p) => p.category === cat);
-    /* من غير أعمال حقيقية في القسم ده، الجزء كله بيختفي */
-    if (list.length) related.innerHTML = later(list.slice(0, 3).map(projectCard).join(""));
-    else related.closest("section").remove();
+    related.innerHTML = later((list.length ? list : PROJECTS).slice(0, 3).map(projectCard).join(""));
   }
 
   const cityLinks = document.getElementById("city-links");
