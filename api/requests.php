@@ -30,19 +30,19 @@ if ($a === 'create') {
     $u = current_user();
     $uid = $u['id'] ?? null;
     if (!$uid && $email !== '') {
-        $st = db()->prepare("SELECT id FROM users WHERE email=?"); $st->execute([$email]);
+        $st = db()->prepare("SELECT id FROM users WHERE email=? AND email_verified_at IS NOT NULL"); $st->execute([$email]);
         $uid = ($x = $st->fetchColumn()) ? (int)$x : null;
     }
     if ($u && $email === '') $email = $u['email'];
-    db()->prepare("INSERT INTO requests (user_id,type,title,name,company,phone,email,message) VALUES (?,?,?,?,?,?,?,?)")
-        ->execute([$uid, $type, str($d, 'title', 200), str($d, 'name', 120), str($d, 'company', 160), $phone, $email, $message]);
+    db()->prepare("INSERT INTO requests (user_id,own_link,type,title,name,company,phone,email,message) VALUES (?,?,?,?,?,?,?,?,?)")
+        ->execute([$uid, $u ? 1 : 0, $type, str($d, 'title', 200), str($d, 'name', 120), str($d, 'company', 160), $phone, $email, $message]);
     out(['ok' => true, 'id' => (int)db()->lastInsertId()]);
 }
 
 if ($a === 'mine') {
     $u = require_user();
-    $st = db()->prepare("SELECT id,ref,type,status,stage,progress,title,company,message,created_at,updated_at FROM requests WHERE user_id=? ORDER BY created_at DESC LIMIT 200");
-    $st->execute([$u['id']]);
+    $st = db()->prepare("SELECT id,ref,type,status,stage,progress,title,company,message,created_at,updated_at FROM requests WHERE user_id=? AND (own_link=1 OR ?=1) ORDER BY created_at DESC LIMIT 200");
+    $st->execute([$u['id'], $u['email_verified'] ? 1 : 0]);
     out(['ok' => true, 'requests' => with_updates($st->fetchAll())]);
 }
 

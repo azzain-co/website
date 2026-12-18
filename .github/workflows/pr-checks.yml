@@ -19,3 +19,7 @@ jobs:
           node-version: 20
       - name: Staging settings, robots/sitemap, links and images
         run: node .github/scripts/check-site.mjs
+      - name: Accounts API tests (throwaway database)
+        run: |
+          sudo systemctl start mysql.service
+          node .github/scripts/test-accounts.mjs

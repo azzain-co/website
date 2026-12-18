@@ -18,6 +18,10 @@
   const STAGES = ["استلام الطلب", "المعاينة", "عرض السعر والتعاقد", "التنفيذ", "الفحص والتسليم", "فترة الضمان"];
   const badge = (s) => `<span class="badge st-${esc(s)}">${esc(STATUS[s] || s)}</span>`;
   const go = (p) => location.replace(p);
+  Object.assign(API_ERRORS, {
+    invalid_verify: "رابط التأكيد غير صالح أو انتهت صلاحيته. سجّل الدخول بالحساب نفسه، أو اطلب رابطًا جديدًا.",
+    mail_failed: "تعذّر إرسال الرسالة الآن. حاول مرة أخرى بعد قليل."
+  });
 
   async function submit(form, path, body, done) {
     busy(form, true); msg(form, "");
@@ -75,10 +79,31 @@
 
   if (file === "account.html") {
     (async () => {
+      /* رابط تأكيد البريد: بنحتفظ بالرمز في التبويب ده لحد ما صاحب الحساب يسجل دخول */
+      const fromLink = (location.hash.match(/^#verify=([0-9a-f]{64})$/) || [])[1];
+      if (fromLink) { sessionStorage.setItem("zv", fromLink); history.replaceState(null, "", "account.html"); }
       const me = await API.call("auth.php?a=me");
       if (!me.ok) { $("#acc-hello").textContent = apiError(me); return; }
       if (!me.user) return go("login.html");
-      const u = me.user;
+      let u = me.user;
+      const vBox = $("#verify-box"), vMsg = (t, ok) => { const p = $(".form-msg", vBox); p.textContent = t; p.className = "form-msg" + (ok ? " ok" : " err"); };
+      const token = sessionStorage.getItem("zv");
+      if (token) {
+        sessionStorage.removeItem("zv");
+        const v = await API.call("auth.php?a=verify", { token });
+        if (v.ok) { u = v.user; vMsg("تم تأكيد بريدك.", true); } else if (!u.email_verified) vMsg(apiError(v));
+        if (v.ok) vBox.hidden = false;
+      }
+      $("#verify-ask").hidden = u.email_verified;
+      if (!u.email_verified) {
+        vBox.hidden = false; $("#verify-email").textContent = u.email;
+        $("#verify-send").addEventListener("click", async (e) => {
+          e.target.disabled = true;
+          const s = await API.call("auth.php?a=resend_verify", {});
+          e.target.disabled = false;
+          vMsg(s.ok ? "أرسلنا رابطًا جديدًا. تحقّق أيضًا من مجلد الرسائل غير المرغوب فيها (Spam)." : apiError(s), s.ok);
+        });
+      }
       $("#acc-hello").textContent = `أهلًا ${u.name}${u.company ? " · " + u.company : ""}`;
       $("#admin-link").hidden = u.role !== "admin";
       const pf = $("#profile-edit"); pf.name.value = u.name; pf.company.value = u.company || ""; pf.phone.value = u.phone || "";

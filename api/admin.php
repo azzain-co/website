@@ -44,12 +44,12 @@ if ($a === 'save') {
     }
     try {
         if ($id > 0) {
-            db()->prepare("UPDATE requests SET status=?, stage=?, progress=?, ref=?, title=?, admin_note=?" . ($uid ? ", user_id=" . (int)$uid : "") . " WHERE id=?")
+            db()->prepare("UPDATE requests SET status=?, stage=?, progress=?, ref=?, title=?, admin_note=?" . ($uid ? ", own_link=1, user_id=" . (int)$uid : "") . " WHERE id=?")
                 ->execute([...$fields, $id]);
         } else { // new project entered by the admin
             $phone = norm_phone(str($d, 'phone', 30));
-            db()->prepare("INSERT INTO requests (status,stage,progress,ref,title,admin_note,user_id,type,name,company,phone,email,message) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)")
-                ->execute([...$fields, $uid ?: null, 'other', str($d, 'name', 120), str($d, 'company', 160), $phone, $email, str($d, 'message', 4000) ?: 'مشروع مضاف من لوحة التحكم']);
+            db()->prepare("INSERT INTO requests (status,stage,progress,ref,title,admin_note,user_id,own_link,type,name,company,phone,email,message) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+                ->execute([...$fields, $uid ?: null, $uid ? 1 : 0, 'other', str($d, 'name', 120), str($d, 'company', 160), $phone, $email, str($d, 'message', 4000) ?: 'مشروع مضاف من لوحة التحكم']);
             $id = (int)db()->lastInsertId();
         }
     } catch (PDOException $e) {
