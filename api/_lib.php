@@ -89,6 +89,20 @@ function migrate(PDO $pdo): void {
     if (!$pdo->query("SHOW COLUMNS FROM reviews LIKE 'verified'")->fetch()) {
         $pdo->exec("ALTER TABLE reviews ADD request_id INT UNSIGNED NULL, ADD verified TINYINT(1) NOT NULL DEFAULT 0, ADD UNIQUE KEY uniq_request (request_id)");
     }
+    /* Added 2026-12: an account only gets earlier requests after its email is confirmed.
+       own_link=1: sent while logged in, or linked by the admin, so it shows before confirmation too. */
+    if (!$pdo->query("SHOW COLUMNS FROM users LIKE 'email_verified_at'")->fetch()) {
+        $pdo->exec("ALTER TABLE users ADD email_verified_at DATETIME NULL");
+    }
+    if (!$pdo->query("SHOW COLUMNS FROM requests LIKE 'own_link'")->fetch()) {
+        $pdo->exec("ALTER TABLE requests ADD own_link TINYINT(1) NOT NULL DEFAULT 0");
+    }
+    $pdo->exec("CREATE TABLE IF NOT EXISTS email_verifications (
+        token_hash CHAR(64) PRIMARY KEY,
+        user_id INT UNSIGNED NOT NULL,
+        expires_at DATETIME NOT NULL,
+        INDEX (user_id)
+    ) DEFAULT CHARSET=utf8mb4");
     $pdo->exec("CREATE TABLE IF NOT EXISTS password_resets (
         token_hash CHAR(64) PRIMARY KEY,
         user_id INT UNSIGNED NOT NULL,
@@ -180,13 +194,23 @@ function start_session(): void {
     if (is_dir($dir) && is_writable($dir)) session_save_path($dir);
     session_start();
 }
+/* The session remembers which password it was opened with, so changing or resetting
+   the password ends every other open session of the account. */
+function pass_mark(string $hash): string { return hash('sha256', 'session|' . $hash); }
+function login_session(int $uid): void {
+    start_session(); session_regenerate_id(true);
+    $st = db()->prepare("SELECT password_hash FROM users WHERE id=?"); $st->execute([$uid]);
+    $_SESSION['uid'] = $uid; $_SESSION['pm'] = pass_mark((string)$st->fetchColumn());
+}
 function current_user(): ?array {
     start_session();
     if (empty($_SESSION['uid'])) return null;
-    $st = db()->prepare("SELECT id,name,email,phone,company,role,created_at FROM users WHERE id=?");
+    $st = db()->prepare("SELECT id,name,email,phone,company,role,created_at,email_verified_at,password_hash FROM users WHERE id=?");
     $st->execute([$_SESSION['uid']]);
     $u = $st->fetch();
-    if (!$u) { $_SESSION = []; return null; }
+    if (!$u || !hash_equals(pass_mark($u['password_hash']), (string)($_SESSION['pm'] ?? ''))) { $_SESSION = []; return null; }
+    $u['email_verified'] = $u['email_verified_at'] !== null;
+    unset($u['password_hash'], $u['email_verified_at']);
     $u['id'] = (int)$u['id'];
     return $u;
 }
@@ -196,9 +220,26 @@ function require_admin(): array { $u = require_user(); if ($u['role'] !== 'admin
 function valid_email(string $e): bool { return (bool)filter_var($e, FILTER_VALIDATE_EMAIL) && mb_strlen($e) <= 190; }
 function norm_phone(string $p): string { return preg_replace('/[^0-9+]/', '', $p) ?? ''; }
 
-/* Attach any earlier requests sent with this email to the user's account. */
+/* Attach earlier requests sent with this email, only if the account has confirmed the email is theirs. */
 function link_requests(int $uid, string $email): void {
-    db()->prepare("UPDATE requests SET user_id=? WHERE user_id IS NULL AND email=?")->execute([$uid, strtolower($email)]);
+    db()->prepare("UPDATE requests SET user_id=? WHERE user_id IS NULL AND email=?
+        AND EXISTS (SELECT 1 FROM users WHERE id=? AND email_verified_at IS NOT NULL)")->execute([$uid, strtolower($email), $uid]);
+}
+function mark_verified(int $uid): void {
+    db()->prepare("UPDATE users SET email_verified_at=COALESCE(email_verified_at, NOW()) WHERE id=?")->execute([$uid]);
+    db()->prepare("DELETE FROM email_verifications WHERE user_id=?")->execute([$uid]);
+    $st = db()->prepare("SELECT email FROM users WHERE id=?"); $st->execute([$uid]);
+    link_requests($uid, (string)$st->fetchColumn());
+}
+/* The message never includes the name typed at sign-up: anyone could type anything there. */
+function send_verification(int $uid, string $email): bool {
+    $token = bin2hex(random_bytes(32));
+    db()->prepare("DELETE FROM email_verifications WHERE user_id=? OR expires_at < NOW()")->execute([$uid]);
+    db()->prepare("INSERT INTO email_verifications (token_hash,user_id,expires_at) VALUES (?,?, NOW() + INTERVAL 24 HOUR)")
+        ->execute([hash('sha256', $token), $uid]);
+    $link = rtrim(cfg()['site_url'] ?? 'https://azzain.co', '/') . '/account.html#verify=' . $token;
+    return send_mail($email, 'تأكيد البريد الإلكتروني - زينوفا',
+        "مرحبًا،\n\nلتأكيد بريدك في حسابك على موقع زينوفا، افتح الرابط التالي وسجّل الدخول (صالح لمدة 24 ساعة):\n$link\n\nإذا لم تنشئ حسابًا لدينا، تجاهل هذه الرسالة.\n\nزينوفا");
 }
 
 function send_mail(string $to, string $subject, string $body): bool {
