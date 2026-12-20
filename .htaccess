@@ -63,6 +63,15 @@ RewriteRule ^services/insulation/?$ pages/insulation/index.html [L]
 RewriteCond %{DOCUMENT_ROOT}/pages/insulation/$1.html -f
 RewriteRule ^services/insulation/([a-z-]+)/?$ pages/insulation/$1.html [L]
 
+# Articles: pages/articles files redirect to clean URLs, then clean URLs serve the files
+RewriteCond %{THE_REQUEST} \s/pages/articles/(index\.html)?[\s?]
+RewriteRule ^ /articles [R=301,L]
+RewriteCond %{THE_REQUEST} \s/pages/articles/([a-z-]+)\.html[\s?]
+RewriteRule ^ /articles/%1 [R=301,L]
+RewriteRule ^articles/?$ pages/articles/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/pages/articles/$1.html -f
+RewriteRule ^articles/([a-z-]+)/?$ pages/articles/$1.html [L]
+
 # Plumbing section: same pattern as insulation
 RewriteCond %{THE_REQUEST} \s/pages/plumbing/(index\.html)?[\s?]
 RewriteRule ^ /services/plumbing [R=301,L]

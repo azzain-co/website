@@ -8,6 +8,12 @@ Object.assign(SITE, {
   hours: "24 hours a day, 7 days a week"
 });
 
+STATS.splice(0, STATS.length,
+  { value: "60+", label: "Specialised services" },
+  { value: "9", label: "Main departments" },
+  { value: "8", label: "Cities and regions" },
+  { value: "24/7", label: "Online requests" }
+);
 
 const _svcEn = {
   leaks: { title: "Water leak detection & repair", short: "Accurate electronic leak detection and repair with minimal demolition.",
