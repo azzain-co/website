@@ -1,5 +1,10 @@
 {
-  "_readme": "سجل مقالات زينوفا المركزي. السياسة: docs/ARTICLE-SEO-STANDARD.md. بعد أي تعديل شغّل: node .github/scripts/build-articles.mjs",
+  "_readme": "سجل مقالات زينوفا المركزي. السياسة: docs/ARTICLE-SEO-STANDARD.md (البندان 7 و19). كل مقال: hub (القسم الرئيسي) + primary (الخدمة الفرعية الأكثر ارتباطًا، إلزامي) + related (خدمات فرعية أخرى عند وجود علاقة حقيقية) + cities (صفحات المدن من cityPages). الكارت يظهر تلقائيًا في الرئيسية والقسم الرئيسي والخدمة الفرعية والمدينة والأرشيف. بعد أي تعديل شغّل: node .github/scripts/build-articles.mjs",
+  "home": {
+    "file": "index.html",
+    "title": "أحدث مقالات زينوفا",
+    "limit": 3
+  },
   "categories": {
     "insulation": {
       "name": "العزل وصيانة الأسطح",
@@ -10,16 +15,19 @@
       "hubs": [["كشف تسربات المياه", "services/water-leak-detection"]]
     }
   },
-  "services": {
-    "insulation/roofs": {
-      "file": "pages/insulation/roofs.html",
-      "name": "عزل الأسطح"
-    },
+  "pages": {
+    "insulation": { "file": "pages/insulation/index.html", "name": "خدمات العزل" },
+    "insulation/roofs": { "file": "pages/insulation/roofs.html", "name": "عزل الأسطح" },
+    "insulation/foam-concrete-slopes": { "file": "pages/insulation/foam-concrete-slopes.html", "name": "الصبة الرغوية وعمل الميول" },
     "insulation/riyadh": {
       "file": "pages/insulation/riyadh.html",
       "name": "عزل الأسطح",
       "intro": "إذا كنت تريد معرفة حالة سطحك قبل أن تطلب المعاينة، كتبنا لك دليلين مختصرين:"
-    }
+    },
+    "water-leak-detection/roofs": { "file": "pages/water-leak-detection/roofs.html", "name": "كشف تسربات الأسطح" }
+  },
+  "cityPages": {
+    "insulation": { "riyadh": "insulation/riyadh" }
   },
   "articles": [
     {
@@ -27,8 +35,11 @@
       "title": "فحص السطح قبل المطر بالرياض",
       "excerpt": "ما الذي يجب التأكد منه في التشققات والعزل والمصارف والميول قبل موسم الأمطار، وما الذي تلاحظه من داخل المنزل.",
       "category": "insulation",
+      "hub": "insulation",
+      "primary": "insulation/roofs",
+      "related": ["water-leak-detection/roofs"],
       "cities": ["riyadh"],
-      "services": ["insulation/roofs", "insulation/riyadh"],
+      "featured": true,
       "published": "2026-12-20",
       "updated": "2026-12-20",
       "image": {
@@ -45,8 +56,11 @@
       "title": "تجمع مياه الأمطار فوق السطح: الأسباب والحلول",
       "excerpt": "أسباب بقاء المياه على السطح بعد المطر، وكيف تفرّق بين مشكلة الميول والمصارف وتلف العزل قبل اختيار الحل.",
       "category": "insulation",
-      "cities": ["riyadh", "dammam", "khobar"],
-      "services": ["insulation/roofs", "insulation/riyadh"],
+      "hub": "insulation",
+      "primary": "insulation/foam-concrete-slopes",
+      "related": ["insulation/roofs", "water-leak-detection/roofs"],
+      "cities": ["riyadh"],
+      "featured": false,
       "published": "2026-12-20",
       "updated": "2026-12-20",
       "image": {
