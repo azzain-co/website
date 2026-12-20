@@ -8,13 +8,6 @@ Object.assign(SITE, {
   hours: "24 hours a day, 7 days a week"
 });
 
-/* TODO: same real numbers as data.js */
-STATS.splice(0, STATS.length,
-  { value: "15+",  label: "Years of experience" },
-  { value: "250+", label: "Projects delivered" },
-  { value: "40+",  label: "Maintenance contracts" },
-  { value: "24/7", label: "Emergency response" }
-);
 
 const _svcEn = {
   leaks: { title: "Water leak detection & repair", short: "Accurate electronic leak detection and repair with minimal demolition.",
