@@ -3,7 +3,7 @@
   "home": {
     "file": "index.html",
     "title": "أحدث مقالات زينوفا",
-    "limit": 3
+    "limit": 6
   },
   "categories": {
     "insulation": {
@@ -22,14 +22,103 @@
     "insulation/riyadh": {
       "file": "pages/insulation/riyadh.html",
       "name": "عزل الأسطح",
-      "intro": "إذا كنت تريد معرفة حالة سطحك قبل أن تطلب المعاينة، كتبنا لك دليلين مختصرين:"
+      "intro": "إذا كنت تريد معرفة حالة سطحك قبل أن تطلب المعاينة، كتبنا لك أدلة مختصرة تساعدك على فهم المشكلة:"
     },
-    "water-leak-detection/roofs": { "file": "pages/water-leak-detection/roofs.html", "name": "كشف تسربات الأسطح" }
+    "water-leak-detection/roofs": { "file": "pages/water-leak-detection/roofs.html", "name": "كشف تسربات الأسطح" },
+    "insulation/polyurethane-foam": { "file": "pages/insulation/polyurethane-foam.html", "name": "عزل الفوم بولي يوريثان" },
+    "insulation/waterproofing": { "file": "pages/insulation/waterproofing.html", "name": "العزل المائي" },
+    "insulation/old-insulation-repair": { "file": "pages/insulation/old-insulation-repair.html", "name": "إصلاح العزل القديم" },
+    "insulation/thermal": { "file": "pages/insulation/thermal.html", "name": "العزل الحراري" },
+    "insulation/rubber-acrylic": { "file": "pages/insulation/rubber-acrylic.html", "name": "العزل المطاطي والأكريليك" }
   },
   "cityPages": {
     "insulation": { "riyadh": "insulation/riyadh" }
   },
   "articles": [
+    {
+      "slug": "roof-waterproofing-in-winter-riyadh",
+      "title": "عزل الأسطح في الشتاء بالرياض: متى يمكن التنفيذ؟",
+      "excerpt": "هل يصلح العزل بعد المطر؟ دور جفاف السطح والندى وتوقعات الطقس في تحديد موعد التنفيذ الآمن.",
+      "category": "insulation",
+      "hub": "insulation",
+      "primary": "insulation/waterproofing",
+      "related": ["insulation/roofs", "insulation/rubber-acrylic"],
+      "cities": ["riyadh"],
+      "featured": true,
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "image": {
+        "src": "assets/img/insulation/roof-white-coating-roller-application",
+        "widths": [480, 848],
+        "width": 480,
+        "height": 272,
+        "alt": "عامل يطبق طبقة عزل مائي بيضاء على سطح خرساني جاف بأسطوانة ذات ذراع طويلة",
+        "version": "20261220a"
+      }
+    },
+    {
+      "slug": "tiled-roof-waterproofing-without-demolition",
+      "title": "عزل الأسطح المبلطة بدون تكسير بالرياض",
+      "excerpt": "متى ينجح العزل فوق البلاط القائم، ومتى تصبح إزالة البلاط ضرورة فنية، وما الذي يجب أن يوضحه عرض العمل.",
+      "category": "insulation",
+      "hub": "insulation",
+      "primary": "insulation/roofs",
+      "related": ["insulation/waterproofing", "insulation/old-insulation-repair"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "image": {
+        "src": "assets/img/insulation/tiled-roof-joint-inspection-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "فني بخوذة بيضاء يفحص فواصل بلاط سطح منزل في الرياض بأداة يدوية قبل اختيار نظام العزل",
+        "version": "20261221a"
+      }
+    },
+    {
+      "slug": "does-foam-insulation-stop-water-and-heat",
+      "title": "هل عزل الفوم يمنع تسرب المياه والحرارة؟",
+      "excerpt": "الفرق بين الفوم مفتوح ومغلق الخلايا، ودور طبقة الحماية، ومتى يناسب البولي يوريثان أسطح الرياض ومتى لا يكفي.",
+      "category": "insulation",
+      "hub": "insulation",
+      "primary": "insulation/polyurethane-foam",
+      "related": ["insulation/thermal", "insulation/roofs", "insulation/waterproofing"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "image": {
+        "src": "assets/img/insulation/roof-spray-foam-application-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "فني ببدلة واقية وكمامة يرش فوم البولي يوريثان على سطح خرساني قبل طبقة الحماية",
+        "version": "20261221a"
+      }
+    },
+    {
+      "slug": "old-roof-insulation-repair-or-replace",
+      "title": "علامات تلف العزل القديم: إصلاح أم تجديد؟",
+      "excerpt": "كيف تقرأ التقشر والانتفاخ وعودة البقع بعد المطر، ومتى يكفي الإصلاح الموضعي ومتى يلزم تجديد العزل.",
+      "category": "insulation",
+      "hub": "insulation",
+      "primary": "insulation/old-insulation-repair",
+      "related": ["insulation/roofs", "insulation/waterproofing"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "image": {
+        "src": "assets/img/insulation/old-roof-insulation-cracks-inspection-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "فني يفحص بمصباح ومكشطة تشققات وتقشر طبقة عزل قديمة عند التقاء السطح بالجدار",
+        "version": "20261221a"
+      }
+    },
     {
       "slug": "roof-check-before-rain",
       "title": "فحص السطح قبل المطر بالرياض",
