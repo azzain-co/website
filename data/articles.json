@@ -45,8 +45,8 @@
       "related": ["insulation/roofs", "insulation/rubber-acrylic"],
       "cities": ["riyadh"],
       "featured": true,
-      "published": "2026-12-21",
-      "updated": "2026-12-21",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
       "image": {
         "src": "assets/img/insulation/roof-white-coating-roller-application",
         "widths": [480, 848],
@@ -66,8 +66,8 @@
       "related": ["insulation/waterproofing", "insulation/old-insulation-repair"],
       "cities": ["riyadh"],
       "featured": false,
-      "published": "2026-12-21",
-      "updated": "2026-12-21",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
       "image": {
         "src": "assets/img/insulation/tiled-roof-joint-inspection-illustration",
         "widths": [480, 768, 1200, 1536],
@@ -87,8 +87,8 @@
       "related": ["insulation/thermal", "insulation/roofs", "insulation/waterproofing"],
       "cities": ["riyadh"],
       "featured": false,
-      "published": "2026-12-21",
-      "updated": "2026-12-21",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
       "image": {
         "src": "assets/img/insulation/roof-spray-foam-application-illustration",
         "widths": [480, 768, 1200, 1536],
@@ -108,8 +108,8 @@
       "related": ["insulation/roofs", "insulation/waterproofing"],
       "cities": ["riyadh"],
       "featured": false,
-      "published": "2026-12-21",
-      "updated": "2026-12-21",
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
       "image": {
         "src": "assets/img/insulation/old-roof-insulation-cracks-inspection-illustration",
         "widths": [480, 768, 1200, 1536],
