@@ -47,12 +47,12 @@ const PHOTOS = {
   a2: { src: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=70&auto=format&fit=crop", credit: "Lotus Design N Print", page: "https://unsplash.com/photos/modern-bathroom-with-shower-and-vanity-g51F6-WYzyU" },
 };
 
-/* شريط الثقة: طريقة شغلنا من غير أرقام، لحد ما يبقى فيه أرقام حقيقية يمكن إثباتها */
+/* شريط الأرقام: من محتوى الموقع نفسه (الخدمات والأقسام والمدن). أعداد العملاء أو المشاريع تتضاف لما يبقى لها إثبات */
 const STATS = [
-  { value: "معاينة", label: "قبل بدء التنفيذ" },
-  { value: "اتفاق مكتوب", label: "بنطاق العمل والمواعيد" },
-  { value: "تقرير مصوّر", label: "عند تسليم العمل" },
-  { value: "عقود صيانة", label: "للشركات والمنشآت" }
+  { value: "+60", label: "خدمة متخصصة" },
+  { value: "9", label: "أقسام رئيسية" },
+  { value: "8", label: "مدن ومناطق" },
+  { value: "24/7", label: "استقبال الطلبات" }
 ];
 
 /* الخدمات */

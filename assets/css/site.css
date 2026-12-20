@@ -269,4 +269,3 @@ html[lang="ar"] .site-header .menu>a.btn::before{display:none}
 .cmp th,.cmp td{padding:13px 16px;text-align:start;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.75}
 .cmp thead th{background:#0b3b30;color:#fff}.cmp tbody th{color:#0b3b30;font-weight:800}.cmp tbody tr:last-child>*{border-bottom:0}
 @media (max-width:640px){.cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block}.cmp tr{padding:12px 16px;border-bottom:1px solid var(--line)}.cmp tr:last-child{border-bottom:0}.cmp th,.cmp td{padding:3px 0;border:0}.cmp td::before{content:attr(data-l) ": ";font-weight:700;color:#0b3b30}}
-.stats-text strong{font-size:1.45rem;line-height:1.5}@media (max-width:900px){.stats-text strong{font-size:1.15rem}.stats-text span{font-size:.9rem}}

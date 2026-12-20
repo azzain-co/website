@@ -9,10 +9,10 @@ Object.assign(SITE, {
 });
 
 STATS.splice(0, STATS.length,
-  { value: "Inspection", label: "Before work starts" },
-  { value: "Written agreement", label: "Scope and schedule" },
-  { value: "Photo report", label: "At handover" },
-  { value: "Maintenance plans", label: "For companies and facilities" }
+  { value: "60+", label: "Specialised services" },
+  { value: "9", label: "Main departments" },
+  { value: "8", label: "Cities and regions" },
+  { value: "24/7", label: "Online requests" }
 );
 
 const _svcEn = {
