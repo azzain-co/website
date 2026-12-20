@@ -1,0 +1,62 @@
+{
+  "_readme": "سجل مقالات زينوفا المركزي. السياسة: docs/ARTICLE-SEO-STANDARD.md. بعد أي تعديل شغّل: node .github/scripts/build-articles.mjs",
+  "categories": {
+    "insulation": {
+      "name": "العزل وصيانة الأسطح",
+      "hubs": [["خدمات العزل", "services/insulation"], ["كشف تسربات المياه", "services/water-leak-detection"]]
+    },
+    "water-leak-detection": {
+      "name": "كشف تسربات المياه",
+      "hubs": [["كشف تسربات المياه", "services/water-leak-detection"]]
+    }
+  },
+  "services": {
+    "insulation/roofs": {
+      "file": "pages/insulation/roofs.html",
+      "name": "عزل الأسطح"
+    },
+    "insulation/riyadh": {
+      "file": "pages/insulation/riyadh.html",
+      "name": "عزل الأسطح",
+      "intro": "إذا كنت تريد معرفة حالة سطحك قبل أن تطلب المعاينة، كتبنا لك دليلين مختصرين:"
+    }
+  },
+  "articles": [
+    {
+      "slug": "roof-check-before-rain",
+      "title": "فحص السطح قبل المطر بالرياض",
+      "excerpt": "ما الذي يجب التأكد منه في التشققات والعزل والمصارف والميول قبل موسم الأمطار، وما الذي تلاحظه من داخل المنزل.",
+      "category": "insulation",
+      "cities": ["riyadh"],
+      "services": ["insulation/roofs", "insulation/riyadh"],
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
+      "image": {
+        "src": "assets/img/insulation/roof-wall-junction-coating",
+        "widths": [480, 848],
+        "width": 480,
+        "height": 272,
+        "alt": "عامل يدهن طبقة العزل عند التقاء أرضية السطح بالجدار",
+        "version": "20261220a"
+      }
+    },
+    {
+      "slug": "roof-rainwater-ponding",
+      "title": "تجمع مياه الأمطار فوق السطح: الأسباب والحلول",
+      "excerpt": "أسباب بقاء المياه على السطح بعد المطر، وكيف تفرّق بين مشكلة الميول والمصارف وتلف العزل قبل اختيار الحل.",
+      "category": "insulation",
+      "cities": ["riyadh", "dammam", "khobar"],
+      "services": ["insulation/roofs", "insulation/riyadh"],
+      "published": "2026-12-20",
+      "updated": "2026-12-20",
+      "image": {
+        "src": "assets/img/insulation/roof-white-coating-wide-view",
+        "widths": [480, 848],
+        "width": 480,
+        "height": 272,
+        "alt": "سطح واسع مغطى بطبقة عزل بيضاء تحيط به جدران الدروة",
+        "version": "20261220a"
+      }
+    }
+  ]
+}

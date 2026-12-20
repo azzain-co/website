@@ -19,6 +19,8 @@ jobs:
           node-version: 20
       - name: Staging settings, robots/sitemap, links and images
         run: node .github/scripts/check-site.mjs
+      - name: Article registry and related-article cards are in sync
+        run: node .github/scripts/build-articles.mjs --check
       - name: Accounts API tests (throwaway database)
         run: |
           sudo systemctl start mysql.service
