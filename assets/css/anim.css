@@ -83,3 +83,6 @@
 .js-anim .hero p:not(.tagline){animation-delay:.4s}
 .js-anim .hero-actions{animation-delay:.55s}
 @media (max-width:560px){.hero .tagline::before,.hero .tagline::after{display:none}.hero .tagline{font-size:1.25rem}}
+
+/* شريط الثقة بالكلام بدل الأرقام */
+.stats-text strong{font-size:1.45rem;line-height:1.5}@media (max-width:900px){.stats-text strong{font-size:1.15rem}.stats-text span{font-size:.9rem}}

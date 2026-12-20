@@ -47,8 +47,13 @@ const PHOTOS = {
   a2: { src: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=70&auto=format&fit=crop", credit: "Lotus Design N Print", page: "https://unsplash.com/photos/modern-bathroom-with-shower-and-vanity-g51F6-WYzyU" },
 };
 
-/* أرقام الإحصائيات: فاضية لحد ما يبقى فيه أرقام حقيقية يمكن إثباتها */
-const STATS = [];
+/* شريط الثقة: طريقة شغلنا من غير أرقام، لحد ما يبقى فيه أرقام حقيقية يمكن إثباتها */
+const STATS = [
+  { value: "معاينة", label: "قبل بدء التنفيذ" },
+  { value: "اتفاق مكتوب", label: "بنطاق العمل والمواعيد" },
+  { value: "تقرير مصوّر", label: "عند تسليم العمل" },
+  { value: "عقود صيانة", label: "للشركات والمنشآت" }
+];
 
 /* الخدمات */
 const SERVICES = [
