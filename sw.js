@@ -1,6 +1,6 @@
 /* Service worker: بيخلي الموقع يشتغل كتطبيق ويفتح صفحة "غير متصل" من غير نت.
    غيّر رقم الإصدار كل ما ترفع تعديلات عشان الزوار ياخدوا النسخة الجديدة */
-const VERSION = "azzain-v84";
+const VERSION = "azzain-v85";
 const CORE = ["./", "offline.html", "manifest.webmanifest",
   "assets/css/site.css",
   "assets/js/i18n.js", "assets/js/icons.js", "assets/js/data.js", "assets/js/city-pages.js", "assets/js/main.js", "assets/js/features.js", "assets/js/extras.js", "assets/js/anim.js",
@@ -13,7 +13,7 @@ self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 /* الحسابات والـ API: من النت دايمًا ومش بتتخزن أبدًا (بيانات شخصية وحالة تسجيل الدخول) */
-const NO_CACHE = /^\/(api\/|_private\/|account\.html|admin\.html|login\.html|reset\.html)/;
+const NO_CACHE = /^\/(api\/|assets\/video\/|_private\/|account\.html|admin\.html|login\.html|reset\.html)/;
 const cacheable = (res) => res && res.ok && res.type === "basic";
 
 self.addEventListener("fetch", (e) => {

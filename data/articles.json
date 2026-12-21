@@ -29,12 +29,188 @@
     "insulation/waterproofing": { "file": "pages/insulation/waterproofing.html", "name": "العزل المائي" },
     "insulation/old-insulation-repair": { "file": "pages/insulation/old-insulation-repair.html", "name": "إصلاح العزل القديم" },
     "insulation/thermal": { "file": "pages/insulation/thermal.html", "name": "العزل الحراري" },
-    "insulation/rubber-acrylic": { "file": "pages/insulation/rubber-acrylic.html", "name": "العزل المطاطي والأكريليك" }
+    "insulation/rubber-acrylic": { "file": "pages/insulation/rubber-acrylic.html", "name": "العزل المطاطي والأكريليك" },
+    "insulation/bitumen-membranes": { "file": "pages/insulation/bitumen-membranes.html", "name": "عزل الرولات والبيتومين" },
+    "insulation/sheds-warehouses": { "file": "pages/insulation/sheds-warehouses.html", "name": "عزل الشينكو والمستودعات" },
+    "insulation/water-tanks": { "file": "pages/insulation/water-tanks.html", "name": "عزل خزانات المياه" },
+    "insulation/bathrooms-kitchens": { "file": "pages/insulation/bathrooms-kitchens.html", "name": "عزل الحمامات والمطابخ" },
+    "insulation/cementitious": { "file": "pages/insulation/cementitious.html", "name": "العزل الأسمنتي" },
+    "water-leak-detection/bathrooms-kitchens": { "file": "pages/water-leak-detection/bathrooms-kitchens.html", "name": "كشف تسربات الحمامات والمطابخ" },
+    "water-leak-detection/dampness": { "file": "pages/water-leak-detection/dampness.html", "name": "معالجة الرطوبة" },
+    "water-leak-detection/tanks": { "file": "pages/water-leak-detection/tanks.html", "name": "كشف تسربات الخزانات" }
   },
   "cityPages": {
     "insulation": { "riyadh": "insulation/riyadh" }
   },
   "articles": [
+    {
+      "slug": "foam-vs-bitumen-roof-insulation",
+      "title": "عزل الفوم أم رولات البيتومين للأسطح؟",
+      "excerpt": "الرولات حاجز مائي والفوم عزل حراري ضمن منظومة حماية؛ متى تختار أحدهما ومتى تجمع بينهما في سطح بالرياض.",
+      "category": "insulation",
+      "hub": "insulation",
+      "primary": "insulation/bitumen-membranes",
+      "related": ["insulation/polyurethane-foam", "insulation/roofs", "insulation/thermal"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "image": {
+        "src": "assets/img/insulation/foam-vs-bitumen-roof-samples-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "فني بخوذة بيضاء يضع يده على عينة فوم بولي يوريثان بجانب لفافة عزل بيتوميني سوداء فوق سطح منزل",
+        "version": "20261221b"
+      }
+    },
+    {
+      "slug": "roof-waterproofing-inspection-and-acceptance",
+      "title": "كيف تستلم عزل السطح وتتأكد من نجاحه؟",
+      "excerpt": "ما الذي يُفحص قبل تغطية العزل، وقائمة استلام بالبنود والأدلة، ولماذا لا يصلح اختبار الغمر لكل سطح.",
+      "category": "insulation",
+      "hub": "insulation",
+      "primary": "insulation/waterproofing",
+      "related": ["insulation/roofs", "insulation/old-insulation-repair"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "image": {
+        "src": "assets/img/insulation/roof-waterproofing-acceptance-inspection-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "فني يفحص بمصباح يدوي استمرارية طبقة العزل عند التقاء أرضية السطح بالجدار قرب المصرف ويحمل لوح ملاحظات",
+        "version": "20261221b"
+      }
+    },
+    {
+      "slug": "acrylic-rubber-roof-waterproofing-suitability",
+      "title": "العزل المطاطي والأكريليك: متى يناسب سطحك؟",
+      "excerpt": "«مطاطي» وصف للمرونة لا لتركيبة واحدة؛ متى ينجح الغشاء السائل على سطحك، وما حدوده مع الماء الراكد والحرارة.",
+      "category": "insulation",
+      "hub": "insulation",
+      "primary": "insulation/rubber-acrylic",
+      "related": ["insulation/waterproofing", "insulation/roofs", "insulation/old-insulation-repair"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "image": {
+        "src": "assets/img/insulation/liquid-roof-waterproofing-roller-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "فني بزي أخضر يفرد طبقة عزل سائلة بيضاء بأسطوانة طويلة على سطح خرساني جاف",
+        "version": "20261221b"
+      }
+    },
+    {
+      "slug": "metal-roof-rain-leaks-riyadh",
+      "title": "تسرب مياه المطر من الشينكو والهناجر",
+      "excerpt": "قطرات داخل المستودع قد تكون تسربًا من الفواصل والمسامير أو تكاثفًا من الداخل؛ كيف تفرق بينهما قبل الإصلاح.",
+      "category": "insulation",
+      "hub": "insulation",
+      "primary": "insulation/sheds-warehouses",
+      "related": ["insulation/waterproofing", "insulation/thermal"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "image": {
+        "src": "assets/img/insulation/metal-roof-fastener-inspection-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "فني بخوذة ونظارة واقية يفحص مسامير التثبيت وتراكب ألواح الشينكو المعدنية بجوار مستودع",
+        "version": "20261221b"
+      }
+    },
+    {
+      "slug": "top-floor-heat-roof-insulation-riyadh",
+      "title": "حرارة الدور الأخير رغم تشغيل المكيف",
+      "excerpt": "هل الحرارة تأتي فعلًا من السقف أم من النوافذ وتسرب الهواء والمكيف؟ جدول تشخيص قبل اختيار العزل الحراري.",
+      "category": "insulation",
+      "hub": "insulation",
+      "primary": "insulation/thermal",
+      "related": ["insulation/roofs", "insulation/polyurethane-foam"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "image": {
+        "src": "assets/img/insulation/top-floor-ceiling-thermal-inspection-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "فني بزي أخضر وخوذة بيضاء يوجه كاميرا حرارية نحو أعلى جدار غرفة في الدور الأخير قرب السقف",
+        "version": "20261221b"
+      }
+    },
+    {
+      "slug": "water-tank-lining-peeling-riyadh",
+      "title": "تقشر عزل خزان المياه: متى يلزم التجديد؟",
+      "excerpt": "علامات تلف بطانة الخزان، والفرق بين فقد الخزان ومشكلة المواسير، ولماذا يجب توثيق ملاءمة المادة لمياه الشرب.",
+      "category": "insulation",
+      "hub": "insulation",
+      "primary": "insulation/water-tanks",
+      "related": ["insulation/cementitious", "water-leak-detection/tanks"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "image": {
+        "src": "assets/img/insulation/water-tank-lining-camera-inspection-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "فني يفحص بطانة خزان مياه من خارج فتحة الوصول بكاميرا على ذراع طويلة ويتابع الصورة على شاشة",
+        "version": "20261221b"
+      }
+    },
+    {
+      "slug": "bathroom-leak-ceiling-below-waterproofing-or-pipes",
+      "title": "تسرب الحمام لسقف الجار: العزل أم المواسير؟",
+      "excerpt": "بقعة في سقف الدور السفلي لا تعني تلف عزل الحمام بالضرورة؛ كيف يُحدد المصدر قبل التكسير وإعادة العزل.",
+      "category": "insulation",
+      "hub": "insulation",
+      "primary": "insulation/bathrooms-kitchens",
+      "related": ["water-leak-detection/bathrooms-kitchens", "water-leak-detection/dampness", "insulation/waterproofing"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "image": {
+        "src": "assets/img/insulation/bathroom-ceiling-moisture-inspection-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "فني يقيس رطوبة بقعة متضررة أعلى جدار قرب السقف بجهاز قياس الرطوبة في منزل",
+        "version": "20261221b"
+      }
+    },
+    {
+      "slug": "bathroom-waterproofing-before-tiling-checklist",
+      "title": "عزل الحمام قبل البلاط: قائمة الاستلام",
+      "excerpt": "ما الذي يُراجع في الأرضية والزوايا والمصرف قبل التبليط، ومتى يُختبر العزل، وما الذي تطلبه عند الاستلام.",
+      "category": "insulation",
+      "hub": "insulation",
+      "primary": "insulation/bathrooms-kitchens",
+      "related": ["insulation/cementitious", "insulation/waterproofing"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "image": {
+        "src": "assets/img/insulation/bathroom-floor-waterproofing-before-tiling-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "فني راكع يطبق طبقة عزل مائي رمادية بأسطوانة على أرضية حمام وأسفل جدرانه حول المصرف قبل تركيب البلاط",
+        "version": "20261221b"
+      }
+    },
     {
       "slug": "roof-waterproofing-in-winter-riyadh",
       "title": "عزل الأسطح في الشتاء بالرياض: متى يمكن التنفيذ؟",
