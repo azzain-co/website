@@ -19,14 +19,17 @@ function with_updates(array $rows): array {
 
 if ($a === 'create') {
     $d = input();
-    if (str($d, 'website') !== '') out(['ok' => true]); // honeypot field filled by bots
+    if (str($d, 'website') !== '') { sec_log('honeypot', ['form' => 'request']); out(['ok' => true]); } // honeypot field filled by bots
     if (too_many('request', client_ip(), 15, 60)) fail(429, 'too_many');
     $type = str($d, 'type', 20); if (!in_array($type, REQUEST_TYPES, true)) $type = 'other';
     $email = strtolower(str($d, 'email', 190)); if ($email !== '' && !valid_email($email)) $email = '';
     $phone = norm_phone(str($d, 'phone', 30));
     $message = str($d, 'message', 4000);
     if ($message === '' || ($phone === '' && $email === '')) fail(422, 'invalid_input');
-    note_attempt('request', client_ip());
+    /* Spam limits: one device 15/hour and 40/day; one phone or email 5/hour (repeated sends of the same form). */
+    $contact = $phone !== '' ? $phone : $email;
+    if (too_many('request_day', client_ip(), 40, 1440) || too_many('request_contact', $contact, 5, 60)) fail(429, 'too_many');
+    note_attempt('request', client_ip()); note_attempt('request_day', client_ip()); note_attempt('request_contact', $contact);
     $u = current_user();
     $uid = $u['id'] ?? null;
     if (!$uid && $email !== '') {

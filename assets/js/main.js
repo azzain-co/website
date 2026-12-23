@@ -402,7 +402,7 @@
         </div>
       </div>
       <div class="container footer-bottom">
-        <span>© <span data-year>${new Date().getFullYear()}</span> ${SITE.name}. ${T("جميع الحقوق محفوظة.", "All rights reserved.")}</span>
+        <span>© <span data-year>${new Date().getFullYear()}</span> ${SITE.name}. ${T("جميع الحقوق محفوظة، ويُمنع نسخ محتوى الموقع أو صوره أو فيديوهاته أو إعادة نشرها دون إذن كتابي من زينوفا.", "All rights reserved.")}</span>
         <span>${SITE.cr ? `${T("س.ت", "CR")}: ${SITE.cr} · ` : ""}${SITE.vat ? `${T("الرقم الضريبي", "VAT")}: ${SITE.vat} · ` : ""}<a href="privacy.html">${T("سياسة الخصوصية", "Privacy policy")}</a></span>
       </div>
     </div>`;

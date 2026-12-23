@@ -8,6 +8,41 @@ const REQUEST_TYPES = ['quote', 'estimate', 'contract', 'visit', 'other'];
 const REVIEW_STATUSES = ['pending', 'approved', 'rejected'];
 const STAGES_COUNT = 6; // matches TRACK_STAGES in assets/js/tracking-data.js
 
+/* ---------- Security logs (docs/SECURITY-STANDARD.md) ----------
+   Server-only files in _private/logs (blocked from the web). One JSON line per event; files older than 90 days are removed.
+   Never log passwords, tokens, message text or full email addresses. */
+header_remove('X-Powered-By');
+function log_dir(): ?string {
+    $dir = __DIR__ . '/../_private/logs';
+    if (!is_dir($dir)) @mkdir($dir, 0700, true);
+    return is_dir($dir) && is_writable($dir) ? $dir : null;
+}
+function mask_email(string $e): string {
+    $at = strpos($e, '@');
+    return $at === false ? '' : mb_substr($e, 0, 2) . '***' . substr($e, $at);
+}
+function sec_log(string $event, array $data = [], string $file = 'security'): void {
+    $dir = log_dir(); if (!$dir) return;
+    $line = json_encode(['t' => gmdate('c'), 'ev' => $event, 'ip' => $_SERVER['REMOTE_ADDR'] ?? '', 'ua' => mb_substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 160)] + $data,
+        JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    @file_put_contents("$dir/$file-" . gmdate('Y-m') . '.log', $line . "\n", FILE_APPEND | LOCK_EX);
+    if (random_int(1, 200) === 1) foreach (glob("$dir/*.log") ?: [] as $f) if (filemtime($f) < time() - 90 * 86400) @unlink($f);
+}
+/* Security alert by email to the owner (notify_email in the server config), at most 10 per hour. */
+function alert_owner(string $subject, string $body): void {
+    $to = (string)(cfg()['notify_email'] ?? '');
+    if ($to === '' || too_many('alert_mail', 'owner', 10, 60)) return;
+    note_attempt('alert_mail', 'owner');
+    send_mail($to, '⚠️ تنبيه أمني - زينوفا: ' . $subject, $body . "\n\nالوقت (UTC): " . gmdate('Y-m-d H:i') . "\nعنوان IP: " . ($_SERVER['REMOTE_ADDR'] ?? '') . "\n\nإذا لم تكن أنت من قام بذلك، غيّر كلمة المرور فورًا وراجع لوحة التحكم.");
+}
+/* Unexpected errors: logged on the server, and the visitor gets a short generic answer (no paths, SQL or versions). */
+set_exception_handler(function (Throwable $e): void {
+    sec_log('error', ['type' => get_class($e), 'msg' => mb_substr($e->getMessage(), 0, 300), 'at' => basename($e->getFile()) . ':' . $e->getLine(),
+        'url' => mb_substr((string)($_SERVER['REQUEST_URI'] ?? ''), 0, 200)], 'errors');
+    if (!headers_sent()) { http_response_code(500); header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store'); }
+    echo '{"ok":false,"error":"server_error"}';
+});
+
 function cfg(): array {
     static $c = null;
     if ($c === null) {
@@ -146,6 +181,7 @@ function out(array $data, int $code = 200): never {
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');
     header('X-Content-Type-Options: nosniff');
+    header('X-Robots-Tag: noindex');
     echo json_encode($data, JSON_UNESCAPED_UNICODE);
     exit;
 }
@@ -158,7 +194,8 @@ function input(): array {
     if (stripos($ct, 'application/json') !== 0) fail(415, 'json_only');
     $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
     $allowed = cfg()['site_origins'];
-    if ($origin !== '' && !in_array($origin, $allowed, true)) fail(403, 'origin');
+    if ($origin !== '' && !in_array($origin, $allowed, true)) { sec_log('csrf_blocked', ['origin' => mb_substr($origin, 0, 100)]); fail(403, 'origin'); }
+    if (($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '') === 'cross-site') { sec_log('csrf_blocked', ['fetch_site' => 'cross-site']); fail(403, 'origin'); }
     $raw = file_get_contents('php://input', false, null, 0, 65536);
     $d = json_decode($raw ?: '', true);
     if (!is_array($d)) fail(400, 'bad_json');
@@ -174,7 +211,9 @@ function client_ip(): string { return $_SERVER['REMOTE_ADDR'] ?? '0'; }
 function too_many(string $kind, string $k, int $max, int $minutes): bool {
     $st = db()->prepare("SELECT COUNT(*) FROM attempts WHERE kind=? AND k=? AND at > (NOW() - INTERVAL ? MINUTE)");
     $st->execute([$kind, $k, $minutes]);
-    return (int)$st->fetchColumn() >= $max;
+    $hit = (int)$st->fetchColumn() >= $max;
+    if ($hit) sec_log('rate_limited', ['kind' => $kind]);
+    return $hit;
 }
 function note_attempt(string $kind, string $k): void {
     db()->prepare("INSERT INTO attempts (kind,k) VALUES (?,?)")->execute([$kind, $k]);
@@ -184,7 +223,8 @@ function note_attempt(string $kind, string $k): void {
 /* ---------- sessions ---------- */
 function start_session(): void {
     if (session_status() === PHP_SESSION_ACTIVE) return;
-    $secure = (($_SERVER['HTTPS'] ?? '') !== '' && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    $secure = (($_SERVER['HTTPS'] ?? '') !== '' && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
+        || str_starts_with((string)(cfg()['site_url'] ?? ''), 'https://');
     session_name('azz_sess');
     session_set_cookie_params(['lifetime' => 60 * 60 * 24 * 14, 'path' => '/', 'secure' => $secure, 'httponly' => true, 'samesite' => 'Lax']);
     ini_set('session.use_strict_mode', '1');

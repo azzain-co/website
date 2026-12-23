@@ -8,15 +8,53 @@ RewriteRule ^(.*)$ https://azzain.co/$1 [R=301,L]
 RewriteCond %{THE_REQUEST} \s/(en/)?index\.html[\s?]
 RewriteRule ^ /%1 [R=301,L]
 
-# Hide repository files that are not part of the website
+# ===================== الأمان (ZAINOVA Security Hardening — docs/SECURITY-STANDARD.md) =====================
+# 1) ملفات المستودع والأدوات الداخلية: مش جزء من الموقع، ومش بتتعرض للزوار
 <FilesMatch "^(README\.md|LICENSE|CHANGES-AR\.md|CLAUDE\.md|PLUMBING-PLAN-AR\.md|ELECTRICAL-EXTRA-PLAN-AR\.md|POOLS-PLAN-AR\.md|PEST-PLAN-AR\.md)$">
   Require all denied
 </FilesMatch>
-
-# Server-only settings (database password etc.) — never served to visitors
+<FilesMatch "\.(md|mjs|yml|yaml|sql|sql\.gz|log|bak|old|orig|swp|ini|sh|env|lock|dist)$|^\.">
+  Require all denied
+</FilesMatch>
+# الإعدادات السرية (كلمة سر قاعدة البيانات) والجلسات والسجلات — ممنوعة نهائيًا
 RedirectMatch 404 ^/_private(/|$)
-# GitHub check scripts: not part of the website
-RedirectMatch 404 ^/\.github(/|$)
+# Git والسكربتات والوثائق الداخلية والملفات اللي بتتبني منها الصفحات بس
+RedirectMatch 404 ^/\.(git|github)(/|$)
+RedirectMatch 404 ^/(docs|data|brand)(/|$)
+# مكتبة الـ API الداخلية: بتتنادى من ملفات الـ API بس
+RedirectMatch 404 ^/api/_[^/]*$
+# منع عرض محتوى المجلدات
+Options -Indexes
+
+# 2) منع الربط المباشر بصور وفيديوهات الموقع من مواقع تانية (Hotlinking)
+# مسموح: الطلبات من غير Referer (المتصفح مباشرة، Googlebot، معاينات واتساب وتويتر)، والموقع نفسه،
+# ومحركات البحث ومنصات التواصل. الرفض بيرجع 403 وما بيتحفظش في الـ CDN (no-store).
+RewriteCond %{HTTP_REFERER} !^$
+RewriteCond %{HTTP_REFERER} !^https?://(www\.)?azzain\.co(/|:|$) [NC]
+RewriteCond %{HTTP_REFERER} !^https?://([a-z0-9-]+\.)*(google|googleusercontent|gstatic|bing|msn|live|yahoo|yandex|duckduckgo|baidu|ecosia|qwant|naver|brave|startpage|translate\.goog)(\.[a-z.]+)?(/|:|$) [NC]
+RewriteCond %{HTTP_REFERER} !^https?://([a-z0-9-]+\.)*(facebook|fb|instagram|whatsapp|t|x|twitter|linkedin|lnkd|pinterest|telegram|snapchat|tiktok|reddit)\.[a-z.]+(/|:|$) [NC]
+RewriteCond %{HTTP_REFERER} !^android-app:// [NC]
+RewriteRule \.(webp|avif|jpe?g|png|gif|svg|mp4|webm)$ - [F,NC,E=ZV_HOTLINK:1]
+
+# 3) رؤوس الأمان (Security Headers) لكل الموقع
+<IfModule mod_headers.c>
+  # HTTPS إجباري سنة (الدومين والـ www عليهم شهادة صالحة؛ اتراجع 2026-12-21). بدون includeSubDomains وبدون preload.
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "accelerometer=(), autoplay=(self), browsing-topics=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), fullscreen=(self)"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+  # CSP في وضع التجربة (Report-Only): مش بيمنع حاجة، بيبلّغ بس عن المخالفات في _private/logs/csp-*.log.
+  # أي <script> جديد داخل الصفحات لازم الـ hash بتاعه يتضاف هنا (فحص CI بيتأكد). التفعيل الفعلي بعد مراجعة التقارير.
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'sha256-z8QOEWz2dxdAjKrgtsWS3Qj0QHwqrY6IUqiYTWxcP1c=' 'sha256-X1+lkmYLjUiUReJx9a6UeF94DG6va0AKk8bjnGRP3AI=' 'sha256-rkdnDhm/qlOn2Ob0KUR+KSRWX0ETyuiRbyaWWmE6MCE=' 'sha256-FH7NOgnEndgPYdltY4Kp7eWpReN7oVOVXNlTI3RXj1Q='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://images.unsplash.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; report-uri /api/csp-report.php"
+  # رفض الـ Hotlink ما يتحفظش في الكاش
+  Header always set Cache-Control "no-store" env=ZV_HOTLINK
+  Header always set Cache-Control "no-store" env=REDIRECT_ZV_HOTLINK
+</IfModule>
+# ===================== نهاية قسم الأمان =====================
 
 # صفحة «خدماتنا» اتحذفت (ديسمبر 2026): الأقسام ظاهرة في الهيدر والرئيسية
 RewriteRule ^services\.html$ / [R=301,L]

@@ -56,6 +56,7 @@ if ($a === 'save') {
         if ($e->getCode() === '23000') fail(409, 'ref_taken');
         throw $e;
     }
+    sec_log('admin_save_request', ['admin' => $me['id'], 'id' => $id, 'status' => $status, 'linked_user' => $uid ? (int)$uid : null], 'audit');
     out(['ok' => true, 'id' => $id]);
 }
 
@@ -70,6 +71,7 @@ if ($a === 'add_update') {
 if ($a === 'delete_update') {
     $d = input();
     db()->prepare("DELETE FROM request_updates WHERE id=? AND request_id=?")->execute([(int)($d['update_id'] ?? 0), (int)($d['id'] ?? 0)]);
+    sec_log('admin_delete_update', ['admin' => $me['id'], 'request' => (int)($d['id'] ?? 0)], 'audit');
     out(['ok' => true]);
 }
 
@@ -84,6 +86,9 @@ if ($a === 'set_role') {
     if (!in_array($role, ['customer', 'admin'], true)) fail(422, 'bad_role');
     if ($id === $me['id'] && $role !== 'admin') fail(422, 'cannot_demote_self');
     db()->prepare("UPDATE users SET role=? WHERE id=?")->execute([$role, $id]);
+    sec_log('admin_set_role', ['admin' => $me['id'], 'user' => $id, 'role' => $role], 'audit');
+    sec_log('admin_set_role', ['admin' => $me['id'], 'user' => $id, 'role' => $role]);
+    if ($role === 'admin') alert_owner('صلاحية إدارة جديدة', "تم منح صلاحية الإدارة للحساب رقم $id بواسطة الحساب رقم {$me['id']}.");
     out(['ok' => true]);
 }
 
@@ -109,12 +114,14 @@ if ($a === 'review_set') {
     $d = input(); $id = (int)($d['id'] ?? 0); $status = str($d, 'status', 12);
     if (!in_array($status, REVIEW_STATUSES, true)) fail(422, 'bad_status');
     db()->prepare("UPDATE reviews SET status=?, reviewed_at=NOW() WHERE id=?")->execute([$status, $id]);
+    sec_log('admin_review_set', ['admin' => $me['id'], 'review' => $id, 'status' => $status], 'audit');
     out(['ok' => true]);
 }
 
 if ($a === 'review_delete') {
     $d = input();
     db()->prepare("DELETE FROM reviews WHERE id=?")->execute([(int)($d['id'] ?? 0)]);
+    sec_log('admin_review_delete', ['admin' => $me['id'], 'review' => (int)($d['id'] ?? 0)], 'audit');
     out(['ok' => true]);
 }
 

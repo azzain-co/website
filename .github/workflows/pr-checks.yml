@@ -19,6 +19,8 @@ jobs:
           node-version: 20
       - name: Staging settings, robots/sitemap, links and images
         run: node .github/scripts/check-site.mjs
+      - name: Security checks (CSP hashes, headers, no secrets, no inline handlers)
+        run: node .github/scripts/check-security.mjs
       - name: Article registry and related-article cards are in sync
         run: node .github/scripts/build-articles.mjs --check
       - name: Accounts API tests (throwaway database)
