@@ -5726,7 +5726,6 @@
 "مستشفى / عيادات": "Hospital / clinics",
 "مستودعك يسرّب مع المطر؟": "Is your warehouse leaking in the rain?",
 "مشاريع سكنية وتجارية": "Residential and commercial projects",
-"مشاريع مشابهة": "Similar projects",
 "مشاريعنا": "Our projects",
 "مشاريعنا | زينوفا": "Our Projects | Zainova",
 "مشاكل أسطح الرياض التي تظهر مع المطر": "Riyadh roof problems that show up with the rain",
@@ -7600,5 +7599,8 @@
 "أنت غير متصل بالإنترنت": "You are offline",
 "غير متصل | زينوفا": "Offline | Zainova",
 "لا يوجد اتصال بالإنترنت.": "No internet connection.",
-"نعم، توصيل سخانات الغاز يتم ضمن خدمة <a href=\"/services/plumbing/gas-pipe-installation\">تمديدات الغاز</a>، لأن توصيلات الغاز لها اشتراطات خاصة واختبار تسرب قبل التشغيل.": "Yes. Gas water heaters are connected as part of our <a href=\"/services/plumbing/gas-pipe-installation\">gas pipework</a> service, because gas connections have special requirements and a leak test before use."
+"نعم، توصيل سخانات الغاز يتم ضمن خدمة <a href=\"/services/plumbing/gas-pipe-installation\">تمديدات الغاز</a>، لأن توصيلات الغاز لها اشتراطات خاصة واختبار تسرب قبل التشغيل.": "Yes. Gas water heaters are connected as part of our <a href=\"/services/plumbing/gas-pipe-installation\">gas pipework</a> service, because gas connections have special requirements and a leak test before use.",
+"أعمال ننفذها في هذا المجال": "Work we carry out in this field",
+"نماذج توضح أنواع الأعمال التي ننفذها في هذه الخدمة، وليست مشاريع منفذة بعينها.": "Samples that show the kinds of work we carry out in this service. They are not specific completed projects.",
+"نوع العميل": "Client type"
 }

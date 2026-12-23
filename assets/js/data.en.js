@@ -40,12 +40,12 @@ const _svcEn = {
 SERVICES.forEach((s) => Object.assign(s, _svcEn[s.id] || {}));
 
 const _projEn = [
-  { title: "Full maintenance for an office complex", client: "Real estate company (example)", sector: "Offices", location: "Riyadh", desc: "Annual contract covering electrical, plumbing and painting for an 8-storey building." },
-  { title: "Villa leak detection & repair", client: "Residential villa (example)", sector: "Villas", location: "Dammam", desc: "Leak detection with equipment and no demolition, spot repair and a photo report." },
-  { title: "Retail branch electrical rough-in", client: "Retail chain (example)", sector: "Retail", location: "Qassim", desc: "Complete electrical rough-in and finishing, boards and lighting." },
-  { title: "Residential compound painting", client: "Developer (example)", sector: "Residential", location: "Riyadh", desc: "Exterior and interior painting for 6 buildings in the compound." },
-  { title: "Warehouse roof insulation", client: "Logistics company (example)", sector: "Industrial", location: "Al Khobar", desc: "Waterproofing and thermal insulation for 5,000 m² of roofs." },
-  { title: "School plumbing renewal", client: "Private schools (example)", sector: "Education", location: "Buraydah", desc: "Replacement of water and drainage networks and new sanitary fixtures." }
+  { title: "Full maintenance for an office complex", client: "Real estate company", sector: "Offices", location: "Riyadh", desc: "Annual contract covering electrical, plumbing and painting for an 8-storey building." },
+  { title: "Villa leak detection & repair", client: "Residential villa", sector: "Villas", location: "Dammam", desc: "Leak detection with equipment and no demolition, spot repair and a photo report." },
+  { title: "Retail branch electrical rough-in", client: "Retail chain", sector: "Retail", location: "Qassim", desc: "Complete electrical rough-in and finishing, boards and lighting." },
+  { title: "Residential compound painting", client: "Developer", sector: "Residential", location: "Riyadh", desc: "Exterior and interior painting for 6 buildings in the compound." },
+  { title: "Warehouse roof insulation", client: "Logistics company", sector: "Industrial", location: "Al Khobar", desc: "Waterproofing and thermal insulation for 5,000 m² of roofs." },
+  { title: "School plumbing renewal", client: "Private schools", sector: "Education", location: "Buraydah", desc: "Replacement of water and drainage networks and new sanitary fixtures." }
 ];
 PROJECTS.forEach((p, i) => Object.assign(p, _projEn[i] || {}));
 

@@ -541,7 +541,7 @@
         <span class="tag">${catName(p.category)}</span>
         <h3>${p.title}</h3>
         <p>${p.desc}</p>
-        <dl class="meta"><div><dt>${T("العميل", "Client")}</dt><dd>${p.client}</dd></div><div><dt>${T("القطاع", "Sector")}</dt><dd>${p.sector}</dd></div><div><dt>${T("الموقع", "Location")}</dt><dd>${p.location} · ${p.year}</dd></div></dl>
+        <dl class="meta"><div><dt>${T("نوع العميل", "Client type")}</dt><dd>${p.client}</dd></div><div><dt>${T("القطاع", "Sector")}</dt><dd>${p.sector}</dd></div><div><dt>${T("المدينة", "City")}</dt><dd>${p.location}</dd></div></dl>
       </div>
     </article>`;
   /* صور المشاريع اللي بيرسمها الـ JS تحت أول شاشة: بتتحمل لما الزائر يقرب منها بالتمرير
