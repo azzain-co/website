@@ -22,7 +22,7 @@ const robots = read("robots.txt");
 if (/^\s*Disallow:\s*\/\s*$/im.test(robots)) fail("robots.txt blocks the whole site (Disallow: /).");
 if (!/^Sitemap:\s*https:\/\/azzain\.co\/sitemap\.xml\s*$/im.test(robots)) fail("robots.txt lost its Sitemap line.");
 
-const PRIVATE_NOINDEX = new Set(["account.html", "admin.html", "login.html", "offline.html", "reset.html"]);
+const PRIVATE_NOINDEX = new Set(["account.html", "admin.html", "login.html", "offline.html", "reset.html", "en/account.html", "en/login.html", "en/offline.html", "en/reset.html"]);
 const walk = (dir) => fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((e) => {
   const rel = dir ? `${dir}/${e.name}` : e.name;
   if (e.isDirectory()) return [".git", ".github", "node_modules", "api", "_private"].includes(e.name) ? [] : walk(rel);
