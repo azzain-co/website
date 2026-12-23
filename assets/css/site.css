@@ -319,3 +319,10 @@ html[lang="ar"] .site-header .menu>a.btn{padding:0 14px;font-size:13.5px}
 @media (min-width:980px) and (max-width:1160px){html[lang="ar"] .site-header .cc-d svg{display:none}html[lang="ar"] .site-header .cc-d{padding:0 3px}html[lang="ar"] .site-header .menu>a:first-child:not(.btn):not(.lang-switch){padding:0 9px}html[lang="ar"] .site-header .menu>a.btn{padding:0 11px}}
 @media (min-width:980px) and (max-width:1020px){html[lang="ar"] .site-header .menu>a.btn::before{display:none}}
 @media (max-width:350px){.site-header .logo-text b{font-size:1.15rem}.site-header .logo .mark{width:32px;height:32px}}
+/* الهيدر الإنجليزي: صفين بس بعد إضافة تبويب الترميمات */
+@media (min-width:1181px){html[lang="en"] .site-header .menu{column-gap:14px}html[lang="en"] .site-header .menu>a,html[lang="en"] .site-header .menu .dd-top{font-size:15px}}
+@media (min-width:901px) and (max-width:1120px){html[lang="en"] .site-header .nav,html[lang="en"] .site-header.scrolled .nav{width:calc(100% - 24px)}html[lang="en"] .site-header .menu{column-gap:5px}html[lang="en"] .site-header .menu>a,html[lang="en"] .site-header .menu .dd-top{font-size:13px}html[lang="en"] .site-header .menu>a.btn{padding-inline:12px}}
+@media (min-width:901px) and (max-width:979px){html[lang="en"] .site-header .menu{column-gap:3px}html[lang="en"] .site-header .menu>a,html[lang="en"] .site-header .menu .dd-top{font-size:12.5px}html[lang="en"] .site-header .cc-d svg{display:none}html[lang="en"] .site-header .cc-d{padding:0 2px}}
+@media (min-width:901px) and (max-width:930px){html[lang="ar"] .site-header .menu{column-gap:2px}html[lang="ar"] .site-header .menu>.dd-mega{padding-inline:7px 4px}html[lang="ar"] .site-header .menu>a:first-child,html[lang="ar"] .site-header .menu>.dd-mega>.dd-top{font-size:12.5px}}
+/* روابط داخل النص في صفحات الترميم */
+body[data-page="renovation"] main :is(.cmp td,.ins-list,article.card p,.narrow>p) a{color:var(--dark);font-weight:700;text-decoration:underline;text-decoration-color:var(--primary);text-decoration-thickness:2px;text-underline-offset:4px}
