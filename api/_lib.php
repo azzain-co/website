@@ -277,7 +277,7 @@ function send_verification(int $uid, string $email): bool {
     db()->prepare("DELETE FROM email_verifications WHERE user_id=? OR expires_at < NOW()")->execute([$uid]);
     db()->prepare("INSERT INTO email_verifications (token_hash,user_id,expires_at) VALUES (?,?, NOW() + INTERVAL 24 HOUR)")
         ->execute([hash('sha256', $token), $uid]);
-    $link = rtrim(cfg()['site_url'] ?? 'https://azzain.co', '/') . '/account.html#verify=' . $token;
+    $link = rtrim(cfg()['site_url'] ?? 'https://azzain.co', '/') . '/account#verify=' . $token;
     return send_mail($email, 'تأكيد البريد الإلكتروني - زينوفا',
         "مرحبًا،\n\nلتأكيد بريدك في حسابك على موقع زينوفا، افتح الرابط التالي وسجّل الدخول (صالح لمدة 24 ساعة):\n$link\n\nإذا لم تنشئ حسابًا لدينا، تجاهل هذه الرسالة.\n\nزينوفا");
 }

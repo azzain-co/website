@@ -129,7 +129,7 @@ if ($a === 'forgot') {
         db()->prepare("DELETE FROM password_resets WHERE user_id=? OR expires_at < NOW()")->execute([$u['id']]);
         db()->prepare("INSERT INTO password_resets (token_hash,user_id,expires_at) VALUES (?,?, NOW() + INTERVAL 1 HOUR)")
             ->execute([hash('sha256', $token), $u['id']]);
-        $link = rtrim(cfg()['site_url'], '/') . '/reset.html#' . $token;
+        $link = rtrim(cfg()['site_url'], '/') . '/reset#' . $token;
         send_mail($email, 'إعادة تعيين كلمة المرور - الزين',
             "مرحبًا،\n\nلإعادة تعيين كلمة المرور افتح الرابط التالي (صالح لمدة ساعة):\n$link\n\nإذا لم تطلب ذلك، تجاهل هذه الرسالة.\n\nالزين");
     }
