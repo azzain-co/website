@@ -70,6 +70,10 @@ for (const f of fs.readdirSync(path.join(root, "pages/articles"))) {
 for (const [key, s] of Object.entries(services)) {
   if (!s.file || !exists(s.file)) fail(`service ${key}: file not found (${s.file})`);
   if (!s.name) fail(`service ${key}: missing "name"`);
+  if (s.limit !== undefined && !(Number.isInteger(s.limit) && s.limit > 0)) fail(`service ${key}: "limit" must be a positive integer`);
+  for (const f of s.focus || []) if (!services[f]) fail(`service ${key}: unknown focus page "${f}"`);
+  if (s.all && (!s.all.href || !s.all.label)) fail(`service ${key}: "all" needs href and label`);
+  if (s.limit && !s.all) fail(`service ${key}: a page with "limit" needs an "all" link so every article stays reachable`);
 }
 if (errors.length) done();
 
@@ -117,8 +121,39 @@ const realternate = (html) => {
   return html.replace(m[0], main);
 };
 
+// pages with "limit" (main hub and city pages: 6) show only the most relevant articles:
+// featured first, then a primary/related match with the page's "focus" pages, then a
+// sub-service not shown yet, then newest. With "variety" (main hub) a sub-service not shown
+// yet comes before the focus match, so the hub covers more of its services. The rest stay reachable through the
+// "all" link (archive category), the sub-service pages and the homepage archive link.
+const pick = (list, svc) => {
+  if (!svc.limit || list.length <= svc.limit) return list;
+  const focus = new Set(svc.focus || []);
+  const score = (a) => (a.featured ? 100 : 0) + (focus.has(a.primary) ? 10 : (a.related || []).some((r) => focus.has(r)) ? 5 : 0);
+  const pool = list.map((a, i) => ({ a, i, s: score(a) }));
+  const out = [], seen = new Set();
+  while (out.length < svc.limit && pool.length) {
+    let best = 0;
+    for (let j = 1; j < pool.length; j++) {
+      const x = pool[j], y = pool[best];
+      const key = (z) => {
+        const fresh = seen.has(z.a.primary) ? 0 : 1, feat = z.a.featured ? 1 : 0;
+        // "variety" (main hub): a new sub-service beats a focus match; otherwise focus comes first
+        return svc.variety ? [feat, fresh, z.s, -z.i] : [z.s, fresh, -z.i];
+      };
+      const kx = key(x), ky = key(y);
+      const k = kx.findIndex((v, n) => v !== ky[n]);
+      if (k >= 0 && kx[k] > ky[k]) best = j;
+    }
+    const [{ a }] = pool.splice(best, 1);
+    out.push(a); seen.add(a.primary);
+  }
+  return out;
+};
+
 for (const [key, svc] of Object.entries(services)) {
-  const list = sorted.filter((a) => a.services.includes(key));
+  const full = sorted.filter((a) => a.services.includes(key));
+  const list = pick(full, svc);
   let html = read(svc.file);
   const had = BLOCK.test(html);
   if (!list.length) { if (had) put(svc.file, html.replace(BLOCK, "")); continue; }
@@ -130,12 +165,18 @@ for (const [key, svc] of Object.entries(services)) {
     return all.length ? !!all[all.length - 1][1] : false;
   })();
   const intro = svc.intro ? `\n      <p class="art-lead">${esc(svc.intro)}</p>` : "";
+  const title = `<h2 id="related-articles-title">مقالات ذات صلة ب${esc(svc.name)}</h2>`;
+  // a clear link to every article of the section whenever some cards are left out
+  const head = title;
+  const more = svc.all && full.length > list.length
+    ? `\n      <div class="cta-actions" style="margin-top:28px"><a class="btn" href="${esc(svc.all.href)}">${esc(svc.all.label)} (${full.length}) ←</a></div>`
+    : "";
   const block =
 `  ${START}
   <section class="section${prevAlt ? "" : " alt"} art-related" id="related-articles" aria-labelledby="related-articles-title">
     <div class="container">
-      <h2 id="related-articles-title">مقالات ذات صلة ب${esc(svc.name)}</h2>${intro}
-      <div class="art-cards">${list.map((a) => card(a, false)).join("")}</div>
+      ${head}${intro}
+      <div class="art-cards">${list.map((a) => card(a, false)).join("")}</div>${more}
     </div>
   </section>
   ${END}

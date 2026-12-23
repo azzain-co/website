@@ -1,5 +1,5 @@
 {
-  "_readme": "سجل مقالات زينوفا المركزي. السياسة: docs/ARTICLE-SEO-STANDARD.md (البندان 7 و19). كل مقال: hub (القسم الرئيسي) + primary (الخدمة الفرعية الأكثر ارتباطًا، إلزامي) + related (خدمات فرعية أخرى عند وجود علاقة حقيقية) + cities (صفحات المدن من cityPages). الكارت يظهر تلقائيًا في الرئيسية والقسم الرئيسي والخدمة الفرعية والمدينة والأرشيف. بعد أي تعديل شغّل: node .github/scripts/build-articles.mjs",
+  "_readme": "سجل مقالات زينوفا المركزي. السياسة: docs/ARTICLE-SEO-STANDARD.md (البندان 7 و19). كل مقال: hub (القسم الرئيسي) + primary (الخدمة الفرعية الأكثر ارتباطًا، إلزامي) + related (خدمات فرعية أخرى عند وجود علاقة حقيقية) + cities (صفحات المدن من cityPages). الكارت يظهر تلقائيًا في الرئيسية والقسم الرئيسي والخدمة الفرعية والمدينة والأرشيف. limit في صفحة (القسم الرئيسي والمدن = 6) يعرض الأكثر ارتباطًا فقط: المميز أولًا، ثم ما يطابق focus، مع تنويع الخدمات الفرعية (variety في القسم الرئيسي يقدّم التنويع على focus)، ثم الأحدث؛ والرابط all يوصل لكل مقالات القسم في الأرشيف. بعد أي تعديل شغّل: node .github/scripts/build-articles.mjs",
   "home": {
     "file": "index.html",
     "title": "أحدث مقالات زينوفا",
@@ -16,13 +16,23 @@
     }
   },
   "pages": {
-    "insulation": { "file": "pages/insulation/index.html", "name": "خدمات العزل" },
+    "insulation": {
+      "file": "pages/insulation/index.html",
+      "name": "خدمات العزل",
+      "limit": 6,
+      "variety": true,
+      "focus": ["insulation/water-tanks", "insulation/bathrooms-kitchens"],
+      "all": { "href": "articles#cat-insulation", "label": "كل مقالات العزل" }
+    },
     "insulation/roofs": { "file": "pages/insulation/roofs.html", "name": "عزل الأسطح" },
     "insulation/foam-concrete-slopes": { "file": "pages/insulation/foam-concrete-slopes.html", "name": "الصبة الرغوية وعمل الميول" },
     "insulation/riyadh": {
       "file": "pages/insulation/riyadh.html",
       "name": "عزل الأسطح",
-      "intro": "إذا كنت تريد معرفة حالة سطحك قبل أن تطلب المعاينة، كتبنا لك أدلة مختصرة تساعدك على فهم المشكلة:"
+      "intro": "إذا كنت تريد معرفة حالة سطحك قبل أن تطلب المعاينة، كتبنا لك أدلة مختصرة تساعدك على فهم المشكلة:",
+      "limit": 6,
+      "focus": ["insulation/roofs"],
+      "all": { "href": "articles#cat-insulation", "label": "كل مقالات العزل" }
     },
     "water-leak-detection/roofs": { "file": "pages/water-leak-detection/roofs.html", "name": "كشف تسربات الأسطح" },
     "insulation/polyurethane-foam": { "file": "pages/insulation/polyurethane-foam.html", "name": "عزل الفوم بولي يوريثان" },
