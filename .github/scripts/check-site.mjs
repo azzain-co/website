@@ -37,8 +37,8 @@ for (const p of pages) {
 // clean URLs served by .htaccess
 const resolve = (u) => {
   u = decodeURIComponent(u.replace(/^\//, ""));
-  const art = u.match(/^articles(?:\/([a-z-]+))?\/?$/);
-  if (art) return [`pages/articles/${art[1] || "index"}.html`];
+  const art = u.match(/^(en\/)?articles(?:\/([a-z-]+))?\/?$/);
+  if (art) return [`${art[1] || ""}pages/articles/${art[2] || "index"}.html`];
   if (u === "" || u.endsWith("/")) return [u + "index.html"];
   const m = u.match(/^(en\/)?services\/(water-leak-detection|insulation|plumbing|marble-ceramic|electrical|pools|pest-control|furniture-moving|painting)(?:\/([a-z-]+))?\/?$/);
   if (m) return [`${m[1] || ""}pages/${m[2]}/${m[3] || "index"}.html`];
