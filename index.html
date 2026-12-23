@@ -300,7 +300,54 @@ html[lang="ar"] .site-header .menu>a.btn::before{display:none}
 .cmp thead th{background:#0b3b30;color:#fff}.cmp tbody th{color:#0b3b30;font-weight:800}.cmp tbody tr:last-child>*{border-bottom:0}
 @media (max-width:640px){.cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block}.cmp tr{padding:12px 16px;border-bottom:1px solid var(--line)}.cmp tr:last-child{border-bottom:0}.cmp th,.cmp td{padding:3px 0;border:0}.cmp td::before{content:attr(data-l) ": ";font-weight:700;color:#0b3b30}}
 .art-lead{max-width:820px;margin:-8px 0 22px;color:var(--muted)}.art-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px}.art-card{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 22px rgba(5,36,29,.08);border:1px solid color-mix(in srgb,var(--primary) 22%,transparent);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}.art-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(5,36,29,.14);border-color:var(--primary)}.art-media{display:block;overflow:hidden;background:var(--alt);aspect-ratio:480/272}.art-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.art-card:hover .art-media img{transform:scale(1.05)}.art-body{display:flex;flex-direction:column;gap:8px;padding:20px 22px 22px;flex:1;border-top:3px solid var(--primary)}.art-cat{align-self:flex-start;background:var(--alt);color:var(--primary-dark);font-size:.8rem;font-weight:700;padding:2px 12px;border-radius:999px}.art-body h3{font-size:1.15rem;line-height:1.6;color:var(--dark)}.art-body h3 a:hover{color:var(--primary-dark)}.art-body p{color:#4b5563;font-size:.95rem}.art-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:12px;border-top:1px solid #eee}.art-foot time{font-size:.85rem;color:var(--muted)}.art-more{display:inline-flex;align-items:center;gap:6px;background:var(--dark);color:#fff;font-weight:700;font-size:.92rem;padding:7px 18px;border-radius:999px;transition:background .25s,color .25s}.art-more:hover,.art-more:focus-visible{background:var(--primary);color:var(--deep)}.art-more span{transition:transform .25s}.art-more:hover span{transform:translateX(-4px)}.art-hub{margin-top:22px}.art-hub a,.art-lead a{color:var(--primary-dark);font-weight:700}.art-filter{display:flex;gap:8px;flex-wrap:wrap;padding-top:28px}@media (max-width:560px){.art-body{padding:18px}.art-cards{gap:18px}}
-.project > figure{position:relative;margin:0;overflow:hidden}.project > figure figcaption{position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(5,36,29,.72);color:#fff;font-size:.75rem;padding:1px 10px;border-radius:999px;pointer-events:none}</style>
+.project > figure{position:relative;margin:0;overflow:hidden}.project > figure figcaption{position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(5,36,29,.72);color:#fff;font-size:.75rem;padding:1px 10px;border-radius:999px;pointer-events:none}
+/* زرار الدولة (علم صغير + مفتاح الاتصال) جنب زرار اللغة */
+.cc-btn{flex:none;align-items:center;justify-content:center;gap:5px;padding:0;border:0;background:none;color:#f1f4f2;font-family:inherit;font-weight:700;font-size:.86rem;line-height:1;cursor:pointer}
+.cc-btn img,.cc-pop img{flex:none;width:20px;height:15px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+.cc-btn span{min-width:2.35em;text-align:center}
+.cc-btn svg{color:var(--primary);flex:none}
+.cc-m,.cc-d{display:none}
+.cc-pop{position:absolute;z-index:40;width:290px;overflow-y:auto;overscroll-behavior:contain;padding:12px;border:1px solid rgba(207,169,94,.62);border-radius:18px;background:#082c24;color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.cc-pop[hidden]{display:none}
+.cc-pop p{margin:0 6px;line-height:1.5}
+.cc-title{font-weight:800;font-size:.95rem}
+.cc-note{padding-bottom:8px;font-size:.82rem;color:#cfdad5}
+.cc-pop ul{margin:0;padding:0;list-style:none}
+.cc-pop li button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:none;color:#eef3f0;font-family:inherit;font-weight:600;font-size:.94rem;line-height:1.2;text-align:start;cursor:pointer}
+.cc-pop li span{flex:1}
+.cc-pop li b{color:var(--accent);font-size:.88rem}
+.cc-pop li button:hover{background:rgba(207,169,94,.14)}
+.cc-pop li button[aria-pressed="true"]{background:rgba(207,169,94,.24);box-shadow:inset 0 0 0 1px rgba(207,169,94,.62)}
+.cc-btn:focus-visible,.cc-pop button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media (min-width:901px){.site-header .cc-d{display:inline-flex;height:38px;padding:0 6px;border-radius:999px}.site-header .cc-d:hover{color:var(--accent)}html[lang="ar"] .site-header .menu>.cc-d{order:0}}
+@media (max-width:900px){
+.site-header .cc-m{position:absolute;right:76px;top:50%;transform:translateY(-50%);display:inline-flex;height:44px;padding:0 12px;border:1px solid color-mix(in srgb,var(--primary) 60%,transparent);border-radius:999px}
+.site-header .lang-m{min-width:68px;justify-content:center}
+}
+/* الموبايل: العلم فوق المفتاح، وزرار اللغة من غير أيقونة، علشان الاتنين واللوجو يفضلوا في سطر واحد */
+@media (max-width:560px){
+.site-header .cc-m{right:50px;width:44px;padding:0;flex-direction:column;gap:4px;border-radius:14px;font-size:.72rem}
+.site-header .cc-m svg,.site-header .lang-m svg{display:none}
+.site-header .lang-m{min-width:44px;width:44px;padding:0;border-radius:14px}
+.site-header .logo{position:relative;left:-18px}
+}
+/* الكمبيوتر العربي: مكان لزرار الدولة في الصف الأول */
+@media (min-width:901px) and (max-width:979px){html[lang="ar"] .site-header .cc-d span,html[lang="ar"] .site-header .cc-d svg{display:none}html[lang="ar"] .site-header .cc-d{padding:0 3px}html[lang="ar"] .site-header .menu>a:first-child:not(.btn):not(.lang-switch){padding:0 9px}html[lang="ar"] .site-header .menu>a.btn{padding:0 9px;margin-inline-start:0}}
+@media (min-width:1600px){html[lang="ar"] .site-header .menu{column-gap:7px}html[lang="ar"] .site-header .menu>a:first-child:not(.btn):not(.lang-switch){padding:0 13px}html[lang="ar"] .site-header .menu>.dd-mega{padding-inline-start:12px}html[lang="ar"] .site-header .menu>a.btn{padding:0 18px}}
+@media (min-width:1280px) and (max-width:1499px){
+html[lang="ar"] .site-header .menu{column-gap:5px}
+html[lang="ar"] .site-header .menu>a:first-child:not(.btn):not(.lang-switch),html[lang="ar"] .site-header .menu>.dd-mega{padding-inline-start:10px}
+html[lang="ar"] .site-header .menu>a:first-child:not(.btn):not(.lang-switch){padding-inline-end:10px}
+html[lang="ar"] .site-header .menu>a:first-child,html[lang="ar"] .site-header .menu>.dd-mega>.dd-top{font-size:13px;gap:6px}
+html[lang="ar"] .site-header .menu>a:first-child::before,html[lang="ar"] .site-header .menu>.dd-mega>.dd-top::before{width:16px;height:16px}
+html[lang="ar"] .site-header .menu>a.account-ico span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html[lang="ar"] .site-header .menu>a.btn{padding:0 14px;font-size:13.5px}
+}
+@media (min-width:1280px) and (max-width:1365px){html[lang="ar"] .site-header .menu>a.btn::before{display:none}html[lang="ar"] .site-header .cc-d svg{display:none}}
+@media (min-width:1500px) and (max-width:1599px){html[lang="ar"] .site-header .nav,html[lang="ar"] .site-header.scrolled .nav{width:min(1500px,100% - 32px)}}
+@media (min-width:980px) and (max-width:1160px){html[lang="ar"] .site-header .cc-d svg{display:none}html[lang="ar"] .site-header .cc-d{padding:0 3px}html[lang="ar"] .site-header .menu>a:first-child:not(.btn):not(.lang-switch){padding:0 9px}html[lang="ar"] .site-header .menu>a.btn{padding:0 11px}}
+@media (min-width:980px) and (max-width:1020px){html[lang="ar"] .site-header .menu>a.btn::before{display:none}}
+@media (max-width:350px){.site-header .logo-text b{font-size:1.15rem}.site-header .logo .mark{width:32px;height:32px}}</style>
   <script>document.documentElement.classList.add("js-anim")</script>
   <style id="home-css">.st-btn{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border-radius:12px;padding:2px 0;transition:background .2s}.st-btn:hover{background:color-mix(in srgb,var(--primary) 12%,transparent)}.menu.flash{animation:mflash 1.4s ease}@keyframes mflash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px var(--primary)}}.st-btn:focus-visible{outline:3px solid var(--primary);outline-offset:2px}.st-btn strong{display:block}.st-btn span{display:inline-flex;align-items:center;gap:4px;color:var(--muted);font-weight:600}.st-chev{color:var(--primary-dark);transition:transform .3s}.svc-grid{align-items:start}
 .svc-acc{position:relative;display:flex;flex-direction:column}
@@ -442,7 +489,7 @@ html[lang="ar"] [data-perf-section="work"]{--home-section-size:760px}html[lang="
       <rect x="14" y="14" width="20" height="20" rx="2" transform="rotate(45 24 24)" fill="var(--primary)" fill-opacity=".18"></rect>
       <path d="M18 31 V23 A6 6 0 0 1 30 23 V31 M15.5 31 H32.5 M24 17 V14" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
     </svg><span class="logo-text"><b>زينوفا</b><small>ZAINOVA</small></span></a>
-      <a href="/en/" class="lang-m" hreflang="en" lang="en" aria-label="Switch to English"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg><span>EN</span></a><button class="menu-toggle" aria-label="القائمة" aria-expanded="false">☰</button>
+      <a href="/en/" class="lang-m" hreflang="en" lang="en" aria-label="Switch to English"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg><span>EN</span></a><button type="button" class="cc-btn cc-m" aria-haspopup="dialog" aria-expanded="false" aria-label="مفتاح الدولة: السعودية +966"><img src="/assets/img/flags/sa.webp" width="20" height="15" alt=""><span dir="ltr">+966</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><button class="menu-toggle" aria-label="القائمة" aria-expanded="false">☰</button>
       <nav class="menu">
         <a href="/" class="active" aria-current="page">الرئيسية</a>
         <div class="dd dd-mega dd-leak">
@@ -589,6 +636,7 @@ html[lang="ar"] [data-perf-section="work"]{--home-section-size:760px}html[lang="
         </div>
         <a href="/account" class="account-link account-ico" aria-label="حسابي" title="حسابي"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>حسابي</span></a>
         <a href="/en/" class="lang-switch" hreflang="en" lang="en">English</a>
+        <button type="button" class="cc-btn cc-d" aria-haspopup="dialog" aria-expanded="false" aria-label="مفتاح الدولة: السعودية +966"><img src="/assets/img/flags/sa.webp" width="20" height="15" alt=""><span dir="ltr">+966</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
         <a href="/contact#quote" class="btn btn-sm">طلب عرض سعر</a>
       </nav>
     </div></header>
@@ -818,7 +866,7 @@ html[lang="ar"] [data-perf-section="work"]{--home-section-size:760px}html[lang="
   <script src="assets/js/icons.js?v=20261201a" defer></script>
   <script src="assets/js/data.js?v=20261223g" defer></script>
   <script src="assets/js/api.js?v=20261216g" defer></script>
-  <script src="assets/js/home-main.js?v=20261223a" defer></script>
+  <script src="assets/js/home-main.js?v=20261223b" defer></script>
   <script src="assets/js/features.js?v=20261223g" defer></script>
   <script src="assets/js/extras.js?v=20261223c" defer></script>
   <script>document.addEventListener("DOMContentLoaded",function(){ICONS.run()});</script>

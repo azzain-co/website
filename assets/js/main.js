@@ -331,6 +331,7 @@
   const accountLink = `<a href="/account" class="account-link account-ico"${page === "account" || page === "admin" ? ' aria-current="page"' : ""} aria-label="${T("حسابي", "My account")}" title="${T("حسابي", "My account")}">${mi("user")}<span>${T("حسابي", "My account")}</span></a>`;
 
   const header = $("#site-header");
+  const ccBtn = (cls) => `<button type="button" class="cc-btn ${cls}" aria-haspopup="dialog" aria-expanded="false" aria-label="${T("مفتاح الدولة: السعودية", "Country code: Saudi Arabia")} +966"><img src="/assets/img/flags/sa.webp" width="20" height="15" alt=""><span dir="ltr">+966</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>`;
   if (header && !header.firstElementChild) header.innerHTML = `
     <svg class="art" viewBox="0 0 1440 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>${star("hs", 44, .13)}
@@ -347,11 +348,12 @@
     </svg>
     <div class="container nav">
       ${logo}
-      <a href="${langSwitchHref()}" class="lang-m" hreflang="${T("en", "ar")}" lang="${T("en", "ar")}" aria-label="${T("Switch to English", "التبديل إلى العربية")}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg><span>${T("EN", "AR")}</span></a><button class="menu-toggle" aria-label="${T("القائمة", "Menu")}" aria-expanded="false">☰</button>
+      <a href="${langSwitchHref()}" class="lang-m" hreflang="${T("en", "ar")}" lang="${T("en", "ar")}" aria-label="${T("Switch to English", "التبديل إلى العربية")}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg><span>${T("EN", "AR")}</span></a>${ccBtn("cc-m")}<button class="menu-toggle" aria-label="${T("القائمة", "Menu")}" aria-expanded="false">☰</button>
       <nav class="menu">
         ${nav.filter(([id]) => id !== "contact" && id !== "about" && id !== "projects").map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>` + (id === "home" ? leakMenu + insMenu + polMenu + plbMenu + mrbMenu + pntMenu + pstMenu + movMenu + elcMenu + aboutMenu : "")).join("")}
         ${accountLink}
         <a href="${langSwitchHref()}" class="lang-switch" hreflang="${T("en", "ar")}" lang="${T("en", "ar")}">${T("English", "العربية")}</a>
+        ${ccBtn("cc-d")}
         <a href="${ROOT}contact#quote" class="btn btn-sm">${T("طلب عرض سعر", "Request a quote")}</a>
       </nav>
     </div>`;
@@ -651,4 +653,93 @@ document.addEventListener("click", (e) => { if (e.target.closest(".dd-btn")) unE
   var on = function () { d.classList.add("motion-on"); ev.forEach(function (e) { removeEventListener(e, on); }); };
   ev.forEach(function (e) { addEventListener(e, on, { passive: true }); });
   setTimeout(on, 7000);
+})();
+/* زرار الدولة جنب اللغة: بيحفظ مفتاح الاتصال على جهاز الزائر ويستخدمه في خانات الجوال.
+   مالوش علاقة بمناطق الخدمة (الخدمة داخل السعودية بس). الأعلام بتتحمّل لما القايمة تتفتح */
+(function () {
+  const btns = [...document.querySelectorAll(".cc-btn")];
+  if (!btns.length) return;
+  const LIST = [
+    ["sa", "966", "السعودية", "Saudi Arabia"], ["ae", "971", "الإمارات", "United Arab Emirates"], ["kw", "965", "الكويت", "Kuwait"],
+    ["qa", "974", "قطر", "Qatar"], ["bh", "973", "البحرين", "Bahrain"], ["om", "968", "عُمان", "Oman"], ["ye", "967", "اليمن", "Yemen"],
+    ["iq", "964", "العراق", "Iraq"], ["jo", "962", "الأردن", "Jordan"], ["lb", "961", "لبنان", "Lebanon"], ["sy", "963", "سوريا", "Syria"],
+    ["ps", "970", "فلسطين", "Palestine"], ["eg", "20", "مصر", "Egypt"], ["sd", "249", "السودان", "Sudan"], ["ly", "218", "ليبيا", "Libya"],
+    ["tn", "216", "تونس", "Tunisia"], ["dz", "213", "الجزائر", "Algeria"], ["ma", "212", "المغرب", "Morocco"], ["mr", "222", "موريتانيا", "Mauritania"],
+    ["so", "252", "الصومال", "Somalia"], ["dj", "253", "جيبوتي", "Djibouti"], ["km", "269", "جزر القمر", "Comoros"]
+  ];
+  const KEY = "zn-country", PHONE = "input[type=tel][name=phone]";
+  const flag = (c) => `/assets/img/flags/${c}.webp`, name = (c) => T(c[2], c[3]);
+  let cur = LIST[0], pop = null, opener = null;
+  try { cur = LIST.find((c) => c[0] === localStorage.getItem(KEY)) || cur; } catch (e) { /* التخزين مقفول: السعودية */ }
+
+  /* رقم محلي + دولة غير السعودية = رقم دولي ظاهر في الخانة. أرقام السعودية بتفضل زي ما الزائر كتبها */
+  const fixPhone = (el) => {
+    if (cur[0] === "sa") return;
+    const v = el.value.replace(/[\s().-]/g, "");
+    if (!/^\d{6,14}$/.test(v)) return;
+    if (v.startsWith("00")) el.value = "+" + v.slice(2);
+    else if (v.startsWith(cur[1]) && v.length >= cur[1].length + 7) el.value = "+" + v;
+    else el.value = "+" + cur[1] + v.replace(/^0/, "");
+  };
+  const hint = (el) => {
+    if (el.dataset.ph === undefined) el.dataset.ph = el.placeholder;
+    el.placeholder = cur[0] === "sa" ? el.dataset.ph : `+${cur[1]} xxxxxxxx`;
+  };
+  const show = () => {
+    btns.forEach((b) => {
+      const img = b.querySelector("img");
+      if (img.getAttribute("src") !== flag(cur[0])) img.src = flag(cur[0]);
+      b.querySelector("span").textContent = "+" + cur[1];
+      b.setAttribute("aria-label", `${T("مفتاح الدولة", "Country code")}: ${name(cur)} +${cur[1]}`);
+    });
+    document.querySelectorAll(PHONE).forEach(hint);
+  };
+  const close = (focus) => {
+    if (!pop || pop.hidden) return;
+    pop.hidden = true;
+    btns.forEach((b) => b.setAttribute("aria-expanded", "false"));
+    if (focus && opener) opener.focus();
+  };
+  const open = (b) => {
+    if (!pop) {
+      pop = document.createElement("div");
+      pop.className = "cc-pop"; pop.hidden = true;
+      pop.setAttribute("role", "dialog"); pop.setAttribute("aria-labelledby", "cc-title");
+      pop.innerHTML = `<p class="cc-title" id="cc-title">${T("مفتاح الدولة لرقم جوالك", "Your mobile country code")}</p>
+        <p class="cc-note">${T("خدماتنا داخل السعودية", "We work inside Saudi Arabia")}</p>
+        <ul>${LIST.map((c) => `<li><button type="button" data-cc="${c[0]}"><img src="${flag(c[0])}" width="20" height="15" alt=""><span>${name(c)}</span><b dir="ltr">+${c[1]}</b></button></li>`).join("")}</ul>`;
+      pop.addEventListener("click", (e) => {
+        const o = e.target.closest("[data-cc]");
+        if (!o) return;
+        cur = LIST.find((c) => c[0] === o.dataset.cc);
+        try { localStorage.setItem(KEY, cur[0]); } catch (err) { /* الاختيار للصفحة دي بس */ }
+        show();
+        document.querySelectorAll(PHONE).forEach(fixPhone);
+        close(true);
+      });
+      pop.addEventListener("keydown", (e) => {
+        const all = [...pop.querySelectorAll("button")], i = all.indexOf(document.activeElement);
+        const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+        if (step) { e.preventDefault(); all[(i + step + all.length) % all.length].focus(); }
+      });
+      pop.addEventListener("focusout", (e) => { if (e.relatedTarget && !pop.contains(e.relatedTarget) && !btns.includes(e.relatedTarget)) close(); });
+      document.querySelector(".site-header").append(pop);
+    }
+    opener = b;
+    pop.querySelectorAll("[data-cc]").forEach((o) => o.setAttribute("aria-pressed", o.dataset.cc === cur[0]));
+    pop.hidden = false;
+    const r = b.getBoundingClientRect(), h = pop.parentElement.getBoundingClientRect(), w = pop.offsetWidth;
+    pop.style.left = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, document.documentElement.clientWidth - w - 12)) - h.left + "px";
+    pop.style.top = r.bottom + 8 - h.top + "px";
+    pop.style.maxHeight = Math.max(220, innerHeight - r.bottom - 90) + "px";
+    b.setAttribute("aria-expanded", "true");
+    pop.querySelector("[aria-pressed=true]").focus();
+  };
+  btns.forEach((b) => b.addEventListener("click", () => (pop && !pop.hidden ? close() : open(b))));
+  document.addEventListener("pointerdown", (e) => { if (pop && !pop.contains(e.target) && !e.target.closest(".cc-btn")) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(true); });
+  window.addEventListener("resize", () => close());
+  document.addEventListener("focusin", (e) => { if (e.target.matches(PHONE)) hint(e.target); });
+  document.addEventListener("change", (e) => { if (e.target.matches(PHONE)) fixPhone(e.target); });
+  show();
 })();
