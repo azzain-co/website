@@ -4,16 +4,15 @@
    ========================================================= */
 Object.assign(SITE, {
   name: "Zainova",
-  city: "Riyadh · Dammam · Qassim · Makkah · Jeddah · Taif, Saudi Arabia", // TODO: actual HQ address
+  city: "Riyadh · Dammam · Al Khobar, Saudi Arabia", // TODO: actual HQ address
   hours: "24 hours a day, 7 days a week"
 });
 
-/* TODO: same real numbers as data.js */
 STATS.splice(0, STATS.length,
-  { value: "15+",  label: "Years of experience" },
-  { value: "250+", label: "Projects delivered" },
-  { value: "40+",  label: "Maintenance contracts" },
-  { value: "24/7", label: "Emergency response" }
+  { value: "60+", label: "Specialised services" },
+  { value: "9", label: "Main departments" },
+  { value: "8", label: "Cities and regions" },
+  { value: "24/7", label: "Online requests" }
 );
 
 const _svcEn = {
@@ -21,12 +20,18 @@ const _svcEn = {
     points: ["Thermal and acoustic detection without breaking walls", "Water and drainage networks, tanks and pools", "Before-and-after photo report", "Written warranty on works"] },
   electrical: { title: "Electrical works: rough-in & finishing", short: "Electrical rough-in and finishing for commercial and residential buildings, per the Saudi Building Code.",
     points: ["Conduits, cabling, main and sub-distribution boards", "Indoor and outdoor lighting and low-current systems", "Load testing and panel maintenance", "Compliance with safety standards and the Saudi Building Code"] },
-  painting: { title: "Painting", short: "Interior and exterior painting for offices, compounds and facilities with approved materials.",
-    points: ["Professional surface preparation and putty", "Interior, exterior and moisture-resistant paints", "Epoxy coatings for warehouses and factories", "Fast delivery without disrupting operations"] },
+  painting: { title: "Painting", short: "Interior and exterior painting for villas, apartments and offices, facade and profile painting, and treatment of peeling paint.",
+    points: ["Wall preparation with putty, sanding and primer", "Interior, moisture-resistant and decorative paints", "Facade painting and exterior profile finishes", "Office painting in phases or outside working hours"] },
   plumbing: { title: "Plumbing", short: "Installation and renewal of water and drainage networks and sanitary fixtures.",
     points: ["Full rough-in for new projects", "Renewal of old networks", "Pump and water-heater installation and maintenance"] },
   insulation: { title: "Waterproofing & thermal insulation", short: "Insulating roofs, wet areas and tanks to protect buildings and cut energy use.",
     points: ["Roof insulation with membranes and liquid coatings", "Ground and roof tank insulation", "Thermal insulation to reduce cooling loads"] },
+  pest: { title: "Pest control & disinfection", short: "Cockroach, bed bug, termite and rodent control, home and business disinfection, and periodic spraying contracts.",
+    points: ["Cockroach, bed bug and ant control", "Termite control and pre-construction soil treatment", "Rodent and reptile control and pigeon deterrents", "Home and business disinfection and periodic spraying contracts"] },
+  pools: { title: "Swimming pool services", short: "Pool renovation and retiling, cleaning and maintenance, leak detection and pool shell waterproofing.",
+    points: ["Renovating old pools and replacing tiles and mosaic", "Pool cleaning and pump and filter maintenance", "Finding why the pool water level drops", "Waterproofing or re-waterproofing the pool shell"] },
+  moving: { title: "Furniture moving", short: "Moving for apartments, villas and offices, with packing, furniture and AC dismantling and installation, and a furniture lift.",
+    points: ["Apartment and villa moves within and between cities", "Furniture packing, dismantling and assembly", "AC unit removal and reinstallation", "Furniture lift and office relocation"] },
   finishing: { title: "Fit-out & preventive maintenance", short: "Fit-out for offices, branches and units, plus annual maintenance contracts.",
     points: ["Office, branch and showroom fit-out", "Gypsum, flooring and decor works", "Annual contracts with scheduled visits"] }
 };
@@ -49,7 +54,7 @@ FAQ.splice(0, FAQ.length,
   { q: "Do you work with companies on annual contracts?", a: "Yes. We offer annual maintenance contracts with scheduled preventive visits and emergency response, with a technical report after each visit." },
   { q: "How do we get a quote for our facility?", a: "Send your facility details and scope from the quote page. An engineer will arrange a site visit, then we send a detailed technical and financial proposal." },
   { q: "Can you work without disrupting our operations?", a: "Yes. We schedule work outside business hours or in phases to suit how your facility runs." },
-  { q: "Which areas do you cover?", a: "We cover Riyadh, Dammam, the Qassim region, Makkah, Jeddah and Taif. Large projects in other cities can be arranged by agreement." },
+  { q: "Which areas do you cover?", a: "We currently cover Riyadh, Dammam and Al Khobar. Large projects in other cities can be arranged by agreement." },
   { q: "Do you provide a warranty?", a: "Yes. The warranty is written into the contract per item, along with a documented handover report with photos." }
 );
 

@@ -35,26 +35,103 @@
     } else vid.remove();
   }
 
-  /* آراء العملاء */
+  /* آراء العملاء: التقييمات بتتبعت من فورم في الموقع وبتتحفظ «قيد المراجعة».
+     مفيش تقييم بيظهر غير بعد ما الإدارة توافق عليه من /admin (تبويب التقييمات). */
   const rv = $("reviews");
   if (rv) {
-    const reviewBtn = SITE.googleReviewUrl
-      ? `<a class="btn" href="${SITE.googleReviewUrl}" target="_blank" rel="noopener">${T("اكتب تقييمك على جوجل", "Review us on Google")}</a>`
-      : `<a class="btn" href="${wa(T("مرحبًا، أحب أشارك تقييمي لتجربتنا مع زينوفا:", "Hello, I would like to share our review of working with Zainova:"))}" target="_blank" rel="noopener">${T("شاركنا تقييمك", "Share your review")}</a>`;
-    if (!REVIEWS.length) {
-      rv.innerHTML = `<div class="rv-empty card"><div class="ico">⭐</div><h3>${T("رأيك يهمنا", "Your feedback matters")}</h3><p>${T("تعاملت معنا؟ شاركنا تجربتك وساعد الشركات الأخرى في اختيار شريكها.", "Worked with us? Share your experience and help other companies choose their partner.")}</p>${reviewBtn}</div>`;
-    } else {
-      const avg = REVIEWS.reduce((a, r) => a + (r.stars || 5), 0) / REVIEWS.length;
-      const stars = (n) => "★".repeat(Math.round(n)) + `<i>${"★".repeat(5 - Math.round(n))}</i>`;
-      rv.innerHTML = `
-        <div class="rv-sum"><b>${avg.toFixed(1)}</b><span class="st">${stars(avg)}</span><span>${T("من", "from")} ${REVIEWS.length} ${T("تقييم", "reviews")}</span>${reviewBtn}</div>
-        <div class="rv-wall">${REVIEWS.map((r) => `
-          <article class="rcard card">
-            <span class="st">${stars(r.stars || 5)}</span>
-            <p class="rt">${esc(r.text)}</p>
-            <div class="rmeta"><b>${esc(r.name)}</b>${r.role ? " · " + esc(r.role) : ""}${r.company ? " · " + esc(r.company) : ""}</div>
-            ${r.reply ? `<div class="rreply"><b>${T("رد زينوفا:", "Reply from Zainova:")}</b> ${esc(r.reply)}</div>` : ""}
-          </article>`).join("")}</div>`;
+    const EN = document.documentElement.lang === "en";
+    const pick = (r, k) => (EN && r[k + "_en"]) || r[k] || "";
+    const quote = '<svg class="t-q" viewBox="0 0 32 32" aria-hidden="true"><path d="M13 7C7.5 8.6 4 13 4 18.5V25h9v-9H8.3c.4-3.3 2.4-5.6 5.7-6.6zm15 0c-5.5 1.6-9 6-9 11.5V25h9v-9h-4.7c.4-3.3 2.4-5.6 5.7-6.6z" fill="currentColor"/></svg>';
+    const pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+    const btn = `<button type="button" class="btn" data-review-open>${T("شاركنا تقييمك", "Share your review")}</button>`;
+    const card = (r) => `
+      <article class="t-card">
+        ${quote}
+        ${r.stars ? `<span class="st" aria-label="${r.stars}/5">${"★".repeat(r.stars)}<i>${"★".repeat(5 - r.stars)}</i></span>` : ""}
+        <p class="t-text">${esc(pick(r, "text"))}</p>
+        <div class="t-meta">
+          ${pick(r, "service") ? `<span class="t-svc">${esc(pick(r, "service"))}</span>` : ""}
+          ${pick(r, "city") ? `<span class="t-city">${pin}${esc(pick(r, "city"))}</span>` : ""}
+          ${r.name ? `<b class="t-name">${esc(pick(r, "name"))}</b>` : ""}
+          ${r.verified ? `<span class="t-ver" title="${T("تقييم من عميل نفّذنا له عملًا", "Review from a customer we did a job for")}">✓ ${T("عميل موثّق", "Verified customer")}</span>` : ""}
+        </div>
+        ${r.reply ? `<div class="rreply"><b>${T("رد زينوفا:", "Reply from Zainova:")}</b> ${esc(r.reply)}</div>` : ""}
+      </article>`;
+    const render = (list) => {
+      rv.innerHTML = list.length
+        ? `<div class="t-grid">${list.map(card).join("")}</div><div class="t-cta">${btn}</div>`
+        : `<div class="rv-empty card"><h3>${T("رأيك يهمنا", "Your feedback matters")}</h3><p>${T("تعاملت معنا؟ شاركنا تجربتك، ونراجع التقييمات قبل نشرها.", "Worked with us? Share your experience. We review every submission before publishing it.")}</p>${btn}</div>`;
+    };
+    render(REVIEWS);
+
+    /* التقييمات المعتمدة من السيرفر: بتتحمل بس لما الزائر يقرب من القسم علشان السرعة */
+    const load = () => {
+      if (typeof API === "undefined") return;
+      API.call("reviews.php?a=list").then((r) => { if (r.ok && r.reviews.length) render([...REVIEWS, ...r.reviews]); });
+    };
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: "600px" });
+      io.observe(rv);
+    } else load();
+
+    /* رابط التقييم الخاص بالعميل: /?review=<رقم الطلب>.<توقيع> بيفتح الفورم على طول،
+       والتقييم اللي بيتبعت منه بيتعلّم «عميل موثّق». */
+    let invite = "", inviteName = "";
+    const code = new URLSearchParams(location.search).get("review") || "";
+
+    /* فورم التقييم: بيتبني بس لما حد يدوس على الزرار */
+    let dlg;
+    const openForm = () => {
+      if (!dlg) {
+        const svcs = SERVICES.map((x) => `<option>${esc(x.title)}</option>`).join("");
+        const cities = [T("الرياض", "Riyadh"), T("الدمام", "Dammam"), T("الخبر", "Khobar"), T("مدينة أخرى", "Other city")].map((c) => `<option>${c}</option>`).join("");
+        const starsIn = [5, 4, 3, 2, 1].map((n) => `<input type="radio" name="stars" id="rs${n}" value="${n}"${n === 5 ? " checked" : ""}><label for="rs${n}" title="${n}/5">★</label>`).join("");
+        document.body.insertAdjacentHTML("beforeend", `
+          <dialog class="modal rv-modal" id="review-dialog" aria-labelledby="rv-title">
+            <form method="dialog" class="modal-close-form"><button class="modal-x" aria-label="${T("إغلاق", "Close")}">×</button></form>
+            <h3 id="rv-title">${T("شاركنا تقييمك", "Share your review")}</h3>
+            <p class="muted" hidden></p>
+            <form class="stack" id="review-form" novalidate>
+              <fieldset class="rv-stars"><legend>${T("تقييمك", "Your rating")}</legend><div class="rv-stars-in">${starsIn}</div></fieldset>
+              <label>${T("الخدمة", "Service")}<select name="service"><option value="">${T("اختر الخدمة", "Choose a service")}</option>${svcs}</select></label>
+              <label>${T("المدينة", "City")}<select name="city">${cities}</select></label>
+              <label>${T("تجربتك معنا", "Your experience")}<textarea name="text" rows="4" minlength="10" maxlength="800" required></textarea></label>
+              <label>${T("الاسم (يظهر مع التقييم)", "Name (shown with the review)")}<input name="name" minlength="2" maxlength="80" autocomplete="name" required></label>
+              <label>${T("رقم الجوال (للتأكد من التعامل، ولا يظهر للزوار)", "Mobile number (to verify the job; never shown)")}<input name="phone" type="tel" dir="ltr" inputmode="tel" minlength="9" maxlength="20" placeholder="05xxxxxxxx" autocomplete="tel" required></label>
+              <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+              <button class="btn" type="submit">${T("إرسال التقييم", "Send review")}</button>
+              <p class="form-msg" aria-live="polite"></p>
+            </form>
+          </dialog>`);
+        dlg = $("review-dialog");
+        const f = $("review-form"), msg = f.querySelector(".form-msg");
+        f.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const d = Object.fromEntries(new FormData(f));
+          if ((d.text || "").trim().length < 10) { msg.className = "form-msg err"; msg.textContent = T("اكتب تجربتك في جملة على الأقل.", "Please write at least one sentence."); return; }
+          if ((d.name || "").trim().length < 2) { msg.className = "form-msg err"; msg.textContent = T("اكتب اسمك من فضلك.", "Please enter your name."); return; }
+          if (!/^\+?\d{9,15}$/.test((d.phone || "").replace(/[\s()-]/g, ""))) { msg.className = "form-msg err"; msg.textContent = T("اكتب رقم جوال صحيح، مثل 05xxxxxxxx.", "Please enter a valid mobile number."); return; }
+          const b = f.querySelector("[type=submit]"); b.disabled = true;
+          const r = await API.call("reviews.php?a=create", { ...d, stars: Number(d.stars), ...(invite ? { invite } : {}) });
+          b.disabled = false;
+          if (r.ok) { invite = ""; f.reset(); f.hidden = true; f.style.display = "none"; const ok = dlg.querySelector(".muted"); ok.hidden = false; ok.className = "rv-done"; ok.textContent = T("جارٍ نشر تقييمك، ونحن ممتنون لك جدًا على تجربتك معنا.", "Your review is being published. Thank you so much for sharing your experience with us."); }
+          else { msg.className = "form-msg err"; msg.textContent = typeof apiError === "function" ? apiError(r) : T("حصل خطأ، حاول مرة أخرى.", "Something went wrong, please try again."); }
+        });
+      }
+      if (invite) {
+        $("rv-title").textContent = inviteName ? T(`مرحبًا ${inviteName}، قيّم تجربتك معنا`, `Hi ${inviteName}, rate your experience`) : T("قيّم تجربتك معنا", "Rate your experience");
+        const n = dlg.querySelector("[name=name]"); if (inviteName && !n.value) n.value = inviteName;
+      }
+      dlg.showModal();
+    };
+    rv.addEventListener("click", (e) => { if (e.target.closest("[data-review-open]")) openForm(); });
+    if (/^\d{1,10}\.[0-9a-f]{32}$/.test(code) && typeof API !== "undefined") {
+      history.replaceState(null, "", location.pathname + location.hash); // الرابط الخاص ما يفضلش ظاهر في الشريط
+      API.call("reviews.php?a=invite&code=" + code).then((r) => {
+        if (r.ok && !r.used) { invite = code; inviteName = r.name || ""; }
+        openForm();
+        if (!r.ok || r.used) { const m = dlg.querySelector(".form-msg"); m.className = "form-msg err"; m.textContent = apiError(r.ok ? { error: "already_reviewed" } : r); }
+      });
     }
   }
 

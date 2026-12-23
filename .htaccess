@@ -3,22 +3,81 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.azzain\.co$ [NC]
 RewriteRule ^(.*)$ https://azzain.co/$1 [R=301,L]
 
-# Hide repository files that are not part of the website
-<FilesMatch "^(README\.md|LICENSE|CHANGES-AR\.md|CLAUDE\.md|PLUMBING-PLAN-AR\.md)$">
+# الرابط الأساسي للرئيسية بدون index.html (عربي وإنجليزي): /index.html -> /  و  /en/index.html -> /en/
+# THE_REQUEST = اللي الزائر كتبه فعلًا، فالفتح الداخلي لـ / (DirectoryIndex) مش بيعمل حلقة توجيه
+RewriteCond %{THE_REQUEST} \s/(en/)?index\.html[\s?]
+RewriteRule ^ /%1 [R=301,L]
+
+# كل الصفحات من غير .html: /contact.html -> /contact  و  /en/about.html -> /en/about
+# التحويل 301 بيحافظ على الـ query string والـ #fragment، وبيتطبق بس لو الصفحة موجودة فعلًا.
+# صفحات كشف التسربات القديمة ليها تحويل خاص تحت (بـ .html ومن غيرها).
+RewriteCond %{THE_REQUEST} \s/(en/)?[a-z0-9-]+\.html[\s?]
+RewriteCond $2 !^leak-detection-
+RewriteCond %{DOCUMENT_ROOT}/$1$2.html -f
+RewriteRule ^(en/)?([a-z0-9-]+)\.html$ /$1$2 [R=301,L]
+# /contact/ -> /contact
+RewriteCond $2 !^leak-detection-
+RewriteCond %{DOCUMENT_ROOT}/$1$2.html -f
+RewriteRule ^(en/)?([a-z0-9-]+)/$ /$1$2 [R=301,L]
+
+# ===================== الأمان (ZAINOVA Security Hardening — docs/SECURITY-STANDARD.md) =====================
+# 1) ملفات المستودع والأدوات الداخلية: مش جزء من الموقع، ومش بتتعرض للزوار
+<FilesMatch "^(README\.md|LICENSE|CHANGES-AR\.md|CLAUDE\.md|PLUMBING-PLAN-AR\.md|ELECTRICAL-EXTRA-PLAN-AR\.md|POOLS-PLAN-AR\.md|PEST-PLAN-AR\.md)$">
   Require all denied
 </FilesMatch>
-
-# Server-only settings (database password etc.) — never served to visitors
+<FilesMatch "\.(md|mjs|yml|yaml|sql|sql\.gz|log|bak|old|orig|swp|ini|sh|env|lock|dist)$|^\.">
+  Require all denied
+</FilesMatch>
+# الإعدادات السرية (كلمة سر قاعدة البيانات) والجلسات والسجلات — ممنوعة نهائيًا
 RedirectMatch 404 ^/_private(/|$)
-# GitHub check scripts: not part of the website
-RedirectMatch 404 ^/\.github(/|$)
+# Git والسكربتات والوثائق الداخلية والملفات اللي بتتبني منها الصفحات بس
+RedirectMatch 404 ^/\.(git|github)(/|$)
+RedirectMatch 404 ^/(docs|data|brand|tools)(/|$)
+# مكتبة الـ API الداخلية: بتتنادى من ملفات الـ API بس
+RedirectMatch 404 ^/api/_[^/]*$
+# منع عرض محتوى المجلدات
+Options -Indexes
+
+# 2) منع الربط المباشر بصور وفيديوهات الموقع من مواقع تانية (Hotlinking)
+# مسموح: الطلبات من غير Referer (المتصفح مباشرة، Googlebot، معاينات واتساب وتويتر)، والموقع نفسه،
+# ومحركات البحث ومنصات التواصل. الرفض بيرجع 403 وما بيتحفظش في الـ CDN (no-store).
+RewriteCond %{HTTP_REFERER} !^$
+RewriteCond %{HTTP_REFERER} !^https?://(www\.)?azzain\.co(/|:|$) [NC]
+RewriteCond %{HTTP_REFERER} !^https?://([a-z0-9-]+\.)*(google|googleusercontent|gstatic|bing|msn|live|yahoo|yandex|duckduckgo|baidu|ecosia|qwant|naver|brave|startpage|translate\.goog)(\.[a-z.]+)?(/|:|$) [NC]
+RewriteCond %{HTTP_REFERER} !^https?://([a-z0-9-]+\.)*(facebook|fb|instagram|whatsapp|t|x|twitter|linkedin|lnkd|pinterest|telegram|snapchat|tiktok|reddit)\.[a-z.]+(/|:|$) [NC]
+RewriteCond %{HTTP_REFERER} !^android-app:// [NC]
+RewriteRule \.(webp|avif|jpe?g|png|gif|svg|mp4|webm)$ - [F,NC,E=ZV_HOTLINK:1]
+
+# 3) رؤوس الأمان (Security Headers) لكل الموقع
+<IfModule mod_headers.c>
+  # HTTPS إجباري سنة (الدومين والـ www عليهم شهادة صالحة؛ اتراجع 2026-12-21). بدون includeSubDomains وبدون preload.
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "accelerometer=(), autoplay=(self), browsing-topics=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), fullscreen=(self)"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+  # CSP في وضع التجربة (Report-Only): مش بيمنع حاجة، بيبلّغ بس عن المخالفات في _private/logs/csp-*.log.
+  # أي <script> جديد داخل الصفحات لازم الـ hash بتاعه يتضاف هنا (فحص CI بيتأكد). التفعيل الفعلي بعد مراجعة التقارير.
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'sha256-z8QOEWz2dxdAjKrgtsWS3Qj0QHwqrY6IUqiYTWxcP1c=' 'sha256-X1+lkmYLjUiUReJx9a6UeF94DG6va0AKk8bjnGRP3AI=' 'sha256-rkdnDhm/qlOn2Ob0KUR+KSRWX0ETyuiRbyaWWmE6MCE=' 'sha256-FH7NOgnEndgPYdltY4Kp7eWpReN7oVOVXNlTI3RXj1Q=' 'sha256-gd4Gr/8zUSnm+0QMlmDgn0MzEUGc13e0Ya1MBWRCFmM='; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https://images.unsplash.com; font-src 'self' data: https://fonts.gstatic.com; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; report-uri /api/csp-report.php"
+  # رفض الـ Hotlink ما يتحفظش في الكاش
+  Header always set Cache-Control "no-store" env=ZV_HOTLINK
+  Header always set Cache-Control "no-store" env=REDIRECT_ZV_HOTLINK
+</IfModule>
+# ===================== نهاية قسم الأمان =====================
 
 # صفحة «خدماتنا» اتحذفت (ديسمبر 2026): الأقسام ظاهرة في الهيدر والرئيسية
 RewriteRule ^services\.html$ / [R=301,L]
 RewriteRule ^en/services\.html$ /en/ [R=301,L]
 
 # صفحات كشف التسربات القديمة -> الروابط الجديدة
-RewriteRule ^leak-detection-(riyadh|dammam|qassim|jeddah|makkah|taif)\.html$ /services/water-leak-detection/$1 [R=301,L]
+RewriteRule ^leak-detection-(riyadh|dammam|qassim|jeddah|makkah|taif)(\.html)?/?$ /services/water-leak-detection/$1 [R=301,L]
+
+# الروابط النظيفة للصفحات العامة وصفحات المدن: /contact بتعرض contact.html، و /en/about بتعرض en/about.html
+RewriteCond %{DOCUMENT_ROOT}/$1$2.html -f
+RewriteRule ^(en/)?([a-z0-9-]+)$ $1$2.html [L]
 
 # الملفات الفعلية في pages/ تتقفل على الرابط النظيف
 RewriteCond %{THE_REQUEST} \s/pages/water-leak-detection/(index\.html)?[\s?]
@@ -31,6 +90,24 @@ RewriteRule ^services/water-leak-detection/?$ pages/water-leak-detection/index.h
 RewriteCond %{DOCUMENT_ROOT}/pages/water-leak-detection/$1.html -f
 RewriteRule ^services/water-leak-detection/([a-z-]+)/?$ pages/water-leak-detection/$1.html [L]
 
+# English water leak detection: en/pages files redirect to clean URLs, then clean URLs serve the files
+RewriteCond %{THE_REQUEST} \s/en/pages/water-leak-detection/(index\.html)?[\s?]
+RewriteRule ^ /en/services/water-leak-detection [R=301,L]
+RewriteCond %{THE_REQUEST} \s/en/pages/water-leak-detection/([a-z-]+)\.html[\s?]
+RewriteRule ^ /en/services/water-leak-detection/%1 [R=301,L]
+RewriteRule ^en/services/water-leak-detection/?$ en/pages/water-leak-detection/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/en/pages/water-leak-detection/$1.html -f
+RewriteRule ^en/services/water-leak-detection/([a-z-]+)/?$ en/pages/water-leak-detection/$1.html [L]
+
+# English insulation: same pattern as English water leak detection
+RewriteCond %{THE_REQUEST} \s/en/pages/insulation/(index\.html)?[\s?]
+RewriteRule ^ /en/services/insulation [R=301,L]
+RewriteCond %{THE_REQUEST} \s/en/pages/insulation/([a-z-]+)\.html[\s?]
+RewriteRule ^ /en/services/insulation/%1 [R=301,L]
+RewriteRule ^en/services/insulation/?$ en/pages/insulation/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/en/pages/insulation/$1.html -f
+RewriteRule ^en/services/insulation/([a-z-]+)/?$ en/pages/insulation/$1.html [L]
+
 # Insulation section: pages/insulation files redirect to clean URLs, then clean URLs serve the files
 RewriteCond %{THE_REQUEST} \s/pages/insulation/(index\.html)?[\s?]
 RewriteRule ^ /services/insulation [R=301,L]
@@ -39,6 +116,15 @@ RewriteRule ^ /services/insulation/%1 [R=301,L]
 RewriteRule ^services/insulation/?$ pages/insulation/index.html [L]
 RewriteCond %{DOCUMENT_ROOT}/pages/insulation/$1.html -f
 RewriteRule ^services/insulation/([a-z-]+)/?$ pages/insulation/$1.html [L]
+
+# Articles: pages/articles files redirect to clean URLs, then clean URLs serve the files
+RewriteCond %{THE_REQUEST} \s/pages/articles/(index\.html)?[\s?]
+RewriteRule ^ /articles [R=301,L]
+RewriteCond %{THE_REQUEST} \s/pages/articles/([a-z-]+)\.html[\s?]
+RewriteRule ^ /articles/%1 [R=301,L]
+RewriteRule ^articles/?$ pages/articles/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/pages/articles/$1.html -f
+RewriteRule ^articles/([a-z-]+)/?$ pages/articles/$1.html [L]
 
 # Plumbing section: same pattern as insulation
 RewriteCond %{THE_REQUEST} \s/pages/plumbing/(index\.html)?[\s?]
@@ -57,7 +143,113 @@ RewriteRule ^services/marble-ceramic/?$ pages/marble-ceramic/index.html [L]
 RewriteCond %{DOCUMENT_ROOT}/pages/marble-ceramic/$1.html -f
 RewriteRule ^services/marble-ceramic/([a-z-]+)/?$ pages/marble-ceramic/$1.html [L]
 
-# Cache-Control: سنة كاملة للملفات اللي عليها رقم نسخة (?v=) والخطوط بس، وHTML دايمًا بيتحقق من الجديد
+# Pools section: same pattern as electrical
+RewriteCond %{THE_REQUEST} \s/pages/pools/(index\.html)?[\s?]
+RewriteRule ^ /services/pools [R=301,L]
+RewriteCond %{THE_REQUEST} \s/pages/pools/([a-z-]+)\.html[\s?]
+RewriteRule ^ /services/pools/%1 [R=301,L]
+RewriteRule ^services/pools/?$ pages/pools/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/pages/pools/$1.html -f
+RewriteRule ^services/pools/([a-z-]+)/?$ pages/pools/$1.html [L]
+
+# Pest control section: same pattern as pools
+RewriteCond %{THE_REQUEST} \s/pages/pest-control/(index\.html)?[\s?]
+RewriteRule ^ /services/pest-control [R=301,L]
+RewriteCond %{THE_REQUEST} \s/pages/pest-control/([a-z-]+)\.html[\s?]
+RewriteRule ^ /services/pest-control/%1 [R=301,L]
+RewriteRule ^services/pest-control/?$ pages/pest-control/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/pages/pest-control/$1.html -f
+RewriteRule ^services/pest-control/([a-z-]+)/?$ pages/pest-control/$1.html [L]
+
+# Painting section: same pattern as pools
+RewriteCond %{THE_REQUEST} \s/pages/painting/(index\.html)?[\s?]
+RewriteRule ^ /services/painting [R=301,L]
+RewriteCond %{THE_REQUEST} \s/pages/painting/([a-z-]+)\.html[\s?]
+RewriteRule ^ /services/painting/%1 [R=301,L]
+RewriteRule ^services/painting/?$ pages/painting/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/pages/painting/$1.html -f
+RewriteRule ^services/painting/([a-z-]+)/?$ pages/painting/$1.html [L]
+
+# Furniture moving section: same pattern as pools
+RewriteCond %{THE_REQUEST} \s/pages/furniture-moving/(index\.html)?[\s?]
+RewriteRule ^ /services/furniture-moving [R=301,L]
+RewriteCond %{THE_REQUEST} \s/pages/furniture-moving/([a-z-]+)\.html[\s?]
+RewriteRule ^ /services/furniture-moving/%1 [R=301,L]
+RewriteRule ^services/furniture-moving/?$ pages/furniture-moving/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/pages/furniture-moving/$1.html -f
+RewriteRule ^services/furniture-moving/([a-z-]+)/?$ pages/furniture-moving/$1.html [L]
+
+# Electrical section: same pattern as marble-ceramic
+RewriteCond %{THE_REQUEST} \s/pages/electrical/(index\.html)?[\s?]
+RewriteRule ^ /services/electrical [R=301,L]
+RewriteCond %{THE_REQUEST} \s/pages/electrical/([a-z-]+)\.html[\s?]
+RewriteRule ^ /services/electrical/%1 [R=301,L]
+RewriteRule ^services/electrical/?$ pages/electrical/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/pages/electrical/$1.html -f
+RewriteRule ^services/electrical/([a-z-]+)/?$ pages/electrical/$1.html [L]
+
+# English sections: en/pages files redirect to clean URLs, then clean URLs serve the files
+RewriteCond %{THE_REQUEST} \s/en/pages/plumbing/(index\.html)?[\s?]
+RewriteRule ^ /en/services/plumbing [R=301,L]
+RewriteCond %{THE_REQUEST} \s/en/pages/plumbing/([a-z-]+)\.html[\s?]
+RewriteRule ^ /en/services/plumbing/%1 [R=301,L]
+RewriteRule ^en/services/plumbing/?$ en/pages/plumbing/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/en/pages/plumbing/$1.html -f
+RewriteRule ^en/services/plumbing/([a-z-]+)/?$ en/pages/plumbing/$1.html [L]
+RewriteCond %{THE_REQUEST} \s/en/pages/marble-ceramic/(index\.html)?[\s?]
+RewriteRule ^ /en/services/marble-ceramic [R=301,L]
+RewriteCond %{THE_REQUEST} \s/en/pages/marble-ceramic/([a-z-]+)\.html[\s?]
+RewriteRule ^ /en/services/marble-ceramic/%1 [R=301,L]
+RewriteRule ^en/services/marble-ceramic/?$ en/pages/marble-ceramic/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/en/pages/marble-ceramic/$1.html -f
+RewriteRule ^en/services/marble-ceramic/([a-z-]+)/?$ en/pages/marble-ceramic/$1.html [L]
+RewriteCond %{THE_REQUEST} \s/en/pages/pools/(index\.html)?[\s?]
+RewriteRule ^ /en/services/pools [R=301,L]
+RewriteCond %{THE_REQUEST} \s/en/pages/pools/([a-z-]+)\.html[\s?]
+RewriteRule ^ /en/services/pools/%1 [R=301,L]
+RewriteRule ^en/services/pools/?$ en/pages/pools/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/en/pages/pools/$1.html -f
+RewriteRule ^en/services/pools/([a-z-]+)/?$ en/pages/pools/$1.html [L]
+RewriteCond %{THE_REQUEST} \s/en/pages/pest-control/(index\.html)?[\s?]
+RewriteRule ^ /en/services/pest-control [R=301,L]
+RewriteCond %{THE_REQUEST} \s/en/pages/pest-control/([a-z-]+)\.html[\s?]
+RewriteRule ^ /en/services/pest-control/%1 [R=301,L]
+RewriteRule ^en/services/pest-control/?$ en/pages/pest-control/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/en/pages/pest-control/$1.html -f
+RewriteRule ^en/services/pest-control/([a-z-]+)/?$ en/pages/pest-control/$1.html [L]
+RewriteCond %{THE_REQUEST} \s/en/pages/painting/(index\.html)?[\s?]
+RewriteRule ^ /en/services/painting [R=301,L]
+RewriteCond %{THE_REQUEST} \s/en/pages/painting/([a-z-]+)\.html[\s?]
+RewriteRule ^ /en/services/painting/%1 [R=301,L]
+RewriteRule ^en/services/painting/?$ en/pages/painting/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/en/pages/painting/$1.html -f
+RewriteRule ^en/services/painting/([a-z-]+)/?$ en/pages/painting/$1.html [L]
+RewriteCond %{THE_REQUEST} \s/en/pages/furniture-moving/(index\.html)?[\s?]
+RewriteRule ^ /en/services/furniture-moving [R=301,L]
+RewriteCond %{THE_REQUEST} \s/en/pages/furniture-moving/([a-z-]+)\.html[\s?]
+RewriteRule ^ /en/services/furniture-moving/%1 [R=301,L]
+RewriteRule ^en/services/furniture-moving/?$ en/pages/furniture-moving/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/en/pages/furniture-moving/$1.html -f
+RewriteRule ^en/services/furniture-moving/([a-z-]+)/?$ en/pages/furniture-moving/$1.html [L]
+RewriteCond %{THE_REQUEST} \s/en/pages/electrical/(index\.html)?[\s?]
+RewriteRule ^ /en/services/electrical [R=301,L]
+RewriteCond %{THE_REQUEST} \s/en/pages/electrical/([a-z-]+)\.html[\s?]
+RewriteRule ^ /en/services/electrical/%1 [R=301,L]
+RewriteRule ^en/services/electrical/?$ en/pages/electrical/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/en/pages/electrical/$1.html -f
+RewriteRule ^en/services/electrical/([a-z-]+)/?$ en/pages/electrical/$1.html [L]
+# English articles
+RewriteCond %{THE_REQUEST} \s/en/pages/articles/(index\.html)?[\s?]
+RewriteRule ^ /en/articles [R=301,L]
+RewriteCond %{THE_REQUEST} \s/en/pages/articles/([a-z-]+)\.html[\s?]
+RewriteRule ^ /en/articles/%1 [R=301,L]
+RewriteRule ^en/articles/?$ en/pages/articles/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/en/pages/articles/$1.html -f
+RewriteRule ^en/articles/([a-z-]+)/?$ en/pages/articles/$1.html [L]
+
+# Cache-Control: سنة كاملة للملفات اللي عليها رقم نسخة (?v=) والخطوط بس.
+# HTML: المتصفح دايمًا بيتحقق من الجديد (max-age=0)، وشبكة Hostinger (CDN) تحفظ الصفحة 5 دقايق بس (s-maxage=300)
+# عشان تفتح من أقرب سيرفر. صفحات الحساب والدخول والإدارة ما تنحفظ في الـ CDN أبدًا.
 <IfModule mod_headers.c>
   <FilesMatch "\.woff2$">
     Header set Cache-Control "public, max-age=31536000, immutable"
@@ -66,7 +258,10 @@ RewriteRule ^services/marble-ceramic/([a-z-]+)/?$ pages/marble-ceramic/$1.html [
     Header set Cache-Control "public, max-age=31536000, immutable"
   </If>
   <FilesMatch "\.html$">
-    Header set Cache-Control "no-cache"
+    Header set Cache-Control "public, max-age=0, must-revalidate, s-maxage=300"
+  </FilesMatch>
+  <FilesMatch "^(account|admin|login|reset|track)\.html$">
+    Header set Cache-Control "private, no-cache"
   </FilesMatch>
 </IfModule>
 <IfModule mod_mime.c>

@@ -4,11 +4,11 @@ const LANG = document.documentElement.lang === "en" ? "en" : "ar";
 const T = (ar, en) => (LANG === "en" ? en : ar);
 const BASE = LANG === "en" ? "../" : "";               // مسار الجذر من الصفحة الحالية
 const asset = (p) => (!p || /^(https?:|data:|\/)/.test(p) ? p : BASE + p);
-const EN_PAGES = ["index.html", "about.html", "projects.html", "contact.html", "privacy.html", "track.html"];
+const ROOT = LANG === "en" ? "/en/" : "/";               // بداية روابط الصفحات (من غير .html)
+const EN_PAGES = ["about", "projects", "contact", "privacy", "track", "work-warranty"];
 const langSwitchHref = () => {
-  const file = location.pathname.split("/").pop() || "index.html";
-  if (LANG === "en") return "../" + file;
-  return "en/" + (EN_PAGES.includes(file) ? file : "index.html");
+  const name = location.pathname.split("/").pop().replace(/(^index)?\.html$/, "");
+  return (LANG === "en" ? "/" : "/en/") + (EN_PAGES.includes(name) ? name : "");
 };
 
 /* لو صورة خارجية ماتحملتش، اعرض الصورة المؤقتة المحلية (data-fallback) */

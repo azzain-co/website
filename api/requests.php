@@ -19,30 +19,33 @@ function with_updates(array $rows): array {
 
 if ($a === 'create') {
     $d = input();
-    if (str($d, 'website') !== '') out(['ok' => true]); // honeypot field filled by bots
+    if (str($d, 'website') !== '') { sec_log('honeypot', ['form' => 'request']); out(['ok' => true]); } // honeypot field filled by bots
     if (too_many('request', client_ip(), 15, 60)) fail(429, 'too_many');
     $type = str($d, 'type', 20); if (!in_array($type, REQUEST_TYPES, true)) $type = 'other';
     $email = strtolower(str($d, 'email', 190)); if ($email !== '' && !valid_email($email)) $email = '';
     $phone = norm_phone(str($d, 'phone', 30));
     $message = str($d, 'message', 4000);
     if ($message === '' || ($phone === '' && $email === '')) fail(422, 'invalid_input');
-    note_attempt('request', client_ip());
+    /* Spam limits: one device 15/hour and 40/day; one phone or email 5/hour (repeated sends of the same form). */
+    $contact = $phone !== '' ? $phone : $email;
+    if (too_many('request_day', client_ip(), 40, 1440) || too_many('request_contact', $contact, 5, 60)) fail(429, 'too_many');
+    note_attempt('request', client_ip()); note_attempt('request_day', client_ip()); note_attempt('request_contact', $contact);
     $u = current_user();
     $uid = $u['id'] ?? null;
     if (!$uid && $email !== '') {
-        $st = db()->prepare("SELECT id FROM users WHERE email=?"); $st->execute([$email]);
+        $st = db()->prepare("SELECT id FROM users WHERE email=? AND email_verified_at IS NOT NULL"); $st->execute([$email]);
         $uid = ($x = $st->fetchColumn()) ? (int)$x : null;
     }
     if ($u && $email === '') $email = $u['email'];
-    db()->prepare("INSERT INTO requests (user_id,type,title,name,company,phone,email,message) VALUES (?,?,?,?,?,?,?,?)")
-        ->execute([$uid, $type, str($d, 'title', 200), str($d, 'name', 120), str($d, 'company', 160), $phone, $email, $message]);
+    db()->prepare("INSERT INTO requests (user_id,own_link,type,title,name,company,phone,email,message) VALUES (?,?,?,?,?,?,?,?,?)")
+        ->execute([$uid, $u ? 1 : 0, $type, str($d, 'title', 200), str($d, 'name', 120), str($d, 'company', 160), $phone, $email, $message]);
     out(['ok' => true, 'id' => (int)db()->lastInsertId()]);
 }
 
 if ($a === 'mine') {
     $u = require_user();
-    $st = db()->prepare("SELECT id,ref,type,status,stage,progress,title,company,message,created_at,updated_at FROM requests WHERE user_id=? ORDER BY created_at DESC LIMIT 200");
-    $st->execute([$u['id']]);
+    $st = db()->prepare("SELECT id,ref,type,status,stage,progress,title,company,message,created_at,updated_at FROM requests WHERE user_id=? AND (own_link=1 OR ?=1) ORDER BY created_at DESC LIMIT 200");
+    $st->execute([$u['id'], $u['email_verified'] ? 1 : 0]);
     out(['ok' => true, 'requests' => with_updates($st->fetchAll())]);
 }
 

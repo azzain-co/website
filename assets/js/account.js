@@ -4,7 +4,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const page = document.body.dataset.page;
-  const file = location.pathname.split("/").pop();
+  const file = location.pathname.split("/").pop().replace(/\.html$/, "");
   const msg = (form, text, ok) => { const p = $(".form-msg", form); if (p) { p.textContent = text || ""; p.className = "form-msg" + (ok ? " ok" : text ? " err" : ""); } };
   const busy = (form, on) => $$("button[type=submit]", form).forEach((b) => (b.disabled = on));
   const data = (form) => Object.fromEntries(new FormData(form));
@@ -18,6 +18,10 @@
   const STAGES = ["استلام الطلب", "المعاينة", "عرض السعر والتعاقد", "التنفيذ", "الفحص والتسليم", "فترة الضمان"];
   const badge = (s) => `<span class="badge st-${esc(s)}">${esc(STATUS[s] || s)}</span>`;
   const go = (p) => location.replace(p);
+  Object.assign(API_ERRORS, {
+    invalid_verify: "رابط التأكيد غير صالح أو انتهت صلاحيته. سجّل الدخول بالحساب نفسه، أو اطلب رابطًا جديدًا.",
+    mail_failed: "تعذّر إرسال الرسالة الآن. حاول مرة أخرى بعد قليل."
+  });
 
   async function submit(form, path, body, done) {
     busy(form, true); msg(form, "");
@@ -26,9 +30,9 @@
     if (r.ok) done(r); else msg(form, apiError(r));
   }
 
-  /* ===== login.html ===== */
-  if (file === "login.html") {
-    API.call("auth.php?a=me").then((r) => { if (r.ok && r.user) go(r.user.role === "admin" ? "admin.html" : "account.html"); });
+  /* ===== /login ===== */
+  if (file === "login") {
+    API.call("auth.php?a=me").then((r) => { if (r.ok && r.user) go(r.user.role === "admin" ? "/admin" : "/account"); });
     const show = (name) => {
       $$("[data-panel]").forEach((f) => (f.hidden = f.dataset.panel !== name));
       $$(".auth-tab").forEach((t) => { const on = t.dataset.tab === name; t.classList.toggle("active", on); t.setAttribute("aria-selected", on); });
@@ -37,30 +41,30 @@
     $$("[data-show]").forEach((b) => b.addEventListener("click", () => show(b.dataset.show)));
     const setup = new URLSearchParams(location.search).get("setup") || "";
     if (location.hash === "#register" || setup) show("register");
-    const next = (u) => go(new URLSearchParams(location.search).get("next") === "admin" && u.role === "admin" ? "admin.html" : u.role === "admin" ? "admin.html" : "account.html");
+    const next = (u) => go(new URLSearchParams(location.search).get("next") === "admin" && u.role === "admin" ? "/admin" : u.role === "admin" ? "/admin" : "/account");
     $("#login-form").addEventListener("submit", (e) => { e.preventDefault(); submit(e.target, "auth.php?a=login", data(e.target), (r) => next(r.user)); });
     $("#register-form").addEventListener("submit", (e) => { e.preventDefault(); submit(e.target, "auth.php?a=register", { ...data(e.target), setup }, (r) => next(r.user)); });
     $("#forgot-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      submit(e.target, "auth.php?a=forgot", data(e.target), () => msg(e.target, "لو البريد مسجل عندنا، هيوصلك رابط خلال دقائق. راجع الرسائل غير المرغوب فيها (Spam) كمان.", true));
+      submit(e.target, "auth.php?a=forgot", data(e.target), () => msg(e.target, "إذا كان البريد مسجّلًا لدينا، فسيصلك رابط خلال دقائق. تحقّق أيضًا من مجلد الرسائل غير المرغوب فيها (Spam).", true));
     });
   }
 
-  /* ===== reset.html ===== */
-  if (file === "reset.html") {
+  /* ===== /reset ===== */
+  if (file === "reset") {
     const token = location.hash.slice(1);
     const form = $("#reset-form");
     if (!token) msg(form, apiError({ error: "invalid_token" }));
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       submit(form, "auth.php?a=reset", { token, password: data(form).password }, () => {
-        history.replaceState(null, "", "reset.html");
-        form.innerHTML = `<p class="form-msg ok">تم تغيير كلمة المرور.</p><a class="btn" href="login.html">تسجيل الدخول</a>`;
+        history.replaceState(null, "", "/reset");
+        form.innerHTML = `<p class="form-msg ok">تم تغيير كلمة المرور.</p><a class="btn" href="/login">تسجيل الدخول</a>`;
       });
     });
   }
 
-  /* ===== account.html ===== */
+  /* ===== /account ===== */
   const reqCard = (r) => {
     const isProject = r.ref || ["in_progress", "done"].includes(r.status);
     return `<article class="card req-card">
@@ -73,34 +77,55 @@
     </article>`;
   };
 
-  if (file === "account.html") {
+  if (file === "account") {
     (async () => {
+      /* رابط تأكيد البريد: بنحتفظ بالرمز في التبويب ده لحد ما صاحب الحساب يسجل دخول */
+      const fromLink = (location.hash.match(/^#verify=([0-9a-f]{64})$/) || [])[1];
+      if (fromLink) { sessionStorage.setItem("zv", fromLink); history.replaceState(null, "", "/account"); }
       const me = await API.call("auth.php?a=me");
       if (!me.ok) { $("#acc-hello").textContent = apiError(me); return; }
-      if (!me.user) return go("login.html");
-      const u = me.user;
+      if (!me.user) return go("/login");
+      let u = me.user;
+      const vBox = $("#verify-box"), vMsg = (t, ok) => { const p = $(".form-msg", vBox); p.textContent = t; p.className = "form-msg" + (ok ? " ok" : " err"); };
+      const token = sessionStorage.getItem("zv");
+      if (token) {
+        sessionStorage.removeItem("zv");
+        const v = await API.call("auth.php?a=verify", { token });
+        if (v.ok) { u = v.user; vMsg("تم تأكيد بريدك.", true); } else if (!u.email_verified) vMsg(apiError(v));
+        if (v.ok) vBox.hidden = false;
+      }
+      $("#verify-ask").hidden = u.email_verified;
+      if (!u.email_verified) {
+        vBox.hidden = false; $("#verify-email").textContent = u.email;
+        $("#verify-send").addEventListener("click", async (e) => {
+          e.target.disabled = true;
+          const s = await API.call("auth.php?a=resend_verify", {});
+          e.target.disabled = false;
+          vMsg(s.ok ? "أرسلنا رابطًا جديدًا. تحقّق أيضًا من مجلد الرسائل غير المرغوب فيها (Spam)." : apiError(s), s.ok);
+        });
+      }
       $("#acc-hello").textContent = `أهلًا ${u.name}${u.company ? " · " + u.company : ""}`;
       $("#admin-link").hidden = u.role !== "admin";
       const pf = $("#profile-edit"); pf.name.value = u.name; pf.company.value = u.company || ""; pf.phone.value = u.phone || "";
       const list = $("#my-requests");
       const r = await API.call("requests.php?a=mine");
       if (!r.ok) list.innerHTML = `<p class="form-msg err">${esc(apiError(r))}</p>`;
-      else if (!r.requests.length) list.innerHTML = `<div class="card empty"><p>لسه مفيش طلبات في حسابك.</p><a class="btn" href="contact.html#quote">اطلب عرض سعر</a></div>`;
+      else if (!r.requests.length) list.innerHTML = `<div class="card empty"><p>لسه مفيش طلبات في حسابك.</p><a class="btn" href="/contact#quote">اطلب عرض سعر</a></div>`;
       else list.innerHTML = r.requests.map(reqCard).join("");
     })();
-    $("#logout-btn").addEventListener("click", async () => { await API.call("auth.php?a=logout", {}); go("login.html"); });
+    $("#logout-btn").addEventListener("click", async () => { await API.call("auth.php?a=logout", {}); go("/login"); });
     $("#profile-edit").addEventListener("submit", (e) => { e.preventDefault(); submit(e.target, "auth.php?a=profile", data(e.target), () => msg(e.target, "تم الحفظ.", true)); });
     $("#password-edit").addEventListener("submit", (e) => { e.preventDefault(); submit(e.target, "auth.php?a=password", data(e.target), () => { e.target.reset(); msg(e.target, "تم تغيير كلمة المرور.", true); }); });
   }
 
-  /* ===== admin.html ===== */
-  if (file === "admin.html") {
+  /* ===== /admin ===== */
+  if (file === "admin") {
     let status = "", q = "", timer;
     const listEl = $("#adm-list"), dlg = $("#req-dialog"), det = $("#req-detail");
 
     async function loadList() {
       const r = await API.call(`admin.php?a=list&status=${encodeURIComponent(status)}&q=${encodeURIComponent(q)}`);
-      if (!r.ok) { if (r.error === "login_required") return go("login.html?next=admin"); listEl.innerHTML = `<p class="form-msg err">${esc(apiError(r))}</p>`; return; }
+      if (!r.ok) { if (r.error === "login_required") return go("/login?next=admin"); listEl.innerHTML = `<p class="form-msg err">${esc(apiError(r))}</p>`; return; }
       const total = Object.values(r.counts).reduce((a, b) => a + Number(b), 0);
       $("#adm-status").innerHTML = [["", "الكل", total], ...Object.keys(STATUS).map((k) => [k, STATUS[k], r.counts[k] || 0])]
         .map(([k, t, n]) => `<button type="button" class="chip${k === status ? " on" : ""}" data-s="${k}">${t} <b>${n}</b></button>`).join("");
@@ -134,13 +159,29 @@
           <button class="btn" type="submit">حفظ</button>
           <p class="form-msg" aria-live="polite"></p>
         </form>
-        ${id ? `<h4>تحديثات تظهر للعميل</h4>
+        ${id ? `<div class="adm-inv"><h4>رابط تقييم خاص بالعميل</h4>
+          <p class="muted small">ابعته للعميل بعد انتهاء الشغل. التقييم اللي يوصل منه بيظهر عليه «عميل موثّق ✓». كل طلب له تقييم واحد بس.</p>
+          <button type="button" class="btn btn-sm" id="inv-make">إنشاء رابط التقييم</button><div id="inv-out"></div></div>
+          <h4>تحديثات تظهر للعميل</h4>
           <ul class="updates">${(x.updates || []).map((u) => `<li><time>${date(u.created_at)}</time> ${esc(u.text)} <button type="button" class="link-btn" data-del="${u.id}">حذف</button></li>`).join("") || '<li class="muted">لا توجد تحديثات بعد.</li>'}</ul>
           <form class="quote-form" id="upd-form"><label>تحديث جديد<input name="text" required maxlength="1000" placeholder="مثال: تم الانتهاء من أعمال الكهرباء في الدور الثالث"></label>
           <button class="btn btn-sm" type="submit">إضافة التحديث</button><p class="form-msg" aria-live="polite"></p></form>` : ""}`;
       $("#req-form", det).addEventListener("submit", (e) => {
         e.preventDefault();
         submit(e.target, "admin.php?a=save", { ...data(e.target), id }, (r) => { loadList(); openReq(r.id); });
+      });
+      const im = $("#inv-make", det);
+      if (im) im.addEventListener("click", async () => {
+        const r = await API.call(`admin.php?a=review_invite&id=${id}`), out = $("#inv-out", det);
+        if (!r.ok) { out.innerHTML = `<p class="form-msg err">${esc(apiError(r))}</p>`; return; }
+        const first = String(x.name || "").trim().split(/\s+/)[0] || "";
+        const txt = `مرحبًا${first ? " " + first : ""}، شكرًا لثقتك في زينوفا. يسعدنا تقييم تجربتك معنا من هذا الرابط:\n${r.url}`;
+        const ph = String(x.phone || "").replace(/\D/g, "").replace(/^00/, "").replace(/^0(5\d{8})$/, "966$1");
+        out.innerHTML = `${r.used ? '<p class="form-msg ok">العميل ده قيّم بالفعل ✓</p>' : ""}
+          <input class="inv-url" readonly dir="ltr" value="${esc(r.url)}">
+          <div class="adm-rv-act"><button type="button" class="btn btn-sm btn-outline-dark" id="inv-copy">نسخ الرابط</button>
+          ${ph.length >= 11 ? `<a class="btn btn-sm" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent(txt)}">إرسال واتساب</a>` : ""}</div>`;
+        $("#inv-copy", det).addEventListener("click", (e) => { const i = $(".inv-url", det); i.select(); (navigator.clipboard ? navigator.clipboard.writeText(r.url) : Promise.resolve(document.execCommand("copy"))).then(() => { e.target.textContent = "تم النسخ ✓"; }); });
       });
       const uf = $("#upd-form", det);
       if (uf) uf.addEventListener("submit", (e) => { e.preventDefault(); submit(uf, "admin.php?a=add_update", { id, text: data(uf).text }, () => openReq(id)); });
@@ -170,11 +211,38 @@
     listEl.addEventListener("click", (e) => { const tr = e.target.closest("tr[data-id]"); if (tr) openReq(Number(tr.dataset.id)); });
     listEl.addEventListener("keydown", (e) => { const tr = e.target.closest("tr[data-id]"); if (tr && e.key === "Enter") openReq(Number(tr.dataset.id)); });
     $("#new-project").addEventListener("click", () => openReq(0));
+    /* التقييمات: بتوصل «قيد المراجعة»، ومش بتظهر في الموقع غير بعد «نشر» */
+    const RV = { pending: "قيد المراجعة", approved: "منشور", rejected: "مرفوض" };
+    let rvStatus = "pending";
+    async function loadReviews() {
+      const r = await API.call(`admin.php?a=reviews&status=${rvStatus}`), el = $("#adm-reviews");
+      if (!r.ok) { el.innerHTML = `<p class="form-msg err">${esc(apiError(r))}</p>`; return; }
+      $("#rv-pending-n").textContent = r.counts.pending ? `(${r.counts.pending})` : "";
+      $("#adm-rv-status").innerHTML = Object.keys(RV).map((k) => `<button type="button" class="chip${k === rvStatus ? " on" : ""}" data-rs="${k}">${RV[k]} <b>${r.counts[k] || 0}</b></button>`).join("");
+      el.innerHTML = r.reviews.length ? r.reviews.map((x) => `<article class="card adm-rv">
+          <div class="adm-rv-top"><span class="st">${"★".repeat(x.stars)}<i>${"★".repeat(5 - x.stars)}</i></span>${Number(x.verified) ? `<span class="t-ver">✓ عميل موثّق${x.request_ref ? " · " + esc(x.request_ref) : ""}</span>` : ""}<span class="muted">${date(x.created_at)}</span></div>
+          <p>${esc(x.text)}</p>
+          <p class="muted">${[x.name, x.service, x.city].filter(Boolean).map(esc).join(" · ") || "بدون اسم"}${x.phone ? ` · <span dir="ltr">${esc(x.phone)}</span> (لا يظهر)` : ""}</p>
+          <div class="adm-rv-act">
+            ${x.status !== "approved" ? `<button type="button" class="btn btn-sm" data-rv="${x.id}" data-to="approved">نشر في الموقع</button>` : ""}
+            ${x.status !== "rejected" ? `<button type="button" class="btn btn-sm btn-outline-dark" data-rv="${x.id}" data-to="rejected">${x.status === "approved" ? "إخفاء من الموقع" : "رفض"}</button>` : ""}
+            <button type="button" class="link-btn" data-rv-del="${x.id}">حذف نهائي</button>
+          </div></article>`).join("") : `<p class="muted">مفيش تقييمات هنا.</p>`;
+    }
+    $("#adm-rv-status").addEventListener("click", (e) => { const b = e.target.closest("[data-rs]"); if (b) { rvStatus = b.dataset.rs; loadReviews(); } });
+    $("#adm-reviews").addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-rv]"), d = e.target.closest("[data-rv-del]");
+      if (b) { const r = await API.call("admin.php?a=review_set", { id: Number(b.dataset.rv), status: b.dataset.to }); if (!r.ok) alert(apiError(r)); loadReviews(); }
+      if (d) { if (!confirm("حذف التقييم نهائيًا؟ مش هينفع ترجعه.")) return; const r = await API.call("admin.php?a=review_delete", { id: Number(d.dataset.rvDel) }); if (!r.ok) alert(apiError(r)); loadReviews(); }
+    });
+
     $$("[data-view]").forEach((b) => b.addEventListener("click", () => {
       $$("[data-view]").forEach((x) => x.classList.toggle("btn-outline-dark", x !== b));
-      $("#view-requests").hidden = b.dataset.view !== "requests"; $("#view-users").hidden = b.dataset.view !== "users";
+      $("#view-requests").hidden = b.dataset.view !== "requests"; $("#view-users").hidden = b.dataset.view !== "users"; $("#view-reviews").hidden = b.dataset.view !== "reviews";
       if (b.dataset.view === "users") loadUsers();
+      if (b.dataset.view === "reviews") loadReviews();
     }));
+    API.call("admin.php?a=reviews&status=pending").then((r) => { if (r.ok && r.counts.pending) $("#rv-pending-n").textContent = `(${r.counts.pending})`; });
     loadList();
   }
 })();

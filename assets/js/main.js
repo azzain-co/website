@@ -6,10 +6,11 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   const nav = [
-    ["home", "index.html", T("الرئيسية", "Home")],
-    ["about", "about.html", T("من نحن", "About")],
-    ["projects", "projects.html", T("مشاريعنا", "Projects")],
-    ["contact", "contact.html", T("تواصل معنا", "Contact")]
+    ["home", T("/", "/en/"), T("الرئيسية", "Home")],
+    ["about", `${ROOT}about`, T("من نحن", "About")],
+    ["projects", `${ROOT}projects`, T("مشاريعنا", "Projects")],
+    ...(LANG === "ar" ? [["articles", "/articles", "مقالات زينوفا"]] : []),
+    ["contact", `${ROOT}contact`, T("تواصل معنا", "Contact")]
   ];
 
   /* نقشة نجمة ثمانية + ضربات فرشاة: بتاخد ألوانها من الباليتة */
@@ -26,7 +27,7 @@
       <rect x="14" y="14" width="20" height="20" rx="2" transform="rotate(45 24 24)" fill="var(--primary)" fill-opacity=".18"/>
       <path d="M18 31 V23 A6 6 0 0 1 30 23 V31 M15.5 31 H32.5 M24 17 V14" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`;
-  const logo = `<a href="index.html" class="logo">${mark}<span class="logo-text"><b>${T("زينوفا", "ZAINOVA")}</b><small>${T("ZAINOVA", "زينوفا")}</small></span></a>`;
+  const logo = `<a href="${T("/", "/en/")}" class="logo">${mark}<span class="logo-text"><b>${T("زينوفا", "ZAINOVA")}</b><small>${T("ZAINOVA", "زينوفا")}</small></span></a>`;
 
   /* قائمة كشف تسربات المياه المنسدلة (العربي بس): 3 أعمدة على الكمبيوتر، أكورديون على الموبايل */
   const LEAK = "services/water-leak-detection";
@@ -75,7 +76,7 @@
               <div class="mm-list">${sub(list, base)}${extra}</div>
             </div>`;
   const leakMenu = LANG !== "ar" ? "" : `
-        <div class="dd dd-mega">
+        <div class="dd dd-mega dd-leak">
           <a href="/${LEAK}" class="dd-top${page === "leaks" ? " active" : ""}"${here === `/${LEAK}` ? ' aria-current="page"' : ""}>كشف تسربات المياه</a>
           <button type="button" class="dd-btn" aria-expanded="false" aria-controls="leak-mega" aria-label="قائمة كشف تسربات المياه"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           <div class="dd-menu mega mega-2" id="leak-mega">
@@ -123,7 +124,7 @@
     ["rock-wool", "العزل بالصوف الصخري", "wool"]
   ];
   const insMenu = LANG !== "ar" ? "" : `
-        <div class="dd dd-mega">
+        <div class="dd dd-mega dd-ins">
           <a href="/${INS}" class="dd-top${page === "insulation" ? " active" : ""}"${here === `/${INS}` ? ' aria-current="page"' : ""}>خدمات العزل</a>
           <button type="button" class="dd-btn" aria-expanded="false" aria-controls="ins-mega" aria-label="قائمة خدمات العزل"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           <div class="dd-menu mega mega-3" id="ins-mega">
@@ -159,7 +160,7 @@
     ["gas-pipe-installation", "تمديدات الغاز", "flame"]
   ];
   const plbMenu = LANG !== "ar" ? "" : `
-        <div class="dd dd-mega">
+        <div class="dd dd-mega dd-plb">
           <a href="/${PLB}" class="dd-top${page === "plumbing" ? " active" : ""}"${here === `/${PLB}` ? ' aria-current="page"' : ""}>السباكة الصحية</a>
           <button type="button" class="dd-btn" aria-expanded="false" aria-controls="plb-mega" aria-label="قائمة السباكة الصحية"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           <div class="dd-menu mega mega-3" id="plb-mega">
@@ -183,7 +184,7 @@
     ["ceramic-porcelain", "تركيب السيراميك والبورسلان", "tiles"]
   ];
   const mrbMenu = LANG !== "ar" ? "" : `
-        <div class="dd dd-mega">
+        <div class="dd dd-mega dd-mrb">
           <a href="/${MRB}" class="dd-top${page === "marble" ? " active" : ""}"${here === `/${MRB}` ? ' aria-current="page"' : ""}>الرخام والسيراميك</a>
           <button type="button" class="dd-btn" aria-expanded="false" aria-controls="mrb-mega" aria-label="قائمة تركيب الرخام والسيراميك"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
           <div class="dd-menu mega mega-2" id="mrb-mega">
@@ -191,6 +192,143 @@
             <a class="mm-cta" href="/${MRB}#request"><span><b>اطلب تركيب الرخام والسيراميك</b><small>معاينة الموقع وتجهيز الأرضية قبل التركيب</small></span>${mi("check")}</a>
           </div>
         </div>`;
+
+  /* قائمة أعمال الكهرباء: عمود واحد بأربع خدمات */
+  const ELC = "services/electrical";
+  MI.bolt = '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>';
+  MI.plug = '<path d="M9 2v6M15 2v6"/><path d="M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v5"/>';
+  MI.panel = '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h3M8 11h3M8 15h3M14 7v2M14 11v2M14 15v2"/>';
+  MI.bulb = '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>';
+  MI.wrench = '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.3-.6-.6-2.3z"/>';
+  MI.ac = '<rect x="3" y="5" width="18" height="8" rx="2"/><path d="M7 10h10M8 17l-1 2M12 16v3M16 17l1 2"/>';
+  MI.intercom = '<rect x="6" y="2" width="12" height="20" rx="2"/><circle cx="12" cy="8" r="2.5"/><path d="M9 14h6M9 17h6"/>';
+  MI.ev = '<rect x="4" y="3" width="10" height="18" rx="2"/><path d="M14 8h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V9l-2-2"/><path d="m9.5 7-2.5 5h4l-2.5 5"/>';
+  MI.cam = '<path d="M3 6h13l2 3-2 3H3z"/><circle cx="8" cy="9" r="1.8"/><path d="M10 12v4H6M6 13v6"/>';
+  const elcSvcs = [
+    ["installation", "تأسيس وتمديد الكهرباء", "plug"],
+    ["repairs", "صيانة الكهرباء وإصلاح الأعطال", "wrench"],
+    ["panels", "لوحات الكهرباء والقواطع", "panel"],
+    ["lighting", "الإنارة والأفياش والمفاتيح", "bulb"],
+    ["ac-wiring", "تمديدات كهرباء المكيفات", "ac"],
+    ["intercom", "الإنتركم وجرس الباب", "intercom"],
+    ["ev-charger-installation", "شاحن السيارة الكهربائية", "ev"],
+    ["cctv-installation", "كاميرات المراقبة", "cam"]
+  ];
+  const elcMenu = LANG !== "ar" ? "" : `
+        <div class="dd dd-mega dd-elc">
+          <a href="/${ELC}" class="dd-top${page === "electrical" ? " active" : ""}"${here === `/${ELC}` ? ' aria-current="page"' : ""}>الكهرباء</a>
+          <button type="button" class="dd-btn" aria-expanded="false" aria-controls="elc-mega" aria-label="قائمة أعمال الكهرباء"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="dd-menu mega mega-2" id="elc-mega">
+            ${col("bolt", "خدمات الكهرباء", elcSvcs, "", ELC)}
+            <a class="mm-cta" href="/${ELC}#request"><span><b>احجز معاينة كهرباء</b><small>معاينة وتحديد نطاق العمل قبل التنفيذ</small></span>${mi("check")}</a>
+          </div>
+        </div>`;
+
+  /* قائمة خدمات المسابح: صفحات القسم والصفحات المشتركة مع التسربات والعزل */
+  MI.cycle = '<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/>';
+  const POL = "services/pools";
+  const polItems = [["/" + POL + "/renovation", "ترميم وتجديد المسابح", "tools"], ["/" + POL + "/maintenance", "صيانة وتنظيف المسابح", "cycle"], ["/" + LEAK + "/pools", "كشف تسربات المسابح", "drop"], ["/" + INS + "/pools", "عزل المسابح", "layers"]];
+  const polMenu = LANG !== "ar" ? "" : `
+        <div class="dd dd-mega dd-pools">
+          <a href="/${POL}" class="dd-top${page === "pools" ? " active" : ""}"${here === `/${POL}` ? ' aria-current="page"' : ""}>خدمات المسابح</a>
+          <button type="button" class="dd-btn" aria-expanded="false" aria-controls="pol-mega" aria-label="قائمة خدمات المسابح"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="dd-menu mega mega-2" id="pol-mega">
+            <div class="mm-col">
+              <button type="button" class="mm-head" aria-expanded="false">${mi("pool")}<span>خدمات المسابح</span><i aria-hidden="true">⌄</i></button>
+              <div class="mm-list">${polItems.map(([h, t, ic]) => `<a href="${h}"${here === h && h.startsWith("/" + POL) ? ' class="active" aria-current="page"' : ""}>${mi(ic)}<span>${t}</span></a>`).join("")}</div>
+            </div>
+            <a class="mm-cta" href="/${POL}#request"><span><b>احجز معاينة مسبح</b><small>نفحص المسبح ونحدد الخدمة المناسبة له</small></span>${mi("check")}</a>
+          </div>
+        </div>`;
+
+  /* قائمة مكافحة الحشرات والتعقيم: الروابط لأقسام داخل صفحة القسم لحد ما كل خدمة تاخد صفحتها */
+  MI.pst_bug = "<rect x=\"7\" y=\"9\" width=\"10\" height=\"11\" rx=\"5\"/><path d=\"M8.5 9a3.5 3.5 0 0 1 7 0M12 9v11M3 13h4M17 13h4M4 8l3 2M20 8l-3 2M4 19l3-2M20 19l-3-2\"/>";
+  MI.pst_bed = "<path d=\"M3 19V7M21 19v-6a3 3 0 0 0-3-3h-8v5M3 13h18\"/><circle cx=\"6.5\" cy=\"10.5\" r=\"1.5\"/>";
+  MI.pst_wood = "<rect x=\"3\" y=\"7\" width=\"18\" height=\"10\" rx=\"5\"/><path d=\"M8 12h4M14 10.5h2M14 13.5h1\"/>";
+  MI.pst_mouse = "<path d=\"M3 17c0-4.4 3.1-8 7-8s7 3.6 7 8z\"/><circle cx=\"15.5\" cy=\"8.5\" r=\"2\"/><path d=\"M17 17c2.5 0 4 1 4 3\"/><path d=\"M7.5 13h.01\"/>";
+  MI.pst_bird = "<path d=\"M16 5.5h.01\"/><path d=\"M19 7l2 .5-2 1\"/><path d=\"M19 7.5c0 5-3.5 9-9 9H4l3-3\"/><path d=\"M19 7.5a3 3 0 0 0-6 0v2L7 13.5\"/>";
+  MI.pst_spray = "<path d=\"M8 10h7v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z\"/><path d=\"M9.5 10V6.5h4V10M13.5 6.5h3l2 2\"/><path d=\"M19 3h.01M21.5 5h.01M21.5 1.5h.01\"/>";
+  MI.pst_doc = "<path d=\"M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z\"/><path d=\"M14 3v6h6M8 13h8M8 17h5\"/>";
+  const PST = "services/pest-control";
+  const pstCol = (icon, title, list) => `
+            <div class="mm-col">
+              <button type="button" class="mm-head" aria-expanded="false">${mi(icon)}<span>${title}</span><i aria-hidden="true">⌄</i></button>
+              <div class="mm-list">${list.map(([h, t, ic]) => `<a href="/${PST}${h}">${mi(ic)}<span>${t}</span></a>`).join("")}</div>
+            </div>`;
+  const pstMenu = LANG !== "ar" ? "" : `
+        <div class="dd dd-mega dd-pest">
+          <a href="/${PST}" class="dd-top${page === "pest" ? " active" : ""}"${here === `/${PST}` ? ' aria-current="page"' : ""}>مكافحة الحشرات والتعقيم</a>
+          <button type="button" class="dd-btn" aria-expanded="false" aria-controls="pst-mega" aria-label="قائمة مكافحة الحشرات والتعقيم"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="dd-menu mega mega-2" id="pst-mega">${pstCol("pst_bug", "حسب الحشرة", [["/cockroaches", "مكافحة الصراصير", "pst_bug"], ["/bed-bugs", "مكافحة بق الفراش", "pst_bed"], ["/termites", "النمل الأبيض ورش الدفان", "pst_wood"], ["/rodents-reptiles", "مكافحة القوارض والزواحف", "pst_mouse"], ["/pigeon-control", "تركيب طارد الحمام", "pst_bird"]])}${pstCol("pst_spray", "خدمات المكافحة والتعقيم", [["/disinfection", "تعقيم المنازل والمنشآت", "pst_spray"], ["/contracts", "عقود مكافحة الحشرات", "pst_doc"]])}
+            <a class="mm-cta" href="/${PST}#request"><span><b>اطلب معاينة مكافحة</b><small>نحدد نوع الحشرة ومصدرها قبل المعالجة</small></span>${mi("check")}</a>
+          </div>
+        </div>`;
+
+  /* قائمة نقل العفش: صفحة واحدة، والروابط لأقسام جوه الصفحة */
+  MI.mov_truck = "<path d=\"M2 6h11v10H2z\"/><path d=\"M13 9h4l4 4v3h-8z\"/><circle cx=\"6\" cy=\"18\" r=\"2\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/>";
+  MI.mov_home = "<path d=\"M3 11 12 4l9 7\"/><path d=\"M5 10v10h14V10\"/><path d=\"M10 20v-5h4v5\"/>";
+  MI.mov_office = "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"1\"/><path d=\"M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2\"/>";
+  MI.mov_route = "<circle cx=\"6\" cy=\"19\" r=\"2\"/><circle cx=\"18\" cy=\"5\" r=\"2\"/><path d=\"M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16\"/>";
+  MI.mov_box = "<path d=\"M21 8 12 3 3 8v8l9 5 9-5z\"/><path d=\"M3 8l9 5 9-5M12 13v8\"/>";
+  MI.mov_tools = "<path d=\"M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z\"/>";
+  MI.mov_lift = "<path d=\"M4 21 15 4\"/><path d=\"M7 21 18 4\"/><path d=\"M5.5 16.5h3M8.5 12h3M11 8h3\"/><rect x=\"15\" y=\"2\" width=\"7\" height=\"4\" rx=\"1\"/>";
+  const MOV = "services/furniture-moving";
+  const movCol = (icon, title, list) => `
+            <div class="mm-col">
+              <button type="button" class="mm-head" aria-expanded="false">${mi(icon)}<span>${title}</span><i aria-hidden="true">⌄</i></button>
+              <div class="mm-list">${list.map(([h, t, ic]) => `<a href="/${MOV}${h}">${mi(ic)}<span>${t}</span></a>`).join("")}</div>
+            </div>`;
+  const movMenu = LANG !== "ar" ? "" : `
+        <div class="dd dd-mega dd-mov">
+          <a href="/${MOV}" class="dd-top${page === "moving" ? " active" : ""}"${here === `/${MOV}` ? ' aria-current="page"' : ""}>نقل العفش</a>
+          <button type="button" class="dd-btn" aria-expanded="false" aria-controls="mov-mega" aria-label="قائمة نقل العفش"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="dd-menu mega mega-2" id="mov-mega">${movCol("mov_truck", "خدمات النقل", [["#homes", "نقل عفش الشقق والفلل", "mov_home"], ["#office-moving", "نقل المكاتب والشركات", "mov_office"], ["#between-cities", "نقل العفش بين المدن", "mov_route"]])}${movCol("mov_box", "التجهيز والرفع", [["#packing", "تغليف الأثاث", "mov_box"], ["#assembly", "فك وتركيب الأثاث والمكيفات", "mov_tools"], ["#crane", "ونش رفع الأثاث", "mov_lift"]])}
+            <a class="mm-cta" href="/${MOV}#request"><span><b>اطلب نقل عفش</b><small>أرسل تفاصيل العفش وموقع الاستلام والتسليم</small></span>${mi("check")}</a>
+          </div>
+        </div>`;
+
+  /* قائمة الدهانات: صفحات القسم، وصفحة الإيبوكسي المشتركة مع العزل */
+  MI.pnt_roller = "<rect x=\"3\" y=\"3\" width=\"15\" height=\"6\" rx=\"1.5\"/><path d=\"M18 6h3v5h-9v3\"/><rect x=\"10.5\" y=\"14\" width=\"3\" height=\"7\" rx=\"1\"/>";
+  MI.pnt_room = "<path d=\"M3 11 12 4l9 7\"/><path d=\"M5 10v10h14V10\"/><path d=\"M10 20v-5h4v5\"/>";
+  MI.pnt_facade = "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"1\"/><path d=\"M8 7h2M14 7h2M8 11h2M14 11h2M10 21v-5h4v5\"/>";
+  MI.pnt_floor = "<path d=\"m12 4 9 5-9 5-9-5z\"/><path d=\"m3 14 9 5 9-5\"/>";
+  MI.pnt_deco = "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"1.5\"/><path d=\"M3 9c4 0 4 4 8 4s5-5 10-4M6 21c1-4 5-3 7-5\"/>";
+  MI.pnt_drop = "<path d=\"M12 2.5c-4 5.2-7 9-7 12.3a7 7 0 0 0 14 0c0-3.3-3-7.1-7-12.3z\"/><path d=\"M9 15.5a3 3 0 0 0 3 2.5\"/>";
+  MI.pnt_office = "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"1.5\"/><path d=\"M9 7V4h6v3M3 12h18\"/>";
+  const PNT = "services/painting";
+  const pntCol = (icon, title, list) => `
+            <div class="mm-col">
+              <button type="button" class="mm-head" aria-expanded="false">${mi(icon)}<span>${title}</span><i aria-hidden="true">⌄</i></button>
+              <div class="mm-list">${list.map(([h, t, ic]) => `<a href="${h}"${here === h && h.startsWith("/" + PNT) ? ' class="active" aria-current="page"' : ""}>${mi(ic)}<span>${t}</span></a>`).join("")}</div>
+            </div>`;
+  const pntMenu = LANG !== "ar" ? "" : `
+        <div class="dd dd-mega dd-pnt">
+          <a href="/${PNT}" class="dd-top${page === "painting" ? " active" : ""}"${here === `/${PNT}` ? ' aria-current="page"' : ""}>الدهانات</a>
+          <button type="button" class="dd-btn" aria-expanded="false" aria-controls="pnt-mega" aria-label="قائمة الدهانات"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="dd-menu mega mega-2" id="pnt-mega">${pntCol("pnt_roller", "خدمات الدهانات", [["/services/painting/interior", "الدهانات الداخلية", "pnt_room"], ["/services/painting/exterior-profile", "دهان الواجهات والبروفايل", "pnt_facade"], ["/services/insulation/epoxy", "إيبوكسي الأرضيات", "pnt_floor"]])}${pntCol("pnt_deco", "حسب الحالة", [["/services/painting/interior#decorative", "دهانات ديكورية وتأثير الرخام", "pnt_deco"], ["/services/painting/interior#damp", "معالجة تقشر الدهان والرطوبة", "pnt_drop"], ["/services/painting#offices", "دهان المكاتب والمنشآت", "pnt_office"]])}
+            <a class="mm-cta" href="/${PNT}#request"><span><b>اطلب معاينة دهان</b><small>أرسل صور الجدران والمدينة والحي</small></span>${mi("check")}</a>
+          </div>
+        </div>`;
+
+  /* قائمة «عن زينوفا»: من نحن ومشاريعنا والضمان والتواصل تحت قائمة واحدة، و«حسابي» أيقونة (العربي والإنجليزي) */
+  MI.about = "<path d=\"M3 21h18\"/><path d=\"M5 21V7l7-4 7 4v14\"/><path d=\"M9 21v-5h6v5\"/><path d=\"M9 10h.01M15 10h.01\"/>";
+  MI.projects = "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18\"/>";
+  MI.warranty = "<path d=\"M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z\"/><path d=\"m9 12 2 2 4-4\"/>";
+  MI.contact = "<path d=\"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z\"/>";
+  MI.articles = "<path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5M9 13h6M9 17h6M9 9h2\"/>";
+  MI.user = "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>";
+  const aboutItems = [["about", `${ROOT}about`, T("من نحن", "About us")], ["projects", `${ROOT}projects`, T("مشاريعنا", "Our projects")], ...(LANG === "ar" ? [["articles", "/articles", "مقالات زينوفا"]] : []), ["warranty", `${ROOT}work-warranty`, T("ضمان الأعمال", "Work warranty")], ["contact", `${ROOT}contact`, T("تواصل معنا", "Contact us")]];
+  const aboutMenu = `
+        <div class="dd dd-mega dd-about">
+          <a href="${ROOT}about" class="dd-top${aboutItems.some(([id]) => id === page) ? " active" : ""}">${T("عن زينوفا", "About Zainova")}</a>
+          <button type="button" class="dd-btn" aria-expanded="false" aria-controls="about-mega" aria-label="${T("قائمة عن زينوفا", "About Zainova menu")}"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="dd-menu mega mega-1" id="about-mega">
+            <div class="mm-col">
+              <div class="mm-list">${aboutItems.map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${mi(id)}<span>${t}</span></a>`).join("")}</div>
+            </div>
+          </div>
+        </div>`;
+  const accountLink = `<a href="/account" class="account-link account-ico"${page === "account" || page === "admin" ? ' aria-current="page"' : ""} aria-label="${T("حسابي", "My account")}" title="${T("حسابي", "My account")}">${mi("user")}<span>${T("حسابي", "My account")}</span></a>`;
 
   const header = $("#site-header");
   if (header && !header.firstElementChild) header.innerHTML = `
@@ -211,10 +349,10 @@
       ${logo}
       <a href="${langSwitchHref()}" class="lang-m" hreflang="${T("en", "ar")}" lang="${T("en", "ar")}" aria-label="${T("Switch to English", "التبديل إلى العربية")}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg><span>${T("EN", "AR")}</span></a><button class="menu-toggle" aria-label="${T("القائمة", "Menu")}" aria-expanded="false">☰</button>
       <nav class="menu">
-        ${nav.filter(([id]) => id !== "contact").map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>` + (id === "about" ? leakMenu + insMenu + plbMenu + mrbMenu : "")).join("")}
-        <a href="${BASE}account.html" class="account-link"${page === "account" || page === "admin" ? ' aria-current="page"' : ""}>${T("حسابي", "My account")}</a>
+        ${nav.filter(([id]) => id !== "contact" && id !== "about" && id !== "projects").map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>` + (id === "home" ? leakMenu + insMenu + polMenu + plbMenu + mrbMenu + pntMenu + pstMenu + movMenu + elcMenu + aboutMenu : "")).join("")}
+        ${accountLink}
         <a href="${langSwitchHref()}" class="lang-switch" hreflang="${T("en", "ar")}" lang="${T("en", "ar")}">${T("English", "العربية")}</a>
-        <a href="contact.html#quote" class="btn btn-sm">${T("طلب عرض سعر", "Request a quote")}</a>
+        <a href="${ROOT}contact#quote" class="btn btn-sm">${T("طلب عرض سعر", "Request a quote")}</a>
       </nav>
     </div>`;
 
@@ -235,7 +373,7 @@
         <div>
           ${logo.replace('class="logo"', 'class="logo light"')}
           <p>${T("شريك المنشآت في أعمال الصيانة والتشطيبات: تسربات المياه، الكهرباء، الدهانات والمزيد.", "The maintenance and fit-out partner for businesses: water leaks, electrical works, painting and more.")}</p>
-          <a href="contact.html#quote" class="btn btn-sm">${T("طلب عرض سعر", "Request a quote")}</a>
+          <a href="${ROOT}contact#quote" class="btn btn-sm">${T("طلب عرض سعر", "Request a quote")}</a>
         </div>
         <div>
           <h2 class="fh">${T("روابط", "Links")}</h2>
@@ -245,9 +383,14 @@
           <h2 class="fh">أقسامنا</h2>
           <a href="/${LEAK}">كشف تسربات المياه</a>
           <a href="/${INS}">خدمات العزل</a>
+          <a href="/services/pools">خدمات المسابح</a>
           <a href="/${PLB}">السباكة الصحية</a>
           <a href="/${MRB}">تركيب الرخام والسيراميك</a>
-          <a href="index.html#service-areas">مناطق تقديم خدماتنا</a>
+          <a href="/services/painting">الدهانات</a>
+          <a href="/services/electrical">أعمال الكهرباء</a>
+          <a href="/services/pest-control">مكافحة الحشرات والتعقيم</a>
+          <a href="/services/furniture-moving">نقل العفش والأثاث</a>
+          <a href="/#service-areas">مناطق تقديم خدماتنا</a>
         </div>` : ""}
         <div>
           <h2 class="fh">${T("تواصل", "Contact")}</h2>
@@ -255,12 +398,12 @@
           <a href="mailto:${SITE.email}">${SITE.email}</a>
           <span>${SITE.city}</span>
           <span class="muted-light">${SITE.hours}</span>
-          <a href="track.html">${T("متابعة مشروعك", "Track your project")}</a>
+          <a href="${ROOT}track">${T("متابعة مشروعك", "Track your project")}</a>
         </div>
       </div>
       <div class="container footer-bottom">
-        <span>© <span data-year>${new Date().getFullYear()}</span> ${SITE.name}. ${T("جميع الحقوق محفوظة.", "All rights reserved.")}</span>
-        <span>${SITE.cr ? `${T("س.ت", "CR")}: ${SITE.cr} · ` : ""}${SITE.vat ? `${T("الرقم الضريبي", "VAT")}: ${SITE.vat} · ` : ""}<a href="privacy.html">${T("سياسة الخصوصية", "Privacy policy")}</a></span>
+        <span>© <span data-year>${new Date().getFullYear()}</span> ${SITE.name}. ${T("جميع الحقوق محفوظة، ويُمنع نسخ محتوى الموقع أو صوره أو فيديوهاته أو إعادة نشرها دون إذن كتابي من زينوفا.", "All rights reserved.")}</span>
+        <span>${SITE.cr ? `${T("س.ت", "CR")}: ${SITE.cr} · ` : ""}${SITE.vat ? `${T("الرقم الضريبي", "VAT")}: ${SITE.vat} · ` : ""}<a href="${ROOT}privacy">${T("سياسة الخصوصية", "Privacy policy")}</a></span>
       </div>
     </div>`;
 
@@ -276,7 +419,7 @@
     <nav class="mobile-bar" aria-label="${T("تواصل سريع", "Quick contact")}">
       <a href="tel:${SITE.phone}" class="mb-call">${ic("phone")}${T("اتصال", "Call")}</a>
       <a href="${wa(T("مرحبًا، أرغب في التواصل بخصوص خدمات الصيانة والتشطيبات لمنشأتنا.", "Hello, I would like to discuss maintenance and fit-out services for our facility."))}" target="_blank" rel="noopener" class="mb-wa">${ic("chat")}${T("واتساب", "WhatsApp")}</a>
-      <a href="contact.html#quote" class="mb-quote">${ic("calendar")}${T("احجز معاينة", "Book a visit")}</a>
+      <a href="${ROOT}contact#quote" class="mb-quote">${ic("calendar")}${T("احجز معاينة", "Book a visit")}</a>
     </nav>`);
 
   document.body.insertAdjacentHTML("beforeend", `
@@ -315,7 +458,8 @@
     const top = dd.querySelector(":scope > .dd-top"), btn = dd.querySelector(":scope > .dd-btn"), list = dd.querySelector(":scope > .mega");
     if (!top || !btn || !list) return;
     const en = document.documentElement.lang === "en";
-    list.insertAdjacentHTML("afterbegin", `<a class="mm-all mm-section" href="${top.getAttribute("href")}"><span>${en ? top.textContent.trim() + " page" : "صفحة " + top.textContent.trim()}</span><span aria-hidden="true">${en ? "→" : "←"}</span></a>`);
+    /* «عن زينوفا» مش محتاجة سطر «صفحة …» لأن «من نحن» أول بند فيها */
+    if (!dd.classList.contains("dd-about")) list.insertAdjacentHTML("afterbegin", `<a class="mm-all mm-section" href="${top.getAttribute("href")}"><span>${en ? top.textContent.trim() + " page" : "صفحة " + top.textContent.trim()}</span><span aria-hidden="true">${en ? "→" : "←"}</span></a>`);
     dd.addEventListener("click", (e) => {
       if (!mobileMenu.matches || list.contains(e.target) || btn.contains(e.target)) return;
       e.preventDefault();
@@ -370,11 +514,11 @@
       <p>${s.short}</p>
       ${SECTION_PAGES[s.id] && LANG !== "en"
         ? `<a class="more" href="${SECTION_PAGES[s.id]}">التفاصيل ←</a>`
-        : `<a class="more" href="contact.html?service=${s.id}#quote">${T("اطلب عرض سعر ←", "Get a quote →")}</a>`}
+        : `<a class="more" href="${ROOT}contact?service=${s.id}#quote">${T("اطلب عرض سعر ←", "Get a quote →")}</a>`}
     </article>`;
   /* الخدمات اللي ليها قسم كامل بتودي لصفحته، والباقي لنموذج طلب عرض السعر.
      صفحات الأقسام عربي بس، فالنسخة الإنجليزي بتودي لطلب عرض السعر بدل ما توديه لصفحة عربي */
-  const SECTION_PAGES = { leaks: "/services/water-leak-detection", insulation: "/services/insulation", plumbing: "/services/plumbing" };
+  const SECTION_PAGES = { leaks: "/services/water-leak-detection", insulation: "/services/insulation", pools: "/services/pools", pest: "/services/pest-control", moving: "/services/furniture-moving", plumbing: "/services/plumbing", painting: "/services/painting", electrical: "/services/electrical" };
   fill("services-grid", SERVICES.map(serviceCard).join(""));
 
   fill("services-full", SERVICES.map((s, i) => `
@@ -384,7 +528,7 @@
         <h2>${s.icon} ${s.title}</h2>
         <p>${s.short}</p>
         <ul class="checks">${s.points.map((p) => `<li>${p}</li>`).join("")}</ul>
-        <a class="btn" href="contact.html?service=${s.id}#quote">${T("اطلب عرض سعر لهذه الخدمة", "Request a quote for this service")}</a>
+        <a class="btn" href="${ROOT}contact?service=${s.id}#quote">${T("اطلب عرض سعر لهذه الخدمة", "Request a quote for this service")}</a>
         ${s.hub && LANG !== "en" ? `<a class="btn btn-ghost" href="/${s.hub}">كل خدمات ${s.title} ←</a>` : ""}
       </div>
     </article>`).join(""));
