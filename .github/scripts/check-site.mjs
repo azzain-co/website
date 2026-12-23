@@ -4,6 +4,7 @@
 // 3) Every internal link, image and file referenced by a page exists.
 import fs from "fs";
 import path from "path";
+import { checkHomeStyles } from "./build-home-css.mjs";
 
 const root = process.cwd();
 const errors = [];
@@ -78,6 +79,9 @@ for (const p of pages) {
     if (r && !exists(r[0])) fail(`${p} links to a missing file: ${ref}`);
   }
 }
+
+// ---- 4) the inline homepage stylesheet must match the shared source
+for (const issue of checkHomeStyles()) fail(issue);
 
 if (errors.length) {
   console.error(`✗ ${errors.length} problem(s):\n- ` + errors.join("\n- "));
