@@ -5,6 +5,7 @@
 import fs from "fs";
 import path from "path";
 import { checkHomeStyles } from "./build-home-css.mjs";
+import { checkHomeMain } from "./build-home-main.mjs";
 
 const root = process.cwd();
 const errors = [];
@@ -82,6 +83,7 @@ for (const p of pages) {
 
 // ---- 4) the inline homepage stylesheet must match the shared source
 for (const issue of checkHomeStyles()) fail(issue);
+for (const issue of checkHomeMain()) fail(issue);
 
 if (errors.length) {
   console.error(`✗ ${errors.length} problem(s):\n- ` + errors.join("\n- "));
