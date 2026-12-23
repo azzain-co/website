@@ -168,8 +168,11 @@ for (const [key, svc] of Object.entries(services)) {
   const title = `<h2 id="related-articles-title">مقالات ذات صلة ب${esc(svc.name)}</h2>`;
   // a clear link to every article of the section whenever some cards are left out
   const head = title;
+  // the button count is what the visitor finds behind the link: the whole archive category
+  const cat = svc.all && (svc.all.href.match(/#cat-(.+)$/) || [])[1];
+  const total = cat ? sorted.filter((a) => a.category === cat).length : full.length;
   const more = svc.all && full.length > list.length
-    ? `\n      <div class="cta-actions" style="margin-top:28px"><a class="btn" href="${esc(svc.all.href)}">${esc(svc.all.label)} (${full.length}) ←</a></div>`
+    ? `\n      <div class="cta-actions" style="margin-top:28px"><a class="btn" href="${esc(svc.all.href)}">${esc(svc.all.label)} (${total}) ←</a></div>`
     : "";
   const block =
 `  ${START}

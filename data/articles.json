@@ -24,19 +24,38 @@
       "focus": ["insulation/water-tanks", "insulation/bathrooms-kitchens"],
       "all": { "href": "articles#cat-insulation", "label": "كل مقالات العزل" }
     },
-    "insulation/roofs": { "file": "pages/insulation/roofs.html", "name": "عزل الأسطح" },
+    "insulation/roofs": {
+      "file": "pages/insulation/roofs.html",
+      "name": "عزل الأسطح",
+      "limit": 6,
+      "focus": ["insulation/roofs"],
+      "all": { "href": "articles#cat-insulation", "label": "كل مقالات العزل" }
+    },
     "insulation/foam-concrete-slopes": { "file": "pages/insulation/foam-concrete-slopes.html", "name": "الصبة الرغوية وعمل الميول" },
     "insulation/riyadh": {
       "file": "pages/insulation/riyadh.html",
       "name": "عزل الأسطح",
       "intro": "إذا كنت تريد معرفة حالة سطحك قبل أن تطلب المعاينة، كتبنا لك أدلة مختصرة تساعدك على فهم المشكلة:",
       "limit": 6,
-      "focus": ["insulation/roofs"],
+      "focus": ["insulation/roofs", "insulation/waterproofing"],
+      "all": { "href": "articles#cat-insulation", "label": "كل مقالات العزل" }
+    },
+    "insulation/dammam": {
+      "file": "pages/insulation/dammam.html",
+      "name": "العزل في الدمام والخبر",
+      "limit": 6,
+      "focus": ["insulation/foundations-basements"],
       "all": { "href": "articles#cat-insulation", "label": "كل مقالات العزل" }
     },
     "water-leak-detection/roofs": { "file": "pages/water-leak-detection/roofs.html", "name": "كشف تسربات الأسطح" },
     "insulation/polyurethane-foam": { "file": "pages/insulation/polyurethane-foam.html", "name": "عزل الفوم بولي يوريثان" },
-    "insulation/waterproofing": { "file": "pages/insulation/waterproofing.html", "name": "العزل المائي" },
+    "insulation/waterproofing": {
+      "file": "pages/insulation/waterproofing.html",
+      "name": "العزل المائي",
+      "limit": 6,
+      "focus": ["insulation/waterproofing"],
+      "all": { "href": "articles#cat-insulation", "label": "كل مقالات العزل" }
+    },
     "insulation/old-insulation-repair": { "file": "pages/insulation/old-insulation-repair.html", "name": "إصلاح العزل القديم" },
     "insulation/thermal": { "file": "pages/insulation/thermal.html", "name": "العزل الحراري" },
     "insulation/rubber-acrylic": { "file": "pages/insulation/rubber-acrylic.html", "name": "العزل المطاطي والأكريليك" },
@@ -45,14 +64,143 @@
     "insulation/water-tanks": { "file": "pages/insulation/water-tanks.html", "name": "عزل خزانات المياه" },
     "insulation/bathrooms-kitchens": { "file": "pages/insulation/bathrooms-kitchens.html", "name": "عزل الحمامات والمطابخ" },
     "insulation/cementitious": { "file": "pages/insulation/cementitious.html", "name": "العزل الأسمنتي" },
+    "insulation/foundations-basements": { "file": "pages/insulation/foundations-basements.html", "name": "عزل الأساسات والبدرومات" },
+    "insulation/epoxy": { "file": "pages/insulation/epoxy.html", "name": "عزل الإيبوكسي" },
+    "insulation/rock-wool": { "file": "pages/insulation/rock-wool.html", "name": "العزل بالصوف الصخري" },
     "water-leak-detection/bathrooms-kitchens": { "file": "pages/water-leak-detection/bathrooms-kitchens.html", "name": "كشف تسربات الحمامات والمطابخ" },
     "water-leak-detection/dampness": { "file": "pages/water-leak-detection/dampness.html", "name": "معالجة الرطوبة" },
     "water-leak-detection/tanks": { "file": "pages/water-leak-detection/tanks.html", "name": "كشف تسربات الخزانات" }
   },
   "cityPages": {
-    "insulation": { "riyadh": "insulation/riyadh" }
+    "insulation": { "riyadh": "insulation/riyadh", "dammam": "insulation/dammam" }
   },
   "articles": [
+    {
+      "slug": "roof-insulation-cost-factors-riyadh",
+      "title": "أسعار عزل الأسطح بالرياض: ما الذي يحدد تكلفة المتر؟",
+      "excerpt": "مساحة السطح وحدها لا تحدد التكلفة؛ قارن بنود التجهيز والمادة والتفاصيل والاختبار قبل اختيار العرض.",
+      "category": "insulation",
+      "hub": "insulation",
+      "primary": "insulation/roofs",
+      "related": ["insulation/waterproofing", "insulation/polyurethane-foam", "insulation/old-insulation-repair"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-23",
+      "updated": "2026-12-23",
+      "image": {
+        "src": "assets/img/insulation/roof-quote-measurement-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "فني بزي أخضر وخوذة بيضاء يقيس سطح مبنى بشريط قياس ويدوّن الملاحظات، ويظهر مصرف السطح أمامه",
+        "version": "20261223a"
+      }
+    },
+    {
+      "slug": "how-to-choose-insulation-company-riyadh",
+      "title": "كيف تختار أفضل شركة عزل بالرياض؟ دليل مقارنة عروض التنفيذ",
+      "excerpt": "دليل يساعد مالك الفيلا أو المبنى على مقارنة شركات العزل بناءً على عرض العمل والتشخيص، لا على الإعلان فقط.",
+      "category": "insulation",
+      "hub": "insulation",
+      "primary": "insulation/waterproofing",
+      "related": ["insulation/roofs", "insulation/old-insulation-repair"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-23",
+      "updated": "2026-12-23",
+      "image": {
+        "src": "assets/img/insulation/roof-contractor-scope-review-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "مهندس وفني بزي أخضر وخوذتين يراجعان لوح ملاحظات فوق سطح مبنى، وأمامهما عينات رولات ومواد عزل",
+        "version": "20261223a"
+      }
+    },
+    {
+      "slug": "foam-concrete-slope-specification",
+      "title": "الصبة الرغوية لميول الأسطح: ماذا تحدد قبل العزل؟",
+      "excerpt": "قبل صبة الميول، اطلب مخطط المناسيب والمصارف ومراجعة الأحمال وجاهزية السطح للطبقات التالية.",
+      "category": "insulation",
+      "hub": "insulation",
+      "primary": "insulation/foam-concrete-slopes",
+      "related": ["insulation/roofs", "insulation/waterproofing"],
+      "cities": ["riyadh", "dammam"],
+      "featured": false,
+      "published": "2026-12-23",
+      "updated": "2026-12-23",
+      "image": {
+        "src": "assets/img/insulation/foam-screed-level-check-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "فني ينظر في جهاز ميزان مساحي على حامل، وزميله يمسك مسطرة القياس على سطح خرساني يتوسطه مصرف",
+        "version": "20261223a"
+      }
+    },
+    {
+      "slug": "basement-dampness-waterproofing-diagnosis",
+      "title": "رطوبة البدروم بعد المطر: هل تحتاج عزلًا داخليًا أم خارجيًا؟",
+      "excerpt": "بقع البدروم ليست دائمًا من المياه الجوفية؛ ابدأ بتحديد مصدر الرطوبة قبل اختيار نظام المعالجة.",
+      "category": "insulation",
+      "hub": "insulation",
+      "primary": "insulation/foundations-basements",
+      "related": ["insulation/waterproofing", "insulation/cementitious", "water-leak-detection/dampness"],
+      "cities": ["riyadh", "dammam"],
+      "featured": false,
+      "published": "2026-12-23",
+      "updated": "2026-12-23",
+      "image": {
+        "src": "assets/img/insulation/basement-wall-dampness-inspection-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "فني بزي أخضر وخوذة بيضاء يضع جهاز قياس رطوبة على جدار بدروم خرساني تظهر أسفله بقع رطوبة",
+        "version": "20261223a"
+      }
+    },
+    {
+      "slug": "epoxy-floor-peeling-blistering",
+      "title": "لماذا تتقشر أرضيات الإيبوكسي وتظهر فيها الفقاعات؟",
+      "excerpt": "لا تعالج تقشر الإيبوكسي بطلاء إضافي قبل تحديد سبب ضعف الالتصاق أو الرطوبة.",
+      "category": "insulation",
+      "hub": "insulation",
+      "primary": "insulation/epoxy",
+      "related": ["insulation/waterproofing", "insulation/cementitious"],
+      "cities": ["riyadh", "dammam"],
+      "featured": false,
+      "published": "2026-12-23",
+      "updated": "2026-12-23",
+      "image": {
+        "src": "assets/img/insulation/epoxy-floor-peeling-inspection-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "فني بزي أخضر يفحص حافة طبقة إيبوكسي منفصلة عن أرضية خرسانية داخل مستودع",
+        "version": "20261223a"
+      }
+    },
+    {
+      "slug": "exterior-wall-thermal-insulation",
+      "title": "عزل الجدران الخارجية والداخلية: أيهما يناسب المبنى؟",
+      "excerpt": "كل مبنى له ظروف مختلفة؛ الجدار الخارجي والنوافذ ونقاط الالتقاء تؤثر في اختيار العزل الحراري المناسب.",
+      "category": "insulation",
+      "hub": "insulation",
+      "primary": "insulation/thermal",
+      "related": ["insulation/rock-wool", "insulation/waterproofing"],
+      "cities": ["riyadh", "dammam"],
+      "featured": false,
+      "published": "2026-12-23",
+      "updated": "2026-12-23",
+      "image": {
+        "src": "assets/img/insulation/exterior-wall-thermal-insulation-inspection-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "فني بزي أخضر يتفقد ألواح صوف صخري مثبتة على جدار خارجي بجوار نافذة في مبنى تحت التشطيب",
+        "version": "20261223a"
+      }
+    },
     {
       "slug": "foam-vs-bitumen-roof-insulation",
       "title": "عزل الفوم أم رولات البيتومين للأسطح؟",
