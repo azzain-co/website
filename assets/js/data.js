@@ -93,12 +93,12 @@ const SERVICES = [
 /* المشروعات (معرض الأعمال): بدّل الصور بصور شغلك الحقيقي بنفس الاسم أو غيّر المسار
    category لازم تكون واحدة من ids الخدمات فوق */
 const PROJECTS = [
-  { title: "صيانة شاملة لمجمع إداري", client: "شركة عقارية", sector: "مكاتب إدارية", category: "finishing",  year: 2025, location: "الرياض", img: PHOTOS.p1.src, fallback: "assets/img/projects/p1.svg", desc: "عقد صيانة سنوي يشمل الكهرباء والسباكة والدهانات لمبنى من 8 أدوار." },
-  { title: "كشف وعلاج تسربات فلل",      client: "فيلا سكنية",   sector: "فلل",         category: "leaks",      year: 2025, location: "الدمام", img: "assets/img/projects/villa-leak-detection-800.webp?v=20261209b", srcset: "assets/img/projects/villa-leak-detection-480.webp?v=20261209b 480w, assets/img/projects/villa-leak-detection-800.webp?v=20261209b 800w", fallback: "assets/img/projects/p2.svg", desc: "كشف التسربات بالأجهزة دون تكسير، وإصلاح موضعي مع تقرير مصور." },
-  { title: "تأسيس كهرباء فرع تجاري",     client: "سلسلة متاجر",  sector: "تجزئة",        category: "electrical", year: 2024, location: "القصيم", img: PHOTOS.p3.src, fallback: "assets/img/projects/p3.svg", desc: "تأسيس وتشطيب كامل للشبكة الكهربائية واللوحات والإنارة." },
-  { title: "دهانات مجمع سكني",           client: "شركة تطوير",   sector: "سكني",          category: "painting",   year: 2024, location: "الرياض", img: PHOTOS.p4.src, fallback: "assets/img/projects/p4.svg", desc: "دهانات خارجية وداخلية لـ 6 عمائر داخل المجمع." },
-  { title: "عزل أسطح مستودعات",          client: "شركة لوجستية", sector: "صناعي",          category: "insulation", year: 2024, location: "الخبر",   img: PHOTOS.p5.src, fallback: "assets/img/projects/p5.svg", desc: "عزل مائي وحراري لمساحة 5,000 م² من الأسطح." },
-  { title: "تجديد شبكة سباكة مدرسة",      client: "مدارس أهلية",  sector: "تعليم",          category: "plumbing",   year: 2023, location: "بريدة", img: PHOTOS.p6.src, fallback: "assets/img/projects/p6.svg", desc: "استبدال شبكة المياه والصرف وتركيب أدوات صحية جديدة." }
+  { title: "صيانة شاملة للمجمعات الإدارية", client: "شركة عقارية", sector: "مكاتب إدارية", category: "finishing",  year: 2025, location: "الرياض", img: PHOTOS.p1.src, fallback: "assets/img/projects/p1.svg", desc: "عقد صيانة سنوي يشمل الكهرباء والسباكة والدهانات للمباني الإدارية متعددة الأدوار." },
+  { title: "كشف وعلاج تسربات الفلل",      client: "فيلا سكنية",   sector: "فلل",         category: "leaks",      year: 2025, location: "الدمام", img: "assets/img/projects/villa-leak-detection-800.webp?v=20261209b", srcset: "assets/img/projects/villa-leak-detection-480.webp?v=20261209b 480w, assets/img/projects/villa-leak-detection-800.webp?v=20261209b 800w", fallback: "assets/img/projects/p2.svg", desc: "كشف التسربات بالأجهزة دون تكسير، وإصلاح موضعي مع تقرير مصور." },
+  { title: "تأسيس كهرباء الفروع التجارية",     client: "سلسلة متاجر",  sector: "تجزئة",        category: "electrical", year: 2024, location: "القصيم", img: PHOTOS.p3.src, fallback: "assets/img/projects/p3.svg", desc: "تأسيس وتشطيب كامل للشبكة الكهربائية واللوحات والإنارة." },
+  { title: "دهانات المجمعات السكنية",           client: "شركة تطوير",   sector: "سكني",          category: "painting",   year: 2024, location: "الرياض", img: PHOTOS.p4.src, fallback: "assets/img/projects/p4.svg", desc: "دهانات خارجية وداخلية لعمائر المجمعات السكنية." },
+  { title: "عزل أسطح المستودعات",          client: "شركة لوجستية", sector: "صناعي",          category: "insulation", year: 2024, location: "الخبر",   img: PHOTOS.p5.src, fallback: "assets/img/projects/p5.svg", desc: "عزل مائي وحراري للأسطح ذات المساحات الكبيرة." },
+  { title: "تجديد شبكات سباكة المدارس",      client: "مدارس أهلية",  sector: "تعليم",          category: "plumbing",   year: 2023, location: "بريدة", img: PHOTOS.p6.src, fallback: "assets/img/projects/p6.svg", desc: "استبدال شبكات المياه والصرف وتركيب أدوات صحية جديدة." }
 ];
 
 /* القطاعات اللي بنخدمها */
@@ -140,8 +140,8 @@ const PRICING_CONDITION = [
 /* ===== معرض قبل وبعد =====
    حط صورتين بنفس المقاس لكل مشروع */
 const BEFORE_AFTER = [
-  { title: "دهانات واجهة مبنى إداري", before: PHOTOS.b1.src, after: PHOTOS.a1.src, beforeFallback: "assets/img/before-after/1-before.svg", afterFallback: "assets/img/before-after/1-after.svg" },
-  { title: "علاج رطوبة وتسرب في حمامات فندق", before: PHOTOS.b2.src, after: PHOTOS.a2.src, beforeFallback: "assets/img/before-after/2-before.svg", afterFallback: "assets/img/before-after/2-after.svg" }
+  { title: "دهانات واجهات المباني الإدارية", before: PHOTOS.b1.src, after: PHOTOS.a1.src, beforeFallback: "assets/img/before-after/1-before.svg", afterFallback: "assets/img/before-after/1-after.svg" },
+  { title: "علاج الرطوبة والتسرب في حمامات الفنادق", before: PHOTOS.b2.src, after: PHOTOS.a2.src, beforeFallback: "assets/img/before-after/2-before.svg", afterFallback: "assets/img/before-after/2-after.svg" }
 ];
 
 /* ===== حجز زيارة معاينة ===== */

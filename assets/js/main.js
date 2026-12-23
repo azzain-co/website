@@ -536,7 +536,7 @@
   const catName = (id) => (SERVICES.find((s) => s.id === id) || {}).title || "";
   const projectCard = (p) => `
     <article class="card project" data-cat="${p.category}">
-      <img ${imgSet(p, "(max-width: 760px) 84vw, (max-width: 1100px) 45vw, 360px")} data-fallback="${asset(p.fallback || "")}" alt="${esc(p.title)}" loading="lazy" decoding="async">
+      <figure><img ${imgSet(p, "(max-width: 760px) 84vw, (max-width: 1100px) 45vw, 360px")} data-fallback="${asset(p.fallback || "")}" alt="${esc(p.title)}" loading="lazy" decoding="async"><figcaption>${T("صورة توضيحية", "Illustrative image")}</figcaption></figure>
       <div class="project-body">
         <span class="tag">${catName(p.category)}</span>
         <h3>${p.title}</h3>
