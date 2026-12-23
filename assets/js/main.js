@@ -8,7 +8,7 @@
   const nav = [
     ["home", T("/", "/en/"), T("الرئيسية", "Home")],
     ["about", `${ROOT}about`, T("من نحن", "About")],
-    ["projects", `${ROOT}projects`, T("مشاريعنا", "Projects")],
+    ["projects", `${ROOT}projects`, T("مجالات أعمالنا", "Our work")],
     ...(LANG === "ar" ? [["articles", "/articles", "مقالات زينوفا"]] : []),
     ["contact", `${ROOT}contact`, T("تواصل معنا", "Contact")]
   ];
@@ -317,7 +317,7 @@
   MI.contact = "<path d=\"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z\"/>";
   MI.articles = "<path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5M9 13h6M9 17h6M9 9h2\"/>";
   MI.user = "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>";
-  const aboutItems = [["about", `${ROOT}about`, T("من نحن", "About us")], ["projects", `${ROOT}projects`, T("مشاريعنا", "Our projects")], ...(LANG === "ar" ? [["articles", "/articles", "مقالات زينوفا"]] : []), ["warranty", `${ROOT}work-warranty`, T("ضمان الأعمال", "Work warranty")], ["contact", `${ROOT}contact`, T("تواصل معنا", "Contact us")]];
+  const aboutItems = [["about", `${ROOT}about`, T("من نحن", "About us")], ["projects", `${ROOT}projects`, T("مجالات أعمالنا", "Our work")], ...(LANG === "ar" ? [["articles", "/articles", "مقالات زينوفا"]] : []), ["warranty", `${ROOT}work-warranty`, T("ضمان الأعمال", "Work warranty")], ["contact", `${ROOT}contact`, T("تواصل معنا", "Contact us")]];
   const aboutMenu = `
         <div class="dd dd-mega dd-about">
           <a href="${ROOT}about" class="dd-top${aboutItems.some(([id]) => id === page) ? " active" : ""}">${T("عن زينوفا", "About Zainova")}</a>
