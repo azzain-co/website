@@ -40,12 +40,12 @@ const _svcEn = {
 SERVICES.forEach((s) => Object.assign(s, _svcEn[s.id] || {}));
 
 const _projEn = [
-  { title: "Full maintenance for an office complex", client: "Real estate company (example)", sector: "Offices", location: "Riyadh", desc: "Annual contract covering electrical, plumbing and painting for an 8-storey building." },
-  { title: "Villa leak detection & repair", client: "Residential villa (example)", sector: "Villas", location: "Dammam", desc: "Leak detection with equipment and no demolition, spot repair and a photo report." },
-  { title: "Retail branch electrical rough-in", client: "Retail chain (example)", sector: "Retail", location: "Qassim", desc: "Complete electrical rough-in and finishing, boards and lighting." },
-  { title: "Residential compound painting", client: "Developer (example)", sector: "Residential", location: "Riyadh", desc: "Exterior and interior painting for 6 buildings in the compound." },
-  { title: "Warehouse roof insulation", client: "Logistics company (example)", sector: "Industrial", location: "Al Khobar", desc: "Waterproofing and thermal insulation for 5,000 m² of roofs." },
-  { title: "School plumbing renewal", client: "Private schools (example)", sector: "Education", location: "Buraydah", desc: "Replacement of water and drainage networks and new sanitary fixtures." }
+  { title: "Full maintenance for office complexes", client: "Real estate company", sector: "Offices", location: "Riyadh", desc: "Annual contract covering electrical, plumbing and painting for multi-storey office buildings." },
+  { title: "Leak detection & repair for villas", client: "Residential villa", sector: "Villas", location: "Dammam", desc: "Leak detection with equipment and no demolition, spot repair and a photo report." },
+  { title: "Electrical rough-in for retail branches", client: "Retail chain", sector: "Retail", location: "Qassim", desc: "Complete electrical rough-in and finishing, boards and lighting." },
+  { title: "Painting for residential compounds", client: "Developer", sector: "Residential", location: "Riyadh", desc: "Exterior and interior painting for the buildings of residential compounds." },
+  { title: "Roof insulation for warehouses", client: "Logistics company", sector: "Industrial", location: "Al Khobar", desc: "Waterproofing and thermal insulation for large roof areas." },
+  { title: "Plumbing renewal for schools", client: "Private schools", sector: "Education", location: "Buraidah", desc: "Replacing water and drainage networks and installing new sanitary fixtures." }
 ];
 PROJECTS.forEach((p, i) => Object.assign(p, _projEn[i] || {}));
 
@@ -65,7 +65,7 @@ Object.keys(PRICING).forEach((k) => { PRICING[k].label = _priceLabelEn[k]; PRICI
 const _condEn = { new: "New / shell building", used: "Occupied building (renovation)", live: "Operating facility (after-hours work)" };
 PRICING_CONDITION.forEach((c) => { c.label = _condEn[c.id]; });
 
-const _baEn = ["Office building facade painting", "Damp and leak repair in hotel bathrooms"];
+const _baEn = ["Facade painting for office buildings", "Damp and leak repair in hotel bathrooms"];
 BEFORE_AFTER.forEach((b, i) => { b.title = _baEn[i] || b.title; });
 VISIT_SLOTS.splice(0, VISIT_SLOTS.length, "9:00 - 11:00 AM", "11:00 AM - 1:00 PM", "1:00 - 3:00 PM", "3:00 - 5:00 PM");
 

@@ -109,7 +109,7 @@
           <div class="ba-handle" aria-hidden="true"></div>
           <input type="range" min="0" max="100" value="50" aria-label="${T("اسحب للمقارنة بين قبل وبعد", "Drag to compare before and after")}">
         </div>
-        <figcaption>${x.title}</figcaption>
+        <figcaption>${x.title} · ${T("صورة توضيحية", "Illustrative image")}</figcaption>
       </figure>`).join("");
     ba.addEventListener("input", (e) => {
       if (e.target.type === "range") e.target.parentElement.style.setProperty("--pos", e.target.value + "%");
