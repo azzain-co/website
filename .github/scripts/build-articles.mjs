@@ -206,7 +206,7 @@ if (home) {
   let html = read(home.file);
   const list = [...sorted].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0)).slice(0, home.limit || 3);
   const block = `  ${H_START}
-  <section class="section art-home" id="latest-articles" aria-labelledby="latest-articles-title">
+  <section class="section art-home" id="latest-articles" aria-labelledby="latest-articles-title" data-perf-section="articles">
     <div class="container">
       <div class="section-head"><h2 id="latest-articles-title">${esc(home.title)}</h2><a href="articles" class="more">كل المقالات ←</a></div>
       <div class="art-cards">${list.map((a) => card(a, true)).join("")}</div>
