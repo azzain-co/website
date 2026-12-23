@@ -1421,7 +1421,7 @@
 "السطح هو الجزء الأكثر تعرضًا للشمس والأمطار في أي مبنى، وأي ضعف في عزله يظهر على شكل بقع رطوبة في الأسقف أو تقشر في الدهانات أو ارتفاع في حرارة الأدوار العليا. عزل السطح الصحيح يحمي الخرسانة وحديد التسليح ويطيل عمر المبنى.": "The roof is the part of any building most exposed to sun and rain, and any weakness in its insulation shows up as damp patches on ceilings, peeling paint or hot upper floors. Proper roof insulation and waterproofing protect the concrete and reinforcing steel and extend the building's life.",
 "السطح ومصارفه وقواعد المكيفات عليه.": "The roof, its drains and the AC unit bases on it.",
 "السطح يسرب مع أول مطر، هل أحتاج عزلًا جديدًا كاملًا؟": "My roof leaks with the first rain. Do I need completely new insulation?",
-"السلامة": "Safety",
+"السلامة": "Al Salamah",
 "السلامة أثناء التركيب": "Safety during installation",
 "السلامة أثناء العمل داخل الخزانات": "Safety when working inside tanks",
 "السلكية أثبت للكاميرات الخارجية والمسافات الطويلة، والواي فاي أسهل في التركيب لكنها تعتمد على قوة الشبكة في مكان الكاميرا. نحدد الأنسب بعد المعاينة.": "Wired cameras are more reliable for outdoor use and long distances, while Wi-Fi cameras are easier to install but depend on the signal strength where the camera is. We choose the best option after the site visit.",
@@ -2949,7 +2949,6 @@
 "توصيل المكيف على نفس خط الأفياش أو الإنارة يحمّل الدائرة فوق طاقتها، فيفصل القاطع أو يسخن السلك مع الوقت. لذلك نمدّد لكل مكيف خطًا مستقلًا من لوحة التوزيع إلى مكانه، ونختار مقاس السلك والقاطع حسب قدرة المكيف وطول المسافة بعد المعاينة.": "Connecting an air conditioner to the same line as sockets or lighting overloads the circuit, so the breaker trips or the cable heats up over time. That is why we run a dedicated line for each air conditioner from the distribution board to where it is installed, and choose the cable size and breaker according to the unit's capacity and the distance, after the site visit.",
 "توصيل جهاز التسجيل": "Connecting the recorder",
 "توصيل خطوط السخان الشمسي": "Connecting the solar water heater lines",
-"توصيلات الغاز لها اشتراطات خاصة، وهي خدمة منفصلة نعمل على تجهيزها.": "Gas connections have special requirements, and that is a separate service we are working on preparing.",
 "توصيلات مؤقتة بخراطيم طويلة": "Temporary connections with long hoses",
 "توضح نشرات جمعية المنشآت المعدنية الأمريكية (MCA) أن اختيار المثبت المناسب لنوع اللوح ومعدنه أساسي لإحكام التثبيت ومنع التسرب؛ فالمسمار غير المتوافق قد يتآكل أو يفقد إحكامه مع الوقت.": "Guidance from the Metal Construction Association (MCA) explains that choosing the right fastener for the sheet type and its metal is essential for a tight fixing and preventing leaks; an incompatible screw can corrode or lose its seal over time.",
 "توضيح الأعمال الإضافية وأخذ الموافقة قبل تنفيذها": "Explaining additional work and getting approval before carrying it out",
@@ -7600,5 +7599,6 @@
 "تحقق من الاتصال ثم أعد المحاولة. يمكنك الاتصال بنا مباشرة:": "Check your connection and try again. You can also call us directly:",
 "أنت غير متصل بالإنترنت": "You are offline",
 "غير متصل | زينوفا": "Offline | Zainova",
-"لا يوجد اتصال بالإنترنت.": "No internet connection."
+"لا يوجد اتصال بالإنترنت.": "No internet connection.",
+"نعم، توصيل سخانات الغاز يتم ضمن خدمة <a href=\"/services/plumbing/gas-pipe-installation\">تمديدات الغاز</a>، لأن توصيلات الغاز لها اشتراطات خاصة واختبار تسرب قبل التشغيل.": "Yes. Gas water heaters are connected as part of our <a href=\"/services/plumbing/gas-pipe-installation\">gas pipework</a> service, because gas connections have special requirements and a leak test before use."
 }
