@@ -9,6 +9,7 @@
     ["home", T("/", "/en/"), T("الرئيسية", "Home")],
     ["about", "about.html", T("من نحن", "About")],
     ["projects", "projects.html", T("مشاريعنا", "Projects")],
+    ...(LANG === "ar" ? [["articles", "/articles", "مقالات زينوفا"]] : []),
     ["contact", "contact.html", T("تواصل معنا", "Contact")]
   ];
 
@@ -314,8 +315,9 @@
   MI.projects = "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18\"/>";
   MI.warranty = "<path d=\"M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z\"/><path d=\"m9 12 2 2 4-4\"/>";
   MI.contact = "<path d=\"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z\"/>";
+  MI.articles = "<path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5M9 13h6M9 17h6M9 9h2\"/>";
   MI.user = "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>";
-  const aboutItems = [["about", "about.html", T("من نحن", "About us")], ["projects", "projects.html", T("مشاريعنا", "Our projects")], ["warranty", "work-warranty.html", T("ضمان الأعمال", "Work warranty")], ["contact", "contact.html", T("تواصل معنا", "Contact us")]];
+  const aboutItems = [["about", "about.html", T("من نحن", "About us")], ["projects", "projects.html", T("مشاريعنا", "Our projects")], ...(LANG === "ar" ? [["articles", "/articles", "مقالات زينوفا"]] : []), ["warranty", "work-warranty.html", T("ضمان الأعمال", "Work warranty")], ["contact", "contact.html", T("تواصل معنا", "Contact us")]];
   const aboutMenu = `
         <div class="dd dd-mega dd-about">
           <a href="about.html" class="dd-top${aboutItems.some(([id]) => id === page) ? " active" : ""}">${T("عن زينوفا", "About Zainova")}</a>
@@ -400,7 +402,7 @@
         </div>
       </div>
       <div class="container footer-bottom">
-        <span>© <span data-year>${new Date().getFullYear()}</span> ${SITE.name}. ${T("جميع الحقوق محفوظة.", "All rights reserved.")}</span>
+        <span>© <span data-year>${new Date().getFullYear()}</span> ${SITE.name}. ${T("جميع الحقوق محفوظة، ويُمنع نسخ محتوى الموقع أو صوره أو فيديوهاته أو إعادة نشرها دون إذن كتابي من زينوفا.", "All rights reserved.")}</span>
         <span>${SITE.cr ? `${T("س.ت", "CR")}: ${SITE.cr} · ` : ""}${SITE.vat ? `${T("الرقم الضريبي", "VAT")}: ${SITE.vat} · ` : ""}<a href="privacy.html">${T("سياسة الخصوصية", "Privacy policy")}</a></span>
       </div>
     </div>`;

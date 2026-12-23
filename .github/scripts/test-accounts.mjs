@@ -25,9 +25,9 @@ let log = ""; php.stderr.on("data", (d) => (log += d));
 
 class Client {
   cookie = "";
-  async call(path, body) {
+  async call(path, body, extra = {}) {
     const r = await fetch(`${BASE}/api/${path}`, { method: body === undefined ? "GET" : "POST",
-      headers: { "Content-Type": "application/json", ...(this.cookie && { Cookie: this.cookie }) }, body: body === undefined ? undefined : JSON.stringify(body) });
+      headers: { "Content-Type": "application/json", ...(this.cookie && { Cookie: this.cookie }), ...extra }, body: body === undefined ? undefined : JSON.stringify(body) });
     for (const c of r.headers.getSetCookie()) if (c.startsWith("azz_sess=")) this.cookie = c.split(";")[0];
     const text = await r.text();
     try { return { http: r.status, ...JSON.parse(text) }; } catch { throw new Error(`${path}: ${r.status} ${text.slice(0, 400)}`); }
@@ -98,6 +98,41 @@ try {
     await request(anon, "", "phone only"); const id = Number(sql("SELECT id FROM requests WHERE title='phone only'"));
     assert.equal((await adm.call("admin.php?a=save", { ...s, id, title: "linked" })).ok, true);
     assert.deepEqual(await u.titles(), ["by admin", "linked"]); });
+
+  /* Security hardening (docs/SECURITY-STANDARD.md) */
+  await test("cross-site and foreign-origin writes are refused (CSRF)", async () => {
+    const x = new Client();
+    assert.equal((await x.call("requests.php?a=create", { phone: "0511111111", message: "m" }, { "Sec-Fetch-Site": "cross-site" })).http, 403);
+    assert.equal((await x.call("requests.php?a=create", { phone: "0511111111", message: "m" }, { Origin: "https://evil.example" })).http, 403);
+    assert.equal((await x.call("requests.php?a=create", { phone: "0511111111", message: "m" }, { "Sec-Fetch-Site": "same-origin" })).ok, true); });
+  await test("the same phone can't flood the request form", async () => {
+    sql("DELETE FROM attempts"); const x = new Client(), body = { phone: "0522222222", message: "spam" };
+    for (let i = 0; i < 5; i++) assert.equal((await x.call("requests.php?a=create", body)).ok, true);
+    assert.equal((await x.call("requests.php?a=create", body)).error, "too_many");
+    assert.equal((await x.call("requests.php?a=create", { ...body, phone: "0533333333" })).ok, true); sql("DELETE FROM attempts"); });
+  await test("unexpected errors give a short answer, details go to the server log only", async () => {
+    sql("ALTER TABLE reviews RENAME COLUMN text TO text_off");
+    try {
+      const r = await new Client().call("reviews.php?a=list");
+      assert.equal(r.http, 500); assert.equal(r.error, "server_error"); assert.equal(Object.keys(r).join(), "http,ok,error");
+    } finally { sql("ALTER TABLE reviews RENAME COLUMN text_off TO text"); }
+    assert.match(readFileSync(`_private/logs/errors-${new Date().toISOString().slice(0, 7)}.log`, "utf8"), /"ev":"error"/); });
+  await test("security events are logged without passwords", async () => {
+    sql("DELETE FROM attempts"); await new Client().call("auth.php?a=login", { email: "admin@example.com", password: "wrong-secret-pw" });
+    const sec = readFileSync(`_private/logs/security-${new Date().toISOString().slice(0, 7)}.log`, "utf8");
+    assert.match(sec, /"ev":"login_failed"/); assert.match(sec, /"ev":"csrf_blocked"/); assert.match(sec, /ad\*\*\*@example\.com/);
+    assert.doesNotMatch(sec, /wrong-secret-pw|admin@example\.com/);
+    assert.match(readFileSync(`_private/logs/audit-${new Date().toISOString().slice(0, 7)}.log`, "utf8"), /"ev":"admin_save_request"/); });
+  await test("the reset email never repeats the name typed at sign-up", async () => {
+    const x = new Client(); await reg(x, "named@example.com", { name: "Click evil.example now" });
+    await x.call("auth.php?a=forgot", { email: "named@example.com" });
+    assert.doesNotMatch(readFileSync(MAIL, "utf8").split("reset.html#").at(-2) ?? "", /evil\.example/); });
+  await test("CSP reports are accepted and stored", async () => {
+    const r = await fetch(`${BASE}/api/csp-report.php`, { method: "POST", headers: { "Content-Type": "application/csp-report" },
+      body: JSON.stringify({ "csp-report": { "document-uri": "https://azzain.co/x?secret=1", "effective-directive": "script-src-elem", "blocked-uri": "https://evil.example/a.js" } }) });
+    assert.equal(r.status, 204); assert.equal((await fetch(`${BASE}/api/csp-report.php`)).status, 405);
+    const log = readFileSync(`_private/logs/csp-${new Date().toISOString().slice(0, 7)}.log`, "utf8");
+    assert.match(log, /evil\.example\/a\.js/); assert.doesNotMatch(log, /secret=1/); });
   assert.doesNotMatch(log, /PHP (Warning|Fatal|Deprecated|Notice)/);
 } catch (e) { console.error(log.split("\n").filter((l) => /PHP /.test(l)).join("\n")); throw e; }
-finally { php.kill(); rmSync("_private/config.php", { force: true }); rmSync("_private/sessions", { recursive: true, force: true }); }
+finally { php.kill(); rmSync("_private/config.php", { force: true }); rmSync("_private/sessions", { recursive: true, force: true }); rmSync("_private/logs", { recursive: true, force: true }); }

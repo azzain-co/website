@@ -1,0 +1,9 @@
+# Dependabot: keeps the GitHub Actions used by the PR checks up to date (the site itself has no npm/composer packages).
+# Each update arrives as a PR and is merged only with the site owner's approval, like any other change.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3

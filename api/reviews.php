@@ -43,7 +43,7 @@ if ($a === 'invite') { // checks a private invite link before the form opens; re
 
 if ($a === 'create') {
     $d = input();
-    if (str($d, 'website') !== '') out(['ok' => true]); // honeypot field filled by bots
+    if (str($d, 'website') !== '') { sec_log('honeypot', ['form' => 'review']); out(['ok' => true]); } // honeypot field filled by bots
     if (too_many('review', client_ip(), 3, 60)) fail(429, 'too_many');
     $text = str($d, 'text', 800);
     $stars = (int)($d['stars'] ?? 0);
@@ -121,6 +121,7 @@ if ($a === 'moderate_do') {
     $status = str($d, 'status', 12);
     if (!in_array($status, ['approved', 'rejected'], true)) fail(422, 'bad_status');
     db()->prepare("UPDATE reviews SET status=?, reviewed_at=NOW() WHERE id=?")->execute([$status, (int)$r['id']]);
+    sec_log('email_link_review_set', ['review' => (int)$r['id'], 'status' => $status], 'audit');
     out(['ok' => true, 'status' => $status]);
 }
 

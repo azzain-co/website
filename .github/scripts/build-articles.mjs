@@ -1,0 +1,274 @@
+// Central article system for azzain.co (policy: docs/ARTICLE-SEO-STANDARD.md, sections 7 and 19).
+// Reads data/articles.json and writes static HTML cards (no browser JavaScript). Each article shows on:
+//   1) the main service hub, its most relevant sub-service (mandatory), related sub-services
+//      and the matching city pages: «مقالات ذات صلة بـ…» section after the service content and
+//      before the FAQ (or before the final CTA);
+//   2) the homepage (featured first, then newest);
+//   3) the /articles archive, grouped by category.
+// It also checks each article: one self-referencing canonical, and contextual links in the
+// article body back to its hub and its primary sub-service.
+// Usage:
+//   node .github/scripts/build-articles.mjs          write the pages
+//   node .github/scripts/build-articles.mjs --check  fail if any page is out of date (CI)
+// No dependencies, Node 20+.
+import fs from "fs";
+import path from "path";
+
+const root = process.cwd();
+const CHECK = process.argv.includes("--check");
+const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
+const exists = (f) => fs.existsSync(path.join(root, f));
+const errors = [];
+const fail = (m) => errors.push(m);
+
+const reg = JSON.parse(read("data/articles.json"));
+const { categories = {}, pages: services = {}, cityPages = {}, home = null, articles = [] } = reg;
+
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+const arDate = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+// ---- validate the registry
+const slugs = new Set();
+for (const a of articles) {
+  const id = a.slug || "(no slug)";
+  if (!/^[a-z0-9-]+$/.test(a.slug || "")) fail(`article ${id}: slug must be lowercase latin letters, digits and dashes`);
+  if (slugs.has(a.slug)) fail(`article ${id}: duplicate slug`);
+  slugs.add(a.slug);
+  for (const k of ["title", "excerpt", "category", "published", "updated"]) if (!a[k]) fail(`article ${id}: missing "${k}"`);
+  if (a.published && !DATE.test(a.published)) fail(`article ${id}: published must be YYYY-MM-DD`);
+  if (a.updated && !DATE.test(a.updated)) fail(`article ${id}: updated must be YYYY-MM-DD`);
+  if (a.category && !categories[a.category]) fail(`article ${id}: unknown category "${a.category}"`);
+  if (!exists(`pages/articles/${a.slug}.html`)) fail(`article ${id}: pages/articles/${a.slug}.html does not exist`);
+  if (!a.hub || !services[a.hub]) fail(`article ${id}: "hub" must be a main service in "pages"`);
+  if (!a.primary || !services[a.primary]) fail(`article ${id}: "primary" (most relevant sub-service) is required and must be in "pages"`);
+  else if (a.hub && !a.primary.startsWith(a.hub + "/")) fail(`article ${id}: primary "${a.primary}" is not a sub-service of hub "${a.hub}"`);
+  for (const s of a.related || []) if (!services[s]) fail(`article ${id}: unknown related page "${s}" (add it to "pages")`);
+  for (const c of a.cities || []) {
+    const cp = (cityPages[a.hub] || {})[c];
+    if (cp && !services[cp]) fail(`article ${id}: city page "${cp}" is not in "pages"`);
+  }
+  // pages the card must appear on (hierarchy: hub > primary sub-service > related > city)
+  a.services = [...new Set([a.hub, a.primary, ...(a.related || []), ...(a.cities || []).map((c) => (cityPages[a.hub] || {})[c]).filter(Boolean)])].filter((k) => services[k]);
+  // article page: one self-referencing canonical + contextual links back to hub and primary
+  if (a.slug && exists(`pages/articles/${a.slug}.html`)) {
+    const page = read(`pages/articles/${a.slug}.html`);
+    const canon = [...page.matchAll(/<link[^>]+rel=["']canonical["'][^>]*>/gi)];
+    if (canon.length !== 1 || !canon[0][0].includes(`href="https://azzain.co/articles/${a.slug}"`)) fail(`article ${id}: needs exactly one canonical https://azzain.co/articles/${a.slug}`);
+    const body = (page.match(/<main[\s\S]*?<\/main>/) || [""])[0];
+    for (const k of [a.hub, a.primary]) if (k && !new RegExp(`href="/?services/${k}["#?]`).test(body)) fail(`article ${id}: the article body has no contextual link to services/${k}`);
+  }
+  const im = a.image || {};
+  if (!im.src || !im.width || !im.height || !im.alt || !Array.isArray(im.widths) || !im.widths.length) fail(`article ${id}: image needs src, widths, width, height, alt`);
+  else for (const w of im.widths) if (!exists(`${im.src}-${w}.webp`)) fail(`article ${id}: missing image ${im.src}-${w}.webp`);
+}
+// every article page must be in the registry (no orphan articles)
+for (const f of fs.readdirSync(path.join(root, "pages/articles"))) {
+  if (f.endsWith(".html") && f !== "index.html" && !slugs.has(f.slice(0, -5))) fail(`pages/articles/${f} is not in data/articles.json (orphan article)`);
+}
+for (const [key, s] of Object.entries(services)) {
+  if (!s.file || !exists(s.file)) fail(`service ${key}: file not found (${s.file})`);
+  if (!s.name) fail(`service ${key}: missing "name"`);
+  if (s.limit !== undefined && !(Number.isInteger(s.limit) && s.limit > 0)) fail(`service ${key}: "limit" must be a positive integer`);
+  for (const f of s.focus || []) if (!services[f]) fail(`service ${key}: unknown focus page "${f}"`);
+  if (s.all && (!s.all.href || !s.all.label)) fail(`service ${key}: "all" needs href and label`);
+  if (s.limit && !s.all) fail(`service ${key}: a page with "limit" needs an "all" link so every article stays reachable`);
+}
+if (errors.length) done();
+
+// newest first; same date keeps the registry order
+const sorted = [...articles].sort((a, b) => b.published.localeCompare(a.published));
+
+const img = (a) => {
+  const im = a.image;
+  const v = im.version ? `?v=${im.version}` : "";
+  const first = `${im.src}-${im.widths[0]}.webp${v}`;
+  const srcset = im.widths.map((w) => `${im.src}-${w}.webp${v} ${w}w`).join(", ");
+  return `<img src="${esc(first)}" srcset="${esc(srcset)}" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 360px" width="${im.width}" height="${im.height}" alt="${esc(im.alt)}" loading="lazy" decoding="async">`;
+};
+
+const card = (a, showCat) => {
+  const href = `articles/${a.slug}`;
+  const cat = showCat && categories[a.category] ? `<span class="art-cat">${esc(categories[a.category].name)}</span>` : "";
+  return `<article class="art-card">` +
+    `<a class="art-media" href="${href}" tabindex="-1" aria-hidden="true">${img(a)}</a>` +
+    `<div class="art-body">${cat}<h3><a href="${href}">${esc(a.title)}</a></h3>` +
+    `<p>${esc(a.excerpt)}</p>` +
+    `<div class="art-foot"><time datetime="${a.published}">${arDate(a.published)}</time>` +
+    `<a class="art-more" href="${href}" aria-label="اقرأ المزيد: ${esc(a.title)}">اقرأ المزيد <span aria-hidden="true">←</span></a></div>` +
+    `</div></article>`;
+};
+
+const writes = [];
+const put = (file, html) => { if (read(file) !== html) writes.push([file, html]); };
+
+// ---- 1) related-articles section in hub, sub-service and city pages
+const START = "<!-- related-articles:start (generated by .github/scripts/build-articles.mjs from data/articles.json; do not edit by hand) -->";
+const END = "<!-- related-articles:end -->";
+const BLOCK = /[ \t]*<!-- related-articles:start[^>]*-->[\s\S]*?<!-- related-articles:end -->\n?/;
+
+// make .section / .section alt alternate inside <main> (used only when a new block is inserted)
+const realternate = (html) => {
+  const m = html.match(/<main[\s\S]*?<\/main>/);
+  if (!m) return html;
+  let i = 0, startAlt = null;
+  const main = m[0].replace(/<section class="section( alt)?((?: [^"]*)?)"/g, (all, alt, rest) => {
+    if (startAlt === null) startAlt = !!alt;
+    const want = (i++ % 2 === 0) === startAlt;
+    return `<section class="section${want ? " alt" : ""}${rest}"`;
+  });
+  return html.replace(m[0], main);
+};
+
+// pages with "limit" (main hub and city pages: 6) show only the most relevant articles:
+// featured first, then a primary/related match with the page's "focus" pages, then a
+// sub-service not shown yet, then newest. With "variety" (main hub) a sub-service not shown
+// yet comes before the focus match, so the hub covers more of its services. The rest stay reachable through the
+// "all" link (archive category), the sub-service pages and the homepage archive link.
+const pick = (list, svc) => {
+  if (!svc.limit || list.length <= svc.limit) return list;
+  const focus = new Set(svc.focus || []);
+  const score = (a) => (a.featured ? 100 : 0) + (focus.has(a.primary) ? 10 : (a.related || []).some((r) => focus.has(r)) ? 5 : 0);
+  const pool = list.map((a, i) => ({ a, i, s: score(a) }));
+  const out = [], seen = new Set();
+  while (out.length < svc.limit && pool.length) {
+    let best = 0;
+    for (let j = 1; j < pool.length; j++) {
+      const x = pool[j], y = pool[best];
+      const key = (z) => {
+        const fresh = seen.has(z.a.primary) ? 0 : 1, feat = z.a.featured ? 1 : 0;
+        // "variety" (main hub): a new sub-service beats a focus match; otherwise focus comes first
+        return svc.variety ? [feat, fresh, z.s, -z.i] : [z.s, fresh, -z.i];
+      };
+      const kx = key(x), ky = key(y);
+      const k = kx.findIndex((v, n) => v !== ky[n]);
+      if (k >= 0 && kx[k] > ky[k]) best = j;
+    }
+    const [{ a }] = pool.splice(best, 1);
+    out.push(a); seen.add(a.primary);
+  }
+  return out;
+};
+
+for (const [key, svc] of Object.entries(services)) {
+  const full = sorted.filter((a) => a.services.includes(key));
+  const list = pick(full, svc);
+  let html = read(svc.file);
+  const had = BLOCK.test(html);
+  if (!list.length) { if (had) put(svc.file, html.replace(BLOCK, "")); continue; }
+  const prevAlt = (() => {
+    // background of the block = opposite of the section before it
+    const before = had ? html.slice(0, html.search(BLOCK)) : null;
+    const src = before ?? html;
+    const all = [...src.matchAll(/<section class="section( alt)?[ "]/g)];
+    return all.length ? !!all[all.length - 1][1] : false;
+  })();
+  const intro = svc.intro ? `\n      <p class="art-lead">${esc(svc.intro)}</p>` : "";
+  const title = `<h2 id="related-articles-title">مقالات ذات صلة ب${esc(svc.name)}</h2>`;
+  // a clear link to every article of the section whenever some cards are left out
+  const head = title;
+  // the button count is what the visitor finds behind the link: the whole archive category
+  const cat = svc.all && (svc.all.href.match(/#cat-(.+)$/) || [])[1];
+  const total = cat ? sorted.filter((a) => a.category === cat).length : full.length;
+  const more = svc.all && full.length > list.length
+    ? `\n      <div class="cta-actions" style="margin-top:28px"><a class="btn" href="${esc(svc.all.href)}">${esc(svc.all.label)} (${total}) ←</a></div>`
+    : "";
+  const block =
+`  ${START}
+  <section class="section${prevAlt ? "" : " alt"} art-related" id="related-articles" aria-labelledby="related-articles-title">
+    <div class="container">
+      ${head}${intro}
+      <div class="art-cards">${list.map((a) => card(a, false)).join("")}</div>${more}
+    </div>
+  </section>
+  ${END}
+`;
+  if (had) {
+    html = html.replace(BLOCK, block);
+  } else {
+    // insert before the FAQ section, else before the final CTA band
+    const faq = html.search(/[ \t]*<section[^>]*>\s*<div[^>]*>\s*<h2>أسئلة شائعة<\/h2>/);
+    const cta = html.search(/[ \t]*<section class="cta-band"/);
+    const at = faq >= 0 ? faq : cta;
+    if (at < 0) { fail(`${svc.file}: no FAQ or cta-band section to insert the related articles before`); continue; }
+    if (CHECK) { fail(`${svc.file}: related articles section missing (run node .github/scripts/build-articles.mjs)`); continue; }
+    html = realternate(html.slice(0, at) + block + "\n" + html.slice(at));
+  }
+  put(svc.file, html);
+}
+
+// ---- 2) homepage: featured first, then newest
+const H_START = "<!-- home-articles:start (generated by .github/scripts/build-articles.mjs from data/articles.json; do not edit by hand) -->";
+const H_END = "<!-- home-articles:end -->";
+const H_BLOCK = /[ \t]*<!-- home-articles:start[^>]*-->[\s\S]*?<!-- home-articles:end -->\n?/;
+if (home) {
+  let html = read(home.file);
+  const list = [...sorted].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0)).slice(0, home.limit || 3);
+  const block = `  ${H_START}
+  <section class="section art-home" id="latest-articles" aria-labelledby="latest-articles-title">
+    <div class="container">
+      <div class="section-head"><h2 id="latest-articles-title">${esc(home.title)}</h2><a href="articles" class="more">كل المقالات ←</a></div>
+      <div class="art-cards">${list.map((a) => card(a, true)).join("")}</div>
+    </div>
+  </section>
+  ${H_END}
+`;
+  if (H_BLOCK.test(html)) put(home.file, html.replace(H_BLOCK, block));
+  else fail(`${home.file}: home-articles markers missing`);
+}
+
+// ---- 3) /articles archive
+const ARCH = "pages/articles/index.html";
+const A_START = "<!-- articles-archive:start (generated by .github/scripts/build-articles.mjs from data/articles.json; do not edit by hand) -->";
+const A_END = "<!-- articles-archive:end -->";
+const A_BLOCK = /[ \t]*<!-- articles-archive:start[^>]*-->[\s\S]*?<!-- articles-archive:end -->\n?/;
+{
+  let html = read(ARCH);
+  const used = Object.keys(categories).filter((c) => sorted.some((a) => a.category === c));
+  const nav = used.length > 1
+    ? `\n  <nav class="art-filter container" aria-label="تصنيفات المقالات">${used.map((c) => `<a class="chip" href="articles#cat-${c}">${esc(categories[c].name)}</a>`).join("")}</nav>`
+    : "";
+  const sections = used.map((c, i) => {
+    const cat = categories[c];
+    const list = sorted.filter((a) => a.category === c);
+    const hubs = (cat.hubs || []).map(([label, href]) => `صفحة <a href="${esc(href)}">${esc(label)}</a>`);
+    const hub = hubs.length ? `\n      <p class="art-hub">ولمعرفة خدماتنا، راجع ${hubs.join(" و")}.</p>` : "";
+    return `
+  <section class="section${i % 2 ? " alt" : ""}" id="cat-${c}">
+    <div class="container">
+      <h2>${esc(cat.name)}</h2>
+      <div class="art-cards">${list.map((a) => card(a, false)).join("")}</div>${hub}
+    </div>
+  </section>`;
+  }).join("\n");
+  const itemList = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "مقالات زينوفا",
+    "itemListElement": sorted.map((a, i) => ({ "@type": "ListItem", "position": i + 1, "url": `https://azzain.co/articles/${a.slug}`, "name": a.title })),
+  };
+  const block = `  ${A_START}${nav}${sections}
+  <script type="application/ld+json">${JSON.stringify(itemList)}</script>
+  ${A_END}
+`;
+  if (A_BLOCK.test(html)) html = html.replace(A_BLOCK, block);
+  else fail(`${ARCH}: archive markers missing`);
+  put(ARCH, html);
+}
+
+if (CHECK) {
+  for (const [f] of writes) fail(`${f} is out of date with data/articles.json (run node .github/scripts/build-articles.mjs)`);
+} else {
+  for (const [f, h] of writes) { fs.writeFileSync(path.join(root, f), h); console.log(`updated ${f}`); }
+}
+done();
+
+function done() {
+  if (errors.length) {
+    console.error(`✗ ${errors.length} problem(s):\n- ` + errors.join("\n- "));
+    process.exit(1);
+  }
+  console.log(`✓ articles: ${articles.length} in registry, ${Object.keys(services).length} linked service pages${CHECK ? " (up to date)" : ""}`);
+  process.exit(0);
+}
