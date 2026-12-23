@@ -203,7 +203,7 @@ def ar_url_of(path):
     m = re.match(r'pages/([a-z-]+)/(index|[a-z0-9-]+)\.html$', p)
     if m:
         return '/services/' + m.group(1) + ('' if m.group(2) == 'index' else '/' + m.group(2))
-    return '/' + p
+    return '/' + re.sub(r'\.html$', '', p)
 
 
 def en_path_of(path):
@@ -217,7 +217,8 @@ def to_en_url(u):
     if not u.startswith('/') or u.startswith('//') or u.startswith('/en/') or u.startswith('/assets/') or u.startswith('/api/'):
         return u
     base = re.split(r'[?#]', u)[0]
-    if base.rstrip('/') in ('/account.html', '/login.html', '/reset.html', '/admin.html'):
+    if base.rstrip('/') in ('/account', '/login', '/reset', '/admin', '/offline',
+                            '/account.html', '/login.html', '/reset.html', '/admin.html'):
         return u
     return '/en' + u
 

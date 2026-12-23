@@ -42,7 +42,8 @@ const resolve = (u) => {
   if (u === "" || u.endsWith("/")) return [u + "index.html"];
   const m = u.match(/^(en\/)?services\/(water-leak-detection|insulation|plumbing|marble-ceramic|electrical|pools|pest-control|furniture-moving|painting)(?:\/([a-z-]+))?\/?$/);
   if (m) return [`${m[1] || ""}pages/${m[2]}/${m[3] || "index"}.html`];
-  if (/^(en\/)?services\.html$/.test(u) || /^leak-detection-[a-z]+\.html$/.test(u)) return null; // 301 redirects in .htaccess
+  if (/^(en\/)?services\.html$/.test(u) || /^leak-detection-[a-z]+(\.html)?$/.test(u)) return null; // 301 redirects in .htaccess
+  if (/^(en\/)?[a-z0-9-]+$/.test(u)) return [`${u}.html`];
   return [u];
 };
 
@@ -50,6 +51,7 @@ const sitemap = read("sitemap.xml");
 const locs = [...sitemap.matchAll(/<loc>https:\/\/azzain\.co\/([^<]*)<\/loc>/g)].map((m) => m[1]);
 if (locs.length < 10) fail(`sitemap.xml has only ${locs.length} URLs.`);
 for (const l of locs) {
+  if (l.endsWith(".html")) fail(`sitemap.xml lists an address with .html: /${l}`);
   const r = resolve(l);
   if (r === null) fail(`sitemap.xml lists a redirect: /${l}`);
   else if (!exists(r[0])) fail(`sitemap.xml lists a missing page: /${l}`);
@@ -60,6 +62,7 @@ for (const l of locs) {
 const SKIP = /^(https?:|mailto:|tel:|javascript:|data:|#|\/\/|\{|\$)/i;
 for (const p of pages) {
   const html = read(p);
+  for (const m of html.matchAll(/https:\/\/azzain\.co\/[^"'<\s]*\.html/g)) fail(`${p} uses an address with .html: ${m[0]}`);
   const base = (html.match(/<base\s+href=["']([^"']+)["']/i) || [])[1];
   const dir = base && base.startsWith("/") ? base.slice(1) : path.posix.dirname(p) === "." ? "" : path.posix.dirname(p) + "/";
   const refs = new Set();
@@ -69,6 +72,7 @@ for (const p of pages) {
     if (!ref || SKIP.test(ref)) continue;
     ref = ref.split("#")[0].split("?")[0];
     if (!ref) continue;
+    if (ref.endsWith(".html")) fail(`${p} links to an address with .html (use the clean one): ${ref}`);
     const target = ref.startsWith("/") ? ref : path.posix.normalize(dir + ref);
     const r = resolve(target);
     if (r && !exists(r[0])) fail(`${p} links to a missing file: ${ref}`);
