@@ -134,3 +134,7 @@ pages/water-leak-detection/under-tiles.html
 pages/water-leak-detection/villas.html
 pages/water-leak-detection/water-bill.html
 pages/water-leak-detection/waterproofing.html
+login.html
+account.html
+reset.html
+offline.html

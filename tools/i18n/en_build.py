@@ -29,7 +29,7 @@ SKIP = {'script', 'style', 'svg', 'template', 'noscript'}
 TEXT_ATTRS = ('alt', 'title', 'aria-label', 'placeholder', 'data-label', 'data-title', 'data-text', 'label', 'value')
 META_TEXT = ('description', 'og:title', 'og:description', 'twitter:title', 'twitter:description', 'og:image:alt', 'twitter:image:alt', 'keywords')
 EN_PAGES = {'about.html', 'contact.html', 'projects.html', 'track.html', 'privacy.html', 'work-warranty.html'}
-UP_PAGES = {'account.html', 'login.html', 'reset.html', 'admin.html', 'offline.html'}
+UP_PAGES = {'admin.html'}  # Arabic-only page (owner's dashboard)
 
 
 SVG = re.compile(r'<svg\b.*?</svg>', re.S)
@@ -217,8 +217,7 @@ def to_en_url(u):
     if not u.startswith('/') or u.startswith('//') or u.startswith('/en/') or u.startswith('/assets/') or u.startswith('/api/'):
         return u
     base = re.split(r'[?#]', u)[0]
-    if base.rstrip('/') in ('/account', '/login', '/reset', '/admin', '/offline',
-                            '/account.html', '/login.html', '/reset.html', '/admin.html'):
+    if base.rstrip('/') in ('/admin', '/admin.html'):
         return u
     return '/en' + u
 
