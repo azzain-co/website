@@ -344,7 +344,7 @@ def attr_pass(src, d, missing):
 
 
 SVG_TEXT = {'البحر الأحمر': 'Red Sea', 'الخليج العربي': 'Arabian Gulf', 'الرياض': 'Riyadh', 'الدمام': 'Dammam',
-            'الخبر': 'Al Khobar', 'بريدة': 'Buraydah', 'المدينة المنورة': 'Madinah', 'جدة': 'Jeddah',
+            'الخبر': 'Al Khobar', 'بريدة': 'Buraidah', 'المدينة المنورة': 'Madinah', 'جدة': 'Jeddah',
             'مكة المكرمة': 'Makkah', 'الطائف': 'Taif'}
 DATAENV = '20261220a'  # ?v= of assets/js/data.en.js
 
@@ -402,7 +402,7 @@ def head_fixups(s, ar_rel, d, missing):
 
     # language switchers -> Arabic page
     s = re.sub(r'<a href="[^"]*" class="lang-m" hreflang="en" lang="en" aria-label="Switch to English">',
-               '<a href="%s" class="lang-m" hreflang="ar" lang="ar" aria-label="التبديل إلى العربية">' % ar_url, s)
+               '<a href="%s" class="lang-m" hreflang="ar" lang="ar" aria-label="AR العربية">' % ar_url, s)
     s = re.sub(r'<a href="[^"]*" class="lang-switch" hreflang="en" lang="en">English</a>',
                '<a href="%s" class="lang-switch" hreflang="ar" lang="ar">العربية</a>' % ar_url, s)
 
