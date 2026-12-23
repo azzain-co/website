@@ -10,11 +10,17 @@ units have an English value.
 Usage:
   python3 tools/i18n/en_build.py --missing <ar files...>   # list untranslated units
   python3 tools/i18n/en_build.py --build   <ar files...>   # write en/ pages
+  python3 tools/i18n/en_build.py --check                   # CI: fail if an en/ page is out of date
+  python3 tools/i18n/en_build.py --link                    # Arabic switchers/hreflang + sitemap.xml
+With no files, the pages listed in tools/i18n/pages.txt are used.
+After changing an Arabic page (or running build-articles.mjs), add any new
+Arabic text to en.json, then run --build and --link.
 """
 import json, re, sys, os, html, hashlib
 from html.parser import HTMLParser
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+HERE = os.path.dirname(os.path.abspath(__file__))
 DICT = os.path.join(ROOT, 'tools', 'i18n', 'en.json')
 AR = re.compile('[\u0600-\u06ff]')
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr', 'param'}
@@ -337,6 +343,12 @@ def attr_pass(src, d, missing):
     return src
 
 
+SVG_TEXT = {'البحر الأحمر': 'Red Sea', 'الخليج العربي': 'Arabian Gulf', 'الرياض': 'Riyadh', 'الدمام': 'Dammam',
+            'الخبر': 'Al Khobar', 'بريدة': 'Buraydah', 'المدينة المنورة': 'Madinah', 'جدة': 'Jeddah',
+            'مكة المكرمة': 'Makkah', 'الطائف': 'Taif'}
+DATAENV = '20261220a'  # ?v= of assets/js/data.en.js
+
+
 def head_fixups(s, ar_rel, d, missing):
     ar_url = ar_url_of(ar_rel)
     en_url = to_en_url(ar_url)
@@ -397,32 +409,112 @@ def head_fixups(s, ar_rel, d, missing):
     # English data overrides after data.js
     if 'data.en.js' not in s:
         s = re.sub(r'(<script src="\.\./assets/js/api\.js\?v=[^"]*" defer></script>)',
-                   r'\1\n  <script src="../assets/js/data.en.js?v=DATAENV" defer></script>', s, count=1)
+                   r'\1\n  <script src="../assets/js/data.en.js?v=%s" defer></script>' % DATAENV, s, count=1)
+    s = re.sub(r'(data\.en\.js\?v=)[^"]*', r'\g<1>' + DATAENV, s)
+    # inline SVG map labels (SVG text is not translated by the unit pass)
+    def svg_text(m):
+        en = SVG_TEXT.get(m.group(2))
+        if not en:
+            return m.group(0)
+        a = m.group(1)
+        if en == 'Arabian Gulf':  # longer than the Arabic label: keep it inside the map frame
+            a = a.replace('x="535" y="150"', 'x="518" y="168"').replace('rotate(-42 535 150)', 'rotate(-42 518 168)')
+        return '<text%s>%s</text>' % (a, en)
+    s = re.sub(r'<text([^>]*)>([^<]*)</text>', svg_text, s)
+    s = re.sub(r'<title id="ksa-map-t">[^<]*</title>', '<title id="ksa-map-t">Map of Saudi Arabia showing the cities Zainova serves</title>', s)
+    s = s.replace('<!-- TODO: راجع هذه الصفحة مع مستشار قانوني قبل الإطلاق -->', '<!-- TODO: review this page with a legal adviser -->')
+    s = re.sub(r'(class="lang-m" hreflang="ar"[^>]*>.*?)<span>EN</span>', r'\1<span>AR</span>', s, flags=re.S)
+    # UI text inside the homepage inline script (its CSP hash is in .htaccess)
+    s = s.replace('msg.textContent="التطبيق قريبًا"', 'msg.textContent="App coming soon"')
+    # keep the English logo wordmark as it was designed
+    s = s.replace('<span class="logo-text"><b>Zainova</b><small>ZAINOVA</small></span>',
+                  '<span class="logo-text"><b>ZAINOVA</b><small>زينوفا</small></span>')
     return s
+
+
+def link_arabic(rel, en_url):
+    """Arabic page: language switchers and hreflang point to its English page."""
+    f = os.path.join(ROOT, rel)
+    s = open(f, encoding='utf8').read()
+    o = s
+    ar_url = ar_url_of(rel)
+    s = re.sub(r'<a href="[^"]*" class="lang-m" hreflang="en"', '<a href="%s" class="lang-m" hreflang="en"' % en_url, s)
+    s = re.sub(r'<a href="[^"]*" class="lang-switch" hreflang="en"', '<a href="%s" class="lang-switch" hreflang="en"' % en_url, s)
+    ar_abs, en_abs = 'https://azzain.co' + ar_url, 'https://azzain.co' + en_url
+    s = re.sub(r'\s*<link rel="alternate" hreflang="[^"]+" href="[^"]*">', '', s)
+    s = re.sub(r'(<link rel="canonical" href="[^"]*">)',
+               r'\1\n  <link rel="alternate" hreflang="ar" href="%s">\n  <link rel="alternate" hreflang="en" href="%s">\n  <link rel="alternate" hreflang="x-default" href="%s">' % (ar_abs, en_abs, ar_abs), s, count=1)
+    if s != o:
+        open(f, 'w', encoding='utf8').write(s)
+        return True
+    return False
+
+
+def link_sitemap(pairs):
+    """add every English URL to sitemap.xml right after its Arabic URL"""
+    f = os.path.join(ROOT, 'sitemap.xml')
+    s = open(f, encoding='utf8').read()
+    added = 0
+    for ar_url, en_url in pairs:
+        en_loc = '<loc>https://azzain.co%s</loc>' % en_url
+        if en_loc in s:
+            continue
+        m = re.search(r'  <url><loc>https://azzain\.co%s</loc>(<lastmod>[^<]*</lastmod>)?(<priority>([0-9.]+)</priority>)?</url>\n' % re.escape(ar_url), s)
+        if not m:
+            print('sitemap: no Arabic entry for', ar_url)
+            continue
+        lm = m.group(1) or ''
+        pr = m.group(3)
+        pr = '<priority>%.1f</priority>' % max(0.1, float(pr) - 0.1) if pr else ''
+        line = '  <url>%s%s%s</url>\n' % (en_loc, lm, pr)
+        s = s[:m.end()] + line + s[m.end():]
+        added += 1
+    open(f, 'w', encoding='utf8').write(s)
+    print('sitemap: added', added)
 
 
 def main():
     mode = sys.argv[1]
-    files = sys.argv[2:]
+    files = sys.argv[2:] or [l.strip() for l in open(os.path.join(HERE, 'pages.txt'), encoding='utf8') if l.strip()]
     d = load_dict()
     allmiss = []
+    stale = []
+    pairs = []
     for f in files:
-        rel = os.path.relpath(os.path.abspath(f), ROOT)
+        rel = os.path.relpath(os.path.abspath(os.path.join(ROOT, f)), ROOT)
+        if mode == '--link':
+            en_url = to_en_url(ar_url_of(rel))
+            pairs.append((ar_url_of(rel), en_url))
+            if link_arabic(rel, en_url):
+                print('linked', rel)
+            continue
         out, miss = build_page(rel, d)
+        dst = os.path.join(ROOT, en_path_of(rel))
         if mode == '--missing':
             for k in miss:
                 if k not in allmiss:
                     allmiss.append(k)
+        elif mode == '--check':
+            if miss:
+                stale.append('%s: %d Arabic texts have no English in tools/i18n/en.json' % (rel, len(miss)))
+            elif not os.path.exists(dst) or open(dst, encoding='utf8').read() != out:
+                stale.append('%s is out of date (run: python3 tools/i18n/en_build.py --build %s)' % (en_path_of(rel), rel))
         elif mode == '--build':
             if miss:
                 print('MISSING %d in %s' % (len(miss), rel))
                 continue
-            dst = os.path.join(ROOT, en_path_of(rel))
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             open(dst, 'w', encoding='utf8').write(out)
             print('wrote', en_path_of(rel))
     if mode == '--missing':
         json.dump(allmiss, sys.stdout, ensure_ascii=False, indent=0)
+    if mode == '--link':
+        link_sitemap(pairs)
+    if mode == '--check':
+        for m in stale:
+            print('::error::' + m)
+        print('English pages: %d checked, %d problems' % (len(files), len(stale)))
+        sys.exit(1 if stale else 0)
 
 
 if __name__ == '__main__':
