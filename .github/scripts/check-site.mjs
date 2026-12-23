@@ -81,6 +81,17 @@ for (const p of pages) {
   }
 }
 
+// ---- every page loads the same ?v= of an asset. Assets are cached for a year, so a page left on
+// an old ?v= keeps running the old file for returning visitors after the file changes.
+const seen = new Map();
+for (const f of fs.readdirSync(root, { recursive: true }).map(String).filter((x) => x.endsWith(".html") && !x.includes("node_modules"))) {
+  for (const m of fs.readFileSync(path.join(root, f), "utf8").matchAll(/assets\/((?:js|css)\/[\w.-]+)\?v=(\w+)/g)) {
+    if (!seen.has(m[1])) seen.set(m[1], new Map());
+    if (!seen.get(m[1]).has(m[2])) seen.get(m[1]).set(m[2], f);
+  }
+}
+for (const [asset, v] of seen) if (v.size > 1) fail(`${asset}: different ?v= between pages (${[...v].map(([n, f]) => `${n} in ${f}`).join(", ")})`);
+
 // ---- 4) the inline homepage stylesheet must match the shared source
 for (const issue of checkHomeStyles()) fail(issue);
 for (const issue of checkHomeMain()) fail(issue);
