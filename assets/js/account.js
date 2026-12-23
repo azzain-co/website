@@ -4,7 +4,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const page = document.body.dataset.page;
-  const file = location.pathname.split("/").pop();
+  const file = location.pathname.split("/").pop().replace(/\.html$/, "");
   const msg = (form, text, ok) => { const p = $(".form-msg", form); if (p) { p.textContent = text || ""; p.className = "form-msg" + (ok ? " ok" : text ? " err" : ""); } };
   const busy = (form, on) => $$("button[type=submit]", form).forEach((b) => (b.disabled = on));
   const data = (form) => Object.fromEntries(new FormData(form));
@@ -30,9 +30,9 @@
     if (r.ok) done(r); else msg(form, apiError(r));
   }
 
-  /* ===== login.html ===== */
-  if (file === "login.html") {
-    API.call("auth.php?a=me").then((r) => { if (r.ok && r.user) go(r.user.role === "admin" ? "admin.html" : "account.html"); });
+  /* ===== /login ===== */
+  if (file === "login") {
+    API.call("auth.php?a=me").then((r) => { if (r.ok && r.user) go(r.user.role === "admin" ? "/admin" : "/account"); });
     const show = (name) => {
       $$("[data-panel]").forEach((f) => (f.hidden = f.dataset.panel !== name));
       $$(".auth-tab").forEach((t) => { const on = t.dataset.tab === name; t.classList.toggle("active", on); t.setAttribute("aria-selected", on); });
@@ -41,7 +41,7 @@
     $$("[data-show]").forEach((b) => b.addEventListener("click", () => show(b.dataset.show)));
     const setup = new URLSearchParams(location.search).get("setup") || "";
     if (location.hash === "#register" || setup) show("register");
-    const next = (u) => go(new URLSearchParams(location.search).get("next") === "admin" && u.role === "admin" ? "admin.html" : u.role === "admin" ? "admin.html" : "account.html");
+    const next = (u) => go(new URLSearchParams(location.search).get("next") === "admin" && u.role === "admin" ? "/admin" : u.role === "admin" ? "/admin" : "/account");
     $("#login-form").addEventListener("submit", (e) => { e.preventDefault(); submit(e.target, "auth.php?a=login", data(e.target), (r) => next(r.user)); });
     $("#register-form").addEventListener("submit", (e) => { e.preventDefault(); submit(e.target, "auth.php?a=register", { ...data(e.target), setup }, (r) => next(r.user)); });
     $("#forgot-form").addEventListener("submit", (e) => {
@@ -50,21 +50,21 @@
     });
   }
 
-  /* ===== reset.html ===== */
-  if (file === "reset.html") {
+  /* ===== /reset ===== */
+  if (file === "reset") {
     const token = location.hash.slice(1);
     const form = $("#reset-form");
     if (!token) msg(form, apiError({ error: "invalid_token" }));
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       submit(form, "auth.php?a=reset", { token, password: data(form).password }, () => {
-        history.replaceState(null, "", "reset.html");
-        form.innerHTML = `<p class="form-msg ok">تم تغيير كلمة المرور.</p><a class="btn" href="login.html">تسجيل الدخول</a>`;
+        history.replaceState(null, "", "/reset");
+        form.innerHTML = `<p class="form-msg ok">تم تغيير كلمة المرور.</p><a class="btn" href="/login">تسجيل الدخول</a>`;
       });
     });
   }
 
-  /* ===== account.html ===== */
+  /* ===== /account ===== */
   const reqCard = (r) => {
     const isProject = r.ref || ["in_progress", "done"].includes(r.status);
     return `<article class="card req-card">
@@ -77,14 +77,14 @@
     </article>`;
   };
 
-  if (file === "account.html") {
+  if (file === "account") {
     (async () => {
       /* رابط تأكيد البريد: بنحتفظ بالرمز في التبويب ده لحد ما صاحب الحساب يسجل دخول */
       const fromLink = (location.hash.match(/^#verify=([0-9a-f]{64})$/) || [])[1];
-      if (fromLink) { sessionStorage.setItem("zv", fromLink); history.replaceState(null, "", "account.html"); }
+      if (fromLink) { sessionStorage.setItem("zv", fromLink); history.replaceState(null, "", "/account"); }
       const me = await API.call("auth.php?a=me");
       if (!me.ok) { $("#acc-hello").textContent = apiError(me); return; }
-      if (!me.user) return go("login.html");
+      if (!me.user) return go("/login");
       let u = me.user;
       const vBox = $("#verify-box"), vMsg = (t, ok) => { const p = $(".form-msg", vBox); p.textContent = t; p.className = "form-msg" + (ok ? " ok" : " err"); };
       const token = sessionStorage.getItem("zv");
@@ -110,22 +110,22 @@
       const list = $("#my-requests");
       const r = await API.call("requests.php?a=mine");
       if (!r.ok) list.innerHTML = `<p class="form-msg err">${esc(apiError(r))}</p>`;
-      else if (!r.requests.length) list.innerHTML = `<div class="card empty"><p>لسه مفيش طلبات في حسابك.</p><a class="btn" href="contact.html#quote">اطلب عرض سعر</a></div>`;
+      else if (!r.requests.length) list.innerHTML = `<div class="card empty"><p>لسه مفيش طلبات في حسابك.</p><a class="btn" href="/contact#quote">اطلب عرض سعر</a></div>`;
       else list.innerHTML = r.requests.map(reqCard).join("");
     })();
-    $("#logout-btn").addEventListener("click", async () => { await API.call("auth.php?a=logout", {}); go("login.html"); });
+    $("#logout-btn").addEventListener("click", async () => { await API.call("auth.php?a=logout", {}); go("/login"); });
     $("#profile-edit").addEventListener("submit", (e) => { e.preventDefault(); submit(e.target, "auth.php?a=profile", data(e.target), () => msg(e.target, "تم الحفظ.", true)); });
     $("#password-edit").addEventListener("submit", (e) => { e.preventDefault(); submit(e.target, "auth.php?a=password", data(e.target), () => { e.target.reset(); msg(e.target, "تم تغيير كلمة المرور.", true); }); });
   }
 
-  /* ===== admin.html ===== */
-  if (file === "admin.html") {
+  /* ===== /admin ===== */
+  if (file === "admin") {
     let status = "", q = "", timer;
     const listEl = $("#adm-list"), dlg = $("#req-dialog"), det = $("#req-detail");
 
     async function loadList() {
       const r = await API.call(`admin.php?a=list&status=${encodeURIComponent(status)}&q=${encodeURIComponent(q)}`);
-      if (!r.ok) { if (r.error === "login_required") return go("login.html?next=admin"); listEl.innerHTML = `<p class="form-msg err">${esc(apiError(r))}</p>`; return; }
+      if (!r.ok) { if (r.error === "login_required") return go("/login?next=admin"); listEl.innerHTML = `<p class="form-msg err">${esc(apiError(r))}</p>`; return; }
       const total = Object.values(r.counts).reduce((a, b) => a + Number(b), 0);
       $("#adm-status").innerHTML = [["", "الكل", total], ...Object.keys(STATUS).map((k) => [k, STATUS[k], r.counts[k] || 0])]
         .map(([k, t, n]) => `<button type="button" class="chip${k === status ? " on" : ""}" data-s="${k}">${t} <b>${n}</b></button>`).join("");

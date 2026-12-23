@@ -8,6 +8,18 @@ RewriteRule ^(.*)$ https://azzain.co/$1 [R=301,L]
 RewriteCond %{THE_REQUEST} \s/(en/)?index\.html[\s?]
 RewriteRule ^ /%1 [R=301,L]
 
+# كل الصفحات من غير .html: /contact.html -> /contact  و  /en/about.html -> /en/about
+# التحويل 301 بيحافظ على الـ query string والـ #fragment، وبيتطبق بس لو الصفحة موجودة فعلًا.
+# صفحات كشف التسربات القديمة ليها تحويل خاص تحت (بـ .html ومن غيرها).
+RewriteCond %{THE_REQUEST} \s/(en/)?[a-z0-9-]+\.html[\s?]
+RewriteCond $2 !^leak-detection-
+RewriteCond %{DOCUMENT_ROOT}/$1$2.html -f
+RewriteRule ^(en/)?([a-z0-9-]+)\.html$ /$1$2 [R=301,L]
+# /contact/ -> /contact
+RewriteCond $2 !^leak-detection-
+RewriteCond %{DOCUMENT_ROOT}/$1$2.html -f
+RewriteRule ^(en/)?([a-z0-9-]+)/$ /$1$2 [R=301,L]
+
 # ===================== الأمان (ZAINOVA Security Hardening — docs/SECURITY-STANDARD.md) =====================
 # 1) ملفات المستودع والأدوات الداخلية: مش جزء من الموقع، ومش بتتعرض للزوار
 <FilesMatch "^(README\.md|LICENSE|CHANGES-AR\.md|CLAUDE\.md|PLUMBING-PLAN-AR\.md|ELECTRICAL-EXTRA-PLAN-AR\.md|POOLS-PLAN-AR\.md|PEST-PLAN-AR\.md)$">
@@ -61,7 +73,11 @@ RewriteRule ^services\.html$ / [R=301,L]
 RewriteRule ^en/services\.html$ /en/ [R=301,L]
 
 # صفحات كشف التسربات القديمة -> الروابط الجديدة
-RewriteRule ^leak-detection-(riyadh|dammam|qassim|jeddah|makkah|taif)\.html$ /services/water-leak-detection/$1 [R=301,L]
+RewriteRule ^leak-detection-(riyadh|dammam|qassim|jeddah|makkah|taif)(\.html)?/?$ /services/water-leak-detection/$1 [R=301,L]
+
+# الروابط النظيفة للصفحات العامة وصفحات المدن: /contact بتعرض contact.html، و /en/about بتعرض en/about.html
+RewriteCond %{DOCUMENT_ROOT}/$1$2.html -f
+RewriteRule ^(en/)?([a-z0-9-]+)$ $1$2.html [L]
 
 # الملفات الفعلية في pages/ تتقفل على الرابط النظيف
 RewriteCond %{THE_REQUEST} \s/pages/water-leak-detection/(index\.html)?[\s?]

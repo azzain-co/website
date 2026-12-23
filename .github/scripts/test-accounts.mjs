@@ -35,7 +35,7 @@ class Client {
   async titles() { const r = await this.call("requests.php?a=mine"); assert.equal(r.ok, true); return r.requests.map((x) => x.title).sort(); }
 }
 const lastToken = (re) => { const m = [...readFileSync(MAIL, "utf8").matchAll(re)]; assert.ok(m.length, "no email was sent"); return m.at(-1)[1]; };
-const verifyToken = () => lastToken(/#verify=([0-9a-f]{64})/g), resetToken = () => lastToken(/reset\.html#([0-9a-f]{64})/g);
+const verifyToken = () => lastToken(/#verify=([0-9a-f]{64})/g), resetToken = () => lastToken(/\/reset#([0-9a-f]{64})/g);
 const request = (c, email, title) => c.call("requests.php?a=create", { type: "quote", email, phone: "0500000000", title, message: "m" });
 const reg = (c, email, extra = {}) => { sql("DELETE FROM attempts"); return c.call("auth.php?a=register", { name: "T", email, password: "password-1", ...extra }); };
 const test = async (name, fn) => { await fn(); console.log("✓ " + name); };
@@ -126,7 +126,7 @@ try {
   await test("the reset email never repeats the name typed at sign-up", async () => {
     const x = new Client(); await reg(x, "named@example.com", { name: "Click evil.example now" });
     await x.call("auth.php?a=forgot", { email: "named@example.com" });
-    assert.doesNotMatch(readFileSync(MAIL, "utf8").split("reset.html#").at(-2) ?? "", /evil\.example/); });
+    assert.doesNotMatch(readFileSync(MAIL, "utf8").split("/reset#").at(-2) ?? "", /evil\.example/); });
   await test("CSP reports are accepted and stored", async () => {
     const r = await fetch(`${BASE}/api/csp-report.php`, { method: "POST", headers: { "Content-Type": "application/csp-report" },
       body: JSON.stringify({ "csp-report": { "document-uri": "https://azzain.co/x?secret=1", "effective-directive": "script-src-elem", "blocked-uri": "https://evil.example/a.js" } }) });
