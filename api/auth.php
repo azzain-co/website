@@ -28,6 +28,8 @@ if ($a === 'register') {
     db()->prepare("INSERT INTO users (name,email,phone,company,password_hash,role) VALUES (?,?,?,?,?,?)")
         ->execute([$name, $email, $phone, $company, password_hash($pass, PASSWORD_DEFAULT), $role]);
     $uid = (int)db()->lastInsertId();
+    sec_log('register', ['uid' => $uid, 'role' => $role]);
+    if ($role === 'admin') alert_owner('إنشاء حساب إدارة', "تم إنشاء حساب إدارة جديد (رقم $uid) باستخدام رمز الإعداد.");
     note_attempt('verify_send', (string)$uid);
     send_verification($uid, $email);
     login_session($uid);
@@ -40,11 +42,17 @@ if ($a === 'login') {
     $pass = isset($d['password']) && is_string($d['password']) ? $d['password'] : '';
     /* Lockout: 3 wrong passwords for one email (or 20 from one device) = 15 minutes without login.
        A correct login or a password reset clears that email's counter. */
-    if (too_many('login_ip', client_ip(), 20, 15) || too_many('login_email', $email, 3, 15)) fail(429, 'login_locked');
+    if (too_many('login_ip', client_ip(), 20, 15) || too_many('login_email', $email, 3, 15)) {
+        sec_log('login_locked', ['email' => mask_email($email)]);
+        $st = db()->prepare("SELECT 1 FROM users WHERE email=? AND role='admin'"); $st->execute([$email]);
+        if ($st->fetchColumn()) alert_owner('محاولات دخول خاطئة على حساب إدارة', "تم إيقاف الدخول مؤقتًا لحساب إدارة بعد محاولات كلمة مرور خاطئة متكررة.");
+        fail(429, 'login_locked');
+    }
     $st = db()->prepare("SELECT id,email,password_hash FROM users WHERE email=?"); $st->execute([$email]);
     $u = $st->fetch();
     if (!$u || !password_verify($pass, $u['password_hash'])) {
         note_attempt('login_ip', client_ip()); note_attempt('login_email', $email);
+        sec_log('login_failed', ['email' => mask_email($email)]);
         fail(401, 'wrong_credentials');
     }
     if (password_needs_rehash($u['password_hash'], PASSWORD_DEFAULT)) {
@@ -54,6 +62,9 @@ if ($a === 'login') {
     db()->prepare("UPDATE users SET last_login_at=NOW() WHERE id=?")->execute([$u['id']]);
     link_requests((int)$u['id'], $u['email']);
     login_session((int)$u['id']);
+    sec_log('login_ok', ['uid' => (int)$u['id']]);
+    $st = db()->prepare("SELECT role FROM users WHERE id=?"); $st->execute([$u['id']]);
+    if ($st->fetchColumn() === 'admin') alert_owner('دخول إلى لوحة الإدارة', "تم تسجيل الدخول إلى حساب إدارة (رقم {$u['id']}).");
     out(['ok' => true, 'user' => current_user()]);
 }
 
@@ -104,6 +115,7 @@ if ($a === 'password') {
     if (mb_strlen($new) < 8 || mb_strlen($new) > 200) fail(422, 'weak_password');
     db()->prepare("UPDATE users SET password_hash=? WHERE id=?")->execute([password_hash($new, PASSWORD_DEFAULT), $u['id']]);
     login_session($u['id']);
+    sec_log('password_changed', ['uid' => $u['id']]);
     out(['ok' => true]);
 }
 
@@ -111,7 +123,7 @@ if ($a === 'forgot') {
     $d = input(); $email = strtolower(str($d, 'email', 190));
     if (too_many('forgot', client_ip(), 5, 60)) fail(429, 'too_many');
     note_attempt('forgot', client_ip());
-    $st = db()->prepare("SELECT id,name FROM users WHERE email=?"); $st->execute([$email]);
+    $st = db()->prepare("SELECT id FROM users WHERE email=?"); $st->execute([$email]);
     if ($u = $st->fetch()) {
         $token = bin2hex(random_bytes(32));
         db()->prepare("DELETE FROM password_resets WHERE user_id=? OR expires_at < NOW()")->execute([$u['id']]);
@@ -119,7 +131,7 @@ if ($a === 'forgot') {
             ->execute([hash('sha256', $token), $u['id']]);
         $link = rtrim(cfg()['site_url'], '/') . '/reset.html#' . $token;
         send_mail($email, 'إعادة تعيين كلمة المرور - الزين',
-            "مرحبًا {$u['name']}،\n\nلإعادة تعيين كلمة المرور افتح الرابط التالي (صالح لمدة ساعة):\n$link\n\nإذا لم تطلب ذلك، تجاهل هذه الرسالة.\n\nالزين");
+            "مرحبًا،\n\nلإعادة تعيين كلمة المرور افتح الرابط التالي (صالح لمدة ساعة):\n$link\n\nإذا لم تطلب ذلك، تجاهل هذه الرسالة.\n\nالزين");
     }
     out(['ok' => true]); // same answer whether or not the email exists
 }
@@ -137,6 +149,7 @@ if ($a === 'reset') {
     db()->prepare("UPDATE users SET password_hash=? WHERE id=?")->execute([password_hash($pass, PASSWORD_DEFAULT), $uid]);
     db()->prepare("DELETE FROM password_resets WHERE user_id=?")->execute([$uid]);
     mark_verified((int)$uid); // the reset link was opened from this mailbox
+    sec_log('password_reset', ['uid' => (int)$uid]);
     $st = db()->prepare("SELECT email FROM users WHERE id=?"); $st->execute([$uid]);
     db()->prepare("DELETE FROM attempts WHERE kind='login_email' AND k=?")->execute([(string)$st->fetchColumn()]);
     out(['ok' => true]);
