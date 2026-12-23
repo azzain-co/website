@@ -142,7 +142,7 @@
     ["water-pipe-installation", "تمديدات المياه", "faucet"],
     ["sanitary-fixtures", "تركيب الأدوات الصحية", "shower"],
     ["water-tank-installation", "تركيب الخزانات والعوامات", "tank"],
-    ["bathroom-kitchen-plumbing", "تجديد الحمامات والمطابخ", "home"]
+    ["bathroom-kitchen-plumbing", "سباكة الحمامات والمطابخ", "home"]
   ];
   const plbDrain = [
     ["drain-cleaning", "تسليك المجاري بالضغط", "drop"],
@@ -264,6 +264,24 @@
           </div>
         </div>`;
 
+  /* قائمة الترميمات (الرياض فقط): صفحات القسم، وأقسام جوه الصفحة الرئيسية للترميم */
+  const renMenu = LANG !== "ar" ? "" : `
+        <div class="dd dd-mega dd-ren">
+          <a href="/services/renovation" class="dd-top${page === "renovation" ? " active" : ""}"${here === "/services/renovation" ? ' aria-current="page"' : ""}>ترميمات</a>
+          <button type="button" class="dd-btn" aria-expanded="false" aria-controls="ren-mega" aria-label="قائمة الترميمات"><svg class="dd-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="dd-menu mega mega-2" id="ren-mega">
+            <div class="mm-col">
+              <button type="button" class="mm-head" aria-expanded="false"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>الترميم حسب المكان</span><i aria-hidden="true">⌄</i></button>
+              <div class="mm-list"><a href="/services/renovation/villas"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>ترميم الفلل</span></a><a href="/services/renovation/buildings"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/></svg><span>ترميم العمائر والمباني</span></a><a href="/services/renovation/bathrooms"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V9a5 5 0 0 1 10 0"/><path d="M11 9h8"/><path d="M13 13v1M16 13v1M19 13v1M14.5 16.5v1M17.5 16.5v1"/></svg><span>ترميم الحمامات</span></a></div>
+            </div>
+            <div class="mm-col">
+              <button type="button" class="mm-head" aria-expanded="false"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>أعمال ضمن الترميم</span><i aria-hidden="true">⌄</i></button>
+              <div class="mm-list"><a href="/services/renovation#electrical-plumbing"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v6M15 2v6"/><path d="M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v5"/></svg><span>الكهرباء والسباكة</span></a><a href="/services/renovation#dampness"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-3.5 4.6-6 8-6 11a6 6 0 0 0 12 0c0-3-2.5-6.4-6-11z"/></svg><span>الرطوبة والعزل</span></a><a href="/services/renovation#walls-paint"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="15" height="6" rx="1.5"/><path d="M18 6h3v5h-9v3"/><rect x="10.5" y="14" width="3" height="7" rx="1"/></svg><span>الجدران والدهانات</span></a><a href="/services/renovation#kitchens"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18v3H3z"/><path d="M5 14v7h14v-7M12 14v7"/><path d="M15 11V6a2 2 0 0 1 4 0"/></svg><span>المطابخ والشقق</span></a></div>
+            </div>
+            <a class="mm-cta" href="/services/renovation#request"><span><b>اطلب معاينة ترميم</b><small>خدمة الترميم متاحة في الرياض فقط</small></span><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c-4 5.2-7 9-7 12.3a7 7 0 0 0 14 0c0-3.3-3-7.1-7-12.3z"/><path d="m9 14.5 2.2 2.2 4-4"/></svg></a>
+          </div>
+        </div>`;
+
   /* قائمة نقل العفش: صفحة واحدة، والروابط لأقسام جوه الصفحة */
   MI.mov_truck = "<path d=\"M2 6h11v10H2z\"/><path d=\"M13 9h4l4 4v3h-8z\"/><circle cx=\"6\" cy=\"18\" r=\"2\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/>";
   MI.mov_home = "<path d=\"M3 11 12 4l9 7\"/><path d=\"M5 10v10h14V10\"/><path d=\"M10 20v-5h4v5\"/>";
@@ -350,7 +368,7 @@
       ${logo}
       <a href="${langSwitchHref()}" class="lang-m" hreflang="${T("en", "ar")}" lang="${T("en", "ar")}" aria-label="${T("Switch to English", "التبديل إلى العربية")}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg><span>${T("EN", "AR")}</span></a>${ccBtn("cc-m")}<button class="menu-toggle" aria-label="${T("القائمة", "Menu")}" aria-expanded="false">☰</button>
       <nav class="menu">
-        ${nav.filter(([id]) => id !== "contact" && id !== "about" && id !== "projects").map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>` + (id === "home" ? leakMenu + insMenu + polMenu + plbMenu + mrbMenu + pntMenu + pstMenu + movMenu + elcMenu + aboutMenu : "")).join("")}
+        ${nav.filter(([id]) => id !== "contact" && id !== "about" && id !== "projects").map(([id, href, t]) => `<a href="${href}"${id === page ? ' class="active" aria-current="page"' : ""}>${t}</a>` + (id === "home" ? leakMenu + insMenu + polMenu + plbMenu + mrbMenu + pntMenu + pstMenu + movMenu + elcMenu + renMenu + aboutMenu : "")).join("")}
         ${accountLink}
         <a href="${langSwitchHref()}" class="lang-switch" hreflang="${T("en", "ar")}" lang="${T("en", "ar")}">${T("English", "العربية")}</a>
         ${ccBtn("cc-d")}
@@ -388,6 +406,7 @@
           <a href="/services/pools">خدمات المسابح</a>
           <a href="/${PLB}">السباكة الصحية</a>
           <a href="/${MRB}">تركيب الرخام والسيراميك</a>
+          <a href="/services/renovation">ترميم المنازل والمباني</a>
           <a href="/services/painting">الدهانات</a>
           <a href="/services/electrical">أعمال الكهرباء</a>
           <a href="/services/pest-control">مكافحة الحشرات والتعقيم</a>
@@ -520,7 +539,7 @@
     </article>`;
   /* الخدمات اللي ليها قسم كامل بتودي لصفحته، والباقي لنموذج طلب عرض السعر.
      صفحات الأقسام عربي بس، فالنسخة الإنجليزي بتودي لطلب عرض السعر بدل ما توديه لصفحة عربي */
-  const SECTION_PAGES = { leaks: "/services/water-leak-detection", insulation: "/services/insulation", pools: "/services/pools", pest: "/services/pest-control", moving: "/services/furniture-moving", plumbing: "/services/plumbing", painting: "/services/painting", electrical: "/services/electrical" };
+  const SECTION_PAGES = { leaks: "/services/water-leak-detection", insulation: "/services/insulation", pools: "/services/pools", pest: "/services/pest-control", moving: "/services/furniture-moving", plumbing: "/services/plumbing", painting: "/services/painting", electrical: "/services/electrical", renovation: "/services/renovation" };
   fill("services-grid", SERVICES.map(serviceCard).join(""));
 
   fill("services-full", SERVICES.map((s, i) => `

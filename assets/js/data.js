@@ -50,7 +50,7 @@ const PHOTOS = {
 /* شريط الأرقام: من محتوى الموقع نفسه (الخدمات والأقسام والمدن). أعداد العملاء أو المشاريع تتضاف لما يبقى لها إثبات */
 const STATS = [
   { value: "+60", label: "خدمة متخصصة" },
-  { value: "9", label: "أقسام رئيسية" },
+  { value: "10", label: "أقسام رئيسية" },
   { value: "8", label: "مدن ومناطق" },
   { value: "24/7", label: "استقبال الطلبات" }
 ];
@@ -85,6 +85,9 @@ const SERVICES = [
   { id: "moving", icon: "🚚", title: "نقل العفش والأثاث", hub: "services/furniture-moving", img: "assets/img/hero/furniture-moving-hero-tablet.webp", fallback: "assets/img/services/finishing.svg",
     short: "نقل عفش الشقق والفلل والمكاتب، مع التغليف وفك وتركيب الأثاث والمكيفات، وونش رفع الأثاث.",
     points: ["نقل عفش الشقق والفلل داخل المدينة وبين المدن", "تغليف الأثاث وفك وتركيبه", "فك وتركيب المكيفات عند النقل", "ونش رفع الأثاث ونقل المكاتب والشركات"] },
+  { id: "renovation", icon: "🏠", title: "ترميم المنازل والمباني (الرياض فقط)", hub: "services/renovation", img: "assets/img/marble/ceramic-floor-tile-installation-768.webp", fallback: "assets/img/services/finishing.svg",
+    short: "ترميم المنازل والفلل والعمائر والحمامات في الرياض، بتنسيق السباكة والكهرباء والعزل والأرضيات والدهانات.",
+    points: ["ترميم الفلل كاملة أو على مراحل", "ترميم العمائر والمداخل والممرات والشقق", "ترميم الحمامات من السباكة والعزل حتى البلاط", "نطاق عمل مكتوب ومراحل استلام واضحة"] },
   { id: "finishing", icon: "🏢", title: "التشطيبات والصيانة الدورية", img: PHOTOS.finishing.src, fallback: "assets/img/services/finishing.svg",
     short: "تشطيب المكاتب والفروع والوحدات، وعقود صيانة سنوية للمنشآت.",
     points: ["تشطيب مكاتب وفروع ومعارض تجارية", "جبس وأرضيات وأعمال ديكور", "عقود صيانة سنوية بزيارات مجدولة"] }

@@ -42,7 +42,7 @@ const resolve = (u) => {
   const art = u.match(/^(en\/)?articles(?:\/([a-z-]+))?\/?$/);
   if (art) return [`${art[1] || ""}pages/articles/${art[2] || "index"}.html`];
   if (u === "" || u.endsWith("/")) return [u + "index.html"];
-  const m = u.match(/^(en\/)?services\/(water-leak-detection|insulation|plumbing|marble-ceramic|electrical|pools|pest-control|furniture-moving|painting)(?:\/([a-z-]+))?\/?$/);
+  const m = u.match(/^(en\/)?services\/(water-leak-detection|insulation|plumbing|marble-ceramic|electrical|pools|pest-control|furniture-moving|painting|renovation)(?:\/([a-z-]+))?\/?$/);
   if (m) return [`${m[1] || ""}pages/${m[2]}/${m[3] || "index"}.html`];
   if (/^(en\/)?services\.html$/.test(u) || /^leak-detection-[a-z]+(\.html)?$/.test(u)) return null; // 301 redirects in .htaccess
   if (/^(en\/)?[a-z0-9-]+$/.test(u)) return [`${u}.html`];

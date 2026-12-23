@@ -10,7 +10,7 @@ Object.assign(SITE, {
 
 STATS.splice(0, STATS.length,
   { value: "60+", label: "Specialised services" },
-  { value: "9", label: "Main departments" },
+  { value: "10", label: "Main departments" },
   { value: "8", label: "Cities and regions" },
   { value: "24/7", label: "Online requests" }
 );
@@ -34,6 +34,8 @@ const _svcEn = {
     points: ["Renovating old pools and replacing tiles and mosaic", "Pool cleaning and pump and filter maintenance", "Finding why the pool water level drops", "Waterproofing or re-waterproofing the pool shell"] },
   moving: { title: "Furniture moving", short: "Moving for apartments, villas and offices, with packing, furniture and AC dismantling and installation, and a furniture lift.",
     points: ["Apartment and villa moves within and between cities", "Furniture packing, dismantling and assembly", "AC unit removal and reinstallation", "Furniture lift and office relocation"] },
+  renovation: { title: "Home & building renovation (Riyadh only)", short: "Renovation of homes, villas, buildings and bathrooms in Riyadh, coordinating plumbing, electrical, waterproofing, flooring and painting works.",
+    points: ["Whole-villa or phased renovation", "Buildings, entrances, corridors and apartments", "Bathrooms, from plumbing and waterproofing to tiles", "A written scope and clear handover stages"] },
   finishing: { title: "Fit-out & preventive maintenance", short: "Fit-out for offices, branches and units, plus annual maintenance contracts.",
     points: ["Office, branch and showroom fit-out", "Gypsum, flooring and decor works", "Annual contracts with scheduled visits"] }
 };
