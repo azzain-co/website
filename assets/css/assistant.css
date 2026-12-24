@@ -11,6 +11,8 @@
 .zvb-m{max-width:88%;padding:9px 13px;border-radius:14px;background:#fff;border:1px solid #e6dfcd;white-space:pre-line;overflow-wrap:anywhere;align-self:flex-start;border-end-start-radius:4px}
 .zvb-me{align-self:flex-end;background:#f8e6b8;border-color:#e3c27a;color:#0b2e25;border-radius:14px;border-end-end-radius:4px}
 .zvb-m a{display:block;margin-top:6px;color:#1d5c4b;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.zvb-vote{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding-top:6px;border-top:1px solid #e6dfcd;color:#4c645c;font-size:.9rem}
+.zvb-vote button{min-width:52px;min-height:44px;padding:4px 14px;border:1px solid #cda557;border-radius:999px;background:#fff;color:#0b382f;font:600 .92rem/1.4 Cairo, Tahoma, sans-serif;cursor:pointer}
 .zvb-wait{color:#5a7169}
 .zvb-safe{max-width:100%;align-self:stretch;background:#fff4f1;border:2px solid #b3261e;color:#3b0f0b}
 .zvb-safe b{display:block;color:#9a1d16;font-size:1.05rem}
