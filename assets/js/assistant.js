@@ -4,7 +4,7 @@ window.ZvChat = (() => {
   // the ten service sections of the website, in the order of its menu
   const SERVICES = [["water-leak-detection", "كشف تسربات المياه", "Water leak detection"], ["insulation", "العزل", "Insulation"], ["plumbing", "السباكة", "Plumbing"], ["electrical", "الكهرباء", "Electrical"], ["painting", "الدهانات", "Painting"], ["renovation", "الترميم", "Renovation"], ["marble-ceramic", "الرخام والسيراميك", "Marble & ceramics"], ["pools", "المسابح", "Swimming pools"], ["pest-control", "مكافحة الحشرات", "Pest control"], ["furniture-moving", "نقل العفش", "Furniture moving"]];
   const T = {
-    ar: { name: "زين", sub: "مساعد زينوفا الآلي، مو موظف", close: "إغلاق", input: "اكتب مشكلتك أو سؤالك", send: "إرسال", wait: "يكتب الآن…",
+    ar: { name: "زين", sub: "مساعد زينوفا الآلي يرحب بك، حياك الله", close: "إغلاق", input: "اكتب مشكلتك أو سؤالك", send: "إرسال", wait: "يكتب الآن…",
       hello: "حياك الله، أنا زين، هنا في مساعدتك. اختر الخدمة، أو اكتب لي مشكلتك بكلامك.",
       menu: "خدماتنا العشر", ask: "أو اسأل زين مباشرة", want: "أبي خدمة ", pick: "أبشر. وش تحتاج في {s}؟ اكتب لي المشكلة أو الشغل اللي تبيه.", riyadh: " خدمة الترميم متوفرة في الرياض.", page: "صفحة الخدمة: ", all: "كل الخدمات",
       chips: ["الفاتورة عالية والعداد يتحرك", "السقف يخر بعد المطر", "القاطع يفصل كل شوي"],
@@ -13,7 +13,7 @@ window.ZvChat = (() => {
       ready: "هذي معلومات من عندنا ممكن تفيدك:", care: "إذا فيه ريحة غاز أو ماء قريب من الكهرباء أو شرر، ابتعد عن المكان أول.", go: "ما فيه خطر، كمّل سؤالي", more: "اقرأ المزيد: ", wa: "واتساب الآن", tel: "اتصال مباشر",
       good: "أفادك الجواب؟", yes: "إيه", no: "لا", thanks: "شكرًا لك، رأيك يساعدني أتحسن.",
       msg: "السلام عليكم، سألت زين، المساعد الآلي في موقعكم، عن: ", plain: "السلام عليكم، أرغب في الاستفسار عن خدمات زينوفا." },
-    en: { name: "Zain", sub: "Automated assistant, not a person", close: "Close", input: "Describe your problem or question", send: "Send", wait: "Typing…",
+    en: { name: "Zain", sub: "Zainova's automated assistant, welcome", close: "Close", input: "Describe your problem or question", send: "Send", wait: "Typing…",
       hello: "Welcome, I am Zain, here to help you. Choose a service, or describe the problem in your own words.",
       menu: "Our 10 services", ask: "Or ask Zain directly", want: "I need this service: ", pick: "Sure. What do you need for {s}? Describe the problem or the work you want.", riyadh: " Renovation is available in Riyadh.", page: "Service page: ", all: "All services",
       chips: ["High bill and the meter keeps moving", "Ceiling leaks after rain", "The breaker keeps tripping"],
@@ -90,6 +90,19 @@ window.ZvChat = (() => {
     };
     const show = (on) => { box.hidden = !on; if (on) fit(); if (on) (touch ? log : input).focus({ preventScroll: true }); else { (o.opener || back)?.focus?.(); o.onclose?.(); } };
     x.addEventListener("click", () => show(false));
+    // touch: hold the gold bar and pull it down to close; a short pull springs back
+    let pull = null;
+    const slide = (y, ms) => { box.style.transition = ms ? `transform ${ms}ms ease-out` : ""; box.style.transform = y ? `translateY(${y}px)` : ""; };
+    top.addEventListener("pointerdown", (e) => { if (pull || e.pointerType === "mouse" || !e.isPrimary || x.contains(e.target)) return; pull = { id: e.pointerId, y: e.clientY, at: e.timeStamp, d: 0, v: 0 }; top.setPointerCapture(e.pointerId); });
+    top.addEventListener("pointermove", (e) => { if (e.pointerId !== pull?.id) return; const d = Math.max(0, e.clientY - pull.y), ms = e.timeStamp - pull.at; if (ms > 0) pull.v = (d - pull.d) / ms; pull.d = d; pull.at = e.timeStamp; slide(d); });
+    const release = (e) => {
+      if (e.pointerId !== pull?.id) return;
+      const { d, at, v } = pull, far = e.type === "pointerup" && (d > 100 || (d > 40 && v > 0.6 && e.timeStamp - at < 100)); pull = null; // far enough, or a quick flick
+      if (!far) return slide(0, 180);
+      const ms = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 180;
+      slide(innerHeight, ms); setTimeout(() => { show(false); slide(0); }, ms);
+    };
+    top.addEventListener("pointerup", release); top.addEventListener("pointercancel", release);
     document.addEventListener("keydown", (e) => { if (!box.hidden && e.key === "Escape") show(false); });
     say(t.hello);
     const button = (text, fn) => { const b = el("button", "", text); b.type = "button"; b.addEventListener("click", fn); return b; };
