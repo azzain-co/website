@@ -109,6 +109,50 @@
   },
   "articles": [
     {
+      "slug": "choose-water-leak-detection-company-riyadh",
+      "title": "كيف تختار أفضل شركة كشف تسربات المياه بالرياض بدون تكسير؟",
+      "excerpt": "سبعة أسئلة مهمة قبل حجز فحص تسربات المياه حتى تتجنب التكسير العشوائي.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/no-demolition",
+      "related": ["water-leak-detection/repair"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "langs": ["ar"],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/leak/non-destructive-leak-detection-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 270,
+        "alt": "فني يفحص جدار منزل بجهاز كشف تسربات غير إتلافي",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "hidden-water-leak-under-tiles-signs",
+      "title": "علامات تسرب المياه تحت البلاط وكيف تحدد المصدر",
+      "excerpt": "افهم علامات البلل الخفي ومتى تحتاج إلى فحص قبل رفع البلاط.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/under-tiles",
+      "related": ["water-leak-detection/bathrooms-kitchens"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "langs": ["ar"],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/leak/hidden-leak-under-tiles-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 270,
+        "alt": "فني يفحص بلاط جدار حمام بجهاز قياس رطوبة في منزل",
+        "version": "20261224a"
+      }
+    },
+    {
       "slug": "high-water-bill-sudden-increase-riyadh",
       "title": "أسباب ارتفاع فاتورة المياه فجأة بالرياض وكيف تتصرف",
       "excerpt": "فاتورة غير معتادة؟ تعرف على الأسباب التي تستحق الفحص قبل الاعتراض أو بدء إصلاحات عشوائية.",
