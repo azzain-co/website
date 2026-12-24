@@ -381,3 +381,17 @@ body[data-page="renovation"] main :is(.cmp td,.ins-list,article.card p,.narrow>p
 @media (max-width:700px){.art-ask{justify-content:center}.zc-lg,.cta-actions.has-zc{max-width:440px}.art-ask .zc-lg,.cta-actions.has-zc{flex:1 1 100%}}
 @media (max-width:359px){.zc-lg .zc-n{font-size:1.4rem}}
 @media (max-width:374px){.zc .zc-b a[href][class]{gap:5px;padding:4px;font-size:.88rem}.zc .zc-b a::before{flex-basis:16px;height:16px}}
+
+/* ===== زرار «الرئيسية» دهبي ثابت في كل الصفحات (عربي وإنجليزي) =====
+   نفس دهبي زرار الصفحة الحالية. التوهج حواليه بيظهر بس لما الرئيسية تكون هي الصفحة المفتوحة */
+html .site-header .menu>a:first-child:not(.btn):not(.lang-switch){background:linear-gradient(180deg,#f6dc98,var(--primary));border-color:#f6dc98;color:#0b2e25;box-shadow:none}
+html .site-header .menu>a.active:first-child:not(.btn):not(.lang-switch){box-shadow:0 0 16px rgba(243,212,138,.35)}
+html .site-header .menu>a:first-child:not(.btn):not(.lang-switch):hover{background:linear-gradient(180deg,#fbe8b4,#dcb86e);color:#0b2e25}
+@media (min-width:901px){
+html[lang="ar"] .site-header .menu>a:first-child:not(.btn):not(.lang-switch)::before{background-color:#0b2e25}
+html[lang="en"] .site-header .menu>a:first-child:not(.btn):not(.lang-switch){padding:4px 14px;border-radius:999px;font-weight:700}
+html[lang="en"] .site-header .menu>a:first-child:not(.btn):not(.lang-switch)::after{display:none}
+}
+@media (min-width:901px) and (max-width:1120px){html[lang="en"] .site-header .menu>a:first-child:not(.btn):not(.lang-switch){padding:4px 10px}}
+@media (min-width:901px) and (max-width:979px){html[lang="en"] .site-header .menu>a:first-child:not(.btn):not(.lang-switch){padding:3px 7px;margin-inline:-3px}}
+@media (max-width:900px){.site-header .menu>a:first-child:not(.btn):not(.lang-switch)::before{background-color:#0b2e25;border-color:#0b2e25}}
