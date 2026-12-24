@@ -16,7 +16,7 @@ With no files, the pages listed in tools/i18n/pages.txt are used.
 After changing an Arabic page (or running build-articles.mjs), add any new
 Arabic text to en.json, then run --build and --link.
 """
-import json, re, sys, os, html, hashlib
+import json, re, sys, os, html, hashlib, subprocess
 from urllib.parse import quote, unquote
 from html.parser import HTMLParser
 
@@ -328,9 +328,28 @@ def rewrite_starttag(raw, tag, d, missing, ctx):
     return re.sub(r'([a-zA-Z_:][-a-zA-Z0-9_:.]*)=(["\'])(.*?)\2', attr_sub, raw, flags=re.S)
 
 
+_EN_VIEW = None
+
+
+def en_view():
+    """{file: html} of Arabic pages whose article cards include Arabic-only articles ("langs": ["ar"] in
+    data/articles.json), rendered without them, so English pages never link to an article with no English version."""
+    global _EN_VIEW
+    if _EN_VIEW is None:
+        reg = json.load(open(os.path.join(ROOT, 'data', 'articles.json'), encoding='utf8'))
+        _EN_VIEW = {}
+        if any('en' not in a.get('langs', ['ar', 'en']) for a in reg['articles']):
+            r = subprocess.run(['node', os.path.join('.github', 'scripts', 'build-articles.mjs'), '--en-view'],
+                               cwd=ROOT, capture_output=True, encoding='utf8')
+            if r.returncode:
+                sys.exit(r.stderr)
+            _EN_VIEW = json.loads(r.stdout)
+    return _EN_VIEW
+
+
 def build_page(ar_rel, d, ctx=None):
     """Return (english_html, missing_keys)."""
-    src = open(os.path.join(ROOT, ar_rel), encoding='utf8').read()
+    src = en_view().get(ar_rel) or open(os.path.join(ROOT, ar_rel), encoding='utf8').read()
     if not ARTICLE_CTA_EN:
         src = ARTICLE_CTA.sub('', src)
     missing = []

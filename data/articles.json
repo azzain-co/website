@@ -1,5 +1,5 @@
 {
-  "_readme": "سجل مقالات زينوفا المركزي. السياسة: docs/ARTICLE-SEO-STANDARD.md (البندان 7 و19). كل مقال: hub (القسم الرئيسي) + primary (الخدمة الفرعية الأكثر ارتباطًا، إلزامي) + related (خدمات فرعية أخرى عند وجود علاقة حقيقية) + cities (صفحات المدن من cityPages). الكارت يظهر تلقائيًا في الرئيسية والقسم الرئيسي والخدمة الفرعية والمدينة والأرشيف. limit في صفحة (القسم الرئيسي والمدن = 6) يعرض الأكثر ارتباطًا فقط: المميز أولًا، ثم ما يطابق focus، مع تنويع الخدمات الفرعية (variety في القسم الرئيسي يقدّم التنويع على focus)، ثم الأحدث؛ والرابط all يوصل لكل مقالات القسم في الأرشيف. بعد أي تعديل شغّل: node .github/scripts/build-articles.mjs",
+  "_readme": "سجل مقالات زينوفا المركزي. السياسة: docs/ARTICLE-SEO-STANDARD.md (البندان 7 و19). كل مقال: hub (القسم الرئيسي) + primary (الخدمة الفرعية الأكثر ارتباطًا، إلزامي) + related (خدمات فرعية أخرى عند وجود علاقة حقيقية) + cities (صفحات المدن من cityPages). الكارت يظهر تلقائيًا في الرئيسية والقسم الرئيسي والخدمة الفرعية والمدينة والأرشيف. limit في صفحة (القسم الرئيسي والمدن = 6) يعرض الأكثر ارتباطًا فقط: المميز أولًا، ثم ما يطابق focus، مع تنويع الخدمات الفرعية (variety في القسم الرئيسي يقدّم التنويع على focus)، ثم الأحدث؛ والرابط all يوصل لكل مقالات القسم في الأرشيف. langs: [\"ar\"] لمقال عربي بدون نسخة إنجليزية (بطلب صريح من صاحب الموقع فقط)، فلا يظهر في الصفحات الإنجليزية. بعد أي تعديل شغّل: node .github/scripts/build-articles.mjs",
   "home": {
     "file": "index.html",
     "title": "أحدث مقالات زينوفا",
@@ -72,6 +72,30 @@
     "insulation/epoxy": { "file": "pages/insulation/epoxy.html", "name": "عزل الإيبوكسي" },
     "insulation/rock-wool": { "file": "pages/insulation/rock-wool.html", "name": "العزل بالصوف الصخري" },
     "water-leak-detection/bathrooms-kitchens": { "file": "pages/water-leak-detection/bathrooms-kitchens.html", "name": "كشف تسربات الحمامات والمطابخ" },
+    "water-leak-detection": {
+      "file": "pages/water-leak-detection/index.html",
+      "name": "كشف تسربات المياه",
+      "limit": 6,
+      "variety": true,
+      "all": { "href": "articles#cat-water-leak-detection", "label": "كل مقالات كشف التسربات" }
+    },
+    "water-leak-detection/riyadh": {
+      "file": "pages/water-leak-detection/riyadh.html",
+      "name": "كشف تسربات المياه",
+      "limit": 6,
+      "all": { "href": "articles#cat-water-leak-detection", "label": "كل مقالات كشف التسربات" }
+    },
+    "water-leak-detection/dammam": {
+      "file": "pages/water-leak-detection/dammam.html",
+      "name": "كشف تسربات المياه في الدمام والخبر",
+      "limit": 6,
+      "all": { "href": "articles#cat-water-leak-detection", "label": "كل مقالات كشف التسربات" }
+    },
+    "water-leak-detection/water-bill": { "file": "pages/water-leak-detection/water-bill.html", "name": "فحص أسباب ارتفاع فاتورة المياه" },
+    "water-leak-detection/no-demolition": { "file": "pages/water-leak-detection/no-demolition.html", "name": "كشف التسربات بدون تكسير" },
+    "water-leak-detection/under-tiles": { "file": "pages/water-leak-detection/under-tiles.html", "name": "كشف التسربات تحت البلاط" },
+    "water-leak-detection/pipes-walls": { "file": "pages/water-leak-detection/pipes-walls.html", "name": "كشف تسربات المواسير والجدران" },
+    "water-leak-detection/repair": { "file": "pages/water-leak-detection/repair.html", "name": "إصلاح تسربات المياه" },
     "water-leak-detection/dampness": { "file": "pages/water-leak-detection/dampness.html", "name": "معالجة الرطوبة" },
     "water-leak-detection/tanks": { "file": "pages/water-leak-detection/tanks.html", "name": "كشف تسربات الخزانات" },
     "renovation": { "file": "pages/renovation/index.html", "name": "ترميم المنازل" },
@@ -80,7 +104,8 @@
     "renovation/bathrooms": { "file": "pages/renovation/bathrooms.html", "name": "ترميم الحمامات" }
   },
   "cityPages": {
-    "insulation": { "riyadh": "insulation/riyadh", "dammam": "insulation/dammam" }
+    "insulation": { "riyadh": "insulation/riyadh", "dammam": "insulation/dammam" },
+    "water-leak-detection": { "riyadh": "water-leak-detection/riyadh", "dammam": "water-leak-detection/dammam" }
   },
   "articles": [
     {
