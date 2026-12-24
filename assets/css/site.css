@@ -174,12 +174,12 @@ html[lang="ar"]{scroll-padding-top:84px}
 html[lang="ar"]{scroll-padding-top:205px}
 html[lang="ar"] .site-header .nav,html[lang="ar"] .site-header.scrolled .nav{width:min(1400px,100% - 32px)}
 html[lang="ar"] .site-header .menu{column-gap:8px;row-gap:8px}
-/* الصف التاني: الرخام والكهرباء والخدمات الجاية، والخط الدهبي بين الصفين */
+/* الصف التاني: باقي الخدمات وآخره «عن زينوفا»، والخط الدهبي بين الصفين */
 html[lang="ar"] .site-header .menu::before{content:"";order:3;flex-basis:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(207,169,94,.5) 20%,rgba(243,212,138,.75) 50%,rgba(207,169,94,.5) 80%,transparent)}
 html[lang="ar"] .site-header .menu>a.account-ico{order:1}
 html[lang="ar"] .site-header .menu>a.btn{order:2}
-html[lang="ar"] .site-header .menu>.dd-mrb,html[lang="ar"] .site-header .menu>.dd-elc,html[lang="ar"] .site-header .menu>.dd-pest,html[lang="ar"] .site-header .menu>.dd-mov,html[lang="ar"] .site-header .menu>.dd-pnt,html[lang="ar"] .site-header .menu>.dd-ren{order:4}
-html[lang="ar"] .site-header .menu>.dd-about{margin-inline-start:10px}
+html[lang="ar"] .site-header .menu>.dd-mrb,html[lang="ar"] .site-header .menu>.dd-elc,html[lang="ar"] .site-header .menu>.dd-pest,html[lang="ar"] .site-header .menu>.dd-mov,html[lang="ar"] .site-header .menu>.dd-pnt,html[lang="ar"] .site-header .menu>.dd-ren,html[lang="ar"] .site-header .menu>.dd-about{order:4}
+html[lang="ar"] .site-header .menu>a.lang-switch{margin-inline-start:10px}
 /* الأزرار */
 html[lang="ar"] .site-header .menu>a:first-child,html[lang="ar"] .site-header .menu>.dd-mega{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid rgba(207,169,94,.62);border-radius:999px;background:rgba(5,36,29,.38);transition:background-color .2s,border-color .2s,box-shadow .2s}
 html[lang="ar"] .site-header .menu>.dd-mega{padding-inline-end:7px}
@@ -229,10 +229,11 @@ html[lang="ar"] .site-header .menu>a:first-child,html[lang="ar"] .site-header .m
 html[lang="ar"] .site-header .menu>a:first-child::before,html[lang="ar"] .site-header .menu>.dd-mega>.dd-top::before{width:16px;height:16px}
 html[lang="ar"] .site-header .menu>a.btn{padding:0 14px;font-size:13.5px}
 }
-/* الشاشات الأصغر: «عن زينوفا» ينزل للصف التاني، وEnglish أيقونة بس */
+/* الشاشات الأصغر: English أيقونة بس */
 @media (min-width:901px) and (max-width:1279px){
-html[lang="ar"] .site-header .menu>.dd-about{order:4;margin-inline-start:0}
-html[lang="ar"] .site-header .menu>a.lang-switch{font-size:0;gap:0}
+html[lang="ar"] .site-header .menu>a.lang-switch{font-size:0;gap:0;margin-inline-start:0}
+/* قائمة «عن زينوفا» تفتح لجوه الشاشة عشان ما تتقصش من الشمال */
+html[lang="ar"] .site-header .dd-about>.mega.mega-1{inset-inline-start:auto;inset-inline-end:0}
 }
 @media (min-width:901px) and (max-width:1099px){
 html[lang="ar"] .site-header .menu>a:first-child,html[lang="ar"] .site-header .menu>.dd-mega{padding:0 9px}
