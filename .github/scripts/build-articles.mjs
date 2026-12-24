@@ -106,9 +106,9 @@ const img = (a) => {
 const site = (k) => (read("assets/js/data.js").match(new RegExp(`^\\s*${k}: "([^"]+)"`, "m")) || [])[1] || (fail(`assets/js/data.js: "${k}" not found`), "");
 const PHONE = site("phone"), PHONE_TEXT = site("phoneDisplay"), WA = site("whatsapp");
 const contactBox = (large) =>
-  `<div class="zc${large ? " zc-lg" : ""}"><p class="zc-t">تواصل معنا مباشرة</p><p class="zc-n" dir="ltr">${PHONE_TEXT}</p>` +
-  `<div class="zc-b"><a class="zc-wa" href="https://wa.me/${WA}" target="_blank" rel="noopener">واتساب</a>` +
-  `<a class="zc-tel" href="tel:${PHONE}">اتصل الآن</a></div></div>`;
+  `<div class="zc${large ? " zc-lg" : ""}"><p class="zc-n" dir="ltr">${PHONE_TEXT}</p>` +
+  `<div class="zc-b"><a class="zc-wa" href="https://wa.me/${WA}" target="_blank" rel="noopener">واتساب الآن</a>` +
+  `<a class="zc-tel" href="tel:${PHONE}">اتصال مباشر</a></div></div>`;
 // articles that also target another city leave the city out, so the sentence is never wrong
 const service = (a) => services[a.primary].name + ((a.cities || []).join() === "riyadh" ? " بالرياض" : "");
 // The call / WhatsApp buttons of a closing cta-band become the box (the request button stays as it is),
