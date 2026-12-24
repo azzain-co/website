@@ -241,3 +241,59 @@ document.addEventListener("click", (e) => { if (e.target.closest(".dd-btn")) unE
     if (inside) d.querySelector("summary").focus();
   });
 })();
+/* GA4: زيارات الصفحات + أحداث المقالات (docs/ARTICLE-SEO-STANDARD.md بند 20).
+   - على الموقع الحقيقي بس، ومش بيشتغل في صفحات الحساب والإدارة والتتبع.
+   - العنوان بيتبعت من غير باقي الرابط (?review= و?token= فيهم رموز خاصة)، ومفيش أي بيانات عملاء.
+   - ملف جوجل بيتحمّل بعد أول تفاعل أو بعد 4 ثواني من اكتمال الصفحة، علشان السرعة */
+(function () {
+  const GA_ID = "";
+  if (!GA_ID || !/^(www\.)?azzain\.co$/.test(location.hostname) || /^(account|admin|track)$/.test(document.body.dataset.page || "")) return;
+  const clean = (u) => {
+    try {
+      const x = new URL(u), keep = new URLSearchParams();
+      if (x.hostname !== location.hostname) return u;
+      x.searchParams.forEach((v, k) => { if (/^(utm_\w+|gclid|gbraid|wbraid)$/.test(k)) keep.set(k, v); });
+      const q = keep.toString();
+      return x.origin + x.pathname + (q ? "?" + q : "");
+    } catch (e) { return ""; }
+  };
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag("js", new Date());
+  gtag("set", { page_location: clean(location.href), page_referrer: clean(document.referrer) });
+  gtag("config", GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+
+  let loaded = false;
+  const load = () => {
+    if (loaded) return;
+    loaded = true;
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+    document.head.append(s);
+  };
+  ["pointerdown", "keydown", "touchstart", "scroll"].forEach((e) => addEventListener(e, load, { once: true, passive: true }));
+  if (document.readyState === "complete") setTimeout(load, 4000);
+  else addEventListener("load", () => setTimeout(load, 4000), { once: true });
+
+  /* ضغطة واحدة = حدث واحد */
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest(".art-card a[href], .art-ask a[href], .cta-band a[href]");
+    if (!a) return;
+    const path = location.pathname, card = a.closest(".art-card"), art = path.match(/^\/(?:en\/)?articles\/[\w-]+/);
+    if (!card && !art) return;
+    const href = a.getAttribute("href");
+    const name = href.startsWith("tel:") ? "article_phone_click" : /^https:\/\/wa\.me\//.test(href) ? "article_whatsapp_click" : card ? "article_read_more_click" : "";
+    if (!name) return;
+    const ask = document.querySelector(".art-ask");
+    const title = card ? card.querySelector("h3").textContent : ask ? ask.dataset.title : document.querySelector("h1").textContent;
+    gtag("event", name, {
+      article_title: title.trim().slice(0, 100),
+      article_path: card ? new URL(card.querySelector("h3 a").href).pathname : art[0],
+      article_category: (card || ask || { dataset: {} }).dataset.cat || "",
+      card_location: !card ? (a.closest(".art-ask") ? "article_intro" : "article_end")
+        : /^\/(en\/?)?$/.test(path) ? "home" : /\/articles\/?$/.test(path) ? "archive"
+        : /\/(riyadh|dammam|jeddah|makkah|qassim|taif|khobar|madinah)$/.test(path) ? "city" : "service"
+    });
+  });
+})();
