@@ -13,6 +13,10 @@
     "water-leak-detection": {
       "name": "كشف تسربات المياه",
       "hubs": [["كشف تسربات المياه", "services/water-leak-detection"]]
+    },
+    "renovation": {
+      "name": "ترميم المنازل والمباني",
+      "hubs": [["ترميم المنازل والمباني", "services/renovation"]]
     }
   },
   "pages": {
@@ -79,6 +83,90 @@
     "insulation": { "riyadh": "insulation/riyadh", "dammam": "insulation/dammam" }
   },
   "articles": [
+    {
+      "slug": "old-house-renovation-steps",
+      "title": "خطوات ترميم بيت قديم بالترتيب: من أين تبدأ؟",
+      "excerpt": "ثماني مراحل مرتبة من الفحص إلى الاستلام، وما الذي تختبره قبل إغلاق الجدران والأرضيات.",
+      "category": "renovation",
+      "hub": "renovation",
+      "primary": "renovation/villas",
+      "related": ["renovation/buildings"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/renovation/old-house-renovation-steps-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "غرفة في بيت قديم أزيل دهان جدارها وظهرت عليه مواسير الكهرباء والماء قبل اللياسة",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "partial-or-full-renovation",
+      "title": "ترميم جزئي أم شامل؟ كيف تختار لمنزلك",
+      "excerpt": "جدول مقارنة وستة أسئلة تكشف هل يكفي تجديد جزء من المنزل أم أن العمل الشامل أوفر جهدًا.",
+      "category": "renovation",
+      "hub": "renovation",
+      "primary": "renovation/villas",
+      "related": ["renovation/buildings"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/renovation/partial-or-full-renovation-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "غرفة نصفها ببلاط قديم وجدار متقشر ونصفها الآخر ببلاط جديد وجدار مدهون",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "choose-renovation-contractor-riyadh",
+      "title": "كيف تختار مقاول ترميم في الرياض؟",
+      "excerpt": "أسئلة قبل التوقيع، وبنود تُكتب في عقد الترميم، ونقاط استلام لكل مرحلة.",
+      "category": "renovation",
+      "hub": "renovation",
+      "primary": "renovation/buildings",
+      "related": ["renovation/villas"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/renovation/choose-renovation-contractor-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "رجل بزي أخضر يحمل لوح ملاحظات ويشير إلى جدار متضرر أمام رجل بثوب أبيض، وكلاهما بخوذة",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "dangerous-wall-cracks",
+      "title": "تشققات الجدران الخطيرة: متى تحتاج مختصًا؟",
+      "excerpt": "جدول يفرّق بين الشق السطحي والشق الذي يستدعي مهندسًا، وطريقة بسيطة لمراقبته قبل الدهان.",
+      "category": "renovation",
+      "hub": "renovation",
+      "primary": "renovation/villas",
+      "related": ["water-leak-detection/dampness", "renovation/buildings"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/renovation/wall-crack-inspection-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "يد بقفاز رمادي تقيس عرض شق مائل في جدار ببطاقة قياس شفافة",
+        "version": "20261224a"
+      }
+    },
     {
       "slug": "roof-insulation-cost-factors-riyadh",
       "title": "أسعار عزل الأسطح بالرياض: ما الذي يحدد تكلفة المتر؟",
