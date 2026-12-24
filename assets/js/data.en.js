@@ -36,8 +36,8 @@ const _svcEn = {
     points: ["Apartment and villa moves within and between cities", "Furniture packing, dismantling and assembly", "AC unit removal and reinstallation", "Furniture lift and office relocation"] },
   renovation: { title: "Home & building renovation (Riyadh only)", short: "Renovation of homes, villas, buildings and bathrooms in Riyadh, coordinating plumbing, electrical, waterproofing, flooring and painting works.",
     points: ["Whole-villa or phased renovation", "Buildings, entrances, corridors and apartments", "Bathrooms, from plumbing and waterproofing to tiles", "A written scope and clear handover stages"] },
-  finishing: { title: "Fit-out & preventive maintenance", short: "Fit-out for offices, branches and units, plus annual maintenance contracts.",
-    points: ["Office, branch and showroom fit-out", "Gypsum, flooring and decor works", "Annual contracts with scheduled visits"] }
+  finishing: { title: "Fit-out & preventive maintenance", short: "Finishing and renovation for villas, apartments and offices.",
+    points: ["Villa and apartment finishing", "Gypsum, flooring and decor works", "Office and shop fit-out"] }
 };
 SERVICES.forEach((s) => Object.assign(s, _svcEn[s.id] || {}));
 
@@ -51,15 +51,15 @@ const _projEn = [
 ];
 PROJECTS.forEach((p, i) => Object.assign(p, _projEn[i] || {}));
 
-SECTORS.splice(0, SECTORS.length, "Office complexes", "Hotels & serviced apartments", "Hospitals & clinics", "Schools & universities", "Factories & warehouses", "Malls & retail branches", "Real estate developers", "Facility management companies");
+SECTORS.splice(0, SECTORS.length, "Villas", "Homes", "Apartments", "Residential buildings", "Rest houses", "Shops & offices");
 CLIENTS.forEach((c, i) => { c.name = "Client " + (i + 1); });
 
 FAQ.splice(0, FAQ.length,
-  { q: "Do you work with companies on annual contracts?", a: "Yes. We offer annual maintenance contracts with scheduled preventive visits and emergency response, with a technical report after each visit." },
-  { q: "How do we get a quote for our facility?", a: "Send your facility details and scope from the quote page. An engineer will arrange a site visit, then we send a detailed technical and financial proposal." },
-  { q: "Can you work without disrupting our operations?", a: "Yes. We schedule work outside business hours or in phases to suit how your facility runs." },
-  { q: "Which areas do you cover?", a: "We currently cover Riyadh, Dammam and Al Khobar. Large projects in other cities can be arranged by agreement." },
-  { q: "Do you provide a warranty?", a: "Yes. The warranty is written into the contract per item, along with a documented handover report with photos." }
+  { q: "How do I book an inspection for my home?", a: "Choose the day and time on this page, or message us on WhatsApp with your neighbourhood and the type of problem." },
+  { q: "What happens during the inspection?", a: "Our team visits at the agreed time and checks the problem. We then explain the cause and the solution, and send you a clear cost within 48 hours." },
+  { q: "Can you work while we are living in the house?", a: "Yes. We agree on a time that suits you, work in stages when needed, and clean up when we finish." },
+  { q: "Do you cover my neighbourhood?", a: "Our work is centred on Riyadh and its suburbs, then Dammam and Al Khobar, and we serve other cities in the Kingdom. Send us your location and we will confirm." },
+  { q: "Is there a warranty on the work?", a: "Yes. The warranty depends on the type of work and is agreed with you before we start." }
 );
 
 const _priceLabelEn = { leaks: "Facility area", electrical: "Rough-in area", painting: "Wall area", plumbing: "Facility area", insulation: "Roof area", finishing: "Fit-out area" };

@@ -119,7 +119,7 @@
   /* 5) حجز زيارة معاينة */
   const visit = document.getElementById("visit-form");
   if (visit) {
-    visit.querySelector("[name=service]").innerHTML = svcOptions() + `<option value="${T("عقد صيانة سنوي", "Annual maintenance contract")}">${T("عقد صيانة سنوي", "Annual maintenance contract")}</option>`;
+    visit.querySelector("[name=service]").innerHTML = svcOptions() + `<option value="${T("عقد رش حشرات سنوي", "Annual pest control contract")}">${T("عقد رش حشرات سنوي", "Annual pest control contract")}</option>`;
     visit.querySelector("[name=slot]").innerHTML = VISIT_SLOTS.map((s) => `<option>${s}</option>`).join("");
     const date = visit.querySelector("[name=date]");
     const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -140,7 +140,7 @@
       const day = new Date(d.date + "T12:00").toLocaleDateString(T("ar-SA-u-ca-gregory", "en-GB"), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
       const svc = SERVICES.some((s) => s.id === d.service) ? svcName(d.service) : d.service;
       send([T("طلب حجز زيارة معاينة", "Site visit booking request"),
-        `${T("الشركة", "Company")}: ${d.company}`, `${T("المسؤول", "Contact")}: ${d.name}`, `${T("الجوال", "Mobile")}: ${d.phone}`,
+        `${T("الاسم", "Name")}: ${d.name}`, `${T("الجوال", "Mobile")}: ${d.phone}`,
         `${T("الخدمة", "Service")}: ${svc}`, `${T("الموعد", "Date")}: ${day}`, `${T("الوقت", "Time")}: ${d.slot}`,
         `${T("العنوان", "Address")}: ${d.address}`, d.notes && `${T("ملاحظات", "Notes")}: ${d.notes}`], "visit", d);
     });
