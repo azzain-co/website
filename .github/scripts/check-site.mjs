@@ -92,6 +92,12 @@ for (const f of fs.readdirSync(root, { recursive: true }).map(String).filter((x)
 }
 for (const [asset, v] of seen) if (v.size > 1) fail(`${asset}: different ?v= between pages (${[...v].map(([n, f]) => `${n} in ${f}`).join(", ")})`);
 
+// ---- the assistant button is on every page except the admin dashboard and the offline page
+for (const f of fs.readdirSync(root, { recursive: true }).map((x) => String(x).replaceAll("\\", "/")).filter((x) => x.endsWith(".html") && !x.includes("node_modules"))) {
+  if (/^(en\/)?(admin|offline)\.html$/.test(f)) continue;
+  if ((fs.readFileSync(path.join(root, f), "utf8").match(/assets\/js\/assistant-open\.js\?v=/g) || []).length !== 1) fail(`${f}: needs the assistant-open.js script once, after extras.js`);
+}
+
 // ---- 4) the inline homepage stylesheet must match the shared source
 for (const issue of checkHomeStyles()) fail(issue);
 for (const issue of checkHomeMain()) fail(issue);
