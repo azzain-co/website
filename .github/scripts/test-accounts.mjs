@@ -1,6 +1,6 @@
 /* Runs the real PHP API against a throwaway MySQL database in CI. Starts from the old tables to test the upgrade too. */
 import { execFileSync, spawn } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync, rmSync } from "node:fs";
 import assert from "node:assert/strict";
 
 if (!process.env.CI) { console.error("CI only: this script creates _private/config.php and a test database."); process.exit(1); }
@@ -132,7 +132,8 @@ try {
       body: JSON.stringify({ "csp-report": { "document-uri": "https://azzain.co/x?secret=1", "effective-directive": "script-src-elem", "blocked-uri": "https://evil.example/a.js" } }) });
     assert.equal(r.status, 204); assert.equal((await fetch(`${BASE}/api/csp-report.php`)).status, 405);
     const log = readFileSync(`_private/logs/csp-${new Date().toISOString().slice(0, 7)}.log`, "utf8");
-    assert.match(log, /evil\.example\/a\.js/); assert.doesNotMatch(log, /secret=1/); });
+    assert.match(log, /evil\.example\/a\.js/); assert.doesNotMatch(log, /secret=1/);
+    for (const f of readdirSync("_private/logs")) assert.equal(statSync(`_private/logs/${f}`).mode & 0o777, 0o600, `${f} must be readable by the owner only`); });
   assert.doesNotMatch(log, /PHP (Warning|Fatal|Deprecated|Notice)/);
 } catch (e) { console.error(log.split("\n").filter((l) => /PHP /.test(l)).join("\n")); throw e; }
 finally { php.kill(); rmSync("_private/config.php", { force: true }); rmSync("_private/sessions", { recursive: true, force: true }); rmSync("_private/logs", { recursive: true, force: true }); }
