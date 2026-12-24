@@ -109,6 +109,48 @@
   },
   "articles": [
     {
+      "slug": "buried-meter-to-tank-water-leak-riyadh",
+      "title": "تسرب خط المياه بين العداد والخزان بالرياض",
+      "excerpt": "قد يكون الفقد خارج المنزل، في المسار بين العداد والخزان الأرضي، لا في الحمام أو المطبخ.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/pipes-walls",
+      "related": ["water-leak-detection/water-bill"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/leak/buried-meter-tank-line-illustration",
+        "widths": [480, 800, 1200],
+        "width": 480,
+        "height": 270,
+        "alt": "فني يعاين مسار خط تغذية المياه المدفون في حوش فيلا",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "ceiling-damp-after-rain-pipe-or-waterproofing",
+      "title": "رطوبة السقف بعد المطر بالرياض: مواسير أم عزل؟",
+      "excerpt": "توقيت ظهور الرطوبة وما يحدث خلال الأيام الجافة يساعد على تمييز مصدرها قبل اتخاذ قرار العزل.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/roofs",
+      "related": ["insulation/roofs"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/leak/ceiling-damp-after-rain-illustration",
+        "widths": [480, 800, 1200],
+        "width": 480,
+        "height": 270,
+        "alt": "معاينة بقعة رطوبة في سقف بعد الأمطار",
+        "version": "20261224a"
+      }
+    },
+    {
       "slug": "wall-dampness-condensation-or-water-leak",
       "title": "الفرق بين رطوبة الجدران وتسربات المياه والتكثف",
       "excerpt": "مقارنة واضحة بين ثلاث مشكلات متشابهة في شكل البقعة ومختلفة في العلاج.",
