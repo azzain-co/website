@@ -156,7 +156,7 @@
     ["water-heaters", "سخانات المياه", "drop"],
     ["solar-water-heaters", "السخانات الشمسية", "sun"],
     ["water-pumps", "المضخات والغطاسات", "gear"],
-    ["commercial-plumbing", "عقود صيانة المنشآت", "warehouse"],
+    ["commercial-plumbing", "سباكة العمائر والمنشآت", "warehouse"],
     ["gas-pipe-installation", "تمديدات الغاز", "flame"]
   ];
   const plbMenu = LANG !== "ar" ? "" : `
@@ -372,7 +372,7 @@
         ${accountLink}
         <a href="${langSwitchHref()}" class="lang-switch" hreflang="${T("en", "ar")}" lang="${T("en", "ar")}">${T("English", "العربية")}</a>
         ${ccBtn("cc-d")}
-        <a href="${ROOT}contact#quote" class="btn btn-sm">${T("طلب عرض سعر", "Request a quote")}</a>
+        <a href="${ROOT}contact#visit" class="btn btn-sm">${T("احجز معاينة", "Book a site visit")}</a>
       </nav>
     </div>`;
 
@@ -392,8 +392,8 @@
       <div class="container footer-grid">
         <div>
           ${logo.replace('class="logo"', 'class="logo light"')}
-          <p>${T("شريك المنشآت في أعمال الصيانة والتشطيبات: تسربات المياه، الكهرباء، الدهانات والمزيد.", "The maintenance and fit-out partner for businesses: water leaks, electrical works, painting and more.")}</p>
-          <a href="${ROOT}contact#quote" class="btn btn-sm">${T("طلب عرض سعر", "Request a quote")}</a>
+          <p>${T("صيانة وتشطيبات لبيتك: كشف تسربات المياه، والكهرباء، والسباكة، والعزل، والدهانات والمزيد.", "Maintenance and finishing for your home: water leak detection, electrical, plumbing, insulation, painting and more.")}</p>
+          <a href="${ROOT}contact#visit" class="btn btn-sm">${T("احجز معاينة", "Book a site visit")}</a>
         </div>
         <div>
           <h2 class="fh">${T("روابط", "Links")}</h2>
@@ -439,12 +439,12 @@
   document.body.insertAdjacentHTML("beforeend", `
     <nav class="mobile-bar" aria-label="${T("تواصل سريع", "Quick contact")}">
       <a href="tel:${SITE.phone}" class="mb-call">${ic("phone")}${T("اتصال", "Call")}</a>
-      <a href="${wa(T("مرحبًا، أرغب في التواصل بخصوص خدمات الصيانة والتشطيبات لمنشأتنا.", "Hello, I would like to discuss maintenance and fit-out services for our facility."))}" target="_blank" rel="noopener" class="mb-wa">${ic("chat")}${T("واتساب", "WhatsApp")}</a>
+      <a href="${wa(T("السلام عليكم، عندي مشكلة في البيت وأرغب في الاستفسار عن خدماتكم.", "Hello, I have a problem at home and would like to ask about your services."))}" target="_blank" rel="noopener" class="mb-wa">${ic("chat")}${T("واتساب", "WhatsApp")}</a>
       <a href="${ROOT}contact#quote" class="mb-quote">${ic("calendar")}${T("احجز معاينة", "Book a visit")}</a>
     </nav>`);
 
   document.body.insertAdjacentHTML("beforeend", `
-    <a class="wa-float" href="${wa(T("مرحبًا، أرغب في التواصل بخصوص خدمات الصيانة والتشطيبات لمنشأتنا.", "Hello, I would like to discuss maintenance and fit-out services for our facility."))}" target="_blank" rel="noopener" aria-label="${T("تواصل عبر واتساب", "Chat on WhatsApp")}">
+    <a class="wa-float" href="${wa(T("السلام عليكم، عندي مشكلة في البيت وأرغب في الاستفسار عن خدماتكم.", "Hello, I have a problem at home and would like to ask about your services."))}" target="_blank" rel="noopener" aria-label="${T("تواصل عبر واتساب", "Chat on WhatsApp")}">
       <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>
       <span>${T("تواصل واتساب", "WhatsApp us")}</span>
     </a>`);
@@ -511,7 +511,7 @@
     const k = el.dataset.site;
     if (k === "phone") { el.href = `tel:${SITE.phone}`; el.textContent = SITE.phoneDisplay; el.dir = "ltr"; }
     else if (k === "email") { el.href = `mailto:${SITE.email}`; el.textContent = SITE.email; }
-    else if (k === "whatsapp") { el.href = wa(T("مرحبًا، أرغب في طلب عرض سعر لمنشأتنا.", "Hello, I would like to request a quote for our facility.")); }
+    else if (k === "whatsapp") { el.href = wa(T("السلام عليكم، عندي مشكلة في البيت وأرغب في حجز معاينة.", "Hello, I have a problem at home and would like to book an inspection.")); }
     else if (k === "profile") { el.href = asset(SITE.profilePdf) || wa(T("مرحبًا، نرجو إرسال ملف تعريف الشركة (Company Profile).", "Hello, please send us your company profile.")); if (!SITE.profilePdf) el.target = "_blank"; }
     else el.textContent = SITE[k];
   });
@@ -625,7 +625,7 @@
   const form = document.getElementById("quote-form");
   if (form) {
     const sel = form.querySelector("[name=service]");
-    sel.innerHTML += SERVICES.map((s) => `<option value="${s.id}">${s.title}</option>`).join("") + `<option value="contract">${T("عقد صيانة سنوي شامل", "Comprehensive annual maintenance contract")}</option>`;
+    sel.innerHTML += SERVICES.map((s) => `<option value="${s.id}">${s.title}</option>`).join("") + `<option value="contract">${T("عقد رش حشرات سنوي", "Annual pest control contract")}</option>`;
     const pre = new URLSearchParams(location.search).get("service");
     if (pre) sel.value = pre;
     form.addEventListener("submit", (e) => {
@@ -633,15 +633,12 @@
       const d = Object.fromEntries(new FormData(form));
       const svc = sel.options[sel.selectedIndex].text;
       const msg = [
-        T("طلب عرض سعر من الموقع", "Quote request from the website"),
-        `${T("الشركة", "Company")}: ${d.company}`,
-        `${T("اسم المسؤول", "Contact person")}: ${d.name}${d.role ? " (" + d.role + ")" : ""}`,
+        T("طلب خدمة من الموقع", "Service request from the website"),
+        `${T("الاسم", "Name")}: ${d.name}`,
         `${T("الجوال", "Mobile")}: ${d.phone}`,
-        d.email && `${T("البريد", "Email")}: ${d.email}`,
-        `${T("المدينة", "City")}: ${d.city}`,
-        `${T("نوع المنشأة", "Facility type")}: ${d.sector}`,
+        `${T("المدينة والحي", "City and neighbourhood")}: ${d.city}`,
+        `${T("نوع المكان", "Property type")}: ${d.sector}`,
         `${T("الخدمة", "Service")}: ${svc}`,
-        `${T("نوع التعاقد", "Contract type")}: ${d.type}`,
         d.details && `${T("التفاصيل", "Details")}: ${d.details}`
       ].filter(Boolean).join("\n");
       window.open(wa(msg), "_blank");
