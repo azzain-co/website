@@ -759,31 +759,7 @@ document.addEventListener("click", (e) => { if (e.target.closest(".dd-btn")) unE
   document.addEventListener("change", (e) => { if (e.target.matches(PHONE)) fixPhone(e.target); });
   show();
 })();
-/* قايمة التواصل في كروت المقالات (details): واحدة بس مفتوحة، وبتتقفل بالضغط براها أو Esc أو بعد الاختيار */
-(function () {
-  const OPEN = "details.art-cta[open]";
-  if (!document.querySelector(".art-cta")) return;
-  const closeAll = (keep) => document.querySelectorAll(OPEN).forEach((d) => { if (d !== keep) d.open = false; });
-  document.addEventListener("toggle", (e) => {
-    const d = e.target;
-    if (!d.matches || !d.matches(OPEN)) return;
-    closeAll(d);
-    /* القايمة بتفتح لفوق: لو هتستخبى ورا الهيدر ننزّلها جوه الشاشة */
-    const menu = d.querySelector(".art-cta-menu"), h = document.querySelector(".site-header");
-    const fit = () => { if (d.open && menu.getBoundingClientRect().top < (h ? Math.max(0, h.getBoundingClientRect().bottom) : 0)) menu.scrollIntoView({ block: "center" }); };
-    fit();
-    setTimeout(fit, 450); /* لو الصفحة كانت لسه بتتحرك وقت الفتح */
-  }, true);
-  document.addEventListener("click", (e) => closeAll(e.target.closest(".art-cta-menu a") ? null : e.target.closest(".art-cta")));
-  document.addEventListener("keydown", (e) => {
-    const d = e.key === "Escape" && document.querySelector(OPEN);
-    if (!d) return;
-    const inside = d.contains(document.activeElement);
-    d.open = false;
-    if (inside) d.querySelector("summary").focus();
-  });
-})();
-/* GA4: زيارات الصفحات + أحداث المقالات (docs/ARTICLE-SEO-STANDARD.md بند 20).
+/* GA4: زيارات الصفحات + أحداث المقالات وصندوق التواصل (docs/ARTICLE-SEO-STANDARD.md بند 20).
    - على الموقع الحقيقي بس، ومش بيشتغل في صفحات الحساب والإدارة والتتبع.
    - مفيش أي بيانات عملاء ولا روابط فيها رموز خاصة بتتبعت.
    - ملف جوجل بيتحمّل بعد أول تفاعل أو بعد 4 ثواني من اكتمال الصفحة، علشان السرعة */
@@ -819,11 +795,17 @@ document.addEventListener("click", (e) => { if (e.target.closest(".dd-btn")) unE
 
   /* ضغطة واحدة = حدث واحد */
   document.addEventListener("click", (e) => {
-    const a = e.target.closest(".art-card a[href], .art-ask a[href], .cta-band a[href]");
+    const a = e.target.closest(".art-card a[href], .art-ask a[href], .cta-band a[href], .zc a[href]");
     if (!a) return;
     const path = location.pathname, card = a.closest(".art-card"), art = path.match(/^\/(?:en\/)?articles\/[\w-]+/);
-    if (!card && !art) return;
     const href = a.getAttribute("href");
+    if (!card && !art) {
+      /* صندوق التواصل في صفحة خدمة: حدث مستقل، علشان أرقام المقالات ما تتخلطش */
+      if (a.closest(".zc")) gtag("event", href.startsWith("tel:") ? "service_phone_click" : "service_whatsapp_click", {
+        service_title: document.querySelector("h1").textContent.trim().slice(0, 100), service_path: path, card_location: "service_page"
+      });
+      return;
+    }
     const name = href.startsWith("tel:") ? "article_phone_click" : /^https:\/\/wa\.me\//.test(href) ? "article_whatsapp_click" : card ? "article_read_more_click" : "";
     if (!name) return;
     const ask = document.querySelector(".art-ask");

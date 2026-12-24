@@ -287,8 +287,8 @@ def jsonld_tr(obj, d, missing):
 
 
 WA_CARD = re.compile(r'السلام عليكم، أرغب في الاستفسار عن خدمة (.+?)( بالرياض)?، قرأت مقالكم بعنوان: (.+?)\.?$')
-ARTICLE_CTA_EN = False  # owner 2026-12-24: article contact element is Arabic only for now; True = English too
-ARTICLE_CTA = re.compile(r'[ \t]*<!-- article-cta:start[^>]*-->.*?<!-- article-cta:end -->\n?|<details class="art-cta">.*?</details>', re.S)
+ARTICLE_CTA_EN = True  # owner 2026-12-24: every change is Arabic and English together; False = article contact box in Arabic only
+ARTICLE_CTA = re.compile(r'[ \t]*<!-- article-cta:start[^>]*-->.*?<!-- article-cta:end -->\n?|<div class="zc">.*?</a></div></div>', re.S)
 
 
 def wa_en(v, d, missing):
