@@ -44,6 +44,10 @@ pages/articles/roof-waterproofing-inspection-and-acceptance.html
 pages/articles/tiled-roof-waterproofing-without-demolition.html
 pages/articles/top-floor-heat-roof-insulation-riyadh.html
 pages/articles/water-tank-lining-peeling-riyadh.html
+pages/articles/old-house-renovation-steps.html
+pages/articles/partial-or-full-renovation.html
+pages/articles/choose-renovation-contractor-riyadh.html
+pages/articles/dangerous-wall-cracks.html
 pages/electrical/ac-wiring.html
 pages/electrical/cctv-installation.html
 pages/electrical/ev-charger-installation.html
