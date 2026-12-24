@@ -98,6 +98,7 @@
     "water-leak-detection/repair": { "file": "pages/water-leak-detection/repair.html", "name": "إصلاح تسربات المياه" },
     "water-leak-detection/dampness": { "file": "pages/water-leak-detection/dampness.html", "name": "معالجة الرطوبة" },
     "water-leak-detection/villas": { "file": "pages/water-leak-detection/villas.html", "name": "كشف تسربات الفلل والمنازل" },
+    "water-leak-detection/pools": { "file": "pages/water-leak-detection/pools.html", "name": "كشف تسربات المسابح" },
     "water-leak-detection/tanks": { "file": "pages/water-leak-detection/tanks.html", "name": "كشف تسربات الخزانات" },
     "renovation": { "file": "pages/renovation/index.html", "name": "ترميم المنازل" },
     "renovation/villas": { "file": "pages/renovation/villas.html", "name": "ترميم الفلل" },
@@ -109,6 +110,48 @@
     "water-leak-detection": { "riyadh": "water-leak-detection/riyadh", "dammam": "water-leak-detection/dammam" }
   },
   "articles": [
+    {
+      "slug": "pool-water-loss-pump-running",
+      "title": "نقص مياه المسبح مع تشغيل المضخة: أين يبدأ الفحص؟",
+      "excerpt": "فرّق بين الفقد أثناء التشغيل والتوقف دون تفريغ المسبح أو تغيير نظامه عشوائيًا.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/pools",
+      "related": [],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-25",
+      "updated": "2026-12-25",
+      "image": {
+        "src": "assets/img/leak/pool-water-loss-illustration",
+        "widths": [480, 800, 1200],
+        "width": 480,
+        "height": 270,
+        "alt": "متابعة منسوب مياه المسبح ومنظومة تدوير المياه",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "villa-water-leak-pre-handover-checklist",
+      "title": "فحص تسربات المياه قبل استلام فيلا بالرياض",
+      "excerpt": "خطوات تحقق من شبكة المياه قبل تسليم الفيلا، حتى لا يظهر العطل بعد تركيب الأثاث والتشطيبات.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/villas",
+      "related": ["water-leak-detection/no-demolition"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-25",
+      "updated": "2026-12-25",
+      "image": {
+        "src": "assets/img/leak/villa-pre-handover-inspection-illustration",
+        "widths": [480, 800, 1200],
+        "width": 480,
+        "height": 270,
+        "alt": "مراجعة نقاط شبكة المياه في فيلا قبل الاستلام",
+        "version": "20261224a"
+      }
+    },
     {
       "slug": "water-pump-cycling-no-use",
       "title": "مضخة المياه تعمل دون استخدام: تسرب أم خلل بالمنظومة؟",
