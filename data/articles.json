@@ -109,6 +109,50 @@
   },
   "articles": [
     {
+      "slug": "water-pipe-leaks-inside-walls",
+      "title": "كشف تسربات المواسير داخل الجدران قبل التكسير",
+      "excerpt": "كيف يُحدد مصدر تسرب المواسير قبل فتح الجدار، ولماذا لا تكفي صورة حرارية وحدها؟",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/pipes-walls",
+      "related": ["water-leak-detection/no-demolition", "water-leak-detection/dampness"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "langs": ["ar"],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/leak/wall-pipe-leak-inspection-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 270,
+        "alt": "فني يستخدم كاميرا حرارية قرب بقعة رطوبة على جدار",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "water-tank-level-dropping-without-use",
+      "title": "أسباب انخفاض منسوب مياه الخزان دون استخدام",
+      "excerpt": "قبل إعادة عزل الخزان، اعرف هل الفقد من جسمه أم من المواسير أو المفيض.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/tanks",
+      "related": ["insulation/water-tanks"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "langs": ["ar"],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/leak/water-tank-level-inspection-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 270,
+        "alt": "فني يراجع مستوى الماء ووصلات خزان أرضي من فتحة آمنة",
+        "version": "20261224a"
+      }
+    },
+    {
       "slug": "choose-water-leak-detection-company-riyadh",
       "title": "كيف تختار أفضل شركة كشف تسربات المياه بالرياض بدون تكسير؟",
       "excerpt": "سبعة أسئلة مهمة قبل حجز فحص تسربات المياه حتى تتجنب التكسير العشوائي.",
