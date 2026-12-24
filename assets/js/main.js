@@ -349,7 +349,7 @@
   const accountLink = `<a href="/account" class="account-link account-ico"${page === "account" || page === "admin" ? ' aria-current="page"' : ""} aria-label="${T("حسابي", "My account")}" title="${T("حسابي", "My account")}">${mi("user")}<span>${T("حسابي", "My account")}</span></a>`;
 
   const header = $("#site-header");
-  const ccBtn = (cls) => `<button type="button" class="cc-btn ${cls}" aria-haspopup="dialog" aria-expanded="false" aria-label="${T("مفتاح الدولة: السعودية", "Country code: Saudi Arabia")} +966"><img src="/assets/img/flags/sa.webp" width="20" height="15" alt=""><span dir="ltr">+966</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>`;
+  const ccBtn = (cls) => `<button type="button" class="cc-btn ${cls}" aria-haspopup="dialog" aria-expanded="false" aria-label="${T("الدولة: السعودية", "Country: Saudi Arabia")}"><img src="/assets/img/flags/sa.webp" width="24" height="18" alt=""><span>${T("السعودية", "Saudi Arabia")}</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>`;
   if (header && !header.firstElementChild) header.innerHTML = `
     <svg class="art" viewBox="0 0 1440 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>${star("hs", 44, .13)}
@@ -673,7 +673,7 @@ document.addEventListener("click", (e) => { if (e.target.closest(".dd-btn")) unE
   ev.forEach(function (e) { addEventListener(e, on, { passive: true }); });
   setTimeout(on, 7000);
 })();
-/* زرار الدولة جنب اللغة: بيحفظ مفتاح الاتصال على جهاز الزائر ويستخدمه في خانات الجوال.
+/* زرار الدولة جنب اللغة: بيعرض العلم والاسم بس، والاختيار بيتحفظ على جهاز الزائر ومفتاح الاتصال بيتستخدم في خانات الجوال.
    مالوش علاقة بمناطق الخدمة (الخدمة داخل السعودية بس). الأعلام بتتحمّل لما القايمة تتفتح */
 (function () {
   const btns = [...document.querySelectorAll(".cc-btn")];
@@ -685,6 +685,7 @@ document.addEventListener("click", (e) => { if (e.target.closest(".dd-btn")) unE
   ];
   const KEY = "zn-country", PHONE = "input[type=tel][name=phone]";
   const flag = (c) => `/assets/img/flags/${c}.webp`, name = (c) => T(c[2], c[3]);
+  const short = (c) => T(c[2], c[0] === "ae" ? "UAE" : c[3]); // الاسم جوه الزرار: مختصر في الإنجليزي علشان المساحة
   let cur = LIST[0], pop = null, opener = null;
   try { cur = LIST.find((c) => c[0] === localStorage.getItem(KEY)) || cur; } catch (e) { /* التخزين مقفول: السعودية */ }
 
@@ -705,8 +706,8 @@ document.addEventListener("click", (e) => { if (e.target.closest(".dd-btn")) unE
     btns.forEach((b) => {
       const img = b.querySelector("img");
       if (img.getAttribute("src") !== flag(cur[0])) img.src = flag(cur[0]);
-      b.querySelector("span").textContent = "+" + cur[1];
-      b.setAttribute("aria-label", `${T("مفتاح الدولة", "Country code")}: ${name(cur)} +${cur[1]}`);
+      b.querySelector("span").textContent = short(cur);
+      b.setAttribute("aria-label", `${T("الدولة", "Country")}: ${short(cur)}`);
     });
     document.querySelectorAll(PHONE).forEach(hint);
   };
@@ -721,9 +722,9 @@ document.addEventListener("click", (e) => { if (e.target.closest(".dd-btn")) unE
       pop = document.createElement("div");
       pop.className = "cc-pop"; pop.hidden = true;
       pop.setAttribute("role", "dialog"); pop.setAttribute("aria-labelledby", "cc-title");
-      pop.innerHTML = `<p class="cc-title" id="cc-title">${T("مفتاح الدولة لرقم جوالك", "Your mobile country code")}</p>
+      pop.innerHTML = `<p class="cc-title" id="cc-title">${T("اختر دولتك", "Choose your country")}</p>
         <p class="cc-note">${T("خدماتنا داخل السعودية", "We work inside Saudi Arabia")}</p>
-        <ul>${LIST.map((c) => `<li><button type="button" data-cc="${c[0]}"><img src="${flag(c[0])}" width="20" height="15" alt=""><span>${name(c)}</span><b dir="ltr">+${c[1]}</b></button></li>`).join("")}</ul>`;
+        <ul>${LIST.map((c) => `<li><button type="button" data-cc="${c[0]}"><img src="${flag(c[0])}" width="32" height="24" alt=""><span>${name(c)}</span></button></li>`).join("")}</ul>`;
       pop.addEventListener("click", (e) => {
         const o = e.target.closest("[data-cc]");
         if (!o) return;
