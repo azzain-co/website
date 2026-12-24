@@ -307,6 +307,25 @@ def wa_en(v, d, missing):
     return base + '?text=' + quote(msg, safe="!~*'()")
 
 
+def box_wa_en(s):
+    """English WhatsApp message of the contact box on service and city pages (Arabic: pageText in
+    build-articles.mjs): it names the page by its H1, without the emoji, the word company, the city list and the subtitle."""
+    m = re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S)
+    name = html.unescape(re.sub(r'<[^>]*>', '', m.group(1))).strip() if m else ''
+    name = re.sub(r'^\W+', '', name)
+    name = re.sub(r'\s+(?:company|contractor)\b', '', name, flags=re.I)
+    name = re.sub(r'\s+in Riyadh(?:,| and ).*$', '', name)
+    name = re.sub(r'\s*:(?!.* in ).*$', '', name)
+
+    def sub(m):
+        text = unquote(m.group(2))
+        if not AR.search(text):
+            return m.group(0)
+        about = 'Zainova services' if 'خدمات زينوفا' in text or not name else name
+        return m.group(1) + quote('Hello, I would like to ask about: %s.' % about, safe="!~*'()") + '"'
+    return re.sub(r'(<a class="zc-wa" href="https://wa\.me/\d+\?text=)([^"]*)"', sub, s)
+
+
 def esc_attr(s):
     return s.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
 
@@ -363,7 +382,7 @@ def build_page(ar_rel, d, ctx=None):
             missing.append(k)
     out = attr_pass(out, d, missing)
     out = head_fixups(out, ar_rel, d, missing)
-    return out, missing
+    return box_wa_en(out), missing
 
 
 def attr_pass(src, d, missing):
