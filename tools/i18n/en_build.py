@@ -17,6 +17,7 @@ After changing an Arabic page (or running build-articles.mjs), add any new
 Arabic text to en.json, then run --build and --link.
 """
 import json, re, sys, os, html, hashlib
+from urllib.parse import quote, unquote
 from html.parser import HTMLParser
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -285,6 +286,27 @@ def jsonld_tr(obj, d, missing):
     return obj
 
 
+WA_CARD = re.compile(r'السلام عليكم، أرغب في الاستفسار عن خدمة (.+?)( بالرياض)?، قرأت مقالكم بعنوان: (.+?)\.?$')
+ARTICLE_CTA_EN = False  # owner 2026-12-24: article contact element is Arabic only for now; True = English too
+ARTICLE_CTA = re.compile(r'[ \t]*<!-- article-cta:start[^>]*-->.*?<!-- article-cta:end -->\n?|<details class="art-cta">.*?</details>', re.S)
+
+
+def wa_en(v, d, missing):
+    """English WhatsApp message for an article card (Arabic text: waText in build-articles.mjs)."""
+    if not v.startswith('https://wa.me/') or '?text=' not in v:
+        return v
+    base, text = v.split('?text=', 1)
+    m = WA_CARD.match(unquote(text))
+    if not m:
+        return v
+    service, title = (html.unescape(tr(d, m.group(i), missing)) for i in (1, 3))
+    if title[-1:] not in '?!.':
+        title += '.'
+    msg = 'Hello, I would like to ask about %s%s. I read your article: %s' % (
+        service[:1].lower() + service[1:], ' in Riyadh' if m.group(2) else '', title)
+    return base + '?text=' + quote(msg, safe="!~*'()")
+
+
 def esc_attr(s):
     return s.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
 
@@ -294,7 +316,7 @@ def rewrite_starttag(raw, tag, d, missing, ctx):
         name, q, val = m.group(1), m.group(2), m.group(3)
         lname = name.lower()
         if lname in ('href', 'src', 'poster', 'data-fallback', 'data-src', 'action', 'data-href', 'data-img'):
-            return '%s=%s%s%s' % (name, q, esc_attr(map_link(html.unescape(val))), q)
+            return '%s=%s%s%s' % (name, q, esc_attr(map_link(wa_en(html.unescape(val), d, missing))), q)
         if lname in ('srcset', 'data-srcset'):
             return '%s=%s%s%s' % (name, q, esc_attr(map_srcset(html.unescape(val))), q)
         if lname == 'content' and tag == 'meta':
@@ -309,6 +331,8 @@ def rewrite_starttag(raw, tag, d, missing, ctx):
 def build_page(ar_rel, d, ctx=None):
     """Return (english_html, missing_keys)."""
     src = open(os.path.join(ROOT, ar_rel), encoding='utf8').read()
+    if not ARTICLE_CTA_EN:
+        src = ARTICLE_CTA.sub('', src)
     missing = []
     tree = Tree(src)
     out = src
