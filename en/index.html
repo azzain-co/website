@@ -355,7 +355,36 @@ html[lang="ar"] .site-header .menu>a.btn{padding:0 14px;font-size:13.5px}
 @media (min-width:901px) and (max-width:930px){html[lang="ar"] .site-header .menu{column-gap:2px}html[lang="ar"] .site-header .menu>.dd-mega{padding-inline:7px 4px}html[lang="ar"] .site-header .menu>a:first-child,html[lang="ar"] .site-header .menu>.dd-mega>.dd-top{font-size:12.5px}}
 /* روابط داخل النص في صفحات الترميم */
 body[data-page="renovation"] main :is(.cmp td,.ins-list,article.card p,.narrow>p) a{color:var(--dark);font-weight:700;text-decoration:underline;text-decoration-color:var(--primary);text-decoration-thickness:2px;text-underline-offset:4px}
-.svc-hero{margin:0 0 26px}.svc-hero img{display:block;width:100%;height:auto;border-radius:18px;background:var(--alt);box-shadow:0 14px 36px rgba(5,36,29,.14)}.svc-hero figcaption{font-size:.85rem;opacity:.75;margin-top:8px}</style>
+.svc-hero{margin:0 0 26px}.svc-hero img{display:block;width:100%;height:auto;border-radius:18px;background:var(--alt);box-shadow:0 14px 36px rgba(5,36,29,.14)}.svc-hero figcaption{font-size:.85rem;opacity:.75;margin-top:8px}
+/* ===== درجة الأخضر الأفتح للخلفيات الكبيرة (الهيدر بيفضل غامق) =====
+   اختارها صاحب الموقع 2026-12-24: بدل الأخضر الغامق ورا العناوين والأقسام، والكتابة بيضاء */
+:root{--tone-a:#417767;--tone-b:#356a5a;--tone-c:#2f6050;--tone-gold:#f8e8c0}
+.page-banner{--accent:var(--tone-gold);background:radial-gradient(46% 130% at 92% 0%,rgba(207,169,94,.3),transparent 68%),radial-gradient(52% 130% at 4% 100%,rgba(11,59,48,.35),transparent 68%),linear-gradient(120deg,var(--tone-a),var(--tone-b));background-size:160% 160%,160% 160%,100% 100%;border-bottom:1px solid rgba(207,169,94,.45)}
+.page-banner::before{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23b8893a' stroke-opacity='.3'%3E%3Cpath d='M18 18h36v36H18z'/%3E%3Cpath d='M36 10.5 61.5 36 36 61.5 10.5 36z'/%3E%3Ccircle cx='36' cy='36' r='6'/%3E%3C/g%3E%3C/svg%3E") center/72px;-webkit-mask:linear-gradient(90deg,#000,transparent 32%,transparent 68%,#000);mask:linear-gradient(90deg,#000,transparent 32%,transparent 68%,#000)}
+.page-banner>.container{position:relative}
+.page-banner p,.cta-band p{opacity:1}
+.cta-band{background:radial-gradient(40% 140% at 100% 50%,rgba(207,169,94,.2),transparent 70%),radial-gradient(50% 140% at 0% 0%,rgba(11,59,48,.3),transparent 70%),linear-gradient(90deg,var(--tone-c),var(--tone-b))}
+.cta-band+.site-footer .footer-horizon{background:linear-gradient(90deg,var(--tone-c),var(--tone-b))}
+.site-footer{--deep:var(--tone-c);--line:#5b8f7f;--soft:#e6efea;--accent:var(--tone-gold);background:var(--tone-c)}
+.footer-body{background:radial-gradient(40% 80% at 100% 0%,rgba(65,119,103,.6),transparent 70%),radial-gradient(35% 70% at 0% 100%,rgba(207,169,94,.12),transparent 70%),var(--tone-c)}
+.muted-light{opacity:.95}
+.city-hero{--accent:var(--tone-gold);background:linear-gradient(135deg,var(--tone-b),var(--tone-c))}
+.city-hero .crumbs{opacity:1}
+@media (min-width:768px){.city-hero:not(.no-media)::after{background:linear-gradient(to left,rgba(47,96,80,.98) 0%,rgba(47,96,80,.95) 38%,rgba(47,96,80,.66) 52%,rgba(47,96,80,0) 70%)}}
+@media (max-width:767px){.city-hero{background:var(--tone-c)}.city-hero-media::after{background:linear-gradient(to bottom,rgba(47,96,80,0),var(--tone-c))}}
+.leak-hero{background:var(--tone-c)}
+.hero{--accent:var(--tone-gold);background-image:radial-gradient(60% 70% at 85% 10%,rgba(207,169,94,.16),transparent 60%),radial-gradient(55% 65% at 10% 90%,rgba(31,122,98,.5),transparent 65%),radial-gradient(50% 60% at 40% 30%,rgba(239,220,171,.08),transparent 70%),linear-gradient(135deg,var(--tone-b),var(--tone-c) 50%,#29574a)}
+.hero-collage{filter:opacity(.14)}
+.hero::before{opacity:.12}
+.hero .eyebrow{background:rgba(11,59,48,.35);color:#fff}
+.hero h1 .hl{background-image:linear-gradient(90deg,var(--tone-gold),#e3c584,var(--tone-gold))}
+.hero p{opacity:1}
+.marquee{--accent:var(--tone-gold);background:linear-gradient(90deg,var(--tone-c),var(--tone-b),var(--tone-c))}
+.aud-card{--accent:var(--tone-gold);background:linear-gradient(160deg,var(--tone-b),var(--tone-c))}
+.aud-card .checks li{color:#fff}
+.calc-result{--accent:var(--tone-gold);--soft:#e6efea;background:linear-gradient(140deg,var(--tone-a),var(--tone-b) 60%,var(--tone-c))}
+/* الإنجليزي على الكمبيوتر: النص في الناحية الهادية من الصورة (كان بينزل فوق العامل) */
+@media (min-width:768px){html[lang="en"] .city-hero:not(.no-media) .city-hero-copy{margin-inline-start:auto}}</style>
   <script>document.documentElement.classList.add("js-anim")</script>
   <style id="home-css">.rv-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.g-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px}.g-ico{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;flex:none}.g-ico svg{width:18px;height:18px}.rv-more{margin-top:16px;padding-top:16px;border-top:1px solid #eee;text-align:center}.rv-more p{margin-bottom:12px}@media (max-width:560px){.rv-actions .btn{width:100%}}.st-btn{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border-radius:12px;padding:2px 0;transition:background .2s}.st-btn:hover{background:color-mix(in srgb,var(--primary) 12%,transparent)}.menu.flash{animation:mflash 1.4s ease}@keyframes mflash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px var(--primary)}}.st-btn:focus-visible{outline:3px solid var(--primary);outline-offset:2px}.st-btn strong{display:block}.st-btn span{display:inline-flex;align-items:center;gap:4px;color:var(--muted);font-weight:600}.st-chev{color:var(--primary-dark);transition:transform .3s}.svc-grid{align-items:start}
 .svc-acc{position:relative;display:flex;flex-direction:column}
@@ -402,7 +431,7 @@ body[data-page="renovation"] main :is(.cmp td,.ins-list,article.card p,.narrow>p
 .contract-sub{color:var(--dark);font-size:1.02rem;margin:4px 0 6px}
 .contract-tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .contract-tags li{background:var(--dark);color:#fff;border-radius:999px;padding:2px 14px;font-size:.9rem}
-.map-section{background:radial-gradient(45% 60% at 100% 0%,color-mix(in srgb,var(--primary) 22%,transparent),transparent 70%),linear-gradient(140deg,var(--dark),var(--deep))!important;color:#e7ece9}
+.map-section{background:radial-gradient(45% 60% at 100% 0%,color-mix(in srgb,var(--primary) 22%,transparent),transparent 70%),linear-gradient(140deg,var(--tone-b),var(--tone-c))!important;color:#fff;--soft:#e6efea}
 .map-section h2{color:#fff}
 .map-wrap{display:grid;grid-template-columns:1fr 1.35fr;gap:40px;align-items:center}
 .map-text p{margin-bottom:20px}
@@ -894,9 +923,9 @@ html[lang="ar"] [data-perf-section="work"]{--home-section-size:760px}html[lang="
     <div class="footer-wordmark" aria-hidden="true">Zainova</div></div></footer>
   <script src="../assets/js/i18n.js?v=20261223c" defer></script>
   <script src="../assets/js/icons.js?v=20261201a" defer></script>
-  <script src="../assets/js/data.js?v=20261223k" defer></script>
+  <script src="../assets/js/data.js?v=20261224a" defer></script>
   <script src="../assets/js/api.js?v=20261216g" defer></script>
-  <script src="../assets/js/data.en.js?v=20261223k" defer></script>
+  <script src="../assets/js/data.en.js?v=20261224a" defer></script>
   <script src="../assets/js/home-main.js?v=20261223b" defer></script>
   <script src="../assets/js/features.js?v=20261223g" defer></script>
   <script src="../assets/js/extras.js?v=20261223j" defer></script>
