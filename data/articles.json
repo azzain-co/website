@@ -109,6 +109,50 @@
   },
   "articles": [
     {
+      "slug": "high-water-bill-sudden-increase-riyadh",
+      "title": "أسباب ارتفاع فاتورة المياه فجأة بالرياض وكيف تتصرف",
+      "excerpt": "فاتورة غير معتادة؟ تعرف على الأسباب التي تستحق الفحص قبل الاعتراض أو بدء إصلاحات عشوائية.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/water-bill",
+      "related": ["water-leak-detection/tanks"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "langs": ["ar"],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/leak/high-water-bill-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 270,
+        "alt": "فني يفحص عداد المياه ويسجل قراءته في منزل",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "water-meter-moving-no-use",
+      "title": "عداد المياه يتحرك والصنابير مغلقة؟ أسباب وحلول",
+      "excerpt": "طريقة ملاحظة العداد بأمان، وما الذي يمكن أن تكشفه القراءة قبل معاينة شبكة المياه.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/water-bill",
+      "related": ["water-leak-detection/pipes-walls"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "langs": ["ar"],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/leak/water-meter-no-use-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 270,
+        "alt": "يد فني بقفاز تشير إلى مؤشر عداد مياه منزلي دون فكه",
+        "version": "20261224a"
+      }
+    },
+    {
       "slug": "old-house-renovation-steps",
       "title": "خطوات ترميم بيت قديم بالترتيب: من أين تبدأ؟",
       "excerpt": "ثماني مراحل مرتبة من الفحص إلى الاستلام، وما الذي تختبره قبل إغلاق الجدران والأرضيات.",
