@@ -109,6 +109,50 @@
   },
   "articles": [
     {
+      "slug": "wall-dampness-condensation-or-water-leak",
+      "title": "الفرق بين رطوبة الجدران وتسربات المياه والتكثف",
+      "excerpt": "مقارنة واضحة بين ثلاث مشكلات متشابهة في شكل البقعة ومختلفة في العلاج.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/dampness",
+      "related": ["water-leak-detection/pipes-walls"],
+      "cities": ["riyadh", "dammam"],
+      "featured": false,
+      "langs": ["ar"],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/leak/wall-moisture-or-condensation-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 270,
+        "alt": "فني يقيس رطوبة بقعة على جدار تحت نافذة عليها قطرات ماء",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "how-to-verify-water-leak-repair",
+      "title": "كيف تتأكد من نجاح إصلاح تسرب المياه؟ دليل الاستلام",
+      "excerpt": "قائمة استلام عملية تساعدك على التحقق من وقف مصدر الماء قبل إغلاق موضع الإصلاح.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/repair",
+      "related": ["water-leak-detection/pipes-walls", "water-leak-detection/under-tiles"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "langs": ["ar"],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/leak/water-leak-repair-verification-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 270,
+        "alt": "فني يراجع مقياس ضغط على شبكة مياه بعد إصلاح وصلة",
+        "version": "20261224a"
+      }
+    },
+    {
       "slug": "water-pipe-leaks-inside-walls",
       "title": "كشف تسربات المواسير داخل الجدران قبل التكسير",
       "excerpt": "كيف يُحدد مصدر تسرب المواسير قبل فتح الجدار، ولماذا لا تكفي صورة حرارية وحدها؟",
