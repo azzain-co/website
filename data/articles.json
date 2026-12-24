@@ -109,6 +109,48 @@
   },
   "articles": [
     {
+      "slug": "water-tank-overflow-float-valve",
+      "title": "فيضان خزان المياه وتعطل العوامة: كيف تشخص السبب؟",
+      "excerpt": "لا تستعجل عزل الخزان عند ظهور الفائض؛ افحص أولًا طريقة التعبئة والتحكم في مستوى الماء.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/tanks",
+      "related": [],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/leak/water-tank-overflow-illustration",
+        "widths": [480, 800, 1200],
+        "width": 480,
+        "height": 270,
+        "alt": "معاينة خط تغذية خزان المياه وفتحة الفائض",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "apartment-water-leak-unit-or-shared-pipe",
+      "title": "تسرب المياه في الشقق والعمائر بالرياض: كيف تحدد المصدر؟",
+      "excerpt": "لا تتهم الشقة العلوية بمجرد ظهور رطوبة؛ حدّد مسار الماء ووثّق الفحص بالتنسيق مع الأطراف.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/pipes-walls",
+      "related": ["water-leak-detection/bathrooms-kitchens"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/leak/apartment-shared-pipe-leak-illustration",
+        "widths": [480, 800, 1200],
+        "width": 480,
+        "height": 270,
+        "alt": "فحص رطوبة قرب مسار تمديدات مشتركة في عمارة",
+        "version": "20261224a"
+      }
+    },
+    {
       "slug": "buried-meter-to-tank-water-leak-riyadh",
       "title": "تسرب خط المياه بين العداد والخزان بالرياض",
       "excerpt": "قد يكون الفقد خارج المنزل، في المسار بين العداد والخزان الأرضي، لا في الحمام أو المطبخ.",
