@@ -678,13 +678,10 @@ document.addEventListener("click", (e) => { if (e.target.closest(".dd-btn")) unE
 (function () {
   const btns = [...document.querySelectorAll(".cc-btn")];
   if (!btns.length) return;
+  /* دول مجلس التعاون الخليجي بس. أي دولة تانية محفوظة من قبل كده عند الزائر بترجع للسعودية */
   const LIST = [
     ["sa", "966", "السعودية", "Saudi Arabia"], ["ae", "971", "الإمارات", "United Arab Emirates"], ["kw", "965", "الكويت", "Kuwait"],
-    ["qa", "974", "قطر", "Qatar"], ["bh", "973", "البحرين", "Bahrain"], ["om", "968", "عُمان", "Oman"], ["ye", "967", "اليمن", "Yemen"],
-    ["iq", "964", "العراق", "Iraq"], ["jo", "962", "الأردن", "Jordan"], ["lb", "961", "لبنان", "Lebanon"], ["sy", "963", "سوريا", "Syria"],
-    ["ps", "970", "فلسطين", "Palestine"], ["eg", "20", "مصر", "Egypt"], ["sd", "249", "السودان", "Sudan"], ["ly", "218", "ليبيا", "Libya"],
-    ["tn", "216", "تونس", "Tunisia"], ["dz", "213", "الجزائر", "Algeria"], ["ma", "212", "المغرب", "Morocco"], ["mr", "222", "موريتانيا", "Mauritania"],
-    ["so", "252", "الصومال", "Somalia"], ["dj", "253", "جيبوتي", "Djibouti"], ["km", "269", "جزر القمر", "Comoros"]
+    ["qa", "974", "قطر", "Qatar"], ["bh", "973", "البحرين", "Bahrain"], ["om", "968", "عُمان", "Oman"]
   ];
   const KEY = "zn-country", PHONE = "input[type=tel][name=phone]";
   const flag = (c) => `/assets/img/flags/${c}.webp`, name = (c) => T(c[2], c[3]);
