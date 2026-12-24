@@ -88,8 +88,6 @@ window.ZvChat = (() => {
       const h = document.getElementById("site-header"), b = h ? h.getBoundingClientRect().bottom : 0;
       box.style.setProperty("--zvb-head", Math.min(Math.max(b, 8), innerHeight / 2) + "px");
     };
-    for (const n of ["resize", "scroll"]) addEventListener(n, () => { if (!box.hidden) fit(); }, { passive: true });
-    fit();
     const show = (on) => { box.hidden = !on; if (on) fit(); if (on) (touch ? log : input).focus({ preventScroll: true }); else { (o.opener || back)?.focus?.(); o.onclose?.(); } };
     x.addEventListener("click", () => show(false));
     document.addEventListener("keydown", (e) => { if (!box.hidden && e.key === "Escape") show(false); });
@@ -111,7 +109,7 @@ window.ZvChat = (() => {
     };
     menu(); log.scrollTop = 0;
     document.body.append(box);
-    return { show, box };
+    return { show, box, fit };
   }
   return { create };
 })();

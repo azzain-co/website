@@ -1,7 +1,7 @@
 /* Zainova assistant button: a small file on the pages that show the assistant. The visitor can drag it anywhere on the screen.
    Nothing else is loaded until the visitor presses the button. */
 (() => {
-  const V = "?v=20261224g", en = document.documentElement.lang === "en";
+  const V = "?v=20261224h", en = document.documentElement.lang === "en";
   const look = document.createElement("style");
   look.textContent = `.zvb-open{position:fixed;inset-inline-start:16px;bottom:20px;z-index:44;display:flex;align-items:center;gap:10px;min-height:56px;padding:4px 18px 4px 5px;border:1px solid #f6dc98;border-radius:999px;background:linear-gradient(180deg,#f6dc98,#cda557);color:#0b2e25;font:700 1.06rem/1.25 Cairo,Tahoma,sans-serif;text-align:start;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.zvb-open.zvb-drag{cursor:grabbing;box-shadow:0 12px 28px rgba(0,0,0,.38)}.zvb-open img{pointer-events:none}[dir=rtl] .zvb-open{padding:4px 5px 4px 18px}.zvb-open img{width:46px;height:46px;border-radius:50%}.zvb-open small{display:block;font-size:.8rem;font-weight:600}.zvb-open[hidden]{display:none}.zvb-open:focus-visible{outline:3px solid #0b2e25;outline-offset:2px}@media (max-width:760px){.zvb-open{bottom:calc(80px + env(safe-area-inset-bottom))}}`;
   const face = "/assets/img/zain.svg" + V, b = document.createElement("button"), pic = new Image(46, 46), text = document.createElement("span"), kind = document.createElement("small");
@@ -17,9 +17,9 @@
     return { x: Math.max(1, root.clientWidth - b.offsetWidth - 2 * GAP), y: Math.max(1, (low && low.height && low.top > h / 2 ? Math.min(h, low.top) : h) - b.offsetHeight - 2 * GAP) }; };
   const put = () => {
     if (place && !b.hidden) { const r = room(); Object.assign(b.style, { left: GAP + place.x * r.x + "px", top: GAP + place.y * r.y + "px", right: "auto", bottom: "auto" }); }
-    if (chat && !chat.box.hidden) { // on wide screens the chat opens where the button is; on phones it fills the width as before
-      const s = chat.box.style, wide = place && window.innerWidth > 760, w = chat.box.offsetWidth, h = chat.box.offsetHeight;
-      const at = wide ? { left: GAP + place.x * (root.clientWidth - w - 2 * GAP) + "px", top: GAP + place.y * (window.innerHeight - h - 2 * GAP) + "px", right: "auto", bottom: "auto" } : { left: "", top: "", right: "", bottom: "" };
+    if (chat && !chat.box.hidden) { chat.fit(); // on wide screens the chat opens where the button is; on phones it fills the width as before
+      const s = chat.box.style, wide = place && window.innerWidth > 760, w = chat.box.offsetWidth, h = chat.box.offsetHeight, up = GAP + (parseFloat(s.getPropertyValue("--zvb-head")) || 0); // below the website header
+      const at = wide ? { left: GAP + place.x * (root.clientWidth - w - 2 * GAP) + "px", top: up + place.y * Math.max(0, window.innerHeight - h - GAP - up) + "px", right: "auto", bottom: "auto" } : { left: "", top: "", right: "", bottom: "" };
       Object.assign(s, at);
     }
   };
@@ -33,7 +33,8 @@
   });
   const drop = (e) => { if (!from || e.pointerId !== from.id) return; from = null; b.classList.remove("zvb-drag"); if (moved) try { localStorage.setItem(KEY, JSON.stringify(place)); } catch (x) {} };
   b.addEventListener("pointerup", drop); b.addEventListener("pointercancel", drop);
-  put(); addEventListener("resize", put); addEventListener("load", put); document.fonts?.ready.then(put);
+  put(); addEventListener("resize", put); const follow = () => { if (chat && !chat.box.hidden) put(); }, head = document.getElementById("site-header"); // the header changes its height while scrolling
+  addEventListener("scroll", follow, { passive: true }); if (head) new ResizeObserver(follow).observe(head); addEventListener("load", put); document.fonts?.ready.then(put);
 
   const js = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src + V; s.onload = ok; s.onerror = no; document.head.append(s); });
   const load = async () => {
