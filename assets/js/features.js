@@ -142,7 +142,8 @@
       send([T("طلب حجز زيارة معاينة", "Site visit booking request"),
         `${T("الاسم", "Name")}: ${d.name}`, `${T("الجوال", "Mobile")}: ${d.phone}`,
         `${T("الخدمة", "Service")}: ${svc}`, `${T("الموعد", "Date")}: ${day}`, `${T("الوقت", "Time")}: ${d.slot}`,
-        `${T("العنوان", "Address")}: ${d.address}`, d.notes && `${T("ملاحظات", "Notes")}: ${d.notes}`], "visit", d);
+        `${T("العنوان", "Address")}: ${d.address}`, d.notes && `${T("ملاحظات", "Notes")}: ${d.notes}`,
+        T("المعاينة: مجانية عند الاتفاق على تنفيذ العمل، وإلا برسم ثابت ورمزي يغطي المواصلات.", "Visit: free if we agree on the work, otherwise a small fixed fee that covers transport.")], "visit", d);
     });
   }
 })();
