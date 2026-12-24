@@ -759,3 +759,27 @@ document.addEventListener("click", (e) => { if (e.target.closest(".dd-btn")) unE
   document.addEventListener("change", (e) => { if (e.target.matches(PHONE)) fixPhone(e.target); });
   show();
 })();
+/* قايمة التواصل في كروت المقالات (details): واحدة بس مفتوحة، وبتتقفل بالضغط براها أو Esc أو بعد الاختيار */
+(function () {
+  const OPEN = "details.art-cta[open]";
+  if (!document.querySelector(".art-cta")) return;
+  const closeAll = (keep) => document.querySelectorAll(OPEN).forEach((d) => { if (d !== keep) d.open = false; });
+  document.addEventListener("toggle", (e) => {
+    const d = e.target;
+    if (!d.matches || !d.matches(OPEN)) return;
+    closeAll(d);
+    /* القايمة بتفتح لفوق: لو هتستخبى ورا الهيدر ننزّلها جوه الشاشة */
+    const menu = d.querySelector(".art-cta-menu"), h = document.querySelector(".site-header");
+    const fit = () => { if (d.open && menu.getBoundingClientRect().top < (h ? Math.max(0, h.getBoundingClientRect().bottom) : 0)) menu.scrollIntoView({ block: "center" }); };
+    fit();
+    setTimeout(fit, 450); /* لو الصفحة كانت لسه بتتحرك وقت الفتح */
+  }, true);
+  document.addEventListener("click", (e) => closeAll(e.target.closest(".art-cta-menu a") ? null : e.target.closest(".art-cta")));
+  document.addEventListener("keydown", (e) => {
+    const d = e.key === "Escape" && document.querySelector(OPEN);
+    if (!d) return;
+    const inside = d.contains(document.activeElement);
+    d.open = false;
+    if (inside) d.querySelector("summary").focus();
+  });
+})();
