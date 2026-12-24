@@ -2,16 +2,16 @@
 "use strict";
 window.ZvChat = (() => {
   const T = {
-    ar: { name: "زين", sub: "مساعد زينوفا الآلي، وليس موظفًا", close: "إغلاق", input: "اكتب مشكلتك أو سؤالك", send: "إرسال", wait: "يكتب الآن…",
-      hello: "أهلًا بك، أنا زين، مساعد زينوفا الآلي. اكتب مشكلتك بكلماتك، وسأساعدك على فهم السبب المحتمل والخدمة المناسبة.",
+    ar: { name: "زين", sub: "مساعد زينوفا الآلي، مو موظف", close: "إغلاق", input: "اكتب مشكلتك أو سؤالك", send: "إرسال", wait: "يكتب الآن…",
+      hello: "حياك الله، أنا زين، هنا في مساعدتك. اكتب لي مشكلتك بكلامك، وأقول لك وش السبب المحتمل ووش الخدمة اللي تناسبك.",
       chips: ["الفاتورة عالية والعداد يتحرك", "السقف يخر بعد المطر", "القاطع يفصل كل شوي"],
-      note: "إجابات آلية قد تخطئ، والمعاينة هي التي تؤكد السبب. يعالج {e} سؤالك لتوليد الإجابة، فلا تكتب اسمك أو رقمك أو عنوانك.",
-      unsure: "لا أملك معلومة مؤكدة عن هذا، ولا أريد أن أخمّن. تواصل مع فريقنا وسيجيبك.", off: "أستطيع المساعدة في خدمات زينوفا فقط، مثل التسربات والعزل والسباكة والكهرباء والترميم.",
-      busy: "المساعد مشغول الآن. تواصل معنا مباشرة وسنساعدك.", limit: "وصلت إلى الحد المسموح من الأسئلة الآن. تواصل معنا مباشرة وسنساعدك.",
-      ready: "هذه معلومات من بياناتنا قد تفيدك:", care: "إذا كان هناك رائحة غاز أو ماء قرب الكهرباء أو شرر، فابتعد عن المكان أولًا.", go: "لا يوجد خطر، أكمل سؤالي", more: "اقرأ المزيد: ", wa: "واتساب الآن", tel: "اتصال مباشر",
+      note: "إجابات آلية ممكن تغلط، والمعاينة هي اللي تأكد السبب. سؤالك يعالجه {e} عشان يطلع لك الجواب، فلا تكتب اسمك أو رقمك أو عنوانك.",
+      unsure: "ما عندي معلومة أكيدة عن هالشي، وما ودي أخمّن. كلّم فريقنا وهم يفيدونك.", off: "أقدر أساعدك في خدمات زينوفا بس، مثل التسربات والعزل والسباكة والكهرباء والترميم.",
+      busy: "عليّ ضغط الحين. تواصل معنا مباشرة ونساعدك.", limit: "وصلت للحد المسموح من الأسئلة الحين. تواصل معنا مباشرة ونساعدك.",
+      ready: "هذي معلومات من عندنا ممكن تفيدك:", care: "إذا فيه ريحة غاز أو ماء قريب من الكهرباء أو شرر، ابتعد عن المكان أول.", go: "ما فيه خطر، كمّل سؤالي", more: "اقرأ المزيد: ", wa: "واتساب الآن", tel: "اتصال مباشر",
       msg: "السلام عليكم، سألت زين، المساعد الآلي في موقعكم، عن: ", plain: "السلام عليكم، أرغب في الاستفسار عن خدمات زينوفا." },
     en: { name: "Zain", sub: "Zainova's automated assistant, not a person", close: "Close", input: "Describe your problem or question", send: "Send", wait: "Typing…",
-      hello: "Welcome, I am Zain, Zainova's automated assistant. Describe the problem in your own words and I will help you understand the likely cause and the right service.",
+      hello: "Welcome, I am Zain, here to help you. Describe the problem in your own words and I will help you understand the likely cause and the right service.",
       chips: ["High bill and the meter keeps moving", "Ceiling leaks after rain", "The breaker keeps tripping"],
       note: "Automated answers can be wrong; only an inspection confirms the cause. {e} processes your question to write the answer, so do not type your name, number or address.",
       unsure: "I have no confirmed information on this and do not want to guess. Contact our team and they will answer you.", off: "I can only help with Zainova's services, such as leaks, insulation, plumbing, electrical work and renovation.",
