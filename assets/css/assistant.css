@@ -1,13 +1,13 @@
 /* Zainova chatbot. Loaded only when the visitor opens it. */
-.zvb{position:fixed;inset-inline-start:20px;bottom:20px;z-index:60;width:min(390px,calc(100vw - 24px));height:min(740px,calc(100dvh - 40px));display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:#fbfaf6;color:#143a31;box-shadow:0 18px 50px rgba(6,38,31,.35);font:400 1rem/1.7 Cairo,Tahoma,sans-serif;text-align:start}
+.zvb{position:fixed;inset-inline-start:20px;bottom:20px;z-index:60;width:min(390px,calc(100vw - 24px));height:min(740px,calc(100dvh - 28px - var(--zvb-head,12px)));display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:#fbfaf6;color:#143a31;box-shadow:0 18px 50px rgba(6,38,31,.35);font:400 1rem/1.7 Cairo,Tahoma,sans-serif;text-align:start}
 .zvb[hidden]{display:none}
 .zvb *{box-sizing:border-box}
-.zvb-top{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(180deg,#f6dc98,#cda557);color:#0b2e25}
-.zvb-top img{width:46px;height:46px;border-radius:50%}
-.zvb-top strong{flex:1;font-size:1.08rem;line-height:1.4}
-.zvb-top small{display:block;font-size:.82rem;font-weight:600;color:#0b2e25}
+.zvb-top{display:flex;align-items:center;gap:10px;padding:5px 12px;background:linear-gradient(180deg,#f6dc98,#cda557);color:#0b2e25}
+.zvb-top img{width:38px;height:38px;border-radius:50%}
+.zvb-top strong{flex:1;font-size:1rem;line-height:1.25}
+.zvb-top small{display:block;font-size:.8rem;font-weight:600;color:#0b2e25}
 .zvb-top button{width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#0b2e25;font:400 1.7rem/1 Tahoma,sans-serif;cursor:pointer}
-.zvb-log{flex:1;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding:14px}
+.zvb-log{flex:1;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;padding:10px 14px}
 .zvb-m{max-width:88%;padding:9px 13px;border-radius:14px;background:#fff;border:1px solid #e6dfcd;white-space:pre-line;overflow-wrap:anywhere;align-self:flex-start;border-end-start-radius:4px}
 .zvb-me{align-self:flex-end;background:#f8e6b8;border-color:#e3c27a;color:#0b2e25;border-radius:14px;border-end-end-radius:4px}
 .zvb-m a{display:block;margin-top:6px;color:#1d5c4b;font-weight:700;text-decoration:underline;text-underline-offset:3px}
@@ -31,12 +31,12 @@
 .zvb-call div{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
 .zvb-call a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:10px;background:#cda557;color:#0b382f;font-weight:700;text-decoration:none}
 .zvb-call a.zvb-wa{background:#087f45;color:#fff}
-.zvb form{display:flex;gap:8px;padding:10px 12px 4px;border-top:1px solid #e6dfcd;background:#fff}
+.zvb form{display:flex;gap:8px;padding:8px 12px;border-top:1px solid #e6dfcd;background:#fff}
 .zvb textarea{flex:1;min-width:0;height:46px;padding:9px 12px;border:1px solid #9db3ab;border-radius:12px;background:#fff;color:#143a31;font:400 1rem/1.6 Cairo, Tahoma, sans-serif;resize:none}
 .zvb form button{min-width:72px;min-height:46px;border:0;border-radius:12px;background:linear-gradient(180deg,#f6dc98,#cda557);color:#0b2e25;font:700 1rem/1 Cairo, Tahoma, sans-serif;cursor:pointer}
 .zvb form button:disabled{opacity:.55}
-.zvb-note{margin:0;padding:2px 14px 9px;background:#fff;color:#4c645c;font-size:.8rem;line-height:1.55}
 .zvb :focus-visible{outline:3px solid #0b382f;outline-offset:2px}
 .zvb .zvb-hp{position:absolute;inset-inline-start:-9999px}
+/* --zvb-head: height of the website header now on screen, set by assistant.js, so the window opens below it */
 /* phones: the call / WhatsApp / booking bar at the bottom stays visible under the chat */
-@media (max-width:760px){.zvb{inset-inline:8px;width:auto;bottom:calc(76px + env(safe-area-inset-bottom));height:min(760px,calc(100dvh - 92px - env(safe-area-inset-bottom)))}}
+@media (max-width:760px){.zvb{inset-inline:8px;width:auto;bottom:calc(76px + env(safe-area-inset-bottom));height:min(760px,calc(100dvh - 84px - var(--zvb-head,8px) - env(safe-area-inset-bottom)))}}

@@ -8,7 +8,6 @@ window.ZvChat = (() => {
       hello: "حياك الله، أنا زين، هنا في مساعدتك. اختر الخدمة، أو اكتب لي مشكلتك بكلامك.",
       menu: "خدماتنا العشر", ask: "أو اسأل زين مباشرة", want: "أبي خدمة ", pick: "أبشر. وش تحتاج في {s}؟ اكتب لي المشكلة أو الشغل اللي تبيه.", riyadh: " خدمة الترميم متوفرة في الرياض.", page: "صفحة الخدمة: ", all: "كل الخدمات",
       chips: ["الفاتورة عالية والعداد يتحرك", "السقف يخر بعد المطر", "القاطع يفصل كل شوي"],
-      note: "إجابات آلية ممكن تغلط، والمعاينة هي اللي تأكد السبب. سؤالك يعالجه {e} عشان يطلع لك الجواب، فلا تكتب اسمك أو رقمك أو عنوانك. ونحفظ صيغة عامة مختصرة من سؤالك عشان يتحسن زين.",
       unsure: "ما عندي معلومة أكيدة عن هالشي، وما ودي أخمّن. كلّم فريقنا وهم يفيدونك.", off: "أقدر أساعدك في خدمات زينوفا بس، مثل التسربات والعزل والسباكة والكهرباء والترميم.",
       busy: "عليّ ضغط الحين. تواصل معنا مباشرة ونساعدك.", limit: "وصلت للحد المسموح من الأسئلة الحين. تواصل معنا مباشرة ونساعدك.",
       ready: "هذي معلومات من عندنا ممكن تفيدك:", care: "إذا فيه ريحة غاز أو ماء قريب من الكهرباء أو شرر، ابتعد عن المكان أول.", go: "ما فيه خطر، كمّل سؤالي", more: "اقرأ المزيد: ", wa: "واتساب الآن", tel: "اتصال مباشر",
@@ -18,7 +17,6 @@ window.ZvChat = (() => {
       hello: "Welcome, I am Zain, here to help you. Choose a service, or describe the problem in your own words.",
       menu: "Our 10 services", ask: "Or ask Zain directly", want: "I need this service: ", pick: "Sure. What do you need for {s}? Describe the problem or the work you want.", riyadh: " Renovation is available in Riyadh.", page: "Service page: ", all: "All services",
       chips: ["High bill and the meter keeps moving", "Ceiling leaks after rain", "The breaker keeps tripping"],
-      note: "Automated answers can be wrong; only an inspection confirms the cause. {e} processes your question to write the answer, so do not type your name, number or address. We keep a short general form of your question to improve Zain.",
       unsure: "I have no confirmed information on this and do not want to guess. Contact our team and they will answer you.", off: "I can only help with Zainova's services, such as leaks, insulation, plumbing, electrical work and renovation.",
       busy: "The assistant is busy right now. Contact us directly and we will help.", limit: "You have reached the question limit for now. Contact us directly and we will help.",
       ready: "This information from our data may help:", care: "If you smell gas, or see sparks or water near electricity, move away first.", go: "There is no danger, continue", more: "Read more: ", wa: "WhatsApp now", tel: "Call now",
@@ -38,7 +36,7 @@ window.ZvChat = (() => {
     const form = el("form"), input = el("textarea"), send = el("button", "", t.send), hp = el("input", "zvb-hp");
     input.id = "zvb-q"; input.maxLength = 400; input.rows = 1; input.placeholder = t.input; input.setAttribute("aria-label", t.input); input.enterKeyHint = "send";
     hp.name = "website"; hp.tabIndex = -1; hp.autocomplete = "off"; hp.setAttribute("aria-hidden", "true");
-    form.append(input, hp, send); box.append(top, log, form, el("p", "zvb-note", t.note.replace("{e}", o.engine === "gemini" ? (en ? "Google Gemini or Cloudflare" : "Google Gemini أو Cloudflare") : "Cloudflare")));
+    form.append(input, hp, send); box.append(top, log, form);
 
     const add = (n) => { log.append(n); log.scrollTop = n.offsetTop - log.offsetTop - 12; return n; };
     const say = (text, me) => add(el("div", "zvb-m" + (me ? " zvb-me" : ""), text));
@@ -86,7 +84,13 @@ window.ZvChat = (() => {
     form.addEventListener("submit", (e) => { e.preventDefault(); submit(input.value); });
     input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); submit(input.value); } });
     const back = document.activeElement;
-    const show = (on) => { box.hidden = !on; if (on) (touch ? log : input).focus({ preventScroll: true }); else { (o.opener || back)?.focus?.(); o.onclose?.(); } };
+    const fit = () => { // the website header (flag, menu, language) stays visible above the window
+      const h = document.getElementById("site-header"), b = h ? h.getBoundingClientRect().bottom : 0;
+      box.style.setProperty("--zvb-head", Math.min(Math.max(b, 8), innerHeight / 2) + "px");
+    };
+    for (const n of ["resize", "scroll"]) addEventListener(n, () => { if (!box.hidden) fit(); }, { passive: true });
+    fit();
+    const show = (on) => { box.hidden = !on; if (on) fit(); if (on) (touch ? log : input).focus({ preventScroll: true }); else { (o.opener || back)?.focus?.(); o.onclose?.(); } };
     x.addEventListener("click", () => show(false));
     document.addEventListener("keydown", (e) => { if (!box.hidden && e.key === "Escape") show(false); });
     say(t.hello);
