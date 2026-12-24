@@ -97,7 +97,7 @@ window.ZvChat = (() => {
     top.addEventListener("pointermove", (e) => { if (e.pointerId !== pull?.id) return; const d = Math.max(0, e.clientY - pull.y), ms = e.timeStamp - pull.at; if (ms > 0) pull.v = (d - pull.d) / ms; pull.d = d; pull.at = e.timeStamp; slide(d); });
     const release = (e) => {
       if (e.pointerId !== pull?.id) return;
-      const { d, at, v } = pull, far = e.type === "pointerup" && (d > 100 || (d > 40 && v > 0.6 && e.timeStamp - at < 100)); pull = null; // far enough, or a quick flick
+      const { d, at, v } = pull, far = e.type === "pointerup" && (d > 100 || (d > 40 && v > 0.6 && e.timeStamp - at < 150)); pull = null; // far enough, or a quick flick
       if (!far) return slide(0, 180);
       const ms = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 180;
       slide(innerHeight, ms); setTimeout(() => { show(false); slide(0); }, ms);
