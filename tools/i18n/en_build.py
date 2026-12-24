@@ -16,7 +16,8 @@ With no files, the pages listed in tools/i18n/pages.txt are used.
 After changing an Arabic page (or running build-articles.mjs), add any new
 Arabic text to en.json, then run --build and --link.
 """
-import json, re, sys, os, html, hashlib
+import json, re, sys, os, html, hashlib, subprocess
+from urllib.parse import quote, unquote
 from html.parser import HTMLParser
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -29,7 +30,7 @@ SKIP = {'script', 'style', 'svg', 'template', 'noscript'}
 TEXT_ATTRS = ('alt', 'title', 'aria-label', 'placeholder', 'data-label', 'data-title', 'data-text', 'label', 'value')
 META_TEXT = ('description', 'og:title', 'og:description', 'twitter:title', 'twitter:description', 'og:image:alt', 'twitter:image:alt', 'keywords')
 EN_PAGES = {'about.html', 'contact.html', 'projects.html', 'track.html', 'privacy.html', 'work-warranty.html'}
-UP_PAGES = {'account.html', 'login.html', 'reset.html', 'admin.html', 'offline.html'}
+UP_PAGES = {'admin.html'}  # Arabic-only page (owner's dashboard)
 
 
 SVG = re.compile(r'<svg\b.*?</svg>', re.S)
@@ -217,8 +218,7 @@ def to_en_url(u):
     if not u.startswith('/') or u.startswith('//') or u.startswith('/en/') or u.startswith('/assets/') or u.startswith('/api/'):
         return u
     base = re.split(r'[?#]', u)[0]
-    if base.rstrip('/') in ('/account', '/login', '/reset', '/admin', '/offline',
-                            '/account.html', '/login.html', '/reset.html', '/admin.html'):
+    if base.rstrip('/') in ('/admin', '/admin.html'):
         return u
     return '/en' + u
 
@@ -286,6 +286,46 @@ def jsonld_tr(obj, d, missing):
     return obj
 
 
+WA_CARD = re.compile(r'السلام عليكم، أرغب في الاستفسار عن خدمة (.+?)( بالرياض)?، قرأت مقالكم بعنوان: (.+?)\.?$')
+ARTICLE_CTA_EN = True  # owner 2026-12-24: every change is Arabic and English together; False = article contact box in Arabic only
+ARTICLE_CTA = re.compile(r'[ \t]*<!-- article-cta:start[^>]*-->.*?<!-- article-cta:end -->\n?|<div class="zc">.*?</a></div></div>', re.S)
+
+
+def wa_en(v, d, missing):
+    """English WhatsApp message for an article card (Arabic text: waText in build-articles.mjs)."""
+    if not v.startswith('https://wa.me/') or '?text=' not in v:
+        return v
+    base, text = v.split('?text=', 1)
+    m = WA_CARD.match(unquote(text))
+    if not m:
+        return v
+    service, title = (html.unescape(tr(d, m.group(i), missing)) for i in (1, 3))
+    if title[-1:] not in '?!.':
+        title += '.'
+    msg = 'Hello, I would like to ask about %s%s. I read your article: %s' % (
+        service[:1].lower() + service[1:], ' in Riyadh' if m.group(2) else '', title)
+    return base + '?text=' + quote(msg, safe="!~*'()")
+
+
+def box_wa_en(s):
+    """English WhatsApp message of the contact box on service and city pages (Arabic: pageText in
+    build-articles.mjs): it names the page by its H1, without the emoji, the word company, the city list and the subtitle."""
+    m = re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S)
+    name = html.unescape(re.sub(r'<[^>]*>', '', m.group(1))).strip() if m else ''
+    name = re.sub(r'^\W+', '', name)
+    name = re.sub(r'\s+(?:company|contractor)\b', '', name, flags=re.I)
+    name = re.sub(r'\s+in Riyadh(?:,| and ).*$', '', name)
+    name = re.sub(r'\s*:(?!.* in ).*$', '', name)
+
+    def sub(m):
+        text = unquote(m.group(2))
+        if not AR.search(text):
+            return m.group(0)
+        about = 'Zainova services' if 'خدمات زينوفا' in text or not name else name
+        return m.group(1) + quote('Hello, I would like to ask about: %s.' % about, safe="!~*'()") + '"'
+    return re.sub(r'(<a class="zc-wa" href="https://wa\.me/\d+\?text=)([^"]*)"', sub, s)
+
+
 def esc_attr(s):
     return s.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
 
@@ -295,7 +335,7 @@ def rewrite_starttag(raw, tag, d, missing, ctx):
         name, q, val = m.group(1), m.group(2), m.group(3)
         lname = name.lower()
         if lname in ('href', 'src', 'poster', 'data-fallback', 'data-src', 'action', 'data-href', 'data-img'):
-            return '%s=%s%s%s' % (name, q, esc_attr(map_link(html.unescape(val))), q)
+            return '%s=%s%s%s' % (name, q, esc_attr(map_link(wa_en(html.unescape(val), d, missing))), q)
         if lname in ('srcset', 'data-srcset'):
             return '%s=%s%s%s' % (name, q, esc_attr(map_srcset(html.unescape(val))), q)
         if lname == 'content' and tag == 'meta':
@@ -307,9 +347,30 @@ def rewrite_starttag(raw, tag, d, missing, ctx):
     return re.sub(r'([a-zA-Z_:][-a-zA-Z0-9_:.]*)=(["\'])(.*?)\2', attr_sub, raw, flags=re.S)
 
 
+_EN_VIEW = None
+
+
+def en_view():
+    """{file: html} of Arabic pages whose article cards include Arabic-only articles ("langs": ["ar"] in
+    data/articles.json), rendered without them, so English pages never link to an article with no English version."""
+    global _EN_VIEW
+    if _EN_VIEW is None:
+        reg = json.load(open(os.path.join(ROOT, 'data', 'articles.json'), encoding='utf8'))
+        _EN_VIEW = {}
+        if any('en' not in a.get('langs', ['ar', 'en']) for a in reg['articles']):
+            r = subprocess.run(['node', os.path.join('.github', 'scripts', 'build-articles.mjs'), '--en-view'],
+                               cwd=ROOT, capture_output=True, encoding='utf8')
+            if r.returncode:
+                sys.exit(r.stderr)
+            _EN_VIEW = json.loads(r.stdout)
+    return _EN_VIEW
+
+
 def build_page(ar_rel, d, ctx=None):
     """Return (english_html, missing_keys)."""
-    src = open(os.path.join(ROOT, ar_rel), encoding='utf8').read()
+    src = en_view().get(ar_rel) or open(os.path.join(ROOT, ar_rel), encoding='utf8').read()
+    if not ARTICLE_CTA_EN:
+        src = ARTICLE_CTA.sub('', src)
     missing = []
     tree = Tree(src)
     out = src
@@ -321,7 +382,7 @@ def build_page(ar_rel, d, ctx=None):
             missing.append(k)
     out = attr_pass(out, d, missing)
     out = head_fixups(out, ar_rel, d, missing)
-    return out, missing
+    return box_wa_en(out), missing
 
 
 def attr_pass(src, d, missing):
@@ -347,7 +408,7 @@ def attr_pass(src, d, missing):
 SVG_TEXT = {'البحر الأحمر': 'Red Sea', 'الخليج العربي': 'Arabian Gulf', 'الرياض': 'Riyadh', 'الدمام': 'Dammam',
             'الخبر': 'Al Khobar', 'بريدة': 'Buraidah', 'المدينة المنورة': 'Madinah', 'جدة': 'Jeddah',
             'مكة المكرمة': 'Makkah', 'الطائف': 'Taif'}
-DATAENV = '20261220a'  # ?v= of assets/js/data.en.js
+DATAENV = '20261224a'  # ?v= of assets/js/data.en.js
 
 
 def head_fixups(s, ar_rel, d, missing):

@@ -10,7 +10,7 @@ Object.assign(SITE, {
 
 STATS.splice(0, STATS.length,
   { value: "60+", label: "Specialised services" },
-  { value: "9", label: "Main departments" },
+  { value: "10", label: "Main departments" },
   { value: "8", label: "Cities and regions" },
   { value: "24/7", label: "Online requests" }
 );
@@ -26,24 +26,28 @@ const _svcEn = {
     points: ["Full rough-in for new projects", "Renewal of old networks", "Pump and water-heater installation and maintenance"] },
   insulation: { title: "Waterproofing & thermal insulation", short: "Insulating roofs, wet areas and tanks to protect buildings and cut energy use.",
     points: ["Roof insulation with membranes and liquid coatings", "Ground and roof tank insulation", "Thermal insulation to reduce cooling loads"] },
+  marble: { title: "Marble & ceramic installation", short: "Marble, granite, ceramic and porcelain installation for floors, stairs, walls and kitchen worktops.",
+    points: ["Marble and granite for floors and entrances", "Stair marble, wall marble and kitchen worktops", "Ceramic and porcelain for bathrooms and kitchens"] },
   pest: { title: "Pest control & disinfection", short: "Cockroach, bed bug, termite and rodent control, home and business disinfection, and periodic spraying contracts.",
     points: ["Cockroach, bed bug and ant control", "Termite control and pre-construction soil treatment", "Rodent and reptile control and pigeon deterrents", "Home and business disinfection and periodic spraying contracts"] },
   pools: { title: "Swimming pool services", short: "Pool renovation and retiling, cleaning and maintenance, leak detection and pool shell waterproofing.",
     points: ["Renovating old pools and replacing tiles and mosaic", "Pool cleaning and pump and filter maintenance", "Finding why the pool water level drops", "Waterproofing or re-waterproofing the pool shell"] },
   moving: { title: "Furniture moving", short: "Moving for apartments, villas and offices, with packing, furniture and AC dismantling and installation, and a furniture lift.",
     points: ["Apartment and villa moves within and between cities", "Furniture packing, dismantling and assembly", "AC unit removal and reinstallation", "Furniture lift and office relocation"] },
+  renovation: { title: "Home & building renovation (Riyadh only)", short: "Renovation of homes, villas, buildings and bathrooms in Riyadh, coordinating plumbing, electrical, waterproofing, flooring and painting works.",
+    points: ["Whole-villa or phased renovation", "Buildings, entrances, corridors and apartments", "Bathrooms, from plumbing and waterproofing to tiles", "A written scope and clear handover stages"] },
   finishing: { title: "Fit-out & preventive maintenance", short: "Fit-out for offices, branches and units, plus annual maintenance contracts.",
     points: ["Office, branch and showroom fit-out", "Gypsum, flooring and decor works", "Annual contracts with scheduled visits"] }
 };
 SERVICES.forEach((s) => Object.assign(s, _svcEn[s.id] || {}));
 
 const _projEn = [
-  { title: "Full maintenance for an office complex", client: "Real estate company (example)", sector: "Offices", location: "Riyadh", desc: "Annual contract covering electrical, plumbing and painting for an 8-storey building." },
-  { title: "Villa leak detection & repair", client: "Residential villa (example)", sector: "Villas", location: "Dammam", desc: "Leak detection with equipment and no demolition, spot repair and a photo report." },
-  { title: "Retail branch electrical rough-in", client: "Retail chain (example)", sector: "Retail", location: "Qassim", desc: "Complete electrical rough-in and finishing, boards and lighting." },
-  { title: "Residential compound painting", client: "Developer (example)", sector: "Residential", location: "Riyadh", desc: "Exterior and interior painting for 6 buildings in the compound." },
-  { title: "Warehouse roof insulation", client: "Logistics company (example)", sector: "Industrial", location: "Al Khobar", desc: "Waterproofing and thermal insulation for 5,000 m² of roofs." },
-  { title: "School plumbing renewal", client: "Private schools (example)", sector: "Education", location: "Buraydah", desc: "Replacement of water and drainage networks and new sanitary fixtures." }
+  { title: "Full maintenance for office complexes", client: "Real estate company", sector: "Offices", location: "Riyadh", desc: "Annual contract covering electrical, plumbing and painting for multi-storey office buildings." },
+  { title: "Leak detection & repair for villas", client: "Residential villa", sector: "Villas", location: "Dammam", desc: "Leak detection with equipment and no demolition, spot repair and a photo report." },
+  { title: "Electrical rough-in for retail branches", client: "Retail chain", sector: "Retail", location: "Qassim", desc: "Complete electrical rough-in and finishing, boards and lighting." },
+  { title: "Painting for residential compounds", client: "Developer", sector: "Residential", location: "Riyadh", desc: "Exterior and interior painting for the buildings of residential compounds." },
+  { title: "Roof insulation for warehouses", client: "Logistics company", sector: "Industrial", location: "Al Khobar", desc: "Waterproofing and thermal insulation for large roof areas." },
+  { title: "Plumbing renewal for schools", client: "Private schools", sector: "Education", location: "Buraidah", desc: "Replacing water and drainage networks and installing new sanitary fixtures." }
 ];
 PROJECTS.forEach((p, i) => Object.assign(p, _projEn[i] || {}));
 
@@ -63,7 +67,7 @@ Object.keys(PRICING).forEach((k) => { PRICING[k].label = _priceLabelEn[k]; PRICI
 const _condEn = { new: "New / shell building", used: "Occupied building (renovation)", live: "Operating facility (after-hours work)" };
 PRICING_CONDITION.forEach((c) => { c.label = _condEn[c.id]; });
 
-const _baEn = ["Office building facade painting", "Damp and leak repair in hotel bathrooms"];
+const _baEn = ["Facade painting for office buildings", "Damp and leak repair in hotel bathrooms"];
 BEFORE_AFTER.forEach((b, i) => { b.title = _baEn[i] || b.title; });
 VISIT_SLOTS.splice(0, VISIT_SLOTS.length, "9:00 - 11:00 AM", "11:00 AM - 1:00 PM", "1:00 - 3:00 PM", "3:00 - 5:00 PM");
 

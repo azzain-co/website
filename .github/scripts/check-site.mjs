@@ -4,6 +4,8 @@
 // 3) Every internal link, image and file referenced by a page exists.
 import fs from "fs";
 import path from "path";
+import { checkHomeStyles } from "./build-home-css.mjs";
+import { checkHomeMain } from "./build-home-main.mjs";
 
 const root = process.cwd();
 const errors = [];
@@ -22,7 +24,7 @@ const robots = read("robots.txt");
 if (/^\s*Disallow:\s*\/\s*$/im.test(robots)) fail("robots.txt blocks the whole site (Disallow: /).");
 if (!/^Sitemap:\s*https:\/\/azzain\.co\/sitemap\.xml\s*$/im.test(robots)) fail("robots.txt lost its Sitemap line.");
 
-const PRIVATE_NOINDEX = new Set(["account.html", "admin.html", "login.html", "offline.html", "reset.html"]);
+const PRIVATE_NOINDEX = new Set(["account.html", "admin.html", "login.html", "offline.html", "reset.html", "en/account.html", "en/login.html", "en/offline.html", "en/reset.html"]);
 const walk = (dir) => fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((e) => {
   const rel = dir ? `${dir}/${e.name}` : e.name;
   if (e.isDirectory()) return [".git", ".github", "node_modules", "api", "_private"].includes(e.name) ? [] : walk(rel);
@@ -40,7 +42,7 @@ const resolve = (u) => {
   const art = u.match(/^(en\/)?articles(?:\/([a-z-]+))?\/?$/);
   if (art) return [`${art[1] || ""}pages/articles/${art[2] || "index"}.html`];
   if (u === "" || u.endsWith("/")) return [u + "index.html"];
-  const m = u.match(/^(en\/)?services\/(water-leak-detection|insulation|plumbing|marble-ceramic|electrical|pools|pest-control|furniture-moving|painting)(?:\/([a-z-]+))?\/?$/);
+  const m = u.match(/^(en\/)?services\/(water-leak-detection|insulation|plumbing|marble-ceramic|electrical|pools|pest-control|furniture-moving|painting|renovation)(?:\/([a-z-]+))?\/?$/);
   if (m) return [`${m[1] || ""}pages/${m[2]}/${m[3] || "index"}.html`];
   if (/^(en\/)?services\.html$/.test(u) || /^leak-detection-[a-z]+(\.html)?$/.test(u)) return null; // 301 redirects in .htaccess
   if (/^(en\/)?[a-z0-9-]+$/.test(u)) return [`${u}.html`];
@@ -78,6 +80,21 @@ for (const p of pages) {
     if (r && !exists(r[0])) fail(`${p} links to a missing file: ${ref}`);
   }
 }
+
+// ---- every page loads the same ?v= of an asset. Assets are cached for a year, so a page left on
+// an old ?v= keeps running the old file for returning visitors after the file changes.
+const seen = new Map();
+for (const f of fs.readdirSync(root, { recursive: true }).map(String).filter((x) => x.endsWith(".html") && !x.includes("node_modules"))) {
+  for (const m of fs.readFileSync(path.join(root, f), "utf8").matchAll(/assets\/((?:js|css)\/[\w.-]+)\?v=(\w+)/g)) {
+    if (!seen.has(m[1])) seen.set(m[1], new Map());
+    if (!seen.get(m[1]).has(m[2])) seen.get(m[1]).set(m[2], f);
+  }
+}
+for (const [asset, v] of seen) if (v.size > 1) fail(`${asset}: different ?v= between pages (${[...v].map(([n, f]) => `${n} in ${f}`).join(", ")})`);
+
+// ---- 4) the inline homepage stylesheet must match the shared source
+for (const issue of checkHomeStyles()) fail(issue);
+for (const issue of checkHomeMain()) fail(issue);
 
 if (errors.length) {
   console.error(`✗ ${errors.length} problem(s):\n- ` + errors.join("\n- "));

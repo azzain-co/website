@@ -43,7 +43,11 @@
     const pick = (r, k) => (EN && r[k + "_en"]) || r[k] || "";
     const quote = '<svg class="t-q" viewBox="0 0 32 32" aria-hidden="true"><path d="M13 7C7.5 8.6 4 13 4 18.5V25h9v-9H8.3c.4-3.3 2.4-5.6 5.7-6.6zm15 0c-5.5 1.6-9 6-9 11.5V25h9v-9h-4.7c.4-3.3 2.4-5.6 5.7-6.6z" fill="currentColor"/></svg>';
     const pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
-    const btn = `<button type="button" class="btn" data-review-open>${T("شاركنا تقييمك", "Share your review")}</button>`;
+    /* الرابط الرسمي لكتابة تقييم على ملف زينوفا في Google (من «طلب مراجعات»). بيظهر لكل الزوار من غير أي شرط على عدد النجوم. */
+    const GOOGLE_REVIEW = "https://g.page/r/CV3gPxc5YDrwEBM/review";
+    const gIcon = '<span class="g-ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8c-.5 2.8-2.1 5.1-4.4 6.7v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.2z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.3l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.9-12.3-9.1H4.3v5.7C8 41.1 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.7 28.2c-.4-1.3-.7-2.7-.7-4.2s.3-2.9.7-4.2v-5.7H4.3C2.8 17.1 2 20.4 2 24s.8 6.9 2.3 9.9l7.4-5.7z"/><path fill="#EA4335" d="M24 10.7c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3C34.9 4.2 29.9 2 24 2 15.4 2 8 6.9 4.3 14.1l7.4 5.7c1.7-5.2 6.6-9.1 12.3-9.1z"/></svg></span>';
+    const gBtn = `<a class="btn g-btn" href="${GOOGLE_REVIEW}" target="_blank" rel="noopener">${gIcon}${T("قيّمنا على Google", "Rate us on Google")}</a>`;
+    const btn = `<div class="rv-actions">${gBtn}<button type="button" class="btn btn-ghost" data-review-open>${T("شاركنا تقييمك في الموقع", "Share your review on this site")}</button></div>`;
     const card = (r) => `
       <article class="t-card">
         ${quote}
@@ -60,7 +64,7 @@
     const render = (list) => {
       rv.innerHTML = list.length
         ? `<div class="t-grid">${list.map(card).join("")}</div><div class="t-cta">${btn}</div>`
-        : `<div class="rv-empty card"><h3>${T("رأيك يهمنا", "Your feedback matters")}</h3><p>${T("تعاملت معنا؟ شاركنا تجربتك، ونراجع التقييمات قبل نشرها.", "Worked with us? Share your experience. We review every submission before publishing it.")}</p>${btn}</div>`;
+        : `<div class="rv-empty card"><h3>${T("رأيك يهمنا", "Your feedback matters")}</h3><p>${T("تعاملت معنا؟ اكتب تقييمك مباشرة على Google، أو شاركنا تجربتك هنا في الموقع ونراجعها قبل نشرها.", "Worked with us? Write your review directly on Google, or share your experience here on the site. We review site submissions before publishing them.")}</p>${btn}</div>`;
     };
     render(REVIEWS);
 
@@ -114,7 +118,8 @@
           const b = f.querySelector("[type=submit]"); b.disabled = true;
           const r = await API.call("reviews.php?a=create", { ...d, stars: Number(d.stars), ...(invite ? { invite } : {}) });
           b.disabled = false;
-          if (r.ok) { invite = ""; f.reset(); f.hidden = true; f.style.display = "none"; const ok = dlg.querySelector(".muted"); ok.hidden = false; ok.className = "rv-done"; ok.textContent = T("جارٍ نشر تقييمك، ونحن ممتنون لك جدًا على تجربتك معنا.", "Your review is being published. Thank you so much for sharing your experience with us."); }
+          if (r.ok) { invite = ""; f.reset(); f.hidden = true; f.style.display = "none"; const ok = dlg.querySelector(".muted"); ok.hidden = false; ok.className = "rv-done"; ok.textContent = T("جارٍ نشر تقييمك، ونحن ممتنون لك جدًا على تجربتك معنا.", "Your review is being published. Thank you so much for sharing your experience with us."); 
+            ok.insertAdjacentHTML("afterend", `<div class="rv-more"><p>${T("ويمكنك أيضًا كتابة تجربتك على Google.", "You can also write about your experience on Google.")}</p>${gBtn}</div>`); }
           else { msg.className = "form-msg err"; msg.textContent = typeof apiError === "function" ? apiError(r) : T("حصل خطأ، حاول مرة أخرى.", "Something went wrong, please try again."); }
         });
       }

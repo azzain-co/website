@@ -50,7 +50,7 @@ const PHOTOS = {
 /* شريط الأرقام: من محتوى الموقع نفسه (الخدمات والأقسام والمدن). أعداد العملاء أو المشاريع تتضاف لما يبقى لها إثبات */
 const STATS = [
   { value: "+60", label: "خدمة متخصصة" },
-  { value: "9", label: "أقسام رئيسية" },
+  { value: "10", label: "أقسام رئيسية" },
   { value: "8", label: "مدن ومناطق" },
   { value: "24/7", label: "استقبال الطلبات" }
 ];
@@ -76,12 +76,18 @@ const SERVICES = [
   { id: "pools", icon: "🏊", title: "خدمات المسابح", hub: "services/pools", img: "assets/img/hero/pool-insulation-hero-tablet.webp", fallback: "assets/img/services/insulation.svg",
     short: "ترميم المسابح وتجديد بلاطها، وصيانتها وتنظيفها، وكشف تسرباتها وعزل الحوض.",
     points: ["ترميم المسابح القديمة وتغيير البلاط والموزاييك", "تنظيف المسابح وصيانة المضخات والفلاتر", "كشف أسباب نقص منسوب الماء في المسبح", "عزل حوض المسبح أو إعادة عزله"] },
+  { id: "marble", icon: "🪨", title: "تركيب الرخام والسيراميك", hub: "services/marble-ceramic", img: "assets/img/marble/ceramic-floor-tile-installation-768.webp", fallback: "assets/img/services/finishing.svg",
+    short: "تركيب الرخام والجرانيت والسيراميك والبورسلين للأرضيات والدرج والجدران ورخام المطابخ.",
+    points: ["رخام وجرانيت الأرضيات والمداخل", "رخام الدرج والجدران ورخام المطابخ", "تركيب السيراميك والبورسلين للحمامات والمطابخ"] },
   { id: "pest", icon: "🪳", title: "مكافحة الحشرات والتعقيم", hub: "services/pest-control", img: "assets/img/hero/pest-control-hero-tablet.webp", fallback: "assets/img/services/finishing.svg",
     short: "مكافحة الصراصير وبق الفراش والنمل الأبيض والقوارض، وتعقيم المنازل والمنشآت، وعقود رش دوري.",
     points: ["مكافحة الصراصير وبق الفراش والنمل", "مكافحة النمل الأبيض ورش الدفان قبل البناء", "مكافحة القوارض والزواحف وتركيب طارد الحمام", "تعقيم المنازل والمنشآت وعقود الرش الدوري"] },
   { id: "moving", icon: "🚚", title: "نقل العفش والأثاث", hub: "services/furniture-moving", img: "assets/img/hero/furniture-moving-hero-tablet.webp", fallback: "assets/img/services/finishing.svg",
     short: "نقل عفش الشقق والفلل والمكاتب، مع التغليف وفك وتركيب الأثاث والمكيفات، وونش رفع الأثاث.",
     points: ["نقل عفش الشقق والفلل داخل المدينة وبين المدن", "تغليف الأثاث وفك وتركيبه", "فك وتركيب المكيفات عند النقل", "ونش رفع الأثاث ونقل المكاتب والشركات"] },
+  { id: "renovation", icon: "🏠", title: "ترميم المنازل والمباني (الرياض فقط)", hub: "services/renovation", img: "assets/img/marble/ceramic-floor-tile-installation-768.webp", fallback: "assets/img/services/finishing.svg",
+    short: "ترميم المنازل والفلل والعمائر والحمامات في الرياض، بتنسيق السباكة والكهرباء والعزل والأرضيات والدهانات.",
+    points: ["ترميم الفلل كاملة أو على مراحل", "ترميم العمائر والمداخل والممرات والشقق", "ترميم الحمامات من السباكة والعزل حتى البلاط", "نطاق عمل مكتوب ومراحل استلام واضحة"] },
   { id: "finishing", icon: "🏢", title: "التشطيبات والصيانة الدورية", img: PHOTOS.finishing.src, fallback: "assets/img/services/finishing.svg",
     short: "تشطيب المكاتب والفروع والوحدات، وعقود صيانة سنوية للمنشآت.",
     points: ["تشطيب مكاتب وفروع ومعارض تجارية", "جبس وأرضيات وأعمال ديكور", "عقود صيانة سنوية بزيارات مجدولة"] }
@@ -90,12 +96,12 @@ const SERVICES = [
 /* المشروعات (معرض الأعمال): بدّل الصور بصور شغلك الحقيقي بنفس الاسم أو غيّر المسار
    category لازم تكون واحدة من ids الخدمات فوق */
 const PROJECTS = [
-  { title: "صيانة شاملة لمجمع إداري", client: "شركة عقارية (مثال)", sector: "مكاتب إدارية", category: "finishing",  year: 2025, location: "الرياض", img: PHOTOS.p1.src, fallback: "assets/img/projects/p1.svg", desc: "عقد صيانة سنوي يشمل الكهرباء والسباكة والدهانات لمبنى من 8 أدوار." },
-  { title: "كشف وعلاج تسربات فلل",      client: "فيلا سكنية (مثال)",   sector: "فلل",         category: "leaks",      year: 2025, location: "الدمام", img: "assets/img/projects/villa-leak-detection-800.webp?v=20261209b", srcset: "assets/img/projects/villa-leak-detection-480.webp?v=20261209b 480w, assets/img/projects/villa-leak-detection-800.webp?v=20261209b 800w", fallback: "assets/img/projects/p2.svg", desc: "كشف التسربات بالأجهزة دون تكسير، وإصلاح موضعي مع تقرير مصور." },
-  { title: "تأسيس كهرباء فرع تجاري",     client: "سلسلة متاجر (مثال)",  sector: "تجزئة",        category: "electrical", year: 2024, location: "القصيم", img: PHOTOS.p3.src, fallback: "assets/img/projects/p3.svg", desc: "تأسيس وتشطيب كامل للشبكة الكهربائية واللوحات والإنارة." },
-  { title: "دهانات مجمع سكني",           client: "شركة تطوير (مثال)",   sector: "سكني",          category: "painting",   year: 2024, location: "الرياض", img: PHOTOS.p4.src, fallback: "assets/img/projects/p4.svg", desc: "دهانات خارجية وداخلية لـ 6 عمائر داخل المجمع." },
-  { title: "عزل أسطح مستودعات",          client: "شركة لوجستية (مثال)", sector: "صناعي",          category: "insulation", year: 2024, location: "الخبر",   img: PHOTOS.p5.src, fallback: "assets/img/projects/p5.svg", desc: "عزل مائي وحراري لمساحة 5,000 م² من الأسطح." },
-  { title: "تجديد شبكة سباكة مدرسة",      client: "مدارس أهلية (مثال)",  sector: "تعليم",          category: "plumbing",   year: 2023, location: "بريدة", img: PHOTOS.p6.src, fallback: "assets/img/projects/p6.svg", desc: "استبدال شبكة المياه والصرف وتركيب أدوات صحية جديدة." }
+  { title: "صيانة شاملة للمجمعات الإدارية", client: "شركة عقارية", sector: "مكاتب إدارية", category: "finishing",  year: 2025, location: "الرياض", img: PHOTOS.p1.src, fallback: "assets/img/projects/p1.svg", desc: "عقد صيانة سنوي يشمل الكهرباء والسباكة والدهانات للمباني الإدارية متعددة الأدوار." },
+  { title: "كشف وعلاج تسربات الفلل",      client: "فيلا سكنية",   sector: "فلل",         category: "leaks",      year: 2025, location: "الدمام", img: "assets/img/projects/villa-leak-detection-800.webp?v=20261209b", srcset: "assets/img/projects/villa-leak-detection-480.webp?v=20261209b 480w, assets/img/projects/villa-leak-detection-800.webp?v=20261209b 800w", fallback: "assets/img/projects/p2.svg", desc: "كشف التسربات بالأجهزة دون تكسير، وإصلاح موضعي مع تقرير مصور." },
+  { title: "تأسيس كهرباء الفروع التجارية",     client: "سلسلة متاجر",  sector: "تجزئة",        category: "electrical", year: 2024, location: "القصيم", img: PHOTOS.p3.src, fallback: "assets/img/projects/p3.svg", desc: "تأسيس وتشطيب كامل للشبكة الكهربائية واللوحات والإنارة." },
+  { title: "دهانات المجمعات السكنية",           client: "شركة تطوير",   sector: "سكني",          category: "painting",   year: 2024, location: "الرياض", img: PHOTOS.p4.src, fallback: "assets/img/projects/p4.svg", desc: "دهانات خارجية وداخلية لعمائر المجمعات السكنية." },
+  { title: "عزل أسطح المستودعات",          client: "شركة لوجستية", sector: "صناعي",          category: "insulation", year: 2024, location: "الخبر",   img: PHOTOS.p5.src, fallback: "assets/img/projects/p5.svg", desc: "عزل مائي وحراري للأسطح ذات المساحات الكبيرة." },
+  { title: "تجديد شبكات سباكة المدارس",      client: "مدارس أهلية",  sector: "تعليم",          category: "plumbing",   year: 2023, location: "بريدة", img: PHOTOS.p6.src, fallback: "assets/img/projects/p6.svg", desc: "استبدال شبكات المياه والصرف وتركيب أدوات صحية جديدة." }
 ];
 
 /* القطاعات اللي بنخدمها */
@@ -137,8 +143,8 @@ const PRICING_CONDITION = [
 /* ===== معرض قبل وبعد =====
    حط صورتين بنفس المقاس لكل مشروع */
 const BEFORE_AFTER = [
-  { title: "دهانات واجهة مبنى إداري", before: PHOTOS.b1.src, after: PHOTOS.a1.src, beforeFallback: "assets/img/before-after/1-before.svg", afterFallback: "assets/img/before-after/1-after.svg" },
-  { title: "علاج رطوبة وتسرب في حمامات فندق", before: PHOTOS.b2.src, after: PHOTOS.a2.src, beforeFallback: "assets/img/before-after/2-before.svg", afterFallback: "assets/img/before-after/2-after.svg" }
+  { title: "دهانات واجهات المباني الإدارية", before: PHOTOS.b1.src, after: PHOTOS.a1.src, beforeFallback: "assets/img/before-after/1-before.svg", afterFallback: "assets/img/before-after/1-after.svg" },
+  { title: "علاج الرطوبة والتسرب في حمامات الفنادق", before: PHOTOS.b2.src, after: PHOTOS.a2.src, beforeFallback: "assets/img/before-after/2-before.svg", afterFallback: "assets/img/before-after/2-after.svg" }
 ];
 
 /* ===== حجز زيارة معاينة ===== */

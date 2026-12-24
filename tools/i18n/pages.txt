@@ -44,6 +44,10 @@ pages/articles/roof-waterproofing-inspection-and-acceptance.html
 pages/articles/tiled-roof-waterproofing-without-demolition.html
 pages/articles/top-floor-heat-roof-insulation-riyadh.html
 pages/articles/water-tank-lining-peeling-riyadh.html
+pages/articles/old-house-renovation-steps.html
+pages/articles/partial-or-full-renovation.html
+pages/articles/choose-renovation-contractor-riyadh.html
+pages/articles/dangerous-wall-cracks.html
 pages/electrical/ac-wiring.html
 pages/electrical/cctv-installation.html
 pages/electrical/ev-charger-installation.html
@@ -115,6 +119,10 @@ pages/plumbing/water-tank-installation.html
 pages/pools/index.html
 pages/pools/maintenance.html
 pages/pools/renovation.html
+pages/renovation/bathrooms.html
+pages/renovation/buildings.html
+pages/renovation/index.html
+pages/renovation/villas.html
 pages/water-leak-detection/bathrooms-kitchens.html
 pages/water-leak-detection/dammam.html
 pages/water-leak-detection/dampness.html
@@ -134,3 +142,7 @@ pages/water-leak-detection/under-tiles.html
 pages/water-leak-detection/villas.html
 pages/water-leak-detection/water-bill.html
 pages/water-leak-detection/waterproofing.html
+login.html
+account.html
+reset.html
+offline.html
