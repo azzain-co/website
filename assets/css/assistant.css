@@ -1,5 +1,5 @@
 /* Zainova chatbot. Loaded only when the visitor opens it. */
-.zvb{position:fixed;inset-inline-start:20px;bottom:20px;z-index:60;width:min(390px,calc(100vw - 24px));height:min(620px,calc(100dvh - 40px));display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:#fbfaf6;color:#143a31;box-shadow:0 18px 50px rgba(6,38,31,.35);font:400 1rem/1.7 Cairo,Tahoma,sans-serif;text-align:start}
+.zvb{position:fixed;inset-inline-start:20px;bottom:20px;z-index:60;width:min(390px,calc(100vw - 24px));height:min(740px,calc(100dvh - 40px));display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:#fbfaf6;color:#143a31;box-shadow:0 18px 50px rgba(6,38,31,.35);font:400 1rem/1.7 Cairo,Tahoma,sans-serif;text-align:start}
 .zvb[hidden]{display:none}
 .zvb *{box-sizing:border-box}
 .zvb-top{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(180deg,#f6dc98,#cda557);color:#0b2e25}
@@ -20,6 +20,12 @@
 .zvb-safe p{margin:0}
 .zvb-chips{display:flex;flex-wrap:wrap;gap:8px}
 .zvb-chips button,.zvb-go{min-height:44px;padding:6px 14px;border:1px solid #cda557;border-radius:999px;background:#fff;color:#0b382f;font:600 .94rem/1.5 Cairo, Tahoma, sans-serif;cursor:pointer;text-align:start}
+.zvb-menu{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.zvb-menu p{grid-column:1/-1;margin:2px 0 0;font-weight:700;color:#0b382f;line-height:1.5}
+.zvb-menu button{padding:6px 10px;border-radius:12px;background:#fdf6e4;text-align:center}
+.zvb-menu .zvb-eg{background:#fff;font-size:.88rem;line-height:1.4}
+.zvb-menu .zvb-eg:last-child{grid-column:1/-1}
+.zvb-log:has(.zvb-menu) .zvb-m:first-child{max-width:100%}
 .zvb-call{align-self:stretch;padding:8px;border:1px solid #cda557;border-radius:12px;background:#fff;text-align:center}
 .zvb-call span{display:block;padding:4px;border-radius:10px;background:#f6f0e3;color:#0b382f;font-size:1.25rem;font-weight:700;direction:ltr}
 .zvb-call div{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
@@ -33,4 +39,4 @@
 .zvb :focus-visible{outline:3px solid #0b382f;outline-offset:2px}
 .zvb .zvb-hp{position:absolute;inset-inline-start:-9999px}
 /* phones: the call / WhatsApp / booking bar at the bottom stays visible under the chat */
-@media (max-width:760px){.zvb{inset-inline:8px;width:auto;bottom:calc(76px + env(safe-area-inset-bottom));height:min(600px,calc(100dvh - 92px - env(safe-area-inset-bottom)))}}
+@media (max-width:760px){.zvb{inset-inline:8px;width:auto;bottom:calc(76px + env(safe-area-inset-bottom));height:min(760px,calc(100dvh - 92px - env(safe-area-inset-bottom)))}}
