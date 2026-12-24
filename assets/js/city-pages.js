@@ -92,32 +92,32 @@ const CITY_PAGES = [
  },
  {
   "href": "maintenance-contracts-riyadh",
-  "service": "عقود الصيانة السنوية للمنشآت",
+  "service": "صيانة المنازل",
   "city": "الرياض"
  },
  {
   "href": "maintenance-contracts-dammam",
-  "service": "عقود الصيانة السنوية للمنشآت",
+  "service": "صيانة المنازل",
   "city": "الدمام"
  },
  {
   "href": "maintenance-contracts-qassim",
-  "service": "عقود الصيانة السنوية للمنشآت",
+  "service": "صيانة المنازل",
   "city": "القصيم"
  },
  {
   "href": "maintenance-contracts-makkah",
-  "service": "عقود الصيانة السنوية للمنشآت",
+  "service": "صيانة المنازل",
   "city": "مكة المكرمة"
  },
  {
   "href": "maintenance-contracts-jeddah",
-  "service": "عقود الصيانة السنوية للمنشآت",
+  "service": "صيانة المنازل",
   "city": "جدة"
  },
  {
   "href": "maintenance-contracts-taif",
-  "service": "عقود الصيانة السنوية للمنشآت",
+  "service": "صيانة المنازل",
   "city": "الطائف"
  }
 ];
