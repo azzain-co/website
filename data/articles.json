@@ -94,9 +94,10 @@
     "water-leak-detection/water-bill": { "file": "pages/water-leak-detection/water-bill.html", "name": "فحص أسباب ارتفاع فاتورة المياه" },
     "water-leak-detection/no-demolition": { "file": "pages/water-leak-detection/no-demolition.html", "name": "كشف التسربات بدون تكسير" },
     "water-leak-detection/under-tiles": { "file": "pages/water-leak-detection/under-tiles.html", "name": "كشف التسربات تحت البلاط" },
-    "water-leak-detection/pipes-walls": { "file": "pages/water-leak-detection/pipes-walls.html", "name": "كشف تسربات المواسير والجدران" },
+    "water-leak-detection/pipes-walls": { "file": "pages/water-leak-detection/pipes-walls.html", "name": "كشف تسربات المواسير والجدران", "limit": 6, "focus": ["water-leak-detection/pipes-walls"], "all": { "href": "articles#cat-water-leak-detection", "label": "كل مقالات كشف التسربات" } },
     "water-leak-detection/repair": { "file": "pages/water-leak-detection/repair.html", "name": "إصلاح تسربات المياه" },
     "water-leak-detection/dampness": { "file": "pages/water-leak-detection/dampness.html", "name": "معالجة الرطوبة" },
+    "water-leak-detection/villas": { "file": "pages/water-leak-detection/villas.html", "name": "كشف تسربات الفلل والمنازل" },
     "water-leak-detection/tanks": { "file": "pages/water-leak-detection/tanks.html", "name": "كشف تسربات الخزانات" },
     "renovation": { "file": "pages/renovation/index.html", "name": "ترميم المنازل" },
     "renovation/villas": { "file": "pages/renovation/villas.html", "name": "ترميم الفلل" },
@@ -108,6 +109,48 @@
     "water-leak-detection": { "riyadh": "water-leak-detection/riyadh", "dammam": "water-leak-detection/dammam" }
   },
   "articles": [
+    {
+      "slug": "water-pump-cycling-no-use",
+      "title": "مضخة المياه تعمل دون استخدام: تسرب أم خلل بالمنظومة؟",
+      "excerpt": "تكرار تشغيل المضخة قد يدل على فقد الضغط، لكنه لا يثبت وحده وجود كسر في الشبكة.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/villas",
+      "related": ["water-leak-detection/pipes-walls"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/leak/water-pump-cycling-illustration",
+        "widths": [480, 800, 1200],
+        "width": 480,
+        "height": 270,
+        "alt": "فحص منظومة ضغط المياه ومضخة المنزل",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "kitchen-sink-leak-supply-or-drain",
+      "title": "تسرب تحت حوض المطبخ: التغذية أم الصرف؟",
+      "excerpt": "توقيت ظهور البلل يساعد على تحديد الجهة التي تحتاج الفحص ويحمي الخزانة والتشطيب.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/bathrooms-kitchens",
+      "related": [],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/leak/kitchen-sink-cabinet-leak-illustration",
+        "widths": [480, 800, 1200],
+        "width": 480,
+        "height": 270,
+        "alt": "فحص وصلات المياه والصرف تحت حوض المطبخ",
+        "version": "20261224a"
+      }
+    },
     {
       "slug": "water-tank-overflow-float-valve",
       "title": "فيضان خزان المياه وتعطل العوامة: كيف تشخص السبب؟",
