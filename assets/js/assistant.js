@@ -2,22 +2,22 @@
 "use strict";
 window.ZvChat = (() => {
   const T = {
-    ar: { name: "مساعد زينوفا", sub: "شات بوت يجيب من بيانات زينوفا", close: "إغلاق", input: "اكتب مشكلتك أو سؤالك", send: "إرسال", wait: "يكتب الآن…",
-      hello: "أهلًا بك. اكتب مشكلتك بكلماتك، وسأساعدك على فهم السبب المحتمل والخدمة المناسبة.",
+    ar: { name: "زين", sub: "مساعد زينوفا الآلي، وليس موظفًا", close: "إغلاق", input: "اكتب مشكلتك أو سؤالك", send: "إرسال", wait: "يكتب الآن…",
+      hello: "أهلًا بك، أنا زين، مساعد زينوفا الآلي. اكتب مشكلتك بكلماتك، وسأساعدك على فهم السبب المحتمل والخدمة المناسبة.",
       chips: ["الفاتورة عالية والعداد يتحرك", "السقف يخر بعد المطر", "القاطع يفصل كل شوي"],
       note: "إجابات آلية قد تخطئ، والمعاينة هي التي تؤكد السبب. يعالج {e} سؤالك لتوليد الإجابة، فلا تكتب اسمك أو رقمك أو عنوانك.",
       unsure: "لا أملك معلومة مؤكدة عن هذا، ولا أريد أن أخمّن. تواصل مع فريقنا وسيجيبك.", off: "أستطيع المساعدة في خدمات زينوفا فقط، مثل التسربات والعزل والسباكة والكهرباء والترميم.",
       busy: "المساعد مشغول الآن. تواصل معنا مباشرة وسنساعدك.", limit: "وصلت إلى الحد المسموح من الأسئلة الآن. تواصل معنا مباشرة وسنساعدك.",
       ready: "هذه معلومات من بياناتنا قد تفيدك:", care: "إذا كان هناك رائحة غاز أو ماء قرب الكهرباء أو شرر، فابتعد عن المكان أولًا.", go: "لا يوجد خطر، أكمل سؤالي", more: "اقرأ المزيد: ", wa: "واتساب الآن", tel: "اتصال مباشر",
-      msg: "السلام عليكم، سألت مساعد زينوفا في الموقع عن: ", plain: "السلام عليكم، أرغب في الاستفسار عن خدمات زينوفا." },
-    en: { name: "Zainova assistant", sub: "A chatbot that answers from Zainova's data", close: "Close", input: "Describe your problem or question", send: "Send", wait: "Typing…",
-      hello: "Welcome. Describe the problem in your own words and I will help you understand the likely cause and the right service.",
+      msg: "السلام عليكم، سألت زين، المساعد الآلي في موقعكم، عن: ", plain: "السلام عليكم، أرغب في الاستفسار عن خدمات زينوفا." },
+    en: { name: "Zain", sub: "Zainova's automated assistant, not a person", close: "Close", input: "Describe your problem or question", send: "Send", wait: "Typing…",
+      hello: "Welcome, I am Zain, Zainova's automated assistant. Describe the problem in your own words and I will help you understand the likely cause and the right service.",
       chips: ["High bill and the meter keeps moving", "Ceiling leaks after rain", "The breaker keeps tripping"],
       note: "Automated answers can be wrong; only an inspection confirms the cause. {e} processes your question to write the answer, so do not type your name, number or address.",
       unsure: "I have no confirmed information on this and do not want to guess. Contact our team and they will answer you.", off: "I can only help with Zainova's services, such as leaks, insulation, plumbing, electrical work and renovation.",
       busy: "The assistant is busy right now. Contact us directly and we will help.", limit: "You have reached the question limit for now. Contact us directly and we will help.",
       ready: "This information from our data may help:", care: "If you smell gas, or see sparks or water near electricity, move away first.", go: "There is no danger, continue", more: "Read more: ", wa: "WhatsApp now", tel: "Call now",
-      msg: "Hello, I asked the Zainova assistant on the website about: ", plain: "Hello, I would like to ask about Zainova's services." } };
+      msg: "Hello, I asked Zain, the automated assistant on your website, about: ", plain: "Hello, I would like to ask about Zainova's services." } };
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 
   /* o: { engine, lang, rules, ask(q, history) -> {status, answer, links, danger, why}, phone, phoneText, wa } */
@@ -26,7 +26,7 @@ window.ZvChat = (() => {
     let busy = false;
     const box = el("section", "zvb"); box.dir = en ? "ltr" : "rtl"; box.lang = en ? "en" : "ar"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", t.name);
     const top = el("div", "zvb-top"), name = el("strong", "", t.name), x = el("button", "", "×");
-    name.append(el("small", "", t.sub)); x.type = "button"; x.setAttribute("aria-label", t.close); top.append(name, x);
+    name.append(el("small", "", t.sub)); if (o.face) { const pic = new Image(46, 46); pic.alt = ""; pic.src = o.face; top.append(pic); } x.type = "button"; x.setAttribute("aria-label", t.close); top.append(name, x);
     const log = el("div", "zvb-log"); log.setAttribute("role", "log"); log.setAttribute("aria-live", "polite"); log.tabIndex = 0;
     const form = el("form"), input = el("textarea"), send = el("button", "", t.send), hp = el("input", "zvb-hp");
     input.id = "zvb-q"; input.maxLength = 400; input.rows = 1; input.placeholder = t.input; input.setAttribute("aria-label", t.input); input.enterKeyHint = "send";
