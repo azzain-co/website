@@ -788,7 +788,7 @@ document.addEventListener("click", (e) => { if (e.target.closest(".dd-btn")) unE
    - العنوان بيتبعت من غير باقي الرابط (?review= و?token= فيهم رموز خاصة)، ومفيش أي بيانات عملاء.
    - ملف جوجل بيتحمّل بعد أول تفاعل أو بعد 4 ثواني من اكتمال الصفحة، علشان السرعة */
 (function () {
-  const GA_ID = "";
+  const GA_ID = "G-KGBRGFSPFH";
   if (!GA_ID || !/^(www\.)?azzain\.co$/.test(location.hostname) || /^(account|admin|track)$/.test(document.body.dataset.page || "")) return;
   const clean = (u) => {
     try {
