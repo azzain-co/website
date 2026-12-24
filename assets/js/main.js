@@ -785,24 +785,23 @@ document.addEventListener("click", (e) => { if (e.target.closest(".dd-btn")) unE
 })();
 /* GA4: زيارات الصفحات + أحداث المقالات (docs/ARTICLE-SEO-STANDARD.md بند 20).
    - على الموقع الحقيقي بس، ومش بيشتغل في صفحات الحساب والإدارة والتتبع.
-   - العنوان بيتبعت من غير باقي الرابط (?review= و?token= فيهم رموز خاصة)، ومفيش أي بيانات عملاء.
+   - مفيش أي بيانات عملاء ولا روابط فيها رموز خاصة بتتبعت.
    - ملف جوجل بيتحمّل بعد أول تفاعل أو بعد 4 ثواني من اكتمال الصفحة، علشان السرعة */
 (function () {
   const GA_ID = "G-KGBRGFSPFH";
   if (!GA_ID || !/^(www\.)?azzain\.co$/.test(location.hostname) || /^(account|admin|track)$/.test(document.body.dataset.page || "")) return;
-  const clean = (u) => {
+  /* رابط فيه رمز خاص (زي /?review=) = مفيش تتبع في الصفحة دي ولا في اللي بعدها مباشرة: ملف جوجل بيبعت الرابط كامل
+     وعنوان الصفحة السابقة أول ما يتحمّل، ومش بيلتزم بـ page_location اللي بنحدده (اتأكدنا على الموقع 2026-12-24) */
+  const secret = (u) => {
     try {
-      const x = new URL(u), keep = new URLSearchParams();
-      if (x.hostname !== location.hostname) return u;
-      x.searchParams.forEach((v, k) => { if (/^(utm_\w+|gclid|gbraid|wbraid)$/.test(k)) keep.set(k, v); });
-      const q = keep.toString();
-      return x.origin + x.pathname + (q ? "?" + q : "");
-    } catch (e) { return ""; }
+      const x = new URL(u);
+      return x.hostname === location.hostname && [...x.searchParams].some(([k, v]) => /^(review|token|setup|verify|code|key|t)$/i.test(k) || /[a-f0-9]{24}/i.test(v));
+    } catch (e) { return false; }
   };
+  if (secret(location.href) || secret(document.referrer)) return;
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   gtag("js", new Date());
-  gtag("set", { page_location: clean(location.href), page_referrer: clean(document.referrer) });
   gtag("config", GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
 
   let loaded = false;
