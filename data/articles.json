@@ -69,7 +69,11 @@
     "insulation/rock-wool": { "file": "pages/insulation/rock-wool.html", "name": "العزل بالصوف الصخري" },
     "water-leak-detection/bathrooms-kitchens": { "file": "pages/water-leak-detection/bathrooms-kitchens.html", "name": "كشف تسربات الحمامات والمطابخ" },
     "water-leak-detection/dampness": { "file": "pages/water-leak-detection/dampness.html", "name": "معالجة الرطوبة" },
-    "water-leak-detection/tanks": { "file": "pages/water-leak-detection/tanks.html", "name": "كشف تسربات الخزانات" }
+    "water-leak-detection/tanks": { "file": "pages/water-leak-detection/tanks.html", "name": "كشف تسربات الخزانات" },
+    "renovation": { "file": "pages/renovation/index.html", "name": "ترميم المنازل" },
+    "renovation/villas": { "file": "pages/renovation/villas.html", "name": "ترميم الفلل" },
+    "renovation/buildings": { "file": "pages/renovation/buildings.html", "name": "ترميم المباني" },
+    "renovation/bathrooms": { "file": "pages/renovation/bathrooms.html", "name": "ترميم الحمامات" }
   },
   "cityPages": {
     "insulation": { "riyadh": "insulation/riyadh", "dammam": "insulation/dammam" }
@@ -145,7 +149,7 @@
       "category": "insulation",
       "hub": "insulation",
       "primary": "insulation/foundations-basements",
-      "related": ["insulation/waterproofing", "insulation/cementitious", "water-leak-detection/dampness"],
+      "related": ["insulation/waterproofing", "insulation/cementitious", "water-leak-detection/dampness", "renovation/buildings"],
       "cities": ["riyadh", "dammam"],
       "featured": false,
       "published": "2026-12-23",
@@ -334,11 +338,11 @@
       "category": "insulation",
       "hub": "insulation",
       "primary": "insulation/bathrooms-kitchens",
-      "related": ["water-leak-detection/bathrooms-kitchens", "water-leak-detection/dampness", "insulation/waterproofing"],
+      "related": ["water-leak-detection/bathrooms-kitchens", "water-leak-detection/dampness", "insulation/waterproofing", "renovation/bathrooms"],
       "cities": ["riyadh"],
       "featured": false,
       "published": "2026-12-21",
-      "updated": "2026-12-21",
+      "updated": "2026-12-23",
       "image": {
         "src": "assets/img/insulation/bathroom-ceiling-moisture-inspection-illustration",
         "widths": [480, 768, 1200, 1536],
@@ -355,11 +359,11 @@
       "category": "insulation",
       "hub": "insulation",
       "primary": "insulation/bathrooms-kitchens",
-      "related": ["insulation/cementitious", "insulation/waterproofing"],
+      "related": ["insulation/cementitious", "insulation/waterproofing", "renovation/bathrooms"],
       "cities": ["riyadh"],
       "featured": false,
       "published": "2026-12-21",
-      "updated": "2026-12-21",
+      "updated": "2026-12-23",
       "image": {
         "src": "assets/img/insulation/bathroom-floor-waterproofing-before-tiling-illustration",
         "widths": [480, 768, 1200, 1536],
@@ -439,11 +443,11 @@
       "category": "insulation",
       "hub": "insulation",
       "primary": "insulation/old-insulation-repair",
-      "related": ["insulation/roofs", "insulation/waterproofing"],
+      "related": ["insulation/roofs", "insulation/waterproofing", "renovation/villas"],
       "cities": ["riyadh"],
       "featured": false,
       "published": "2026-12-20",
-      "updated": "2026-12-20",
+      "updated": "2026-12-23",
       "image": {
         "src": "assets/img/insulation/old-roof-insulation-cracks-inspection-illustration",
         "widths": [480, 768, 1200, 1536],

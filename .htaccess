@@ -188,7 +188,23 @@ RewriteRule ^services/electrical/?$ pages/electrical/index.html [L]
 RewriteCond %{DOCUMENT_ROOT}/pages/electrical/$1.html -f
 RewriteRule ^services/electrical/([a-z-]+)/?$ pages/electrical/$1.html [L]
 
+# Renovation section (Riyadh only): same pattern as electrical
+RewriteCond %{THE_REQUEST} \s/pages/renovation/(index\.html)?[\s?]
+RewriteRule ^ /services/renovation [R=301,L]
+RewriteCond %{THE_REQUEST} \s/pages/renovation/([a-z-]+)\.html[\s?]
+RewriteRule ^ /services/renovation/%1 [R=301,L]
+RewriteRule ^services/renovation/?$ pages/renovation/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/pages/renovation/$1.html -f
+RewriteRule ^services/renovation/([a-z-]+)/?$ pages/renovation/$1.html [L]
+
 # English sections: en/pages files redirect to clean URLs, then clean URLs serve the files
+RewriteCond %{THE_REQUEST} \s/en/pages/renovation/(index\.html)?[\s?]
+RewriteRule ^ /en/services/renovation [R=301,L]
+RewriteCond %{THE_REQUEST} \s/en/pages/renovation/([a-z-]+)\.html[\s?]
+RewriteRule ^ /en/services/renovation/%1 [R=301,L]
+RewriteRule ^en/services/renovation/?$ en/pages/renovation/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/en/pages/renovation/$1.html -f
+RewriteRule ^en/services/renovation/([a-z-]+)/?$ en/pages/renovation/$1.html [L]
 RewriteCond %{THE_REQUEST} \s/en/pages/plumbing/(index\.html)?[\s?]
 RewriteRule ^ /en/services/plumbing [R=301,L]
 RewriteCond %{THE_REQUEST} \s/en/pages/plumbing/([a-z-]+)\.html[\s?]

@@ -115,6 +115,10 @@ pages/plumbing/water-tank-installation.html
 pages/pools/index.html
 pages/pools/maintenance.html
 pages/pools/renovation.html
+pages/renovation/bathrooms.html
+pages/renovation/buildings.html
+pages/renovation/index.html
+pages/renovation/villas.html
 pages/water-leak-detection/bathrooms-kitchens.html
 pages/water-leak-detection/dammam.html
 pages/water-leak-detection/dampness.html
