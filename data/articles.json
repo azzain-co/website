@@ -99,6 +99,7 @@
     "water-leak-detection/dampness": { "file": "pages/water-leak-detection/dampness.html", "name": "معالجة الرطوبة" },
     "water-leak-detection/villas": { "file": "pages/water-leak-detection/villas.html", "name": "كشف تسربات الفلل والمنازل" },
     "water-leak-detection/pools": { "file": "pages/water-leak-detection/pools.html", "name": "كشف تسربات المسابح" },
+    "water-leak-detection/waterproofing": { "file": "pages/water-leak-detection/waterproofing.html", "name": "العزل المائي ومعالجة التسربات" },
     "water-leak-detection/tanks": { "file": "pages/water-leak-detection/tanks.html", "name": "كشف تسربات الخزانات" },
     "renovation": { "file": "pages/renovation/index.html", "name": "ترميم المنازل" },
     "renovation/villas": { "file": "pages/renovation/villas.html", "name": "ترميم الفلل" },
@@ -110,6 +111,48 @@
     "water-leak-detection": { "riyadh": "water-leak-detection/riyadh", "dammam": "water-leak-detection/dammam" }
   },
   "articles": [
+    {
+      "slug": "wall-drying-after-leak-repair",
+      "title": "رطوبة الجدار بعد إصلاح التسرب: متى يمكن الدهان؟",
+      "excerpt": "إصلاح المصدر ليس نهاية القصة؛ تعرّف إلى مؤشرات الجفاف قبل إعادة اللياسة والدهان.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/repair",
+      "related": ["water-leak-detection/dampness"],
+      "cities": ["dammam"],
+      "featured": false,
+      "published": "2026-12-25",
+      "updated": "2026-12-25",
+      "image": {
+        "src": "assets/img/leak/wall-drying-after-repair-illustration",
+        "widths": [480, 800, 1200],
+        "width": 480,
+        "height": 270,
+        "alt": "قياس رطوبة الجدار قبل إعادة التشطيب",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "waterproofing-after-leak-repair-or-plumbing-only",
+      "title": "بعد كشف التسرب: متى تحتاج عزلًا ومتى يكفي الإصلاح؟",
+      "excerpt": "لا تدفع مقابل عزل لا تحتاج إليه؛ القرار يعتمد على المصدر وحالة النظام الذي يحمي المبنى.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/waterproofing",
+      "related": ["water-leak-detection/repair", "insulation/waterproofing"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-25",
+      "updated": "2026-12-25",
+      "image": {
+        "src": "assets/img/leak/waterproofing-or-pipe-repair-illustration",
+        "widths": [480, 800, 1200],
+        "width": 480,
+        "height": 270,
+        "alt": "تقييم المواسير وطبقة العزل قبل تحديد المعالجة",
+        "version": "20261224a"
+      }
+    },
     {
       "slug": "pool-water-loss-pump-running",
       "title": "نقص مياه المسبح مع تشغيل المضخة: أين يبدأ الفحص؟",
