@@ -54,6 +54,11 @@ pages/articles/water-tank-overflow-float-valve.html
 pages/articles/apartment-water-leak-unit-or-shared-pipe.html
 pages/articles/water-pump-cycling-no-use.html
 pages/articles/kitchen-sink-leak-supply-or-drain.html
+pages/articles/pool-water-loss-pump-running.html
+pages/articles/villa-water-leak-pre-handover-checklist.html
+pages/articles/wall-drying-after-leak-repair.html
+pages/articles/waterproofing-after-leak-repair-or-plumbing-only.html
+pages/articles/home-water-leak-prevention-maintenance-checklist.html
 pages/electrical/ac-wiring.html
 pages/electrical/cctv-installation.html
 pages/electrical/ev-charger-installation.html
