@@ -484,7 +484,6 @@
       "related": ["water-leak-detection/tanks"],
       "cities": ["riyadh"],
       "featured": false,
-      "langs": ["ar"],
       "published": "2026-12-24",
       "updated": "2026-12-24",
       "image": {
@@ -506,7 +505,6 @@
       "related": ["water-leak-detection/pipes-walls"],
       "cities": ["riyadh"],
       "featured": false,
-      "langs": ["ar"],
       "published": "2026-12-24",
       "updated": "2026-12-24",
       "image": {
