@@ -1,7 +1,7 @@
 /* Zainova assistant button: a small file on the pages that show the assistant. It starts centred under the header on every page, and the visitor can drag it anywhere on the screen.
    Nothing else is loaded until the visitor presses the button. */
 (() => {
-  const V = "?v=20261225a", en = document.documentElement.lang === "en";
+  const V = "?v=20261225za", en = document.documentElement.lang === "en";
   const face = "/assets/img/zain.svg?v=20261224i";
   // the button is written in the header of every page; a page without it (new or old copy) gets it here. Its style is in site.css
   let b = document.getElementById("zain-btn");

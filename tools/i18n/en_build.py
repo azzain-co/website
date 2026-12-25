@@ -418,7 +418,7 @@ def attr_pass(src, d, missing):
 SVG_TEXT = {'البحر الأحمر': 'Red Sea', 'الخليج العربي': 'Arabian Gulf', 'الرياض': 'Riyadh', 'الدمام': 'Dammam',
             'الخبر': 'Al Khobar', 'بريدة': 'Buraidah', 'المدينة المنورة': 'Madinah', 'جدة': 'Jeddah',
             'مكة المكرمة': 'Makkah', 'الطائف': 'Taif'}
-DATAENV = '20261225a'  # ?v= of assets/js/data.en.js
+DATAENV = '20261225z'  # ?v= of assets/js/data.en.js
 
 
 def head_fixups(s, ar_rel, d, missing):
