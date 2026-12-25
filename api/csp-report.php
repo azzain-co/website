@@ -21,7 +21,9 @@ if (is_array($r)) {
             'blocked' => preg_replace('/[?#].*$/', '', $pick('blocked-uri', 'blockedURL')),
             'sample' => mb_substr((string)($r['script-sample'] ?? $r['sample'] ?? ''), 0, 60),
         ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        $new = !is_file($file);
         @file_put_contents($file, $line . "\n", FILE_APPEND | LOCK_EX);
+        if ($new) @chmod($file, 0600);
     }
 }
 http_response_code(204);

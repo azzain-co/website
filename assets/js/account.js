@@ -4,23 +4,25 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const page = document.body.dataset.page;
-  const file = location.pathname.split("/").pop();
+  const file = location.pathname.split("/").pop().replace(/\.html$/, "");
   const msg = (form, text, ok) => { const p = $(".form-msg", form); if (p) { p.textContent = text || ""; p.className = "form-msg" + (ok ? " ok" : text ? " err" : ""); } };
   const busy = (form, on) => $$("button[type=submit]", form).forEach((b) => (b.disabled = on));
   const data = (form) => Object.fromEntries(new FormData(form));
   const date = (s) => (s ? String(s).slice(0, 10) : "");
 
+  /* صفحات العميل ليها نسخة إنجليزي في /en/، ولوحة الإدارة عربي بس */
+  const ROOT = LANG === "en" ? "/en/" : "/";
   const STATUS = {
-    new: "جديد", contacted: "تم التواصل", inspection: "معاينة", quoted: "تم إرسال العرض",
-    in_progress: "قيد التنفيذ", done: "مكتمل", cancelled: "ملغي"
+    new: T("جديد", "New"), contacted: T("تم التواصل", "Contacted"), inspection: T("معاينة", "Site visit"), quoted: T("تم إرسال العرض", "Quote sent"),
+    in_progress: T("قيد التنفيذ", "In progress"), done: T("مكتمل", "Completed"), cancelled: T("ملغي", "Cancelled")
   };
-  const TYPES = { quote: "طلب عرض سعر", estimate: "تسعير من الحاسبة", contract: "عقد صيانة سنوي", visit: "حجز معاينة", other: "طلب" };
-  const STAGES = ["استلام الطلب", "المعاينة", "عرض السعر والتعاقد", "التنفيذ", "الفحص والتسليم", "فترة الضمان"];
+  const TYPES = { quote: T("طلب عرض سعر", "Quote request"), estimate: T("تسعير من الحاسبة", "Calculator estimate"), contract: T("عقد صيانة سنوي", "Annual maintenance contract"), visit: T("حجز معاينة", "Site visit booking"), other: T("طلب", "Request") };
+  const STAGES = [T("استلام الطلب", "Request received"), T("المعاينة", "Site visit"), T("عرض السعر والتعاقد", "Quote and contract"), T("التنفيذ", "Work in progress"), T("الفحص والتسليم", "Inspection and handover"), T("فترة الضمان", "Warranty period")];
   const badge = (s) => `<span class="badge st-${esc(s)}">${esc(STATUS[s] || s)}</span>`;
   const go = (p) => location.replace(p);
   Object.assign(API_ERRORS, {
-    invalid_verify: "رابط التأكيد غير صالح أو انتهت صلاحيته. سجّل الدخول بالحساب نفسه، أو اطلب رابطًا جديدًا.",
-    mail_failed: "تعذّر إرسال الرسالة الآن. حاول مرة أخرى بعد قليل."
+    invalid_verify: T("رابط التأكيد غير صالح أو انتهت صلاحيته. سجّل الدخول بالحساب نفسه، أو اطلب رابطًا جديدًا.", "This confirmation link is invalid or expired. Log in with the same account, or ask for a new link."),
+    mail_failed: T("تعذّر إرسال الرسالة الآن. حاول مرة أخرى بعد قليل.", "We couldn't send the email right now. Please try again shortly.")
   });
 
   async function submit(form, path, body, done) {
@@ -30,9 +32,9 @@
     if (r.ok) done(r); else msg(form, apiError(r));
   }
 
-  /* ===== login.html ===== */
-  if (file === "login.html") {
-    API.call("auth.php?a=me").then((r) => { if (r.ok && r.user) go(r.user.role === "admin" ? "admin.html" : "account.html"); });
+  /* ===== /login ===== */
+  if (file === "login") {
+    API.call("auth.php?a=me").then((r) => { if (r.ok && r.user) go(r.user.role === "admin" ? "/admin" : ROOT + "account"); });
     const show = (name) => {
       $$("[data-panel]").forEach((f) => (f.hidden = f.dataset.panel !== name));
       $$(".auth-tab").forEach((t) => { const on = t.dataset.tab === name; t.classList.toggle("active", on); t.setAttribute("aria-selected", on); });
@@ -41,57 +43,57 @@
     $$("[data-show]").forEach((b) => b.addEventListener("click", () => show(b.dataset.show)));
     const setup = new URLSearchParams(location.search).get("setup") || "";
     if (location.hash === "#register" || setup) show("register");
-    const next = (u) => go(new URLSearchParams(location.search).get("next") === "admin" && u.role === "admin" ? "admin.html" : u.role === "admin" ? "admin.html" : "account.html");
+    const next = (u) => go(new URLSearchParams(location.search).get("next") === "admin" && u.role === "admin" ? "/admin" : u.role === "admin" ? "/admin" : ROOT + "account");
     $("#login-form").addEventListener("submit", (e) => { e.preventDefault(); submit(e.target, "auth.php?a=login", data(e.target), (r) => next(r.user)); });
     $("#register-form").addEventListener("submit", (e) => { e.preventDefault(); submit(e.target, "auth.php?a=register", { ...data(e.target), setup }, (r) => next(r.user)); });
     $("#forgot-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      submit(e.target, "auth.php?a=forgot", data(e.target), () => msg(e.target, "إذا كان البريد مسجّلًا لدينا، فسيصلك رابط خلال دقائق. تحقّق أيضًا من مجلد الرسائل غير المرغوب فيها (Spam).", true));
+      submit(e.target, "auth.php?a=forgot", data(e.target), () => msg(e.target, T("إذا كان البريد مسجّلًا لدينا، فسيصلك رابط خلال دقائق. تحقّق أيضًا من مجلد الرسائل غير المرغوب فيها (Spam).", "If this email is registered with us, you will receive a link within a few minutes. Please also check your spam folder."), true));
     });
   }
 
-  /* ===== reset.html ===== */
-  if (file === "reset.html") {
+  /* ===== /reset ===== */
+  if (file === "reset") {
     const token = location.hash.slice(1);
     const form = $("#reset-form");
     if (!token) msg(form, apiError({ error: "invalid_token" }));
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       submit(form, "auth.php?a=reset", { token, password: data(form).password }, () => {
-        history.replaceState(null, "", "reset.html");
-        form.innerHTML = `<p class="form-msg ok">تم تغيير كلمة المرور.</p><a class="btn" href="login.html">تسجيل الدخول</a>`;
+        history.replaceState(null, "", ROOT + "reset");
+        form.innerHTML = `<p class="form-msg ok">${T("تم تغيير كلمة المرور.", "Your password has been changed.")}</p><a class="btn" href="${ROOT}login">${T("تسجيل الدخول", "Log in")}</a>`;
       });
     });
   }
 
-  /* ===== account.html ===== */
+  /* ===== /account ===== */
   const reqCard = (r) => {
     const isProject = r.ref || ["in_progress", "done"].includes(r.status);
     return `<article class="card req-card">
-      <header><div><strong>${esc(r.title || TYPES[r.type] || "طلب")}</strong>
-        <small class="muted">${r.ref ? "رقم المشروع " + esc(r.ref) + " · " : ""}${date(r.created_at)}</small></div>${badge(r.status)}</header>
+      <header><div><strong>${esc(r.title || TYPES[r.type] || TYPES.other)}</strong>
+        <small class="muted">${r.ref ? T("رقم المشروع ", "Project no. ") + esc(r.ref) + " · " : ""}${date(r.created_at)}</small></div>${badge(r.status)}</header>
       ${isProject ? `<ol class="stages">${STAGES.map((s, i) => `<li class="${i < r.stage ? "done" : i === r.stage ? "now" : ""}">${s}</li>`).join("")}</ol>
         <div class="bar" role="progressbar" aria-valuenow="${r.progress}" aria-valuemin="0" aria-valuemax="100"><span style="width:${r.progress}%"></span></div>` : ""}
       ${r.updates && r.updates.length ? `<ul class="updates">${r.updates.slice().reverse().map((u) => `<li><time>${esc(u.date)}</time> ${esc(u.text)}</li>`).join("")}</ul>` : ""}
-      <details><summary>تفاصيل الطلب</summary><pre class="req-msg">${esc(r.message)}</pre></details>
+      <details><summary>${T("تفاصيل الطلب", "Request details")}</summary><pre class="req-msg">${esc(r.message)}</pre></details>
     </article>`;
   };
 
-  if (file === "account.html") {
+  if (file === "account") {
     (async () => {
       /* رابط تأكيد البريد: بنحتفظ بالرمز في التبويب ده لحد ما صاحب الحساب يسجل دخول */
       const fromLink = (location.hash.match(/^#verify=([0-9a-f]{64})$/) || [])[1];
-      if (fromLink) { sessionStorage.setItem("zv", fromLink); history.replaceState(null, "", "account.html"); }
+      if (fromLink) { sessionStorage.setItem("zv", fromLink); history.replaceState(null, "", ROOT + "account"); }
       const me = await API.call("auth.php?a=me");
       if (!me.ok) { $("#acc-hello").textContent = apiError(me); return; }
-      if (!me.user) return go("login.html");
+      if (!me.user) return go(ROOT + "login");
       let u = me.user;
       const vBox = $("#verify-box"), vMsg = (t, ok) => { const p = $(".form-msg", vBox); p.textContent = t; p.className = "form-msg" + (ok ? " ok" : " err"); };
       const token = sessionStorage.getItem("zv");
       if (token) {
         sessionStorage.removeItem("zv");
         const v = await API.call("auth.php?a=verify", { token });
-        if (v.ok) { u = v.user; vMsg("تم تأكيد بريدك.", true); } else if (!u.email_verified) vMsg(apiError(v));
+        if (v.ok) { u = v.user; vMsg(T("تم تأكيد بريدك.", "Your email is confirmed."), true); } else if (!u.email_verified) vMsg(apiError(v));
         if (v.ok) vBox.hidden = false;
       }
       $("#verify-ask").hidden = u.email_verified;
@@ -101,31 +103,31 @@
           e.target.disabled = true;
           const s = await API.call("auth.php?a=resend_verify", {});
           e.target.disabled = false;
-          vMsg(s.ok ? "أرسلنا رابطًا جديدًا. تحقّق أيضًا من مجلد الرسائل غير المرغوب فيها (Spam)." : apiError(s), s.ok);
+          vMsg(s.ok ? T("أرسلنا رابطًا جديدًا. تحقّق أيضًا من مجلد الرسائل غير المرغوب فيها (Spam).", "We sent a new link. Please also check your spam folder.") : apiError(s), s.ok);
         });
       }
-      $("#acc-hello").textContent = `أهلًا ${u.name}${u.company ? " · " + u.company : ""}`;
+      $("#acc-hello").textContent = `${T("أهلًا", "Hello")} ${u.name}${u.company ? " · " + u.company : ""}`;
       $("#admin-link").hidden = u.role !== "admin";
       const pf = $("#profile-edit"); pf.name.value = u.name; pf.company.value = u.company || ""; pf.phone.value = u.phone || "";
       const list = $("#my-requests");
       const r = await API.call("requests.php?a=mine");
       if (!r.ok) list.innerHTML = `<p class="form-msg err">${esc(apiError(r))}</p>`;
-      else if (!r.requests.length) list.innerHTML = `<div class="card empty"><p>لسه مفيش طلبات في حسابك.</p><a class="btn" href="contact.html#quote">اطلب عرض سعر</a></div>`;
+      else if (!r.requests.length) list.innerHTML = `<div class="card empty"><p>${T("لسه مفيش طلبات في حسابك.", "There are no requests in your account yet.")}</p><a class="btn" href="${ROOT}contact#quote">${T("اطلب عرض سعر", "Request a quote")}</a></div>`;
       else list.innerHTML = r.requests.map(reqCard).join("");
     })();
-    $("#logout-btn").addEventListener("click", async () => { await API.call("auth.php?a=logout", {}); go("login.html"); });
-    $("#profile-edit").addEventListener("submit", (e) => { e.preventDefault(); submit(e.target, "auth.php?a=profile", data(e.target), () => msg(e.target, "تم الحفظ.", true)); });
-    $("#password-edit").addEventListener("submit", (e) => { e.preventDefault(); submit(e.target, "auth.php?a=password", data(e.target), () => { e.target.reset(); msg(e.target, "تم تغيير كلمة المرور.", true); }); });
+    $("#logout-btn").addEventListener("click", async () => { await API.call("auth.php?a=logout", {}); go(ROOT + "login"); });
+    $("#profile-edit").addEventListener("submit", (e) => { e.preventDefault(); submit(e.target, "auth.php?a=profile", data(e.target), () => msg(e.target, T("تم الحفظ.", "Saved."), true)); });
+    $("#password-edit").addEventListener("submit", (e) => { e.preventDefault(); submit(e.target, "auth.php?a=password", data(e.target), () => { e.target.reset(); msg(e.target, T("تم تغيير كلمة المرور.", "Your password has been changed."), true); }); });
   }
 
-  /* ===== admin.html ===== */
-  if (file === "admin.html") {
+  /* ===== /admin ===== */
+  if (file === "admin") {
     let status = "", q = "", timer;
     const listEl = $("#adm-list"), dlg = $("#req-dialog"), det = $("#req-detail");
 
     async function loadList() {
       const r = await API.call(`admin.php?a=list&status=${encodeURIComponent(status)}&q=${encodeURIComponent(q)}`);
-      if (!r.ok) { if (r.error === "login_required") return go("login.html?next=admin"); listEl.innerHTML = `<p class="form-msg err">${esc(apiError(r))}</p>`; return; }
+      if (!r.ok) { if (r.error === "login_required") return go("/login?next=admin"); listEl.innerHTML = `<p class="form-msg err">${esc(apiError(r))}</p>`; return; }
       const total = Object.values(r.counts).reduce((a, b) => a + Number(b), 0);
       $("#adm-status").innerHTML = [["", "الكل", total], ...Object.keys(STATUS).map((k) => [k, STATUS[k], r.counts[k] || 0])]
         .map(([k, t, n]) => `<button type="button" class="chip${k === status ? " on" : ""}" data-s="${k}">${t} <b>${n}</b></button>`).join("");

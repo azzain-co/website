@@ -23,6 +23,8 @@ jobs:
         run: node .github/scripts/check-security.mjs
       - name: Article registry and related-article cards are in sync
         run: node .github/scripts/build-articles.mjs --check
+      - name: English pages are translated and in sync with the Arabic pages
+        run: python3 tools/i18n/en_build.py --check
       - name: Accounts API tests (throwaway database)
         run: |
           sudo systemctl start mysql.service

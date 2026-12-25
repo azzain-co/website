@@ -25,7 +25,10 @@ function sec_log(string $event, array $data = [], string $file = 'security'): vo
     $dir = log_dir(); if (!$dir) return;
     $line = json_encode(['t' => gmdate('c'), 'ev' => $event, 'ip' => $_SERVER['REMOTE_ADDR'] ?? '', 'ua' => mb_substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 160)] + $data,
         JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-    @file_put_contents("$dir/$file-" . gmdate('Y-m') . '.log', $line . "\n", FILE_APPEND | LOCK_EX);
+    $path = "$dir/$file-" . gmdate('Y-m') . '.log';
+    $new = !is_file($path);
+    @file_put_contents($path, $line . "\n", FILE_APPEND | LOCK_EX);
+    if ($new) @chmod($path, 0600); // server-only: owner can read, nobody else
     if (random_int(1, 200) === 1) foreach (glob("$dir/*.log") ?: [] as $f) if (filemtime($f) < time() - 90 * 86400) @unlink($f);
 }
 /* Security alert by email to the owner (notify_email in the server config), at most 10 per hour. */
@@ -277,7 +280,7 @@ function send_verification(int $uid, string $email): bool {
     db()->prepare("DELETE FROM email_verifications WHERE user_id=? OR expires_at < NOW()")->execute([$uid]);
     db()->prepare("INSERT INTO email_verifications (token_hash,user_id,expires_at) VALUES (?,?, NOW() + INTERVAL 24 HOUR)")
         ->execute([hash('sha256', $token), $uid]);
-    $link = rtrim(cfg()['site_url'] ?? 'https://azzain.co', '/') . '/account.html#verify=' . $token;
+    $link = rtrim(cfg()['site_url'] ?? 'https://azzain.co', '/') . '/account#verify=' . $token;
     return send_mail($email, 'تأكيد البريد الإلكتروني - زينوفا',
         "مرحبًا،\n\nلتأكيد بريدك في حسابك على موقع زينوفا، افتح الرابط التالي وسجّل الدخول (صالح لمدة 24 ساعة):\n$link\n\nإذا لم تنشئ حسابًا لدينا، تجاهل هذه الرسالة.\n\nزينوفا");
 }

@@ -31,93 +31,93 @@ const CITY_PAGES = [
   "city": "الطائف"
  },
  {
-  "href": "electrical-riyadh.html",
+  "href": "electrical-riyadh",
   "service": "الأعمال الكهربائية: تأسيس وتشطيب",
   "city": "الرياض"
  },
  {
-  "href": "electrical-dammam.html",
+  "href": "electrical-dammam",
   "service": "الأعمال الكهربائية: تأسيس وتشطيب",
   "city": "الدمام"
  },
  {
-  "href": "electrical-qassim.html",
+  "href": "electrical-qassim",
   "service": "الأعمال الكهربائية: تأسيس وتشطيب",
   "city": "القصيم"
  },
  {
-  "href": "electrical-makkah.html",
+  "href": "electrical-makkah",
   "service": "الأعمال الكهربائية: تأسيس وتشطيب",
   "city": "مكة المكرمة"
  },
  {
-  "href": "electrical-jeddah.html",
+  "href": "electrical-jeddah",
   "service": "الأعمال الكهربائية: تأسيس وتشطيب",
   "city": "جدة"
  },
  {
-  "href": "electrical-taif.html",
+  "href": "electrical-taif",
   "service": "الأعمال الكهربائية: تأسيس وتشطيب",
   "city": "الطائف"
  },
  {
-  "href": "painting-riyadh.html",
+  "href": "painting-riyadh",
   "service": "الدهانات",
   "city": "الرياض"
  },
  {
-  "href": "painting-dammam.html",
+  "href": "painting-dammam",
   "service": "الدهانات",
   "city": "الدمام"
  },
  {
-  "href": "painting-qassim.html",
+  "href": "painting-qassim",
   "service": "الدهانات",
   "city": "القصيم"
  },
  {
-  "href": "painting-makkah.html",
+  "href": "painting-makkah",
   "service": "الدهانات",
   "city": "مكة المكرمة"
  },
  {
-  "href": "painting-jeddah.html",
+  "href": "painting-jeddah",
   "service": "الدهانات",
   "city": "جدة"
  },
  {
-  "href": "painting-taif.html",
+  "href": "painting-taif",
   "service": "الدهانات",
   "city": "الطائف"
  },
  {
-  "href": "maintenance-contracts-riyadh.html",
-  "service": "عقود الصيانة السنوية للمنشآت",
+  "href": "maintenance-contracts-riyadh",
+  "service": "صيانة المنازل",
   "city": "الرياض"
  },
  {
-  "href": "maintenance-contracts-dammam.html",
-  "service": "عقود الصيانة السنوية للمنشآت",
+  "href": "maintenance-contracts-dammam",
+  "service": "صيانة المنازل",
   "city": "الدمام"
  },
  {
-  "href": "maintenance-contracts-qassim.html",
-  "service": "عقود الصيانة السنوية للمنشآت",
+  "href": "maintenance-contracts-qassim",
+  "service": "صيانة المنازل",
   "city": "القصيم"
  },
  {
-  "href": "maintenance-contracts-makkah.html",
-  "service": "عقود الصيانة السنوية للمنشآت",
+  "href": "maintenance-contracts-makkah",
+  "service": "صيانة المنازل",
   "city": "مكة المكرمة"
  },
  {
-  "href": "maintenance-contracts-jeddah.html",
-  "service": "عقود الصيانة السنوية للمنشآت",
+  "href": "maintenance-contracts-jeddah",
+  "service": "صيانة المنازل",
   "city": "جدة"
  },
  {
-  "href": "maintenance-contracts-taif.html",
-  "service": "عقود الصيانة السنوية للمنشآت",
+  "href": "maintenance-contracts-taif",
+  "service": "صيانة المنازل",
   "city": "الطائف"
  }
 ];

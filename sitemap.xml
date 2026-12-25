@@ -1,14 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://azzain.co/</loc><lastmod>2026-12-23</lastmod><priority>1.0</priority></url>
-  <url><loc>https://azzain.co/about.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://azzain.co/contact.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://azzain.co/electrical-dammam.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://azzain.co/electrical-qassim.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://azzain.co/electrical-riyadh.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://azzain.co/en/about.html</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
-  <url><loc>https://azzain.co/en/contact.html</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
-  <url><loc>https://azzain.co/en/work-warranty.html</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
+  <url><loc>https://azzain.co/about</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/contact</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/electrical-dammam</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/en/electrical-dammam</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/electrical-qassim</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/en/electrical-qassim</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/electrical-riyadh</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/en/electrical-riyadh</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/about</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/contact</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/work-warranty</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
   <url><loc>https://azzain.co/en/services/water-leak-detection</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://azzain.co/en/services/water-leak-detection/no-demolition</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://azzain.co/en/services/water-leak-detection/villas</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
@@ -41,34 +44,55 @@
   <url><loc>https://azzain.co/en/services/insulation/sheds-warehouses</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://azzain.co/en/services/insulation/old-insulation-repair</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://azzain.co/en/</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
-  <url><loc>https://azzain.co/en/privacy.html</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
-  <url><loc>https://azzain.co/en/projects.html</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
-  <url><loc>https://azzain.co/en/track.html</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
-  <url><loc>https://azzain.co/maintenance-contracts-dammam.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://azzain.co/maintenance-contracts-qassim.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://azzain.co/maintenance-contracts-riyadh.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://azzain.co/painting-dammam.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://azzain.co/painting-qassim.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://azzain.co/painting-riyadh.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://azzain.co/privacy.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://azzain.co/projects.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://azzain.co/track.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://azzain.co/electrical-makkah.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://azzain.co/electrical-jeddah.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://azzain.co/electrical-taif.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://azzain.co/painting-makkah.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://azzain.co/painting-jeddah.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://azzain.co/painting-taif.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://azzain.co/maintenance-contracts-makkah.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://azzain.co/maintenance-contracts-jeddah.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
-  <url><loc>https://azzain.co/maintenance-contracts-taif.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/en/privacy</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/projects</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/track</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/maintenance-contracts-dammam</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/en/maintenance-contracts-dammam</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/maintenance-contracts-qassim</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/en/maintenance-contracts-qassim</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/maintenance-contracts-riyadh</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/en/maintenance-contracts-riyadh</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/painting-dammam</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/en/painting-dammam</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/painting-qassim</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/en/painting-qassim</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/painting-riyadh</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/en/painting-riyadh</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/privacy</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/projects</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/track</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/electrical-makkah</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/en/electrical-makkah</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/electrical-jeddah</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/en/electrical-jeddah</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/electrical-taif</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/en/electrical-taif</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/painting-makkah</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/en/painting-makkah</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/painting-jeddah</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/en/painting-jeddah</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/painting-taif</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/en/painting-taif</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/maintenance-contracts-makkah</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/en/maintenance-contracts-makkah</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/maintenance-contracts-jeddah</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/en/maintenance-contracts-jeddah</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/maintenance-contracts-taif</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/en/maintenance-contracts-taif</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://azzain.co/services/water-leak-detection</loc><lastmod>2026-12-16</lastmod><priority>0.9</priority></url>
   <url><loc>https://azzain.co/services/water-leak-detection/riyadh</loc><lastmod>2026-11-29</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/water-leak-detection/riyadh</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/water-leak-detection/dammam</loc><lastmod>2026-11-29</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/water-leak-detection/dammam</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/water-leak-detection/qassim</loc><lastmod>2026-11-29</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/water-leak-detection/qassim</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/water-leak-detection/jeddah</loc><lastmod>2026-11-29</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/water-leak-detection/jeddah</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/water-leak-detection/makkah</loc><lastmod>2026-11-29</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/water-leak-detection/makkah</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/water-leak-detection/taif</loc><lastmod>2026-11-29</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/water-leak-detection/taif</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/water-leak-detection/tanks</loc><lastmod>2026-12-21</lastmod><priority>0.9</priority></url>
   <url><loc>https://azzain.co/services/water-leak-detection/bathrooms-kitchens</loc><lastmod>2026-12-21</lastmod><priority>0.9</priority></url>
   <url><loc>https://azzain.co/services/water-leak-detection/pools</loc><lastmod>2026-11-29</lastmod><priority>0.9</priority></url>
@@ -83,11 +107,17 @@
   <url><loc>https://azzain.co/services/water-leak-detection/waterproofing</loc><lastmod>2026-11-29</lastmod><priority>0.9</priority></url>
   <url><loc>https://azzain.co/services/insulation</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://azzain.co/services/insulation/riyadh</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/insulation/riyadh</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/insulation/jeddah</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/insulation/jeddah</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/insulation/dammam</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/insulation/dammam</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/insulation/makkah</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/insulation/makkah</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/insulation/madinah</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/insulation/madinah</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/insulation/taif</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/insulation/taif</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/insulation/roofs</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://azzain.co/services/insulation/waterproofing</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://azzain.co/services/insulation/thermal</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
@@ -96,20 +126,35 @@
   <url><loc>https://azzain.co/services/insulation/sheds-warehouses</loc><lastmod>2026-12-21</lastmod><priority>0.9</priority></url>
   <url><loc>https://azzain.co/services/insulation/pools</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
   <url><loc>https://azzain.co/services/pools</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/pools</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/pools/renovation</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/pools/renovation</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/pools/maintenance</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/pools/maintenance</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/painting</loc><lastmod>2026-12-17</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/painting</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/painting/interior</loc><lastmod>2026-12-17</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/painting/interior</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/painting/exterior-profile</loc><lastmod>2026-12-17</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/painting/exterior-profile</loc><lastmod>2026-12-17</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/pest-control</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/pest-control</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/pest-control/cockroaches</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/pest-control/cockroaches</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/pest-control/bed-bugs</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/pest-control/bed-bugs</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/pest-control/termites</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/pest-control/termites</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/pest-control/rodents-reptiles</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/pest-control/rodents-reptiles</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/pest-control/pigeon-control</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/pest-control/pigeon-control</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/pest-control/disinfection</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/pest-control/disinfection</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/pest-control/contracts</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/pest-control/contracts</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/furniture-moving</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/furniture-moving</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/insulation/foundations-basements</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://azzain.co/services/insulation/acoustic</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
   <url><loc>https://azzain.co/services/insulation/polyurethane-foam</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
@@ -121,57 +166,158 @@
   <url><loc>https://azzain.co/services/insulation/foam-concrete-slopes</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://azzain.co/services/insulation/old-insulation-repair</loc><lastmod>2026-12-23</lastmod><priority>0.9</priority></url>
   <url><loc>https://azzain.co/services/plumbing</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/plumbing</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/plumbing/plumbing-installation</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/plumbing/plumbing-installation</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/plumbing/water-pipe-installation</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/plumbing/water-pipe-installation</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/plumbing/sanitary-fixtures</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/plumbing/sanitary-fixtures</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/plumbing/water-tank-installation</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/plumbing/water-tank-installation</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/plumbing/water-tank-cleaning</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/plumbing/water-tank-cleaning</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/plumbing/bathroom-kitchen-plumbing</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/plumbing/bathroom-kitchen-plumbing</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/plumbing/drain-cleaning</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/plumbing/drain-cleaning</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/plumbing/sewer-network</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/plumbing/sewer-network</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/plumbing/septic-tank-pumping</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/plumbing/septic-tank-pumping</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/plumbing/sewer-camera-inspection</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/plumbing/sewer-camera-inspection</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/plumbing/emergency-plumbing</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/plumbing/emergency-plumbing</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/plumbing/water-heaters</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/plumbing/water-heaters</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/plumbing/solar-water-heaters</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/plumbing/solar-water-heaters</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/plumbing/water-pumps</loc><lastmod>2026-12-02</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/plumbing/water-pumps</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/plumbing/gas-pipe-installation</loc><lastmod>2026-12-03</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/plumbing/gas-pipe-installation</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/plumbing/commercial-plumbing</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
-  <url><loc>https://azzain.co/work-warranty.html</loc><lastmod>2026-12-02</lastmod><priority>0.5</priority></url>
+  <url><loc>https://azzain.co/en/services/plumbing/commercial-plumbing</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/work-warranty</loc><lastmod>2026-12-02</lastmod><priority>0.5</priority></url>
+  <url><loc>https://azzain.co/services/renovation</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/renovation</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/services/renovation/villas</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/renovation/villas</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/services/renovation/buildings</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/renovation/buildings</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/services/renovation/bathrooms</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/renovation/bathrooms</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/marble-ceramic</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/marble-ceramic</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/marble-ceramic/marble-installation</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/marble-ceramic/marble-installation</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/marble-ceramic/marble-walls</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/marble-ceramic/marble-walls</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/marble-ceramic/marble-kitchen-countertops</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/marble-ceramic/marble-kitchen-countertops</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/marble-ceramic/marble-stairs</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/marble-ceramic/marble-stairs</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/marble-ceramic/ceramic-porcelain</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/marble-ceramic/ceramic-porcelain</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/electrical</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
+  <url><loc>https://azzain.co/en/services/electrical</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://azzain.co/services/electrical/installation</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/en/services/electrical/installation</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://azzain.co/services/electrical/repairs</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/en/services/electrical/repairs</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://azzain.co/services/electrical/panels</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/en/services/electrical/panels</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://azzain.co/services/electrical/lighting</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/en/services/electrical/lighting</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://azzain.co/services/electrical/ac-wiring</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/en/services/electrical/ac-wiring</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://azzain.co/services/electrical/intercom</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/en/services/electrical/intercom</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://azzain.co/services/electrical/ev-charger-installation</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://azzain.co/en/services/electrical/ev-charger-installation</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://azzain.co/services/electrical/cctv-installation</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://azzain.co/articles</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://azzain.co/en/services/electrical/cctv-installation</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/articles</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://azzain.co/en/articles</loc><lastmod>2026-12-25</lastmod><priority>0.5</priority></url>
   <url><loc>https://azzain.co/articles/roof-check-before-rain</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/roof-check-before-rain</loc><lastmod>2026-12-20</lastmod><priority>0.6</priority></url>
   <url><loc>https://azzain.co/articles/roof-rainwater-ponding</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/roof-rainwater-ponding</loc><lastmod>2026-12-20</lastmod><priority>0.6</priority></url>
   <url><loc>https://azzain.co/articles/roof-waterproofing-in-winter-riyadh</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/roof-waterproofing-in-winter-riyadh</loc><lastmod>2026-12-20</lastmod><priority>0.6</priority></url>
   <url><loc>https://azzain.co/articles/tiled-roof-waterproofing-without-demolition</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/tiled-roof-waterproofing-without-demolition</loc><lastmod>2026-12-20</lastmod><priority>0.6</priority></url>
   <url><loc>https://azzain.co/articles/does-foam-insulation-stop-water-and-heat</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority></url>
-  <url><loc>https://azzain.co/articles/old-roof-insulation-repair-or-replace</loc><lastmod>2026-12-20</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/does-foam-insulation-stop-water-and-heat</loc><lastmod>2026-12-20</lastmod><priority>0.6</priority></url>
+  <url><loc>https://azzain.co/articles/old-roof-insulation-repair-or-replace</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/old-roof-insulation-repair-or-replace</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://azzain.co/articles/foam-vs-bitumen-roof-insulation</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/foam-vs-bitumen-roof-insulation</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
   <url><loc>https://azzain.co/articles/roof-waterproofing-inspection-and-acceptance</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/roof-waterproofing-inspection-and-acceptance</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
   <url><loc>https://azzain.co/articles/acrylic-rubber-roof-waterproofing-suitability</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/acrylic-rubber-roof-waterproofing-suitability</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
   <url><loc>https://azzain.co/articles/metal-roof-rain-leaks-riyadh</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/metal-roof-rain-leaks-riyadh</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
   <url><loc>https://azzain.co/articles/top-floor-heat-roof-insulation-riyadh</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/top-floor-heat-roof-insulation-riyadh</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
   <url><loc>https://azzain.co/articles/water-tank-lining-peeling-riyadh</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
-  <url><loc>https://azzain.co/articles/bathroom-leak-ceiling-below-waterproofing-or-pipes</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
-  <url><loc>https://azzain.co/articles/bathroom-waterproofing-before-tiling-checklist</loc><lastmod>2026-12-21</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/water-tank-lining-peeling-riyadh</loc><lastmod>2026-12-21</lastmod><priority>0.6</priority></url>
+  <url><loc>https://azzain.co/articles/bathroom-leak-ceiling-below-waterproofing-or-pipes</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/bathroom-leak-ceiling-below-waterproofing-or-pipes</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://azzain.co/articles/bathroom-waterproofing-before-tiling-checklist</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/bathroom-waterproofing-before-tiling-checklist</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://azzain.co/articles/roof-insulation-cost-factors-riyadh</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/roof-insulation-cost-factors-riyadh</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://azzain.co/articles/how-to-choose-insulation-company-riyadh</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/how-to-choose-insulation-company-riyadh</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://azzain.co/articles/foam-concrete-slope-specification</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/foam-concrete-slope-specification</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://azzain.co/articles/basement-dampness-waterproofing-diagnosis</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/basement-dampness-waterproofing-diagnosis</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://azzain.co/articles/epoxy-floor-peeling-blistering</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/epoxy-floor-peeling-blistering</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://azzain.co/articles/exterior-wall-thermal-insulation</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/exterior-wall-thermal-insulation</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority></url>
+  <url><loc>https://azzain.co/articles/old-house-renovation-steps</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/old-house-renovation-steps</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://azzain.co/articles/partial-or-full-renovation</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/partial-or-full-renovation</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://azzain.co/articles/choose-renovation-contractor-riyadh</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/choose-renovation-contractor-riyadh</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://azzain.co/articles/dangerous-wall-cracks</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/dangerous-wall-cracks</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://azzain.co/articles/high-water-bill-sudden-increase-riyadh</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/high-water-bill-sudden-increase-riyadh</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://azzain.co/articles/water-meter-moving-no-use</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/water-meter-moving-no-use</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://azzain.co/articles/choose-water-leak-detection-company-riyadh</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/articles/hidden-water-leak-under-tiles-signs</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/articles/water-pipe-leaks-inside-walls</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/articles/water-tank-level-dropping-without-use</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/articles/wall-dampness-condensation-or-water-leak</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/articles/how-to-verify-water-leak-repair</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/articles/buried-meter-to-tank-water-leak-riyadh</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/buried-meter-to-tank-water-leak-riyadh</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://azzain.co/articles/ceiling-damp-after-rain-pipe-or-waterproofing</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/ceiling-damp-after-rain-pipe-or-waterproofing</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://azzain.co/articles/water-tank-overflow-float-valve</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/water-tank-overflow-float-valve</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://azzain.co/articles/apartment-water-leak-unit-or-shared-pipe</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/apartment-water-leak-unit-or-shared-pipe</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://azzain.co/articles/water-pump-cycling-no-use</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/water-pump-cycling-no-use</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://azzain.co/articles/kitchen-sink-leak-supply-or-drain</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/kitchen-sink-leak-supply-or-drain</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://azzain.co/articles/pool-water-loss-pump-running</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/pool-water-loss-pump-running</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://azzain.co/articles/villa-water-leak-pre-handover-checklist</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/villa-water-leak-pre-handover-checklist</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://azzain.co/articles/wall-drying-after-leak-repair</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/wall-drying-after-leak-repair</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://azzain.co/articles/waterproofing-after-leak-repair-or-plumbing-only</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/waterproofing-after-leak-repair-or-plumbing-only</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
+  <url><loc>https://azzain.co/articles/home-water-leak-prevention-maintenance-checklist</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://azzain.co/en/articles/home-water-leak-prevention-maintenance-checklist</loc><lastmod>2026-12-25</lastmod><priority>0.6</priority></url>
 </urlset>

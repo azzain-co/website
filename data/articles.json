@@ -1,5 +1,5 @@
 {
-  "_readme": "سجل مقالات زينوفا المركزي. السياسة: docs/ARTICLE-SEO-STANDARD.md (البندان 7 و19). كل مقال: hub (القسم الرئيسي) + primary (الخدمة الفرعية الأكثر ارتباطًا، إلزامي) + related (خدمات فرعية أخرى عند وجود علاقة حقيقية) + cities (صفحات المدن من cityPages). الكارت يظهر تلقائيًا في الرئيسية والقسم الرئيسي والخدمة الفرعية والمدينة والأرشيف. limit في صفحة (القسم الرئيسي والمدن = 6) يعرض الأكثر ارتباطًا فقط: المميز أولًا، ثم ما يطابق focus، مع تنويع الخدمات الفرعية (variety في القسم الرئيسي يقدّم التنويع على focus)، ثم الأحدث؛ والرابط all يوصل لكل مقالات القسم في الأرشيف. بعد أي تعديل شغّل: node .github/scripts/build-articles.mjs",
+  "_readme": "سجل مقالات زينوفا المركزي. السياسة: docs/ARTICLE-SEO-STANDARD.md (البندان 7 و19). كل مقال: hub (القسم الرئيسي) + primary (الخدمة الفرعية الأكثر ارتباطًا، إلزامي) + related (خدمات فرعية أخرى عند وجود علاقة حقيقية) + cities (صفحات المدن من cityPages). الكارت يظهر تلقائيًا في الرئيسية والقسم الرئيسي والخدمة الفرعية والمدينة والأرشيف. limit في صفحة (القسم الرئيسي والمدن = 6) يعرض الأكثر ارتباطًا فقط: المميز أولًا، ثم ما يطابق focus، مع تنويع الخدمات الفرعية (variety في القسم الرئيسي يقدّم التنويع على focus)، ثم الأحدث؛ والرابط all يوصل لكل مقالات القسم في الأرشيف. langs: [\"ar\"] لمقال عربي بدون نسخة إنجليزية (بطلب صريح من صاحب الموقع فقط)، فلا يظهر في الصفحات الإنجليزية. بعد أي تعديل شغّل: node .github/scripts/build-articles.mjs",
   "home": {
     "file": "index.html",
     "title": "أحدث مقالات زينوفا",
@@ -13,6 +13,10 @@
     "water-leak-detection": {
       "name": "كشف تسربات المياه",
       "hubs": [["كشف تسربات المياه", "services/water-leak-detection"]]
+    },
+    "renovation": {
+      "name": "ترميم المنازل والمباني",
+      "hubs": [["ترميم المنازل والمباني", "services/renovation"]]
     }
   },
   "pages": {
@@ -68,13 +72,534 @@
     "insulation/epoxy": { "file": "pages/insulation/epoxy.html", "name": "عزل الإيبوكسي" },
     "insulation/rock-wool": { "file": "pages/insulation/rock-wool.html", "name": "العزل بالصوف الصخري" },
     "water-leak-detection/bathrooms-kitchens": { "file": "pages/water-leak-detection/bathrooms-kitchens.html", "name": "كشف تسربات الحمامات والمطابخ" },
+    "water-leak-detection": {
+      "file": "pages/water-leak-detection/index.html",
+      "name": "كشف تسربات المياه",
+      "limit": 6,
+      "variety": true,
+      "all": { "href": "articles#cat-water-leak-detection", "label": "كل مقالات كشف التسربات" }
+    },
+    "water-leak-detection/riyadh": {
+      "file": "pages/water-leak-detection/riyadh.html",
+      "name": "كشف تسربات المياه",
+      "limit": 6,
+      "all": { "href": "articles#cat-water-leak-detection", "label": "كل مقالات كشف التسربات" }
+    },
+    "water-leak-detection/dammam": {
+      "file": "pages/water-leak-detection/dammam.html",
+      "name": "كشف تسربات المياه في الدمام والخبر",
+      "limit": 6,
+      "all": { "href": "articles#cat-water-leak-detection", "label": "كل مقالات كشف التسربات" }
+    },
+    "water-leak-detection/water-bill": { "file": "pages/water-leak-detection/water-bill.html", "name": "فحص أسباب ارتفاع فاتورة المياه" },
+    "water-leak-detection/no-demolition": { "file": "pages/water-leak-detection/no-demolition.html", "name": "كشف التسربات بدون تكسير" },
+    "water-leak-detection/under-tiles": { "file": "pages/water-leak-detection/under-tiles.html", "name": "كشف التسربات تحت البلاط" },
+    "water-leak-detection/pipes-walls": { "file": "pages/water-leak-detection/pipes-walls.html", "name": "كشف تسربات المواسير والجدران", "limit": 6, "focus": ["water-leak-detection/pipes-walls"], "all": { "href": "articles#cat-water-leak-detection", "label": "كل مقالات كشف التسربات" } },
+    "water-leak-detection/repair": { "file": "pages/water-leak-detection/repair.html", "name": "إصلاح تسربات المياه" },
     "water-leak-detection/dampness": { "file": "pages/water-leak-detection/dampness.html", "name": "معالجة الرطوبة" },
-    "water-leak-detection/tanks": { "file": "pages/water-leak-detection/tanks.html", "name": "كشف تسربات الخزانات" }
+    "water-leak-detection/villas": { "file": "pages/water-leak-detection/villas.html", "name": "كشف تسربات الفلل والمنازل" },
+    "water-leak-detection/pools": { "file": "pages/water-leak-detection/pools.html", "name": "كشف تسربات المسابح" },
+    "water-leak-detection/waterproofing": { "file": "pages/water-leak-detection/waterproofing.html", "name": "العزل المائي ومعالجة التسربات" },
+    "water-leak-detection/tanks": { "file": "pages/water-leak-detection/tanks.html", "name": "كشف تسربات الخزانات" },
+    "renovation": { "file": "pages/renovation/index.html", "name": "ترميم المنازل" },
+    "renovation/villas": { "file": "pages/renovation/villas.html", "name": "ترميم الفلل" },
+    "renovation/buildings": { "file": "pages/renovation/buildings.html", "name": "ترميم المباني" },
+    "renovation/bathrooms": { "file": "pages/renovation/bathrooms.html", "name": "ترميم الحمامات" }
   },
   "cityPages": {
-    "insulation": { "riyadh": "insulation/riyadh", "dammam": "insulation/dammam" }
+    "insulation": { "riyadh": "insulation/riyadh", "dammam": "insulation/dammam" },
+    "water-leak-detection": { "riyadh": "water-leak-detection/riyadh", "dammam": "water-leak-detection/dammam" }
   },
   "articles": [
+    {
+      "slug": "home-water-leak-prevention-maintenance-checklist",
+      "title": "جدول صيانة شبكة المياه المنزلية بالرياض",
+      "excerpt": "قائمة متابعة منزلية قابلة للتطبيق طوال العام دون تفكيك المواسير أو العبث بالعداد.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/villas",
+      "related": ["water-leak-detection/water-bill"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-25",
+      "updated": "2026-12-25",
+      "image": {
+        "src": "assets/img/leak/home-water-maintenance-illustration",
+        "widths": [480, 800, 1200],
+        "width": 480,
+        "height": 270,
+        "alt": "تدوين ملاحظات صيانة شبكة المياه المنزلية",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "wall-drying-after-leak-repair",
+      "title": "رطوبة الجدار بعد إصلاح التسرب: متى يمكن الدهان؟",
+      "excerpt": "إصلاح المصدر ليس نهاية القصة؛ تعرّف إلى مؤشرات الجفاف قبل إعادة اللياسة والدهان.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/repair",
+      "related": ["water-leak-detection/dampness"],
+      "cities": ["dammam"],
+      "featured": false,
+      "published": "2026-12-25",
+      "updated": "2026-12-25",
+      "image": {
+        "src": "assets/img/leak/wall-drying-after-repair-illustration",
+        "widths": [480, 800, 1200],
+        "width": 480,
+        "height": 270,
+        "alt": "قياس رطوبة الجدار قبل إعادة التشطيب",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "waterproofing-after-leak-repair-or-plumbing-only",
+      "title": "بعد كشف التسرب: متى تحتاج عزلًا ومتى يكفي الإصلاح؟",
+      "excerpt": "لا تدفع مقابل عزل لا تحتاج إليه؛ القرار يعتمد على المصدر وحالة النظام الذي يحمي المبنى.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/waterproofing",
+      "related": ["water-leak-detection/repair", "insulation/waterproofing"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-25",
+      "updated": "2026-12-25",
+      "image": {
+        "src": "assets/img/leak/waterproofing-or-pipe-repair-illustration",
+        "widths": [480, 800, 1200],
+        "width": 480,
+        "height": 270,
+        "alt": "تقييم المواسير وطبقة العزل قبل تحديد المعالجة",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "pool-water-loss-pump-running",
+      "title": "نقص مياه المسبح مع تشغيل المضخة: أين يبدأ الفحص؟",
+      "excerpt": "فرّق بين الفقد أثناء التشغيل والتوقف دون تفريغ المسبح أو تغيير نظامه عشوائيًا.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/pools",
+      "related": [],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-25",
+      "updated": "2026-12-25",
+      "image": {
+        "src": "assets/img/leak/pool-water-loss-illustration",
+        "widths": [480, 800, 1200],
+        "width": 480,
+        "height": 270,
+        "alt": "متابعة منسوب مياه المسبح ومنظومة تدوير المياه",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "villa-water-leak-pre-handover-checklist",
+      "title": "فحص تسربات المياه قبل استلام فيلا بالرياض",
+      "excerpt": "خطوات تحقق من شبكة المياه قبل تسليم الفيلا، حتى لا يظهر العطل بعد تركيب الأثاث والتشطيبات.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/villas",
+      "related": ["water-leak-detection/no-demolition"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-25",
+      "updated": "2026-12-25",
+      "image": {
+        "src": "assets/img/leak/villa-pre-handover-inspection-illustration",
+        "widths": [480, 800, 1200],
+        "width": 480,
+        "height": 270,
+        "alt": "مراجعة نقاط شبكة المياه في فيلا قبل الاستلام",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "water-pump-cycling-no-use",
+      "title": "مضخة المياه تعمل دون استخدام: تسرب أم خلل بالمنظومة؟",
+      "excerpt": "تكرار تشغيل المضخة قد يدل على فقد الضغط، لكنه لا يثبت وحده وجود كسر في الشبكة.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/villas",
+      "related": ["water-leak-detection/pipes-walls"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/leak/water-pump-cycling-illustration",
+        "widths": [480, 800, 1200],
+        "width": 480,
+        "height": 270,
+        "alt": "فحص منظومة ضغط المياه ومضخة المنزل",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "kitchen-sink-leak-supply-or-drain",
+      "title": "تسرب تحت حوض المطبخ: التغذية أم الصرف؟",
+      "excerpt": "توقيت ظهور البلل يساعد على تحديد الجهة التي تحتاج الفحص ويحمي الخزانة والتشطيب.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/bathrooms-kitchens",
+      "related": [],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/leak/kitchen-sink-cabinet-leak-illustration",
+        "widths": [480, 800, 1200],
+        "width": 480,
+        "height": 270,
+        "alt": "فحص وصلات المياه والصرف تحت حوض المطبخ",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "water-tank-overflow-float-valve",
+      "title": "فيضان خزان المياه وتعطل العوامة: كيف تشخص السبب؟",
+      "excerpt": "لا تستعجل عزل الخزان عند ظهور الفائض؛ افحص أولًا طريقة التعبئة والتحكم في مستوى الماء.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/tanks",
+      "related": [],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/leak/water-tank-overflow-illustration",
+        "widths": [480, 800, 1200],
+        "width": 480,
+        "height": 270,
+        "alt": "معاينة خط تغذية خزان المياه وفتحة الفائض",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "apartment-water-leak-unit-or-shared-pipe",
+      "title": "تسرب المياه في الشقق والعمائر بالرياض: كيف تحدد المصدر؟",
+      "excerpt": "لا تتهم الشقة العلوية بمجرد ظهور رطوبة؛ حدّد مسار الماء ووثّق الفحص بالتنسيق مع الأطراف.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/pipes-walls",
+      "related": ["water-leak-detection/bathrooms-kitchens"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/leak/apartment-shared-pipe-leak-illustration",
+        "widths": [480, 800, 1200],
+        "width": 480,
+        "height": 270,
+        "alt": "فحص رطوبة قرب مسار تمديدات مشتركة في عمارة",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "buried-meter-to-tank-water-leak-riyadh",
+      "title": "تسرب خط المياه بين العداد والخزان بالرياض",
+      "excerpt": "قد يكون الفقد خارج المنزل، في المسار بين العداد والخزان الأرضي، لا في الحمام أو المطبخ.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/pipes-walls",
+      "related": ["water-leak-detection/water-bill"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/leak/buried-meter-tank-line-illustration",
+        "widths": [480, 800, 1200],
+        "width": 480,
+        "height": 270,
+        "alt": "فني يعاين مسار خط تغذية المياه المدفون في حوش فيلا",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "ceiling-damp-after-rain-pipe-or-waterproofing",
+      "title": "رطوبة السقف بعد المطر بالرياض: مواسير أم عزل؟",
+      "excerpt": "توقيت ظهور الرطوبة وما يحدث خلال الأيام الجافة يساعد على تمييز مصدرها قبل اتخاذ قرار العزل.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/roofs",
+      "related": ["insulation/roofs"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/leak/ceiling-damp-after-rain-illustration",
+        "widths": [480, 800, 1200],
+        "width": 480,
+        "height": 270,
+        "alt": "معاينة بقعة رطوبة في سقف بعد الأمطار",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "wall-dampness-condensation-or-water-leak",
+      "title": "الفرق بين رطوبة الجدران وتسربات المياه والتكثف",
+      "excerpt": "مقارنة واضحة بين ثلاث مشكلات متشابهة في شكل البقعة ومختلفة في العلاج.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/dampness",
+      "related": ["water-leak-detection/pipes-walls"],
+      "cities": ["riyadh", "dammam"],
+      "featured": false,
+      "langs": ["ar"],
+      "published": "2026-12-24",
+      "updated": "2026-12-25",
+      "image": {
+        "src": "assets/img/leak/wall-moisture-or-condensation-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 270,
+        "alt": "فني يقيس رطوبة بقعة على جدار تحت نافذة عليها قطرات ماء",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "how-to-verify-water-leak-repair",
+      "title": "كيف تتأكد من نجاح إصلاح تسرب المياه؟ دليل الاستلام",
+      "excerpt": "قائمة استلام عملية تساعدك على التحقق من وقف مصدر الماء قبل إغلاق موضع الإصلاح.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/repair",
+      "related": ["water-leak-detection/pipes-walls", "water-leak-detection/under-tiles"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "langs": ["ar"],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/leak/water-leak-repair-verification-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 270,
+        "alt": "فني يراجع مقياس ضغط على شبكة مياه بعد إصلاح وصلة",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "water-pipe-leaks-inside-walls",
+      "title": "كشف تسربات المواسير داخل الجدران قبل التكسير",
+      "excerpt": "كيف يُحدد مصدر تسرب المواسير قبل فتح الجدار، ولماذا لا تكفي صورة حرارية وحدها؟",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/pipes-walls",
+      "related": ["water-leak-detection/no-demolition", "water-leak-detection/dampness"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "langs": ["ar"],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/leak/wall-pipe-leak-inspection-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 270,
+        "alt": "فني يستخدم كاميرا حرارية قرب بقعة رطوبة على جدار",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "water-tank-level-dropping-without-use",
+      "title": "أسباب انخفاض منسوب مياه الخزان دون استخدام",
+      "excerpt": "قبل إعادة عزل الخزان، اعرف هل الفقد من جسمه أم من المواسير أو المفيض.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/tanks",
+      "related": ["insulation/water-tanks"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "langs": ["ar"],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/leak/water-tank-level-inspection-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 270,
+        "alt": "فني يراجع مستوى الماء ووصلات خزان أرضي من فتحة آمنة",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "choose-water-leak-detection-company-riyadh",
+      "title": "كيف تختار أفضل شركة كشف تسربات المياه بالرياض بدون تكسير؟",
+      "excerpt": "سبعة أسئلة مهمة قبل حجز فحص تسربات المياه حتى تتجنب التكسير العشوائي.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/no-demolition",
+      "related": ["water-leak-detection/repair"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "langs": ["ar"],
+      "published": "2026-12-24",
+      "updated": "2026-12-25",
+      "image": {
+        "src": "assets/img/leak/non-destructive-leak-detection-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 270,
+        "alt": "فني يفحص جدار منزل بجهاز كشف تسربات غير إتلافي",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "hidden-water-leak-under-tiles-signs",
+      "title": "علامات تسرب المياه تحت البلاط وكيف تحدد المصدر",
+      "excerpt": "افهم علامات البلل الخفي ومتى تحتاج إلى فحص قبل رفع البلاط.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/under-tiles",
+      "related": ["water-leak-detection/bathrooms-kitchens"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "langs": ["ar"],
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/leak/hidden-leak-under-tiles-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 270,
+        "alt": "فني يفحص بلاط جدار حمام بجهاز قياس رطوبة في منزل",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "high-water-bill-sudden-increase-riyadh",
+      "title": "أسباب ارتفاع فاتورة المياه فجأة بالرياض وكيف تتصرف",
+      "excerpt": "فاتورة غير معتادة؟ تعرف على الأسباب التي تستحق الفحص قبل الاعتراض أو بدء إصلاحات عشوائية.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/water-bill",
+      "related": ["water-leak-detection/tanks"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/leak/high-water-bill-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 270,
+        "alt": "فني يفحص عداد المياه ويسجل قراءته في منزل",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "water-meter-moving-no-use",
+      "title": "عداد المياه يتحرك والصنابير مغلقة؟ أسباب وحلول",
+      "excerpt": "طريقة ملاحظة العداد بأمان، وما الذي يمكن أن تكشفه القراءة قبل معاينة شبكة المياه.",
+      "category": "water-leak-detection",
+      "hub": "water-leak-detection",
+      "primary": "water-leak-detection/water-bill",
+      "related": ["water-leak-detection/pipes-walls"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/leak/water-meter-no-use-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 270,
+        "alt": "يد فني بقفاز تشير إلى مؤشر عداد مياه منزلي دون فكه",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "old-house-renovation-steps",
+      "title": "خطوات ترميم بيت قديم بالترتيب: من أين تبدأ؟",
+      "excerpt": "ثماني مراحل مرتبة من الفحص إلى الاستلام، وما الذي تختبره قبل إغلاق الجدران والأرضيات.",
+      "category": "renovation",
+      "hub": "renovation",
+      "primary": "renovation/villas",
+      "related": ["renovation/buildings"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/renovation/old-house-renovation-steps-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "غرفة في بيت قديم أزيل دهان جدارها وظهرت عليه مواسير الكهرباء والماء قبل اللياسة",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "partial-or-full-renovation",
+      "title": "ترميم جزئي أم شامل؟ كيف تختار لمنزلك",
+      "excerpt": "جدول مقارنة وستة أسئلة تكشف هل يكفي تجديد جزء من المنزل أم أن العمل الشامل أوفر جهدًا.",
+      "category": "renovation",
+      "hub": "renovation",
+      "primary": "renovation/villas",
+      "related": ["renovation/buildings"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/renovation/partial-or-full-renovation-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "غرفة نصفها ببلاط قديم وجدار متقشر ونصفها الآخر ببلاط جديد وجدار مدهون",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "choose-renovation-contractor-riyadh",
+      "title": "كيف تختار مقاول ترميم في الرياض؟",
+      "excerpt": "أسئلة قبل التوقيع، وبنود تُكتب في عقد الترميم، ونقاط استلام لكل مرحلة.",
+      "category": "renovation",
+      "hub": "renovation",
+      "primary": "renovation/buildings",
+      "related": ["renovation/villas"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/renovation/choose-renovation-contractor-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "رجل بزي أخضر يحمل لوح ملاحظات ويشير إلى جدار متضرر أمام رجل بثوب أبيض، وكلاهما بخوذة",
+        "version": "20261224a"
+      }
+    },
+    {
+      "slug": "dangerous-wall-cracks",
+      "title": "تشققات الجدران الخطيرة: متى تحتاج مختصًا؟",
+      "excerpt": "جدول يفرّق بين الشق السطحي والشق الذي يستدعي مهندسًا، وطريقة بسيطة لمراقبته قبل الدهان.",
+      "category": "renovation",
+      "hub": "renovation",
+      "primary": "renovation/villas",
+      "related": ["water-leak-detection/dampness", "renovation/buildings"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "image": {
+        "src": "assets/img/renovation/wall-crack-inspection-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "يد بقفاز رمادي تقيس عرض شق مائل في جدار ببطاقة قياس شفافة",
+        "version": "20261224a"
+      }
+    },
     {
       "slug": "roof-insulation-cost-factors-riyadh",
       "title": "أسعار عزل الأسطح بالرياض: ما الذي يحدد تكلفة المتر؟",
@@ -145,7 +670,7 @@
       "category": "insulation",
       "hub": "insulation",
       "primary": "insulation/foundations-basements",
-      "related": ["insulation/waterproofing", "insulation/cementitious", "water-leak-detection/dampness"],
+      "related": ["insulation/waterproofing", "insulation/cementitious", "water-leak-detection/dampness", "renovation/buildings"],
       "cities": ["riyadh", "dammam"],
       "featured": false,
       "published": "2026-12-23",
@@ -334,11 +859,11 @@
       "category": "insulation",
       "hub": "insulation",
       "primary": "insulation/bathrooms-kitchens",
-      "related": ["water-leak-detection/bathrooms-kitchens", "water-leak-detection/dampness", "insulation/waterproofing"],
+      "related": ["water-leak-detection/bathrooms-kitchens", "water-leak-detection/dampness", "insulation/waterproofing", "renovation/bathrooms"],
       "cities": ["riyadh"],
       "featured": false,
       "published": "2026-12-21",
-      "updated": "2026-12-21",
+      "updated": "2026-12-23",
       "image": {
         "src": "assets/img/insulation/bathroom-ceiling-moisture-inspection-illustration",
         "widths": [480, 768, 1200, 1536],
@@ -355,11 +880,11 @@
       "category": "insulation",
       "hub": "insulation",
       "primary": "insulation/bathrooms-kitchens",
-      "related": ["insulation/cementitious", "insulation/waterproofing"],
+      "related": ["insulation/cementitious", "insulation/waterproofing", "renovation/bathrooms"],
       "cities": ["riyadh"],
       "featured": false,
       "published": "2026-12-21",
-      "updated": "2026-12-21",
+      "updated": "2026-12-23",
       "image": {
         "src": "assets/img/insulation/bathroom-floor-waterproofing-before-tiling-illustration",
         "widths": [480, 768, 1200, 1536],
@@ -439,11 +964,11 @@
       "category": "insulation",
       "hub": "insulation",
       "primary": "insulation/old-insulation-repair",
-      "related": ["insulation/roofs", "insulation/waterproofing"],
+      "related": ["insulation/roofs", "insulation/waterproofing", "renovation/villas"],
       "cities": ["riyadh"],
       "featured": false,
       "published": "2026-12-20",
-      "updated": "2026-12-20",
+      "updated": "2026-12-23",
       "image": {
         "src": "assets/img/insulation/old-roof-insulation-cracks-inspection-illustration",
         "widths": [480, 768, 1200, 1536],

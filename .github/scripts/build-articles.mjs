@@ -10,12 +10,15 @@
 // Usage:
 //   node .github/scripts/build-articles.mjs          write the pages
 //   node .github/scripts/build-articles.mjs --check  fail if any page is out of date (CI)
+//   node .github/scripts/build-articles.mjs --en-view  print {file: html}: the Arabic pages as the
+//     English builder must see them, without Arabic-only articles ("langs": ["ar"]). Writes nothing.
 // No dependencies, Node 20+.
 import fs from "fs";
 import path from "path";
 
 const root = process.cwd();
 const CHECK = process.argv.includes("--check");
+const EN_VIEW = process.argv.includes("--en-view");
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
 const exists = (f) => fs.existsSync(path.join(root, f));
 const errors = [];
@@ -59,6 +62,15 @@ for (const a of articles) {
     const body = (page.match(/<main[\s\S]*?<\/main>/) || [""])[0];
     for (const k of [a.hub, a.primary]) if (k && !new RegExp(`href="/?services/${k}["#?]`).test(body)) fail(`article ${id}: the article body has no contextual link to services/${k}`);
   }
+  // "langs": ["ar"] = no English version: the page must not announce one, and English pages never list it
+  a.arOnly = Array.isArray(a.langs) && !a.langs.includes("en");
+  if (a.langs !== undefined && !(Array.isArray(a.langs) && a.langs.includes("ar") && a.langs.every((l) => l === "ar" || l === "en"))) fail(`article ${id}: "langs" must be ["ar"] or ["ar", "en"]`);
+  if (a.slug && exists(`pages/articles/${a.slug}.html`)) {
+    const enPage = exists(`en/pages/articles/${a.slug}.html`);
+    if (a.arOnly && enPage) fail(`article ${id}: marked Arabic only but en/pages/articles/${a.slug}.html exists`);
+    if (!a.arOnly && !enPage) fail(`article ${id}: English page is missing (or set "langs": ["ar"])`);
+    if (a.arOnly && /<link[^>]+hreflang=|\/en\/articles\/[a-z0-9]/.test(read(`pages/articles/${a.slug}.html`))) fail(`article ${id}: Arabic only, so its page must not carry hreflang or link to an English copy`);
+  }
   const im = a.image || {};
   if (!im.src || !im.width || !im.height || !im.alt || !Array.isArray(im.widths) || !im.widths.length) fail(`article ${id}: image needs src, widths, width, height, alt`);
   else for (const w of im.widths) if (!exists(`${im.src}-${w}.webp`)) fail(`article ${id}: missing image ${im.src}-${w}.webp`);
@@ -78,7 +90,7 @@ for (const [key, s] of Object.entries(services)) {
 if (errors.length) done();
 
 // newest first; same date keeps the registry order
-const sorted = [...articles].sort((a, b) => b.published.localeCompare(a.published));
+const sorted = articles.filter((a) => !(EN_VIEW && a.arOnly)).sort((a, b) => b.published.localeCompare(a.published));
 
 const img = (a) => {
   const im = a.image;
@@ -88,20 +100,78 @@ const img = (a) => {
   return `<img src="${esc(first)}" srcset="${esc(srcset)}" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 360px" width="${im.width}" height="${im.height}" alt="${esc(im.alt)}" loading="lazy" decoding="async">`;
 };
 
+// ---- contact box (docs/ARTICLE-SEO-STANDARD.md, section 20): one component for article cards
+// (compact), article pages and service pages (zc-lg). Two direct links, no menu and no JavaScript.
+// The phone number and links come from the site's own data file, so there is one source for them.
+const site = (k) => (read("assets/js/data.js").match(new RegExp(`^\\s*${k}: "([^"]+)"`, "m")) || [])[1] || (fail(`assets/js/data.js: "${k}" not found`), "");
+const PHONE = site("phone"), PHONE_TEXT = site("phoneDisplay"), WA = site("whatsapp");
+const contactBox = (large, text) =>
+  `<div class="zc${large ? " zc-lg" : ""}"><p class="zc-n" dir="ltr">${PHONE_TEXT}</p>` +
+  `<div class="zc-b"><a class="zc-wa" href="https://wa.me/${WA}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">واتساب الآن</a>` +
+  `<a class="zc-tel" href="tel:${PHONE}">اتصال مباشر</a></div></div>`;
+// articles that also target another city leave the city out, so the sentence is never wrong
+const service = (a) => services[a.primary].name + ((a.cities || []).join() === "riyadh" ? " بالرياض" : "");
+// WhatsApp opens with a ready message, so the first message says what the customer wants. On cards and
+// article pages it names the article's service and title (tools/i18n/en_build.py, wa_en, reads this exact
+// sentence); on service and city pages it names the page (its H1; box_wa_en does the same in English).
+const waText = (a) => `السلام عليكم، أرغب في الاستفسار عن خدمة ${service(a)}، قرأت مقالكم بعنوان: ${a.title}${/[؟!.]$/.test(a.title) ? "" : "."}`;
+const pageText = (file, html) => {
+  const a = articles.find((x) => file === `pages/articles/${x.slug}.html`);
+  if (a) return waText(a);
+  const h1 = ((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || "").replace(/<[^>]*>/g, "").replace(/&amp;/g, "&");
+  // without the emoji, the word company, the list of cities («في الرياض والدمام والخبر») and a subtitle after the colon
+  const name = h1.replace(/^[^\p{L}\d]+/u, "").replace(/^(?:شركة|مقاول)\s+/, "خدمة ").replace(/\s+(?:في الرياض|بالرياض)\s+و.*$/, "").replace(/\s*:(?!.* في ).*$/, "").trim();
+  return file === "pages/articles/index.html" || !name ? "السلام عليكم، أرغب في الاستفسار عن خدمات زينوفا." : `السلام عليكم، أرغب في الاستفسار عن ${name}.`;
+};
+// The call / WhatsApp buttons of a closing cta-band become the box (the request button stays as it is),
+// and boxes already in the page are rewritten, so new pages and a changed number need no manual work.
+const BOX = /<div class="zc zc-lg">[\s\S]*?<\/a><\/div><\/div>/g;
+const unifyContact = (html, box) => html
+  .replace(/(<section class="cta-band"[\s\S]*?)<div class="cta-actions">([\s\S]*?)<\/div>/g, (all, before, inner) => {
+    if (before.includes("</section>") || inner.includes('class="zc')) return all;
+    const rest = inner.replace(/<a\b[^>]*(?:href="tel:|href="https:\/\/wa\.me\/|data-site="whatsapp")[^>]*>[\s\S]*?<\/a>/g, "");
+    return rest === inner ? all : `${before}<div class="cta-actions has-zc">${rest}${box}</div>`;
+  })
+  .replace(BOX, () => box);
+
 const card = (a, showCat) => {
   const href = `articles/${a.slug}`;
   const cat = showCat && categories[a.category] ? `<span class="art-cat">${esc(categories[a.category].name)}</span>` : "";
-  return `<article class="art-card">` +
+  return `<article class="art-card" data-cat="${esc(a.category)}">` +
     `<a class="art-media" href="${href}" tabindex="-1" aria-hidden="true">${img(a)}</a>` +
     `<div class="art-body">${cat}<h3><a href="${href}">${esc(a.title)}</a></h3>` +
-    `<p>${esc(a.excerpt)}</p>` +
+    `<p>${esc(a.excerpt)}</p>${contactBox(false, waText(a))}` +
     `<div class="art-foot"><time datetime="${a.published}">${arDate(a.published)}</time>` +
     `<a class="art-more" href="${href}" aria-label="اقرأ المزيد: ${esc(a.title)}">اقرأ المزيد <span aria-hidden="true">←</span></a></div>` +
     `</div></article>`;
 };
 
-const writes = [];
-const put = (file, html) => { if (read(file) !== html) writes.push([file, html]); };
+// the homepage closing band has no call button, so it keeps its own buttons
+const writes = new Map();
+const put = (file, html) => { const out = home && file === home.file ? html : unifyContact(html, contactBox(true, pageText(file, html))); if (read(file) !== out) writes.set(file, out); else writes.delete(file); };
+
+// ---- 0) article pages: one contact element after the introduction (before the table of contents,
+// else at the end of the first section). The closing call to action is the page's own cta-band.
+const ASK = /[ \t]*<!-- article-cta:start[^>]*-->[\s\S]*?<!-- article-cta:end -->\n?/;
+for (const a of EN_VIEW ? [] : articles) {
+  const file = `pages/articles/${a.slug}.html`;
+  let html = read(file);
+  const block = `      <!-- article-cta:start (generated by .github/scripts/build-articles.mjs; do not edit by hand) -->
+      <aside class="art-ask" data-cat="${esc(a.category)}" data-title="${esc(a.title)}" aria-label="تواصل معنا"><p><strong>تحتاج خدمة ${esc(service(a))}؟</strong> كلّمنا ونرتّب لك معاينة.</p>${contactBox(true, waText(a))}</aside>
+      <!-- article-cta:end -->
+`;
+  if (ASK.test(html)) html = html.replace(ASK, () => block);
+  else if (CHECK) { fail(`${file}: contact element after the introduction is missing (run node .github/scripts/build-articles.mjs)`); continue; }
+  else {
+    const main = html.indexOf("<main"), top = html.indexOf('<section class="section', main);
+    const toc = html.slice(top).search(/[ \t]*<nav class="art-toc"/);
+    const at = toc >= 0 ? top + toc : top + html.slice(top).search(/[ \t]*<\/div>\s*<\/section>/);
+    html = html.slice(0, at) + block + html.slice(at);
+  }
+  const end = (html.match(/<section class="cta-band"[\s\S]*?<\/section>/) || [""])[0];
+  if (!end.includes('href="tel:') || !end.includes('href="https://wa.me/')) fail(`${file}: needs a closing cta-band with call and WhatsApp links`);
+  put(file, html);
+}
 
 // ---- 1) related-articles section in hub, sub-service and city pages
 const START = "<!-- related-articles:start (generated by .github/scripts/build-articles.mjs from data/articles.json; do not edit by hand) -->";
@@ -156,7 +226,7 @@ for (const [key, svc] of Object.entries(services)) {
   const list = pick(full, svc);
   let html = read(svc.file);
   const had = BLOCK.test(html);
-  if (!list.length) { if (had) put(svc.file, html.replace(BLOCK, "")); continue; }
+  if (!list.length) { if (had) put(svc.file, realternate(html.replace(new RegExp(BLOCK.source + "\\n?"), ""))); continue; }
   const prevAlt = (() => {
     // background of the block = opposite of the section before it
     const before = had ? html.slice(0, html.search(BLOCK)) : null;
@@ -206,7 +276,7 @@ if (home) {
   let html = read(home.file);
   const list = [...sorted].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0)).slice(0, home.limit || 3);
   const block = `  ${H_START}
-  <section class="section art-home" id="latest-articles" aria-labelledby="latest-articles-title">
+  <section class="section art-home" id="latest-articles" aria-labelledby="latest-articles-title" data-perf-section="articles">
     <div class="container">
       <div class="section-head"><h2 id="latest-articles-title">${esc(home.title)}</h2><a href="articles" class="more">كل المقالات ←</a></div>
       <div class="art-cards">${list.map((a) => card(a, true)).join("")}</div>
@@ -257,8 +327,20 @@ const A_BLOCK = /[ \t]*<!-- articles-archive:start[^>]*-->[\s\S]*?<!-- articles-
   put(ARCH, html);
 }
 
+// ---- 4) contact box on every service and city page, linked to articles or not
+const htmlIn = (dir) => fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((e) =>
+  e.isDirectory() ? htmlIn(`${dir}/${e.name}`) : e.name.endsWith(".html") ? [`${dir}/${e.name}`] : []);
+// (leak-detection-*.html are old addresses that .htaccess redirects, so they are never shown)
+const cityFiles = fs.readdirSync(root).filter((f) => /^(electrical|painting|maintenance-contracts)-[a-z]+\.html$/.test(f));
+for (const f of [...htmlIn("pages"), ...cityFiles]) put(f, writes.get(f) ?? read(f));
+
+if (EN_VIEW) {
+  if (errors.length) done();
+  fs.writeSync(1, JSON.stringify(Object.fromEntries(writes)));
+  process.exit(0);
+}
 if (CHECK) {
-  for (const [f] of writes) fail(`${f} is out of date with data/articles.json (run node .github/scripts/build-articles.mjs)`);
+  for (const [f] of writes) fail(`${f} is out of date with data/articles.json or the contact box (run node .github/scripts/build-articles.mjs)`);
 } else {
   for (const [f, h] of writes) { fs.writeFileSync(path.join(root, f), h); console.log(`updated ${f}`); }
 }

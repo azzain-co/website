@@ -1,6 +1,6 @@
 /* Runs the real PHP API against a throwaway MySQL database in CI. Starts from the old tables to test the upgrade too. */
 import { execFileSync, spawn } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync, rmSync } from "node:fs";
 import assert from "node:assert/strict";
 
 if (!process.env.CI) { console.error("CI only: this script creates _private/config.php and a test database."); process.exit(1); }
@@ -35,7 +35,7 @@ class Client {
   async titles() { const r = await this.call("requests.php?a=mine"); assert.equal(r.ok, true); return r.requests.map((x) => x.title).sort(); }
 }
 const lastToken = (re) => { const m = [...readFileSync(MAIL, "utf8").matchAll(re)]; assert.ok(m.length, "no email was sent"); return m.at(-1)[1]; };
-const verifyToken = () => lastToken(/#verify=([0-9a-f]{64})/g), resetToken = () => lastToken(/reset\.html#([0-9a-f]{64})/g);
+const verifyToken = () => lastToken(/#verify=([0-9a-f]{64})/g), resetToken = () => lastToken(/\/reset#([0-9a-f]{64})/g);
 const request = (c, email, title) => c.call("requests.php?a=create", { type: "quote", email, phone: "0500000000", title, message: "m" });
 const reg = (c, email, extra = {}) => { sql("DELETE FROM attempts"); return c.call("auth.php?a=register", { name: "T", email, password: "password-1", ...extra }); };
 const test = async (name, fn) => { await fn(); console.log("✓ " + name); };
@@ -126,13 +126,14 @@ try {
   await test("the reset email never repeats the name typed at sign-up", async () => {
     const x = new Client(); await reg(x, "named@example.com", { name: "Click evil.example now" });
     await x.call("auth.php?a=forgot", { email: "named@example.com" });
-    assert.doesNotMatch(readFileSync(MAIL, "utf8").split("reset.html#").at(-2) ?? "", /evil\.example/); });
+    assert.doesNotMatch(readFileSync(MAIL, "utf8").split("/reset#").at(-2) ?? "", /evil\.example/); });
   await test("CSP reports are accepted and stored", async () => {
     const r = await fetch(`${BASE}/api/csp-report.php`, { method: "POST", headers: { "Content-Type": "application/csp-report" },
       body: JSON.stringify({ "csp-report": { "document-uri": "https://azzain.co/x?secret=1", "effective-directive": "script-src-elem", "blocked-uri": "https://evil.example/a.js" } }) });
     assert.equal(r.status, 204); assert.equal((await fetch(`${BASE}/api/csp-report.php`)).status, 405);
     const log = readFileSync(`_private/logs/csp-${new Date().toISOString().slice(0, 7)}.log`, "utf8");
-    assert.match(log, /evil\.example\/a\.js/); assert.doesNotMatch(log, /secret=1/); });
+    assert.match(log, /evil\.example\/a\.js/); assert.doesNotMatch(log, /secret=1/);
+    for (const f of readdirSync("_private/logs")) assert.equal(statSync(`_private/logs/${f}`).mode & 0o777, 0o600, `${f} must be readable by the owner only`); });
   assert.doesNotMatch(log, /PHP (Warning|Fatal|Deprecated|Notice)/);
 } catch (e) { console.error(log.split("\n").filter((l) => /PHP /.test(l)).join("\n")); throw e; }
 finally { php.kill(); rmSync("_private/config.php", { force: true }); rmSync("_private/sessions", { recursive: true, force: true }); rmSync("_private/logs", { recursive: true, force: true }); }
