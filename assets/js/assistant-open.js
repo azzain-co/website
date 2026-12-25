@@ -1,22 +1,25 @@
-/* Zainova assistant button: a small file on the pages that show the assistant. The visitor can drag it anywhere on the screen.
+/* Zainova assistant button: a small file on the pages that show the assistant. It starts centred under the header on every page, and the visitor can drag it anywhere on the screen.
    Nothing else is loaded until the visitor presses the button. */
 (() => {
-  const V = "?v=20261224i", en = document.documentElement.lang === "en";
-  const look = document.createElement("style");
-  look.textContent = `.zvb-open{position:fixed;inset-inline-start:16px;bottom:20px;z-index:44;display:flex;align-items:center;gap:10px;min-height:56px;padding:4px 18px 4px 5px;border:1px solid #f6dc98;border-radius:999px;background:linear-gradient(180deg,#f6dc98,#cda557);color:#0b2e25;font:700 1.06rem/1.25 Cairo,Tahoma,sans-serif;text-align:start;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.zvb-open.zvb-drag{cursor:grabbing;box-shadow:0 12px 28px rgba(0,0,0,.38)}.zvb-open img{pointer-events:none}[dir=rtl] .zvb-open{padding:4px 5px 4px 18px}.zvb-open img{width:46px;height:46px;border-radius:50%}.zvb-open small{display:block;font-size:.8rem;font-weight:600}.zvb-open[hidden]{display:none}.zvb-open:focus-visible{outline:3px solid #0b2e25;outline-offset:2px}@media (max-width:760px){.zvb-open{bottom:calc(80px + env(safe-area-inset-bottom))}}`;
-  const face = "/assets/img/zain.svg" + V, b = document.createElement("button"), pic = new Image(46, 46), text = document.createElement("span"), kind = document.createElement("small");
-  pic.alt = ""; pic.src = face; text.textContent = en ? "Ask Zain" : "اسأل زين"; kind.textContent = en ? "Automated assistant" : "المساعد الآلي";
-  b.type = "button"; b.title = en ? "Drag to move" : "اسحبه لتنقله"; b.className = "zvb-open"; text.append(kind); b.append(pic, text);
-  document.head.append(look); document.body.append(b);
+  const V = "?v=20261225za", en = document.documentElement.lang === "en";
+  const face = "/assets/img/zain.svg?v=20261224i";
+  // the button is written in the header of every page; a page without it (new or old copy) gets it here. Its style is in site.css
+  let b = document.getElementById("zain-btn");
+  if (!b) {
+    const pic = new Image(46, 46), text = document.createElement("span"), kind = document.createElement("small");
+    b = document.createElement("button"); b.type = "button"; b.id = "zain-btn"; b.className = "zvb-open"; b.title = en ? "Drag to move" : "اسحبه لتنقله";
+    pic.alt = ""; pic.src = face; text.textContent = en ? "Ask Zain" : "اسأل زين"; kind.textContent = en ? "Automated assistant" : "المساعد الآلي";
+    text.append(kind); b.append(pic, text); (document.getElementById("site-header") || document.body).append(b);
+  }
 
   // where the visitor left the button: a share of the free width and height, so it fits every screen and both languages
-  const KEY = "zain-place", root = document.documentElement, GAP = 8;
+  const KEY = "zain-spot", root = document.documentElement, GAP = 8;
   let place = null, from = null, moved = false, chat;
   try { const p = JSON.parse(localStorage.getItem(KEY)); if (p && p.x >= 0 && p.x <= 1 && p.y >= 0 && p.y <= 1) place = p; } catch (e) {}
   const room = () => { const bar = document.querySelector(".mobile-bar"), low = bar ? bar.getBoundingClientRect() : null, h = window.innerHeight; // never over the call and WhatsApp bar
     return { x: Math.max(1, root.clientWidth - b.offsetWidth - 2 * GAP), y: Math.max(1, (low && low.height && low.top > h / 2 ? Math.min(h, low.top) : h) - b.offsetHeight - 2 * GAP) }; };
   const put = () => {
-    if (place && !b.hidden) { const r = room(); Object.assign(b.style, { left: GAP + place.x * r.x + "px", top: GAP + place.y * r.y + "px", right: "auto", bottom: "auto" }); }
+    if (place && !b.hidden) { const r = room(); b.classList.add("zvb-moved"); Object.assign(b.style, { left: GAP + place.x * r.x + "px", top: GAP + place.y * r.y + "px", right: "auto", bottom: "auto" }); }
     if (chat && !chat.box.hidden) { chat.fit(); // on wide screens the chat opens where the button is; on phones it fills the width as before
       const s = chat.box.style, wide = place && window.innerWidth > 760, w = chat.box.offsetWidth, h = chat.box.offsetHeight, up = GAP + (parseFloat(s.getPropertyValue("--zvb-head")) || 0); // below the website header
       const at = wide ? { left: GAP + place.x * (root.clientWidth - w - 2 * GAP) + "px", top: up + place.y * Math.max(0, window.innerHeight - h - GAP - up) + "px", right: "auto", bottom: "auto" } : { left: "", top: "", right: "", bottom: "" };
@@ -33,6 +36,7 @@
   });
   const drop = (e) => { if (!from || e.pointerId !== from.id) return; from = null; b.classList.remove("zvb-drag"); if (moved) try { localStorage.setItem(KEY, JSON.stringify(place)); } catch (x) {} };
   b.addEventListener("pointerup", drop); b.addEventListener("pointercancel", drop);
+  b.addEventListener("mousedown", (e) => e.preventDefault()); // mouse: a picture under the button must not be picked up instead
   put(); addEventListener("resize", put); const follow = () => { if (chat && !chat.box.hidden) put(); }, head = document.getElementById("site-header"); // the header changes its height while scrolling
   addEventListener("scroll", follow, { passive: true }); if (head) new ResizeObserver(follow).observe(head); addEventListener("load", put); document.fonts?.ready.then(put);
 

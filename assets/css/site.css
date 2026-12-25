@@ -404,3 +404,17 @@ html[lang="en"] .site-header .menu>a:first-child:not(.btn):not(.lang-switch)::af
 @media (min-width:901px) and (max-width:1120px){html[lang="en"] .site-header .menu>a:first-child:not(.btn):not(.lang-switch){padding:4px 10px}}
 @media (min-width:901px) and (max-width:979px){html[lang="en"] .site-header .menu>a:first-child:not(.btn):not(.lang-switch){padding:3px 7px;margin-inline:-3px}}
 @media (max-width:900px){.site-header .menu>a:first-child:not(.btn):not(.lang-switch)::before{background-color:#0b2e25;border-color:#0b2e25}}
+/* «زين» assistant button: written in the header of every page, centred just under it. assistant-open.js lets the visitor drag it anywhere (class zvb-moved) */
+.zvb-open{position:absolute;top:calc(100% + 14px);inset-inline:0;z-index:-1;display:flex;align-items:center;gap:10px;width:max-content;min-height:56px;margin-inline:auto;padding:4px 18px 4px 5px;border:1px solid #f6dc98;border-radius:999px;background:linear-gradient(180deg,#f6dc98,#cda557);color:#0b2e25;font:700 1.06rem/1.25 Cairo,Tahoma,sans-serif;text-align:start;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.zvb-open.zvb-moved{position:fixed;z-index:44;margin:0}
+.zvb-open.zvb-drag{cursor:grabbing;box-shadow:0 12px 28px rgba(0,0,0,.38)}
+[dir=rtl] .zvb-open{padding:4px 5px 4px 18px}
+.zvb-open img{width:46px;height:46px;border-radius:50%;pointer-events:none}
+.zvb-open small{display:block;font-size:.8rem;font-weight:600}
+.zvb-open[hidden]{display:none}
+.zvb-open:focus-visible{outline:3px solid #0b2e25;outline-offset:2px}
+@media print{.zvb-open{display:none}}
+/* room for the button above the first line of the pages whose title starts right under the header */
+.city-hero.no-media{padding-top:62px}
+@media (max-width:760px){.page-banner{padding-top:78px}}
+@media (min-width:761px){.city-hero{padding-top:86px}}
