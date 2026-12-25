@@ -102,8 +102,8 @@
     "water-leak-detection/waterproofing": { "file": "pages/water-leak-detection/waterproofing.html", "name": "العزل المائي ومعالجة التسربات" },
     "water-leak-detection/tanks": { "file": "pages/water-leak-detection/tanks.html", "name": "كشف تسربات الخزانات" },
     "renovation": { "file": "pages/renovation/index.html", "name": "ترميم المنازل" },
-    "renovation/villas": { "file": "pages/renovation/villas.html", "name": "ترميم الفلل" },
-    "renovation/buildings": { "file": "pages/renovation/buildings.html", "name": "ترميم المباني" },
+    "renovation/villas": { "file": "pages/renovation/villas.html", "name": "ترميم الفلل", "limit": 6, "focus": ["renovation/villas"], "all": { "href": "articles#cat-renovation", "label": "كل مقالات الترميم" } },
+    "renovation/buildings": { "file": "pages/renovation/buildings.html", "name": "ترميم المباني", "limit": 6, "focus": ["renovation/buildings"], "all": { "href": "articles#cat-renovation", "label": "كل مقالات الترميم" } },
     "renovation/bathrooms": { "file": "pages/renovation/bathrooms.html", "name": "ترميم الحمامات" }
   },
   "cityPages": {
@@ -111,6 +111,50 @@
     "water-leak-detection": { "riyadh": "water-leak-detection/riyadh", "dammam": "water-leak-detection/dammam" }
   },
   "articles": [
+    {
+      "slug": "renovation-permit-riyadh",
+      "title": "هل ترميم المنزل يحتاج رخصة في الرياض؟",
+      "excerpt": "رخصة ترميم أم إضافة وتعديل أم هدم؟ المتطلبات من المصادر الرسمية، وأسئلة تحسم وضعك قبل البدء.",
+      "category": "renovation",
+      "hub": "renovation",
+      "primary": "renovation/buildings",
+      "related": ["renovation/villas"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "langs": ["ar"],
+      "published": "2026-12-25",
+      "updated": "2026-12-25",
+      "image": {
+        "src": "assets/img/renovation/renovation-permit-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "فيلا قديمة على جزء من واجهتها سقالة، وأمامها حاوية مخلفات ومخططات ملفوفة وخوذة خضراء",
+        "version": "20261226a"
+      }
+    },
+    {
+      "slug": "home-renovation-cost-factors-riyadh",
+      "title": "كم يكلف ترميم منزل بالرياض؟ ما الذي يحدد التكلفة",
+      "excerpt": "لماذا تختلف العروض للمنزل نفسه؟ عوامل التكلفة والمدة، وجدول يجعل المقارنة بينها عادلة.",
+      "category": "renovation",
+      "hub": "renovation",
+      "primary": "renovation/villas",
+      "related": ["renovation/buildings"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "langs": ["ar"],
+      "published": "2026-12-25",
+      "updated": "2026-12-25",
+      "image": {
+        "src": "assets/img/renovation/home-renovation-cost-factors-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "طاولة خشبية عليها مخطط غرفة وشريط قياس وثلاث عينات بلاط، وخلفها جدار تحت الترميم",
+        "version": "20261226a"
+      }
+    },
     {
       "slug": "home-water-leak-prevention-maintenance-checklist",
       "title": "جدول صيانة شبكة المياه المنزلية بالرياض",
