@@ -1,6 +1,6 @@
 <?php
 /* Customer reviews: anyone can send one, but it stays "pending" and is NOT shown on the site
-   until an admin approves it, from admin.html or from the signed link in the notification email.
+   until an admin approves it, from /admin or from the signed link in the notification email.
    The phone number is never shown publicly. */
 declare(strict_types=1);
 require __DIR__ . '/_lib.php';
@@ -80,7 +80,7 @@ if ($a === 'create') {
             . ($phone !== '' ? "الجوال (لا يظهر للزوار): $phone\n" : '')
             . "\n«{$text}»\n\n"
             . "للنشر أو الرفض افتح الرابط ده (صالح " . MOD_DAYS . " يوم، ومتبعتهوش لحد):\n" . mod_url($id, $created) . "\n\n"
-            . "أو من لوحة التحكم: " . rtrim(cfg()['site_url'] ?? 'https://azzain.co', '/') . "/admin.html (تبويب التقييمات)";
+            . "أو من لوحة التحكم: " . rtrim(cfg()['site_url'] ?? 'https://azzain.co', '/') . "/admin (تبويب التقييمات)";
         send_mail($notify, ($inv ? '✓ عميل موثّق: ' : '') . "تقييم جديد $stars/5 بانتظار موافقتك", $body);
     }
     out(['ok' => true]);

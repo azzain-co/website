@@ -10,19 +10,22 @@
 // Usage:
 //   node .github/scripts/build-articles.mjs          write the pages
 //   node .github/scripts/build-articles.mjs --check  fail if any page is out of date (CI)
+//   node .github/scripts/build-articles.mjs --en-view  print {file: html}: the Arabic pages as the
+//     English builder must see them, without Arabic-only articles ("langs": ["ar"]). Writes nothing.
 // No dependencies, Node 20+.
 import fs from "fs";
 import path from "path";
 
 const root = process.cwd();
 const CHECK = process.argv.includes("--check");
+const EN_VIEW = process.argv.includes("--en-view");
 const read = (f) => fs.readFileSync(path.join(root, f), "utf8");
 const exists = (f) => fs.existsSync(path.join(root, f));
 const errors = [];
 const fail = (m) => errors.push(m);
 
 const reg = JSON.parse(read("data/articles.json"));
-const { categories = {}, pages: services = {}, cityPages = {}, home = null, articles = [] } = reg;
+const { categories = {}, pages: services = {}, cityPages = {}, home = null, articles = [], author = null } = reg;
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
@@ -59,6 +62,16 @@ for (const a of articles) {
     const body = (page.match(/<main[\s\S]*?<\/main>/) || [""])[0];
     for (const k of [a.hub, a.primary]) if (k && !new RegExp(`href="/?services/${k}["#?]`).test(body)) fail(`article ${id}: the article body has no contextual link to services/${k}`);
   }
+  // "langs": ["ar"] = no English version: the page must not announce one, and English pages never list it
+  a.arOnly = Array.isArray(a.langs) && !a.langs.includes("en");
+  if (a.langs !== undefined && !(Array.isArray(a.langs) && a.langs.includes("ar") && a.langs.every((l) => l === "ar" || l === "en"))) fail(`article ${id}: "langs" must be ["ar"] or ["ar", "en"]`);
+  if (a.slug && exists(`pages/articles/${a.slug}.html`)) {
+    const enPage = exists(`en/pages/articles/${a.slug}.html`);
+    if (a.arOnly && enPage) fail(`article ${id}: marked Arabic only but en/pages/articles/${a.slug}.html exists`);
+    if (!a.arOnly && !enPage) fail(`article ${id}: English page is missing (or set "langs": ["ar"])`);
+    if (a.arOnly && /<link[^>]+hreflang=|\/en\/articles\/[a-z0-9]/.test(read(`pages/articles/${a.slug}.html`))) fail(`article ${id}: Arabic only, so its page must not carry hreflang or link to an English copy`);
+  }
+  if (a.author_role !== undefined && !["author", "editor"].includes(a.author_role)) fail(`article ${id}: "author_role" must be "author" (wrote it) or "editor" (approved it)`);
   const im = a.image || {};
   if (!im.src || !im.width || !im.height || !im.alt || !Array.isArray(im.widths) || !im.widths.length) fail(`article ${id}: image needs src, widths, width, height, alt`);
   else for (const w of im.widths) if (!exists(`${im.src}-${w}.webp`)) fail(`article ${id}: missing image ${im.src}-${w}.webp`);
@@ -75,10 +88,12 @@ for (const [key, s] of Object.entries(services)) {
   if (s.all && (!s.all.href || !s.all.label)) fail(`service ${key}: "all" needs href and label`);
   if (s.limit && !s.all) fail(`service ${key}: a page with "limit" needs an "all" link so every article stays reachable`);
 }
+if (!author || ["name", "role", "org", "page"].some((k) => !author[k])) fail('data/articles.json: "author" needs name, role, org and page');
+else if (!exists(`${author.page}.html`)) fail(`author page ${author.page}.html does not exist`);
 if (errors.length) done();
 
 // newest first; same date keeps the registry order
-const sorted = [...articles].sort((a, b) => b.published.localeCompare(a.published));
+const sorted = articles.filter((a) => !(EN_VIEW && a.arOnly)).sort((a, b) => b.published.localeCompare(a.published));
 
 const img = (a) => {
   const im = a.image;
@@ -88,20 +103,123 @@ const img = (a) => {
   return `<img src="${esc(first)}" srcset="${esc(srcset)}" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 360px" width="${im.width}" height="${im.height}" alt="${esc(im.alt)}" loading="lazy" decoding="async">`;
 };
 
+// ---- contact box (docs/ARTICLE-SEO-STANDARD.md, section 20): one component for article cards
+// (compact), article pages and service pages (zc-lg). Two direct links, no menu and no JavaScript.
+// The phone number and links come from the site's own data file, so there is one source for them.
+const site = (k) => (read("assets/js/data.js").match(new RegExp(`^\\s*${k}: "([^"]+)"`, "m")) || [])[1] || (fail(`assets/js/data.js: "${k}" not found`), "");
+const PHONE = site("phone"), PHONE_TEXT = site("phoneDisplay"), WA = site("whatsapp");
+const contactBox = (large, text) =>
+  `<div class="zc${large ? " zc-lg" : ""}"><p class="zc-n" dir="ltr">${PHONE_TEXT}</p>` +
+  `<div class="zc-b"><a class="zc-wa" href="https://wa.me/${WA}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">واتساب الآن</a>` +
+  `<a class="zc-tel" href="tel:${PHONE}">اتصال مباشر</a></div></div>`;
+// articles that also target another city leave the city out, so the sentence is never wrong
+const service = (a) => services[a.primary].name + ((a.cities || []).join() === "riyadh" ? " بالرياض" : "");
+// WhatsApp opens with a ready message, so the first message says what the customer wants. On cards and
+// article pages it names the article's service and title (tools/i18n/en_build.py, wa_en, reads this exact
+// sentence); on service and city pages it names the page (its H1; box_wa_en does the same in English).
+const waText = (a) => `السلام عليكم، أرغب في الاستفسار عن خدمة ${service(a)}، قرأت مقالكم بعنوان: ${a.title}${/[؟!.]$/.test(a.title) ? "" : "."}`;
+const pageText = (file, html) => {
+  const a = articles.find((x) => file === `pages/articles/${x.slug}.html`);
+  if (a) return waText(a);
+  const h1 = ((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || "").replace(/<[^>]*>/g, "").replace(/&amp;/g, "&");
+  // without the emoji, the word company, the list of cities («في الرياض والدمام والخبر») and a subtitle after the colon
+  const name = h1.replace(/^[^\p{L}\d]+/u, "").replace(/^(?:شركة|مقاول)\s+/, "خدمة ").replace(/\s+(?:في الرياض|بالرياض)\s+و.*$/, "").replace(/\s*:(?!.* في ).*$/, "").trim();
+  return file === "pages/articles/index.html" || !name ? "السلام عليكم، أرغب في الاستفسار عن خدمات زينوفا." : `السلام عليكم، أرغب في الاستفسار عن ${name}.`;
+};
+// The call / WhatsApp buttons of a closing cta-band become the box (the request button stays as it is),
+// and boxes already in the page are rewritten, so new pages and a changed number need no manual work.
+const BOX = /<div class="zc zc-lg">[\s\S]*?<\/a><\/div><\/div>/g;
+const unifyContact = (html, box) => html
+  .replace(/(<section class="cta-band"[\s\S]*?)<div class="cta-actions">([\s\S]*?)<\/div>/g, (all, before, inner) => {
+    if (before.includes("</section>") || inner.includes('class="zc')) return all;
+    const rest = inner.replace(/<a\b[^>]*(?:href="tel:|href="https:\/\/wa\.me\/|data-site="whatsapp")[^>]*>[\s\S]*?<\/a>/g, "");
+    return rest === inner ? all : `${before}<div class="cta-actions has-zc">${rest}${box}</div>`;
+  })
+  .replace(BOX, () => box);
+
 const card = (a, showCat) => {
   const href = `articles/${a.slug}`;
   const cat = showCat && categories[a.category] ? `<span class="art-cat">${esc(categories[a.category].name)}</span>` : "";
-  return `<article class="art-card">` +
+  return `<article class="art-card" data-cat="${esc(a.category)}">` +
     `<a class="art-media" href="${href}" tabindex="-1" aria-hidden="true">${img(a)}</a>` +
     `<div class="art-body">${cat}<h3><a href="${href}">${esc(a.title)}</a></h3>` +
-    `<p>${esc(a.excerpt)}</p>` +
+    `<p>${esc(a.excerpt)}</p>${contactBox(false, waText(a))}` +
     `<div class="art-foot"><time datetime="${a.published}">${arDate(a.published)}</time>` +
     `<a class="art-more" href="${href}" aria-label="اقرأ المزيد: ${esc(a.title)}">اقرأ المزيد <span aria-hidden="true">←</span></a></div>` +
     `</div></article>`;
 };
 
-const writes = [];
-const put = (file, html) => { if (read(file) !== html) writes.push([file, html]); };
+// the homepage closing band has no call button, so it keeps its own buttons
+const writes = new Map();
+const put = (file, html) => { const out = home && file === home.file ? html : unifyContact(html, contactBox(true, pageText(file, html))); if (read(file) !== out) writes.set(file, out); else writes.delete(file); };
+
+// ---- 0) article pages: one contact element after the introduction (before the table of contents,
+// else at the end of the first section). The closing call to action is the page's own cta-band.
+const ASK = /[ \t]*<!-- article-cta:start[^>]*-->[\s\S]*?<!-- article-cta:end -->\n?/;
+for (const a of EN_VIEW ? [] : articles) {
+  const file = `pages/articles/${a.slug}.html`;
+  let html = read(file);
+  const block = `      <!-- article-cta:start (generated by .github/scripts/build-articles.mjs; do not edit by hand) -->
+      <aside class="art-ask" data-cat="${esc(a.category)}" data-title="${esc(a.title)}" aria-label="تواصل معنا"><p><strong>تحتاج خدمة ${esc(service(a))}؟</strong> كلّمنا ونرتّب لك معاينة.</p>${contactBox(true, waText(a))}</aside>
+      <!-- article-cta:end -->
+`;
+  if (ASK.test(html)) html = html.replace(ASK, () => block);
+  else if (CHECK) { fail(`${file}: contact element after the introduction is missing (run node .github/scripts/build-articles.mjs)`); continue; }
+  else {
+    const main = html.indexOf("<main"), top = html.indexOf('<section class="section', main);
+    const toc = html.slice(top).search(/[ \t]*<nav class="art-toc"/);
+    const at = toc >= 0 ? top + toc : top + html.slice(top).search(/[ \t]*<\/div>\s*<\/section>/);
+    html = html.slice(0, at) + block + html.slice(at);
+  }
+  const end = (html.match(/<section class="cta-band"[\s\S]*?<\/section>/) || [""])[0];
+  if (!end.includes('href="tel:') || !end.includes('href="https://wa.me/')) fail(`${file}: needs a closing cta-band with call and WhatsApp links`);
+  put(file, withAuthor(html, a, file));
+}
+
+// ---- author identity (CLAUDE.md, permanent policy, section 3). Name, role and page come from "author" in
+// data/articles.json, so the line under the title, the card and the structured data always agree.
+// "author_role" of an article: "author" = wrote it, "editor" (default) = approved its publication.
+function withAuthor(html, a, file) {
+  const full = [author.prefix, author.name].filter(Boolean).join(" "), url = `https://azzain.co/${author.page}`;
+  const link = `<a href="/${author.page}" rel="author">${esc(full)}</a>`;
+  const line = `<span class="art-by">بواسطة ${link} — ${esc(author.role)} ل${esc(author.org)}</span>`;
+  // 1) the line under the title replaces the older forms; two older articles had no such line at all
+  const OLD = /<span(?: class="art-by")?>(?:إعداد: <b>زينوفا<\/b>|كتبه: <b>|بواسطة <)(?:(?!<\/span>)[\s\S])*<\/span>/;
+  if (OLD.test(html)) html = html.replace(OLD, () => line);
+  else html = html.replace(/(<section class="page-banner">[\s\S]*?<\/h1>(?:<p>[\s\S]*?<\/p>)?)(<\/div>)/, (m, before, end) =>
+    `${before}<p class="art-meta"><span>نُشر في <time datetime="${a.published}">${arDate(a.published)}</time></span><span>آخر تحديث <time datetime="${a.updated}">${arDate(a.updated)}</time></span>${line}</p>${end}`);
+  if (html.split(line).length !== 2) fail(`${file}: the author line must appear exactly once under the title`);
+  // 2) the card before the closing call to action
+  const role = a.author_role === "author" ? "كاتب هذا المقال." : "اعتمد نشر هذا المقال بصفته المحرر المسؤول.";
+  const block = `  <!-- article-author:start (generated by .github/scripts/build-articles.mjs; do not edit by hand) -->
+  <section class="art-author" aria-label="كاتب المقال"><div class="container narrow"><div class="art-author-card">
+    <svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><rect x="9" y="9" width="30" height="30" rx="3" transform="rotate(45 24 24)" fill="none" stroke="#cda557" stroke-width="2.5"/><path d="M18 31V23A6 6 0 0 1 30 23V31M15.5 31H32.5M24 17V14" fill="none" stroke="#cda557" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><p class="art-author-name">بواسطة ${link} — ${esc(author.role)} ل${esc(author.org)}</p><p>${role}</p><p class="art-author-note">المقال للتثقيف العام، ولا يُعد استشارة هندسية، ولا يغني عن فحص الحالة في موقعها.</p></div>
+  </div></div></section>
+  <!-- article-author:end -->
+`;
+  const CARD = /[ \t]*<!-- article-author:start[^>]*-->[\s\S]*?<!-- article-author:end -->\n?/;
+  html = html.replace(CARD, "");
+  const cta = html.search(/[ \t]*<section class="cta-band"/);
+  if (cta < 0) fail(`${file}: no closing cta-band to place the author card before`);
+  else html = html.slice(0, cta) + block + html.slice(cta);
+  // 3) styles, in the head so that site.css (cached for a year) does not change
+  const css = `  <style id="author-css">.art-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:14px;font-size:.9rem;opacity:.85}.art-by a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:4px}.art-author{padding:36px 0;background:var(--alt)}.section.alt+.art-author{background:none}.art-author-card{display:flex;align-items:center;gap:18px;background:#fff;border:1px solid #cda557;border-radius:14px;padding:18px 22px}.art-author-card svg{flex:none;background:#0b382f;border-radius:12px}.art-author-card p{margin:0}.art-author-name{color:var(--dark);font-weight:700}.art-author-name a{color:inherit;text-decoration:underline;text-decoration-color:#cda557;text-decoration-thickness:2px;text-underline-offset:4px}.art-author-card .art-author-note{font-size:.88rem;opacity:.8}@media (max-width:560px){.art-author-card{align-items:flex-start;padding:16px;gap:14px}.art-author-card svg{width:44px;height:44px}}</style>\n`;
+  html = html.replace(/[ \t]*<style id="author-css">[\s\S]*?<\/style>\n?/, "").replace(/<\/head>/, () => `${css}</head>`);
+  // 4) structured data: Person as author, the company as publisher (same @id as on the homepage).
+  // Google: the name alone goes in "name", the title in honorificPrefix, the job in jobTitle.
+  let n = 0;
+  html = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (all, src) => {
+    let d; try { d = JSON.parse(src); } catch { return all; }
+    if (d["@type"] !== "Article") return all;
+    n++;
+    d.author = { "@type": "Person", "@id": `${url}#person`, name: author.name, ...(author.prefix ? { honorificPrefix: author.prefix } : {}), jobTitle: author.role, url, worksFor: { "@id": "https://azzain.co/#business" } };
+    d.publisher = { "@type": "Organization", "@id": "https://azzain.co/#business", name: "زينوفا", url: "https://azzain.co/", logo: { "@type": "ImageObject", url: "https://azzain.co/assets/icons/icon-512.png" } };
+    return `<script type="application/ld+json">${JSON.stringify(d)}</script>`;
+  });
+  if (n !== 1) fail(`${file}: needs exactly one Article structured data block (found ${n})`);
+  return html;
+}
 
 // ---- 1) related-articles section in hub, sub-service and city pages
 const START = "<!-- related-articles:start (generated by .github/scripts/build-articles.mjs from data/articles.json; do not edit by hand) -->";
@@ -156,7 +274,7 @@ for (const [key, svc] of Object.entries(services)) {
   const list = pick(full, svc);
   let html = read(svc.file);
   const had = BLOCK.test(html);
-  if (!list.length) { if (had) put(svc.file, html.replace(BLOCK, "")); continue; }
+  if (!list.length) { if (had) put(svc.file, realternate(html.replace(new RegExp(BLOCK.source + "\\n?"), ""))); continue; }
   const prevAlt = (() => {
     // background of the block = opposite of the section before it
     const before = had ? html.slice(0, html.search(BLOCK)) : null;
@@ -206,7 +324,7 @@ if (home) {
   let html = read(home.file);
   const list = [...sorted].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0)).slice(0, home.limit || 3);
   const block = `  ${H_START}
-  <section class="section art-home" id="latest-articles" aria-labelledby="latest-articles-title">
+  <section class="section art-home" id="latest-articles" aria-labelledby="latest-articles-title" data-perf-section="articles">
     <div class="container">
       <div class="section-head"><h2 id="latest-articles-title">${esc(home.title)}</h2><a href="articles" class="more">كل المقالات ←</a></div>
       <div class="art-cards">${list.map((a) => card(a, true)).join("")}</div>
@@ -257,8 +375,20 @@ const A_BLOCK = /[ \t]*<!-- articles-archive:start[^>]*-->[\s\S]*?<!-- articles-
   put(ARCH, html);
 }
 
+// ---- 4) contact box on every service and city page, linked to articles or not
+const htmlIn = (dir) => fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((e) =>
+  e.isDirectory() ? htmlIn(`${dir}/${e.name}`) : e.name.endsWith(".html") ? [`${dir}/${e.name}`] : []);
+// (leak-detection-*.html are old addresses that .htaccess redirects, so they are never shown)
+const cityFiles = fs.readdirSync(root).filter((f) => /^(electrical|painting|maintenance-contracts)-[a-z]+\.html$/.test(f));
+for (const f of [...htmlIn("pages"), ...cityFiles]) put(f, writes.get(f) ?? read(f));
+
+if (EN_VIEW) {
+  if (errors.length) done();
+  fs.writeSync(1, JSON.stringify(Object.fromEntries(writes)));
+  process.exit(0);
+}
 if (CHECK) {
-  for (const [f] of writes) fail(`${f} is out of date with data/articles.json (run node .github/scripts/build-articles.mjs)`);
+  for (const [f] of writes) fail(`${f} is out of date with data/articles.json or the contact box (run node .github/scripts/build-articles.mjs)`);
 } else {
   for (const [f, h] of writes) { fs.writeFileSync(path.join(root, f), h); console.log(`updated ${f}`); }
 }

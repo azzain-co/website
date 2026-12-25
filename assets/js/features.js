@@ -109,7 +109,7 @@
           <div class="ba-handle" aria-hidden="true"></div>
           <input type="range" min="0" max="100" value="50" aria-label="${T("اسحب للمقارنة بين قبل وبعد", "Drag to compare before and after")}">
         </div>
-        <figcaption>${x.title}</figcaption>
+        <figcaption>${x.title} · ${T("صورة توضيحية", "Illustrative image")}</figcaption>
       </figure>`).join("");
     ba.addEventListener("input", (e) => {
       if (e.target.type === "range") e.target.parentElement.style.setProperty("--pos", e.target.value + "%");
@@ -119,7 +119,7 @@
   /* 5) حجز زيارة معاينة */
   const visit = document.getElementById("visit-form");
   if (visit) {
-    visit.querySelector("[name=service]").innerHTML = svcOptions() + `<option value="${T("عقد صيانة سنوي", "Annual maintenance contract")}">${T("عقد صيانة سنوي", "Annual maintenance contract")}</option>`;
+    visit.querySelector("[name=service]").innerHTML = svcOptions() + `<option value="${T("عقد رش حشرات سنوي", "Annual pest control contract")}">${T("عقد رش حشرات سنوي", "Annual pest control contract")}</option>`;
     visit.querySelector("[name=slot]").innerHTML = VISIT_SLOTS.map((s) => `<option>${s}</option>`).join("");
     const date = visit.querySelector("[name=date]");
     const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -140,9 +140,10 @@
       const day = new Date(d.date + "T12:00").toLocaleDateString(T("ar-SA-u-ca-gregory", "en-GB"), { weekday: "long", day: "numeric", month: "long", year: "numeric" });
       const svc = SERVICES.some((s) => s.id === d.service) ? svcName(d.service) : d.service;
       send([T("طلب حجز زيارة معاينة", "Site visit booking request"),
-        `${T("الشركة", "Company")}: ${d.company}`, `${T("المسؤول", "Contact")}: ${d.name}`, `${T("الجوال", "Mobile")}: ${d.phone}`,
+        `${T("الاسم", "Name")}: ${d.name}`, `${T("الجوال", "Mobile")}: ${d.phone}`,
         `${T("الخدمة", "Service")}: ${svc}`, `${T("الموعد", "Date")}: ${day}`, `${T("الوقت", "Time")}: ${d.slot}`,
-        `${T("العنوان", "Address")}: ${d.address}`, d.notes && `${T("ملاحظات", "Notes")}: ${d.notes}`], "visit", d);
+        `${T("العنوان", "Address")}: ${d.address}`, d.notes && `${T("ملاحظات", "Notes")}: ${d.notes}`,
+        T("المعاينة: مجانية عند الاتفاق على تنفيذ العمل، وإلا برسم ثابت ورمزي يغطي المواصلات.", "Visit: free if we agree on the work, otherwise a small fixed fee that covers transport.")], "visit", d);
     });
   }
 })();
