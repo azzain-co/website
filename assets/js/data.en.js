@@ -79,5 +79,5 @@ AUDIENCES.splice(0, AUDIENCES.length,
   { icon: "🏭", title: "Factories & warehouses", lead: "Protect assets and reduce downtime.",
     points: ["Waterproofing and insulation for large roofs", "Electrical panel and load maintenance", "Epoxy floor coatings", "Schedules that fit operating shifts"] },
   { icon: "🏗️", title: "Developers & facility managers", lead: "An execution partner you can rely on.",
-    points: ["Bulk fit-out and handover of units", "Maintenance contracts for whole portfolios", "Clear pricing per item", "A responsible engineer for every project"] }
+    points: ["Bulk fit-out and handover of units", "On-request maintenance for whole portfolios", "Clear pricing per item", "A responsible engineer for every project"] }
 );
