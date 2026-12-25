@@ -433,7 +433,21 @@ html[lang="en"] .site-header .menu>a:first-child:not(.btn):not(.lang-switch)::af
 }
 @media (min-width:901px) and (max-width:1120px){html[lang="en"] .site-header .menu>a:first-child:not(.btn):not(.lang-switch){padding:4px 10px}}
 @media (min-width:901px) and (max-width:979px){html[lang="en"] .site-header .menu>a:first-child:not(.btn):not(.lang-switch){padding:3px 7px;margin-inline:-3px}}
-@media (max-width:900px){.site-header .menu>a:first-child:not(.btn):not(.lang-switch)::before{background-color:#0b2e25;border-color:#0b2e25}}</style>
+@media (max-width:900px){.site-header .menu>a:first-child:not(.btn):not(.lang-switch)::before{background-color:#0b2e25;border-color:#0b2e25}}
+/* «زين» assistant button: written in the header of every page, centred just under it. assistant-open.js lets the visitor drag it anywhere (class zvb-moved) */
+.zvb-open{position:absolute;top:calc(100% + 14px);inset-inline:0;z-index:-1;display:flex;align-items:center;gap:10px;width:max-content;min-height:56px;margin-inline:auto;padding:4px 18px 4px 5px;border:1px solid #f6dc98;border-radius:999px;background:linear-gradient(180deg,#f6dc98,#cda557);color:#0b2e25;font:700 1.06rem/1.25 Cairo,Tahoma,sans-serif;text-align:start;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.zvb-open.zvb-moved{position:fixed;z-index:44;margin:0}
+.zvb-open.zvb-drag{cursor:grabbing;box-shadow:0 12px 28px rgba(0,0,0,.38)}
+[dir=rtl] .zvb-open{padding:4px 5px 4px 18px}
+.zvb-open img{width:46px;height:46px;border-radius:50%;pointer-events:none}
+.zvb-open small{display:block;font-size:.8rem;font-weight:600}
+.zvb-open[hidden]{display:none}
+.zvb-open:focus-visible{outline:3px solid #0b2e25;outline-offset:2px}
+@media print{.zvb-open{display:none}}
+/* room for the button above the first line of the pages whose title starts right under the header */
+.city-hero.no-media{padding-top:62px}
+@media (max-width:760px){.page-banner{padding-top:78px}}
+@media (min-width:761px){.city-hero{padding-top:86px}}</style>
   <script>document.documentElement.classList.add("js-anim")</script>
   <style id="home-css">.offer{display:table;margin:0 auto 24px;padding:12px 26px;border:2px solid #cfa95e;border-radius:14px;background:#fffaf0;color:#0b3b30;text-align:center;line-height:1.5}.offer b{display:block;font-size:1.6rem;font-weight:800}.offer span{display:block;font-size:1.05rem;font-weight:700}.rv-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.g-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px}.g-ico{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;flex:none}.g-ico svg{width:18px;height:18px}.rv-more{margin-top:16px;padding-top:16px;border-top:1px solid #eee;text-align:center}.rv-more p{margin-bottom:12px}@media (max-width:560px){.rv-actions .btn{width:100%}}.st-btn{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border-radius:12px;padding:2px 0;transition:background .2s}.st-btn:hover{background:color-mix(in srgb,var(--primary) 12%,transparent)}.menu.flash{animation:mflash 1.4s ease}@keyframes mflash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px var(--primary)}}.st-btn:focus-visible{outline:3px solid var(--primary);outline-offset:2px}.st-btn strong{display:block}.st-btn span{display:inline-flex;align-items:center;gap:4px;color:var(--muted);font-weight:600}.st-chev{color:var(--primary-dark);transition:transform .3s}.svc-grid{align-items:start}
 .svc-acc{position:relative;display:flex;flex-direction:column}
@@ -551,18 +565,11 @@ html[lang="ar"] [data-perf-section="work"]{--home-section-size:760px}html[lang="
 /* Render the opening hero in its final, fully visible position; keep decorative motion for interaction. */
 .js-anim .hero .eyebrow,.js-anim .hero h1,.js-anim .hero p,.js-anim .hero-actions{animation:none;transform:none;opacity:1}
 </style>
-  <style id="hero-zain">
-/* Homepage only: the assistant button has a fixed place under the header, in the page itself, so it shows at first paint */
-.hero.collage{padding-top:14px}
-.zvb-home{display:flex;width:fit-content;align-items:center;gap:10px;min-height:56px;margin:0 auto 20px;padding:4px 18px 4px 5px;border:1px solid #f6dc98;border-radius:999px;background:linear-gradient(180deg,#f6dc98,#cda557);color:#0b2e25;font:700 1.06rem/1.25 Cairo,Tahoma,sans-serif;text-align:start;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer}
-[dir=rtl] .zvb-home{padding:4px 5px 4px 18px}
-.zvb-home img{width:46px;height:46px;border-radius:50%}
-.zvb-home small{display:block;font-size:.8rem;font-weight:600}
-.zvb-home:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  <style id="hero-text">
 .hero .hero-ask{margin-bottom:12px;font-weight:700;line-height:1.85}
 .hero .hero-about{margin-bottom:18px;line-height:1.9}
 .hero .hero-cities{width:fit-content;margin-bottom:28px;padding:7px 22px;border-block:1px solid rgba(248,232,192,.55);color:var(--tone-gold);font-size:1.2rem;font-weight:700;line-height:1.5}
-@media (min-width:761px){.hero.collage{padding-top:24px}.zvb-home{margin-bottom:24px}.hero .hero-ask,.hero .hero-about{max-width:780px;font-size:1.08rem}.hero .hero-cities{font-size:1.35rem}}
+@media (min-width:761px){.hero .hero-ask,.hero .hero-about{max-width:780px;font-size:1.08rem}.hero .hero-cities{font-size:1.35rem}}
   </style>
 </head>
 <body data-page="home">
@@ -758,7 +765,7 @@ html[lang="ar"] [data-perf-section="work"]{--home-section-size:760px}html[lang="
         <button type="button" class="cc-btn cc-d" aria-haspopup="dialog" aria-expanded="false" aria-label="Country: Saudi Arabia"><img src="/assets/img/flags/sa.webp" width="24" height="18" alt=""><span>Saudi Arabia</span><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
         <a href="/en/contact#visit" class="btn btn-sm">Book a site visit</a>
       </nav>
-    </div></header>
+    </div><button type="button" class="zvb-open" id="zain-btn" title="Drag to move"><img src="/assets/img/zain.svg?v=20261224i" width="46" height="46" alt="" decoding="sync"><span>Ask Zain<small>Automated assistant</small></span></button></header>
   <main id="main">
 
   <section class="hero collage">
@@ -779,7 +786,6 @@ html[lang="ar"] [data-perf-section="work"]{--home-section-size:760px}html[lang="
         </svg>
       </div>
     <div class="container">
-      <button type="button" class="zvb-home" id="zain-home"><img src="/assets/img/zain.svg?v=20261224i" width="46" height="46" alt="" decoding="sync"><span>Ask Zain<small>Automated assistant</small></span></button>
       <span class="eyebrow">Maintenance and finishing for homes, villas and apartments</span>
       <h1 class="brand-title"><span class="hl">Zainova</span></h1>
       <p class="tagline">Everything your home needs in maintenance and finishing</p>
