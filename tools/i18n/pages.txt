@@ -58,6 +58,7 @@ pages/articles/pool-water-loss-pump-running.html
 pages/articles/villa-water-leak-pre-handover-checklist.html
 pages/articles/wall-drying-after-leak-repair.html
 pages/articles/waterproofing-after-leak-repair-or-plumbing-only.html
+pages/articles/home-water-leak-prevention-maintenance-checklist.html
 pages/electrical/ac-wiring.html
 pages/electrical/cctv-installation.html
 pages/electrical/ev-charger-installation.html
