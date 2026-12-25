@@ -79,7 +79,7 @@ for (const p of service) {
 // ---- 4) articles
 const STRUCTURAL = /شروخ|تشقق|حديد التسليح|صدأ الحديد|هبوط|أساسات|أعمدة|تدعيم|هدم جدار|إزالة جدار/;
 const keywords = new Map();
-const byline = `بواسطة ${author.prefix} ${author.name} — ${author.role} ل${author.org}`;
+const byline = `بواسطة ${[author.prefix, author.name].filter(Boolean).join(" ")} — ${author.role} ل${author.org}`;
 for (const a of articles) {
   const f = `pages/articles/${a.slug}.html`, p = pages.find((x) => x.f === f);
   if (!p) { fail(f, "indexable", "is missing or noindex"); continue; }
@@ -108,7 +108,7 @@ for (const a of articles) {
   if (art.length !== 1) fail(f, "article data", "needs one Article structured data block");
   else {
     const d = art[0], w = d.author || {};
-    if (w["@type"] !== "Person" || w.name !== author.name || w.honorificPrefix !== author.prefix || w.jobTitle !== author.role || w.url !== `https://azzain.co/${author.page}`) fail(f, "author data", "Article.author does not match the author in data/articles.json");
+    if (w["@type"] !== "Person" || w.name !== author.name || (w.honorificPrefix || "") !== (author.prefix || "") || w.jobTitle !== author.role || w.url !== `https://azzain.co/${author.page}`) fail(f, "author data", "Article.author does not match the author in data/articles.json");
     if ((d.publisher || {})["@id"] !== "https://azzain.co/#business") fail(f, "publisher data", "Article.publisher must be the company (https://azzain.co/#business)");
     if (d.datePublished !== a.published || d.dateModified !== a.updated) fail(f, "dates", "dates in the structured data differ from data/articles.json");
   }
@@ -146,6 +146,23 @@ for (const p of service.filter((x) => !NEW_OK.test(x.f))) {
   const own = text(p.main.replace(/<!-- related-articles:start[\s\S]*?related-articles:end -->/g, ""));
   const m = `${p.title} . ${p.desc} . ${own}`.match(/.{0,25}(?:مبان[يٍ]? جديدة|المباني الجديدة|مبنى جديد|بناء جديد|تحت الإنشاء).{0,25}/);
   if (m) fail(p.f, "new building", `work in new buildings is not confirmed for this service: «${m[0].trim()}»`);
+}
+
+// ---- safe content: the company never claims a licence, accreditation, engineering role or absolute guarantee
+const CLAIMS = [
+  /(?:شركة|زينوفا|شركتنا|نحن|فريقنا|فنيون|فنيين|مهندسونا|مهندسينا|كوادرنا)\s+(?:[ء-ي]+\s+)?(?:مرخص|معتمد|موثّق|موثق)(?:ة|ون|ين)?(?![ء-ي])/g,
+  /(?:إشراف|بإشراف|استشارات|استشاراتنا)\s+(?:هندسي|هندسية|مهندس|مهندسين)(?![ء-ي])/g,
+  /(?:حاصل|حاصلة|حاصلون|حائزون)\s+على\s+(?:شهاد|اعتماد|ترخيص|تراخيص)[ء-ي]*/g,
+  /(?:^|[^ء-ي])(?:نضمن|نتعهد|نكفل)(?![ء-ي])|ضمان\s+(?:مدى الحياة|كامل|شامل)|مضمون(?:ة)?\s+(?:100|تمامًا)/g,
+  /\b(?:our|we are|we're|fully|Zainova is(?: an?)?)\s+(?:licensed|certified|accredited)\b|\b(?:licensed|certified|accredited)\s+(?:company|team|technicians|contractor)\b|\bengineering supervision\b|\bwe guarantee\b|\blifetime (?:warranty|guarantee)\b/gi,
+];
+for (const p of pages) {
+  const s = `${p.title} . ${p.desc} . ${text(p.main)}`;
+  for (const re of CLAIMS) for (const m of s.matchAll(re)) {
+    const before = s.slice(Math.max(0, m.index - 45), m.index + 1);
+    if (/(?:^|[^ء-ي])[وف]?(?:لا|ليس|ليست|دون|بدون|لسنا|هل|من|اسأل|تأكد)(?![ء-ي])[^.؟!]*$/.test(before) || /\b(?:not|no|never|ask|is the|whether|a|an)\b[^.?!]*$/i.test(p.en ? before : "")) continue;
+    fail(p.f, "claim", `claims a licence, accreditation, engineering role or guarantee: «${s.slice(Math.max(0, m.index - 30), m.index + m[0].length + 30).trim()}»`);
+  }
 }
 
 // ---- 5) speed basics (Lighthouse itself stays in the written checklist)
