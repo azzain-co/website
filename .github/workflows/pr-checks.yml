@@ -13,7 +13,7 @@ jobs:
         run: |
           echo "The staging branch holds staging-only settings (password, noindex) and must never be merged into main."
           exit 1
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 20
