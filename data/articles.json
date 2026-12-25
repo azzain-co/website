@@ -115,6 +115,50 @@
   },
   "articles": [
     {
+      "slug": "occupied-building-renovation-plan",
+      "title": "ترميم عمارة مأهولة بالرياض: خطة تراعي السكان",
+      "excerpt": "قرار الملاك، وتسلسل المراحل، وعزل الغبار، وقطع الماء، ونموذج إشعار جاهز للسكان.",
+      "category": "renovation",
+      "hub": "renovation",
+      "primary": "renovation/buildings",
+      "related": [],
+      "cities": ["riyadh"],
+      "featured": false,
+      "langs": ["ar"],
+      "published": "2026-12-25",
+      "updated": "2026-12-25",
+      "image": {
+        "src": "assets/img/renovation/occupied-building-renovation-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "ممر عمارة سكنية يفصل فيه حاجز بلاستيكي منطقة الترميم عن طريق مغطى يصل إلى المصعد",
+        "version": "20261226a"
+      }
+    },
+    {
+      "slug": "old-villa-renovation-by-budget-riyadh",
+      "title": "ترميم الفلل القديمة بالرياض: كيف تجدد فيلتك حسب ميزانيتك؟",
+      "excerpt": "ثلاثة مسارات لتجديد فيلتك بالرياض: أعمال محددة، أو أجزاء كاملة، أو تجديد شامل، وما الذي تبدأ به في كل مسار.",
+      "category": "renovation",
+      "hub": "renovation",
+      "primary": "renovation/villas",
+      "related": [],
+      "cities": ["riyadh"],
+      "featured": false,
+      "langs": ["ar"],
+      "published": "2026-12-25",
+      "updated": "2026-12-25",
+      "image": {
+        "src": "assets/img/renovation/old-villa-renovation-by-budget-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "صالة فيلا أثناء التجديد، نصف جدارها بدهان جديد وأرضيتها ببلاط فاتح، وفيها سلم ودلاء دهان",
+        "version": "20261226a"
+      }
+    },
+    {
       "slug": "bathroom-renovation-without-demolition",
       "title": "تجديد الحمام بدون تكسير بالرياض: متى ينجح؟",
       "excerpt": "ما يمكن تجديده والبلاط في مكانه، وست علامات تعني أن التكسير أوفر، واختبارات قبل القرار.",
