@@ -139,6 +139,15 @@ for (const p of pages.filter((x) => !x.en)) {
   }
 }
 
+// Technical work in new buildings is confirmed (2026-12-25) for five kinds only: electrical, plumbing first
+// fix, marble and ceramic, insulation, termite soil spraying. Other service pages must not offer it.
+const NEW_OK = /^(?:pages\/(?:electrical|plumbing|marble-ceramic|insulation|pest-control)\/|electrical-)/;
+for (const p of service.filter((x) => !NEW_OK.test(x.f))) {
+  const own = text(p.main.replace(/<!-- related-articles:start[\s\S]*?related-articles:end -->/g, ""));
+  const m = `${p.title} . ${p.desc} . ${own}`.match(/.{0,25}(?:مبان[يٍ]? جديدة|المباني الجديدة|مبنى جديد|بناء جديد|تحت الإنشاء).{0,25}/);
+  if (m) fail(p.f, "new building", `work in new buildings is not confirmed for this service: «${m[0].trim()}»`);
+}
+
 // ---- 5) speed basics (Lighthouse itself stays in the written checklist)
 for (const p of pages.filter((x) => x.f.includes("pages/articles/") && !x.f.endsWith("index.html"))) {
   const hero = (p.main.match(/<img\b[^>]*>/) || [""])[0];
