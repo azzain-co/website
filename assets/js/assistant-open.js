@@ -1,7 +1,7 @@
 /* Zainova assistant button: a small file on the pages that show the assistant. The visitor can drag it anywhere on the screen.
    Nothing else is loaded until the visitor presses the button. */
 (() => {
-  const V = "?v=20261224h", en = document.documentElement.lang === "en";
+  const V = "?v=20261224i", en = document.documentElement.lang === "en";
   const look = document.createElement("style");
   look.textContent = `.zvb-open{position:fixed;inset-inline-start:16px;bottom:20px;z-index:44;display:flex;align-items:center;gap:10px;min-height:56px;padding:4px 18px 4px 5px;border:1px solid #f6dc98;border-radius:999px;background:linear-gradient(180deg,#f6dc98,#cda557);color:#0b2e25;font:700 1.06rem/1.25 Cairo,Tahoma,sans-serif;text-align:start;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.zvb-open.zvb-drag{cursor:grabbing;box-shadow:0 12px 28px rgba(0,0,0,.38)}.zvb-open img{pointer-events:none}[dir=rtl] .zvb-open{padding:4px 5px 4px 18px}.zvb-open img{width:46px;height:46px;border-radius:50%}.zvb-open small{display:block;font-size:.8rem;font-weight:600}.zvb-open[hidden]{display:none}.zvb-open:focus-visible{outline:3px solid #0b2e25;outline-offset:2px}@media (max-width:760px){.zvb-open{bottom:calc(80px + env(safe-area-inset-bottom))}}`;
   const face = "/assets/img/zain.svg" + V, b = document.createElement("button"), pic = new Image(46, 46), text = document.createElement("span"), kind = document.createElement("small");
