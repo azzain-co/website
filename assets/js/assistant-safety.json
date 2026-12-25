@@ -1,0 +1,198 @@
+{
+ "gas": {
+  "match": [
+   "(ريح|ريحه|رايحه|رائحه|اشم|شميت|شامم|شامين|شمينا|تسرب|تسريب|يسرب|تسرب|بتسرب|يهرب|تهرب|بتهرب|بيهرب|نسرب|مسرب).{0,30}(ال)?(غاز|بوتاجاز|بوتوجاز|انبوبه|اسطوانه|دافور)",
+   "(غاز|بوتاجاز|بوتوجاز|انبوبه|اسطوانه|دافور).{0,25}(ريحه|ريحته|ريحتها|رائحه|يسرب|تسرب|تسريب|بيسرب|بتسرب|يهرب|تهرب|بتهرب|بيهرب|مسرب|منفس|بينفس|ينفس)",
+   "gas.{0,20}(leak|smell|odou?r)",
+   "(smell|leak|leaking|odou?r).{0,20}\\bgas\\b"
+  ],
+  "ar": {
+   "title": "سلامتك أولًا: احتمال تسرب غاز",
+   "steps": [
+    "اقفل المحبس الرئيسي، وافتح النوافذ.",
+    "لا تشغل أو تطفئ أي مفتاح كهربائي.",
+    "ابتعد عن المكان واتصل بالدفاع المدني عند الحاجة."
+   ],
+   "after": "بعد زوال الخطر، اطلب فحص خط الغاز."
+  },
+  "en": {
+   "title": "Safety first: possible gas leak",
+   "steps": [
+    "Close the main valve and open the windows.",
+    "Do not switch any electrical switch on or off.",
+    "Move away from the area and call Civil Defence if needed."
+   ],
+   "after": "Once it is safe, request a gas line inspection."
+  },
+  "url": "/services/plumbing/gas-pipe-installation",
+  "pairs": [
+   [
+    "\\bال?غاز\\b|بغاز|بالغاز|\\bgas\\b",
+    "خايف|ريح|رائح|اشم|شميت|شامم|حاسس|كله|مليان|طالع|تنفيس|smell|leak|odou?r|hiss|طالع|يطلع|بيطلع|يصفر|مفتوح|بيصفر|صوت"
+   ],
+   [
+    "انبوب|اسطوان|دافور",
+    "تنفيس|بينفس|ينفس|يصفر|يطلع|ريح"
+   ]
+  ],
+  "not": [
+   "(غاز|gas).{0,12}(مكيف|تكييف|فريون|التلاجه|الثلاجه)"
+  ]
+ },
+ "wet": {
+  "match": [
+   "(مويه|المويه|ماء|الماء|ميه|الميه|مياه|المياه|بلل|رطوبه|يخر|ينقط|بينقط|بتنقط|تسريب|تسرب|مطر|غرقان).{0,45}(فيش|افياش|فيشه|كهرب|كهربا|كهرباء|اسلاك|سلك|لمبه|لمبات|طبلون|مقبس|مقابس|قاطع|كبس|بريزه|ثريا|نجفه)",
+   "(فيش|افياش|فيشه|اسلاك|طبلون|مقبس|مقابس|بريزه|لوحه الكهربا|لوحه الكهرباء).{0,30}(مويه|ماء|ميه|مياه|مبلول|مبلوله|مبلل|مبلله|رطب|غرقان)",
+   "(water|leak|leaking|wet|drip|dripping|flood|flooded).{0,40}(socket|outlet|plug|wire|wiring|electric|electrical|breaker|light fixture|fuse)",
+   "(socket|outlet|light fixture|lamp|light).{0,20}(water|dripping|leak)",
+   "(socket|outlet|wiring|electrical panel|breaker box).{0,25}(wet|water|flooded)"
+  ],
+  "not": [
+   "(تسريب|تسرب|مياه|ماء|مويه|ميه|سباك\\S*) و ?(ال|اعمال ?|صيانه ?)?(ال)?كهرب",
+   "كهرب\\S* و ?(ال|اعمال ?)?(سباك|مياه|ماء)",
+   "فاتور",
+   "(سخان|موتور|ماتور|دينمو|مضخه|heater|pump)(?!.*(فيش|سلك|اسلاك|طبلون|مقبس|socket|outlet|wire|breaker|panel))",
+   "electric\\S* and|plumb"
+  ],
+  "ar": {
+   "title": "سلامتك أولًا: ماء قريب من الكهرباء",
+   "steps": [
+    "ابتعد عن المنطقة ولا تلمس التجهيزات المبتلة.",
+    "افصل الكهرباء عن المنطقة المبتلة إن أمكن بأمان.",
+    "أغلق المحبس الرئيسي للمياه إذا كان الماء مستمرًا."
+   ],
+   "after": "بعدها تواصل معنا لتحديد مصدر الماء وفحص الكهرباء."
+  },
+  "en": {
+   "title": "Safety first: water near electricity",
+   "steps": [
+    "Move away from the area and do not touch wet fittings.",
+    "Switch off the power to the wet area if it is safe to do so.",
+    "Close the main water valve if the water keeps coming."
+   ],
+   "after": "Then contact us to find the water source and check the electrics."
+  },
+  "url": "/services/plumbing/emergency-plumbing",
+  "pairs": [
+   [
+    "كهرب|فيش|بريز|سلك|اسلاك|توصيل|قابس|كشاف|لمب|ثريا|نجف|طبلون|مقبس|مقابس|مفتاح النور|الكبس",
+    "مويه|ميه|\\bماء|الماء|بالماء|مطر|تسري|بلل|مبل|اتبل|غرق|ينقط|تنقط|بينقط|بتنقط|ماسور|رطوب"
+   ],
+   [
+    "socket|outlet|plug|wire|wiring|electric|breaker|lamp|light|switch|panel",
+    "water|\\brain|\\bwet\\b|drip|flood|leak"
+   ]
+  ]
+ },
+ "electric": {
+  "match": [
+   "(ريحه|رائحه|رايحه|ريحت).{0,20}(حريق|احتراق|شياط|محروق|حرق|شويط)",
+   "(شرار|شراره|شرر|نفضني|نفضتني|ينفضني|لسعتني|يشرر|بيشرر|صعق|صعقه|تكهرب|يكهرب|بيكهرب|بتكهرب|كهربني|كهربتني|يلتمس|ماس كهرب|التماس)",
+   "(فيش|فيشه|سلك|اسلاك|مفتاح|قاطع|طبلون|بريزه|كبس|لوحه).{0,25}(سايح|ساح|ذاب|ذايب|يحترق|احترق|محروق|محترق|حار|سخن|سخنه|بيسخن|يسخن|يولع|ولع|دخان)",
+   "(دخان|حريق|يولع|ولع).{0,25}(فيش|فيشه|سلك|اسلاك|مفتاح|قاطع|طبلون|كهرب|بريزه|لوحه)",
+   "(electric shock|get a shock|got a shock|shocks? me|shocked me|burning smell|smells? (like |of )?burn|sparks?\\b|sparking)",
+   "(socket|outlet|switch|wire|wiring|plug|breaker|panel).{0,25}(burn|burning|burnt|melt|melted|melting|hot|smok)",
+   "(smoke|burning).{0,25}(socket|outlet|switch|wire|wiring|plug|breaker|panel)",
+   "(المس|لمست|لمس|امسك).{0,25}(كهرب|تنمل|ينفض|بتنفض)"
+  ],
+  "ar": {
+   "title": "سلامتك أولًا: خطر كهربائي محتمل",
+   "steps": [
+    "افصل القاطع الخاص بالجزء المتأثر.",
+    "لا تستخدم الفيش أو الجهاز المرتبط به.",
+    "اذكر ما لاحظته عند طلب المعاينة حتى يبدأ الفحص من هذا الموضع."
+   ],
+   "after": "إذا ظهر لهب أو دخان، ابتعد واتصل بالدفاع المدني."
+  },
+  "en": {
+   "title": "Safety first: possible electrical hazard",
+   "steps": [
+    "Switch off the breaker for the affected part.",
+    "Do not use the socket or appliance connected to it.",
+    "Mention what you noticed when you request the visit so the inspection starts there."
+   ],
+   "after": "If you see flames or smoke, move away and call Civil Defence."
+  },
+  "url": "/services/electrical/repairs",
+  "pairs": [
+   [
+    "فيش|افياش|بريزه|بريزة|قابس|كبس|مفتاح|سلك|اسلاك|قاطع|طبلون|لوح|كهرب|لمبه|لمبات|ثريا|نجف|مقبس|مقابس|توصيل|دش|غساله|ثلاجه|تلاجه|حنفيه|فرن",
+    "حريق|احتراق|محترق|يحترق|محروق|دخان|شرار|شرر|\\bنار\\b|يولع|ولع|يطقطق|بتضرب|يضرب|بيضرب|تضرب|لسع|يلسع|بتلسع|اسود|سايح|ذايب|صعق|شايط|مكشوف|بتزن|يزن|تزن|سخن|ولعت|احس بكهرب|حاسس بكهرب"
+   ],
+   [
+    "اشم|شامم|ريح|رائح",
+    "حريق|احتراق|محروق|شياط"
+   ],
+   [
+    "smoke|burn|spark|shock|sizzl|buzzing|melt|black|tingl|exposed",
+    "socket|outlet|switch|wire|wiring|plug|breaker|panel|electric|tap|appliance|machine"
+   ]
+  ],
+  "not": [
+   "(سخان|غساله|فرن|دش|ثلاجه|تلاجه).{0,12}(مويه|ماء|ميه)"
+  ]
+ },
+ "structure": {
+  "match": [
+   "(شرخ|شروخ|شق|شقوق|تشقق|تشققات|مشروخ|مشروخه|صدع|كسر).{0,35}(عمود|العمود|اعمده|كمره|الكمره|خرسان|يكبر|بيكبر|يزيد|بيزيد|يتسع|يتوسع|بيتوسع|بيوسع|يوسع|كل يوم|كل اسبوع)",
+   "(عمود|اعمده|كمره|خرسانه).{0,25}(شرخ|شروخ|شق|شقوق|مشروخ|مشقق|تشقق|متشقق|مايل|منحني|يطيح|بيقع|تتساقط|تطيح)",
+   "(السقف|سقف|خرسانه|الجدار|الحيطه|المبنى|البيت|العماره).{0,15}(بيقع|هيقع|يطيح|طاح|وقع|ينهار|بينهار|هبط|يهبط|مايل|بيميل|مالت|مال$)",
+   "(حديد التسليح|حديد السقف|سيخ الحديد).{0,20}(ظاهر|طالع|باين|صدى|مصدي)",
+   "crack.{0,30}(column|beam|slab|growing|widening|getting bigger|bigger)",
+   "(column|beam|slab).{0,20}(crack|cracked)",
+   "(ceiling|wall|building).{0,20}(collaps|falling|sagging)"
+  ],
+  "not": [
+   "(بويه|دهان|صبغ|بلاط|سيراميك|جبس|ديكور|كهرب).{0,12}(بيقع|يطيح|طاح|وقع)"
+  ],
+  "ar": {
+   "title": "سلامتك أولًا: قد يحتاج الشق مهندسًا إنشائيًا",
+   "steps": [
+    "إذا ظهر الشق فجأة أو كان يتسع، أو سقطت قطع خرسانية، ابتعد عن المكان وأخله ممن فيه.",
+    "اتصل بالدفاع المدني على 911 في الرياض.",
+    "لا تضع دعامات بنفسك ولا تزل أي جزء قبل وصول المختصين."
+   ],
+   "after": "إن كان الشق ثابتًا دون هذه العلامات، اطلب مهندسًا إنشائيًا لتقييمه. لا يمكن الحكم على سلامة مبنى من وصف أو صورة."
+  },
+  "en": {
+   "title": "Safety first: this crack may need a structural engineer",
+   "steps": [
+    "If the crack appeared suddenly or is widening, or pieces of concrete fell, move away and clear the area.",
+    "Call Civil Defence on 911 in Riyadh.",
+    "Do not install props or remove any part yourself before specialists arrive."
+   ],
+   "after": "If the crack is stable and has none of these signs, ask a structural engineer to assess it. Nobody can judge a building from a description or a photo."
+  },
+  "url": "/articles/dangerous-wall-cracks",
+  "pairs": [
+   [
+    "\\bشق\\b|الشق|شقوق|شرخ|شروخ|مشروخ|تشقق|متشقق|مشقق|صدع",
+    "فجاه|عمود|كمره|خرسان|يكبر|بيكبر|يتوسع|بيوسع|يوسع|يتسع|يزيد|بيزيد|هزه|زلزال|مايل|هبط|هبوط"
+   ],
+   [
+    "خرسان",
+    "تتساقط|بتتساقط|يطيح|تطيح|طاح|بيقع|بتقع|سقط"
+   ],
+   [
+    "crack",
+    "column|beam|slab|wider|widen|bigger|growing|sudden|earthquake"
+   ],
+   [
+    "concrete",
+    "falling|fell|collaps"
+   ],
+   [
+    "السقف|سقف|الجدار|الحيطه|البلكون|الدرج|عمود|المبنى|العماره|الارض",
+    "منحني|نازل لتحت|ونازل|انفصل|مايل|بتميل|بيميل|تميل|هبط|تهتز|بتتهز|طقطق"
+   ],
+   [
+    "حديد",
+    "باين|ظاهر|طالع|صدى|مصدي"
+   ],
+   [
+    "balcony|ceiling|wall|floor|building|roof slab",
+    "sagging|tilting|leaning|bulging|collaps|sinking|bowing"
+   ]
+  ]
+ }
+}

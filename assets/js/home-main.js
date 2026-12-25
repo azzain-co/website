@@ -13,12 +13,12 @@
   document.body.insertAdjacentHTML("beforeend", `
     <nav class="mobile-bar" aria-label="${T("تواصل سريع", "Quick contact")}">
       <a href="tel:${SITE.phone}" class="mb-call">${ic("phone")}${T("اتصال", "Call")}</a>
-      <a href="${wa(T("مرحبًا، أرغب في التواصل بخصوص خدمات الصيانة والتشطيبات لمنشأتنا.", "Hello, I would like to discuss maintenance and fit-out services for our facility."))}" target="_blank" rel="noopener" class="mb-wa">${ic("chat")}${T("واتساب", "WhatsApp")}</a>
+      <a href="${wa(T("السلام عليكم، عندي مشكلة في البيت وأرغب في الاستفسار عن خدماتكم.", "Hello, I have a problem at home and would like to ask about your services."))}" target="_blank" rel="noopener" class="mb-wa">${ic("chat")}${T("واتساب", "WhatsApp")}</a>
       <a href="${ROOT}contact#quote" class="mb-quote">${ic("calendar")}${T("احجز معاينة", "Book a visit")}</a>
     </nav>`);
 
   document.body.insertAdjacentHTML("beforeend", `
-    <a class="wa-float" href="${wa(T("مرحبًا، أرغب في التواصل بخصوص خدمات الصيانة والتشطيبات لمنشأتنا.", "Hello, I would like to discuss maintenance and fit-out services for our facility."))}" target="_blank" rel="noopener" aria-label="${T("تواصل عبر واتساب", "Chat on WhatsApp")}">
+    <a class="wa-float" href="${wa(T("السلام عليكم، عندي مشكلة في البيت وأرغب في الاستفسار عن خدماتكم.", "Hello, I have a problem at home and would like to ask about your services."))}" target="_blank" rel="noopener" aria-label="${T("تواصل عبر واتساب", "Chat on WhatsApp")}">
       <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>
       <span>${T("تواصل واتساب", "WhatsApp us")}</span>
     </a>`);
@@ -85,7 +85,7 @@
     const k = el.dataset.site;
     if (k === "phone") { el.href = `tel:${SITE.phone}`; el.textContent = SITE.phoneDisplay; el.dir = "ltr"; }
     else if (k === "email") { el.href = `mailto:${SITE.email}`; el.textContent = SITE.email; }
-    else if (k === "whatsapp") { el.href = wa(T("مرحبًا، أرغب في طلب عرض سعر لمنشأتنا.", "Hello, I would like to request a quote for our facility.")); }
+    else if (k === "whatsapp") { el.href = wa(T("السلام عليكم، عندي مشكلة في البيت وأرغب في حجز معاينة.", "Hello, I have a problem at home and would like to book an inspection.")); }
     else if (k === "profile") { el.href = asset(SITE.profilePdf) || wa(T("مرحبًا، نرجو إرسال ملف تعريف الشركة (Company Profile).", "Hello, please send us your company profile.")); if (!SITE.profilePdf) el.target = "_blank"; }
     else el.textContent = SITE[k];
   });
@@ -131,7 +131,7 @@ document.addEventListener("click", (e) => { if (e.target.closest(".dd-btn")) unE
   ev.forEach(function (e) { addEventListener(e, on, { passive: true }); });
   setTimeout(on, 7000);
 })();
-/* زرار الدولة جنب اللغة: بيحفظ مفتاح الاتصال على جهاز الزائر ويستخدمه في خانات الجوال.
+/* زرار الدولة جنب اللغة: بيعرض العلم والاسم بس، والاختيار بيتحفظ على جهاز الزائر ومفتاح الاتصال بيتستخدم في خانات الجوال.
    مالوش علاقة بمناطق الخدمة (الخدمة داخل السعودية بس). الأعلام بتتحمّل لما القايمة تتفتح */
 (function () {
   const btns = [...document.querySelectorAll(".cc-btn")];
@@ -143,6 +143,7 @@ document.addEventListener("click", (e) => { if (e.target.closest(".dd-btn")) unE
   ];
   const KEY = "zn-country", PHONE = "input[type=tel][name=phone]";
   const flag = (c) => `/assets/img/flags/${c}.webp`, name = (c) => T(c[2], c[3]);
+  const short = (c) => T(c[2], c[0] === "ae" ? "UAE" : c[3]); // الاسم جوه الزرار: مختصر في الإنجليزي علشان المساحة
   let cur = LIST[0], pop = null, opener = null;
   try { cur = LIST.find((c) => c[0] === localStorage.getItem(KEY)) || cur; } catch (e) { /* التخزين مقفول: السعودية */ }
 
@@ -163,8 +164,8 @@ document.addEventListener("click", (e) => { if (e.target.closest(".dd-btn")) unE
     btns.forEach((b) => {
       const img = b.querySelector("img");
       if (img.getAttribute("src") !== flag(cur[0])) img.src = flag(cur[0]);
-      b.querySelector("span").textContent = "+" + cur[1];
-      b.setAttribute("aria-label", `${T("مفتاح الدولة", "Country code")}: ${name(cur)} +${cur[1]}`);
+      b.querySelector("span").textContent = short(cur);
+      b.setAttribute("aria-label", `${T("الدولة", "Country")}: ${short(cur)}`);
     });
     document.querySelectorAll(PHONE).forEach(hint);
   };
@@ -179,9 +180,9 @@ document.addEventListener("click", (e) => { if (e.target.closest(".dd-btn")) unE
       pop = document.createElement("div");
       pop.className = "cc-pop"; pop.hidden = true;
       pop.setAttribute("role", "dialog"); pop.setAttribute("aria-labelledby", "cc-title");
-      pop.innerHTML = `<p class="cc-title" id="cc-title">${T("مفتاح الدولة لرقم جوالك", "Your mobile country code")}</p>
+      pop.innerHTML = `<p class="cc-title" id="cc-title">${T("اختر دولتك", "Choose your country")}</p>
         <p class="cc-note">${T("خدماتنا داخل السعودية", "We work inside Saudi Arabia")}</p>
-        <ul>${LIST.map((c) => `<li><button type="button" data-cc="${c[0]}"><img src="${flag(c[0])}" width="20" height="15" alt=""><span>${name(c)}</span><b dir="ltr">+${c[1]}</b></button></li>`).join("")}</ul>`;
+        <ul>${LIST.map((c) => `<li><button type="button" data-cc="${c[0]}"><img src="${flag(c[0])}" width="32" height="24" alt=""><span>${name(c)}</span></button></li>`).join("")}</ul>`;
       pop.addEventListener("click", (e) => {
         const o = e.target.closest("[data-cc]");
         if (!o) return;

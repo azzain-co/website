@@ -366,11 +366,21 @@ def en_view():
     return _EN_VIEW
 
 
+def drop_ar_only_cards(src):
+    """remove "read also" cards of articles that have no English version ("langs": ["ar"])"""
+    reg = json.load(open(os.path.join(ROOT, 'data', 'articles.json'), encoding='utf8'))
+    for a in reg['articles']:
+        if 'en' not in a.get('langs', ['ar', 'en']):
+            src = re.sub(r'<a class="card symptom" href="articles/%s">.*?</a>' % re.escape(a['slug']), '', src, flags=re.S)
+    return src
+
+
 def build_page(ar_rel, d, ctx=None):
     """Return (english_html, missing_keys)."""
     src = en_view().get(ar_rel) or open(os.path.join(ROOT, ar_rel), encoding='utf8').read()
     if not ARTICLE_CTA_EN:
         src = ARTICLE_CTA.sub('', src)
+    src = drop_ar_only_cards(src)
     missing = []
     tree = Tree(src)
     out = src
@@ -408,7 +418,7 @@ def attr_pass(src, d, missing):
 SVG_TEXT = {'البحر الأحمر': 'Red Sea', 'الخليج العربي': 'Arabian Gulf', 'الرياض': 'Riyadh', 'الدمام': 'Dammam',
             'الخبر': 'Al Khobar', 'بريدة': 'Buraidah', 'المدينة المنورة': 'Madinah', 'جدة': 'Jeddah',
             'مكة المكرمة': 'Makkah', 'الطائف': 'Taif'}
-DATAENV = '20261224a'  # ?v= of assets/js/data.en.js
+DATAENV = '20261225a'  # ?v= of assets/js/data.en.js
 
 
 def head_fixups(s, ar_rel, d, missing):
