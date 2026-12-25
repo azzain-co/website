@@ -122,6 +122,23 @@ for (const a of articles) {
 }
 for (const p of pages) if (!p.en && !p.f.startsWith("pages/articles/")) for (const d of p.html.matchAll(/"@type":\s*"(AggregateRating|Review)"/g)) fail(p.f, "review data", `${d[1]} structured data without real reviews`);
 
+// ---- renovation and maintenance only: no page offers demolition or building from scratch.
+// Allowed: saying we do not build, official permit information, «كود البناء», «بدون تكسير».
+const OFFERS = [
+  /(?:مقاول|مقاولو|شركة|خدمة|خدمات|نقدم|ننفذ|ننفّذ|نتولى|نوفر|متخصصون في)\s+(?:أعمال\s+|خدمات\s+|خدمة\s+)?(?:ال)?(?:هدم|بناء)(?![ء-يً])/g,
+  /(?:^|[^ء-ي])[وف]?(?:نبني|نهدم|سنبني)(?![ء-ي])/g,
+  /(?:^|[^ء-ي])[وبل]?(?:بناء|تشييد|هدم)\s+(?:ال)?(?:فلل|فيلا|فيلتك|منازل|منزلك|بيوت|بيتك|عمائر|مبان|مباني|مبانٍ)(?![ء-ي])/g,
+  /(?:بناء|البناء)\s+من\s+الصفر/g,
+];
+for (const p of pages.filter((x) => !x.en)) {
+  const s = `${p.title} . ${p.desc} . ${text(p.main)}`;
+  for (const re of OFFERS) for (const m of s.matchAll(re)) {
+    const before = s.slice(Math.max(0, m.index - 45), m.index + 1);
+    if (/(?:^|[^ء-ي])[وف]?(?:لا|ليس|ليست|دون|بدون|لسنا|رخصة|رخص|تصريح)(?![ء-ي])[^.؟!]*$/.test(before)) continue;
+    fail(p.f, "builds", `text that offers demolition or new building: «${s.slice(Math.max(0, m.index - 25), m.index + m[0].length + 25).trim()}»`);
+  }
+}
+
 // ---- 5) speed basics (Lighthouse itself stays in the written checklist)
 for (const p of pages.filter((x) => x.f.includes("pages/articles/") && !x.f.endsWith("index.html"))) {
   const hero = (p.main.match(/<img\b[^>]*>/) || [""])[0];
