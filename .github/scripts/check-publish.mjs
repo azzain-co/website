@@ -135,6 +135,7 @@ for (const p of pages.filter((x) => !x.en)) {
   for (const re of OFFERS) for (const m of s.matchAll(re)) {
     const before = s.slice(Math.max(0, m.index - 45), m.index + 1);
     if (/(?:^|[^ء-ي])[وف]?(?:لا|ليس|ليست|دون|بدون|لسنا|رخصة|رخص|تصريح)(?![ء-ي])[^.؟!]*$/.test(before)) continue;
+    if (/^[^.؟!]*؟\s*لا[\s.،]/.test(s.slice(m.index + m[0].length, m.index + m[0].length + 80))) continue; // a question answered with «لا»
     fail(p.f, "builds", `text that offers demolition or new building: «${s.slice(Math.max(0, m.index - 25), m.index + m[0].length + 25).trim()}»`);
   }
 }
