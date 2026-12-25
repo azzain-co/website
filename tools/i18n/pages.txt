@@ -1,5 +1,6 @@
 index.html
 about.html
+author.html
 contact.html
 projects.html
 track.html
