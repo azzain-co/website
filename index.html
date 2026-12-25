@@ -552,6 +552,19 @@ html[lang="ar"] [data-perf-section="work"]{--home-section-size:760px}html[lang="
 /* Render the opening hero in its final, fully visible position; keep decorative motion for interaction. */
 .js-anim .hero .eyebrow,.js-anim .hero h1,.js-anim .hero p,.js-anim .hero-actions{animation:none;transform:none;opacity:1}
 </style>
+  <style id="hero-zain">
+/* Homepage only: the assistant button has a fixed place under the header, in the page itself, so it shows at first paint */
+.hero.collage{padding-top:14px}
+.zvb-home{display:flex;width:fit-content;align-items:center;gap:10px;min-height:56px;margin:0 auto 20px;padding:4px 18px 4px 5px;border:1px solid #f6dc98;border-radius:999px;background:linear-gradient(180deg,#f6dc98,#cda557);color:#0b2e25;font:700 1.06rem/1.25 Cairo,Tahoma,sans-serif;text-align:start;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer}
+[dir=rtl] .zvb-home{padding:4px 5px 4px 18px}
+.zvb-home img{width:46px;height:46px;border-radius:50%}
+.zvb-home small{display:block;font-size:.8rem;font-weight:600}
+.zvb-home:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero .hero-ask{margin-bottom:12px;font-weight:700;line-height:1.85}
+.hero .hero-about{margin-bottom:18px;line-height:1.9}
+.hero .hero-cities{width:fit-content;margin-bottom:28px;padding:7px 22px;border-block:1px solid rgba(248,232,192,.55);color:var(--tone-gold);font-size:1.2rem;font-weight:700;line-height:1.5}
+@media (min-width:761px){.hero.collage{padding-top:24px}.zvb-home{margin-bottom:24px}.hero .hero-ask,.hero .hero-about{max-width:780px;font-size:1.08rem}.hero .hero-cities{font-size:1.35rem}}
+  </style>
 </head>
 <body data-page="home">
   <header class="site-header" id="site-header">
@@ -767,10 +780,13 @@ html[lang="ar"] [data-perf-section="work"]{--home-section-size:760px}html[lang="
         </svg>
       </div>
     <div class="container">
+      <button type="button" class="zvb-home" id="zain-home"><img src="/assets/img/zain.svg?v=20261224i" width="46" height="46" alt="" decoding="sync"><span>اسأل زين<small>المساعد الآلي</small></span></button>
       <span class="eyebrow">صيانة وتشطيبات للبيوت والفلل والشقق</span>
       <h1 class="brand-title"><span class="hl">زينوفا</span></h1>
       <p class="tagline">كل ما يحتاجه بيتك من صيانة وتشطيب</p>
-      <p>تسريب مياه، أو عطل كهرباء، أو سطح يحتاج إلى عزل؟ نخدم أصحاب البيوت في الرياض والدمام والخبر: نعاين المشكلة، ونشرح لك الحل قبل أن نبدأ، ثم ننفذه وننظف المكان بعد العمل.</p>
+      <p class="hero-ask">تبحث عن أفضل شركة كشف تسربات المياه بالرياض، أو أفضل شركة عزل مائي وحراري بالرياض، أو أفضل شركة ترميمات وتشطيبات بالرياض؟</p>
+      <p class="hero-about">زينوفا وجهتك لخدمات صيانة المنازل والفلل والشقق، وأعمال السباكة الصحية والكهرباء، وصيانة المسابح، والدهانات والديكورات، وخدمات التجديد والتشطيب.</p>
+      <p class="hero-cities">الرياض – الدمام – الخبر</p>
       <div class="offer"><b>معاينة مجانية</b><span>عند الاتفاق على تنفيذ العمل</span></div>
       <div class="hero-actions">
         <a href="/contact#visit" class="btn">احجز معاينة</a>
@@ -969,7 +985,7 @@ html[lang="ar"] [data-perf-section="work"]{--home-section-size:760px}html[lang="
   <script src="assets/js/home-main.js?v=20261224m" defer></script>
   <script src="assets/js/features.js?v=20261224m" defer></script>
   <script src="assets/js/extras.js?v=20261224a" defer></script>
-  <script src="assets/js/assistant-open.js?v=20261224i" defer></script>
+  <script src="assets/js/assistant-open.js?v=20261225a" defer></script>
   <script>document.addEventListener("DOMContentLoaded",function(){ICONS.run()});</script>
   <script src="assets/js/home-anim.js?v=20261223a" defer></script>
   <script>(function(){var b=document.querySelector(".st-btn");if(!b)return;b.addEventListener("click",function(){var t=document.querySelector(".menu-toggle"),m=document.querySelector(".site-header .menu");window.scrollTo({top:0,behavior:"smooth"});if(t&&getComputedStyle(t).display!=="none"){if(!m||!m.classList.contains("open"))setTimeout(function(){t.click();},0);}else if(m){m.classList.remove("flash");void m.offsetWidth;m.classList.add("flash");var f=m.querySelector(".dd-top");if(f)f.focus({preventScroll:true});}});})();(function(){
