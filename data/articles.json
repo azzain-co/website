@@ -101,7 +101,9 @@
     "water-leak-detection/pools": { "file": "pages/water-leak-detection/pools.html", "name": "كشف تسربات المسابح" },
     "water-leak-detection/waterproofing": { "file": "pages/water-leak-detection/waterproofing.html", "name": "العزل المائي ومعالجة التسربات" },
     "water-leak-detection/tanks": { "file": "pages/water-leak-detection/tanks.html", "name": "كشف تسربات الخزانات" },
-    "renovation": { "file": "pages/renovation/index.html", "name": "ترميم المنازل" },
+    "electrical/installation": { "file": "pages/electrical/installation.html", "name": "تأسيس وتمديد الكهرباء" },
+    "plumbing/water-pipe-installation": { "file": "pages/plumbing/water-pipe-installation.html", "name": "تأسيس وتمديد مواسير المياه" },
+    "renovation": { "file": "pages/renovation/index.html", "name": "ترميم المنازل", "limit": 6, "variety": true, "focus": ["renovation/villas", "renovation/buildings", "renovation/bathrooms"], "all": { "href": "articles#cat-renovation", "label": "كل مقالات الترميم" } },
     "renovation/villas": { "file": "pages/renovation/villas.html", "name": "ترميم الفلل", "limit": 6, "focus": ["renovation/villas"], "all": { "href": "articles#cat-renovation", "label": "كل مقالات الترميم" } },
     "renovation/buildings": { "file": "pages/renovation/buildings.html", "name": "ترميم المباني", "limit": 6, "focus": ["renovation/buildings"], "all": { "href": "articles#cat-renovation", "label": "كل مقالات الترميم" } },
     "renovation/bathrooms": { "file": "pages/renovation/bathrooms.html", "name": "ترميم الحمامات" }
@@ -111,6 +113,50 @@
     "water-leak-detection": { "riyadh": "water-leak-detection/riyadh", "dammam": "water-leak-detection/dammam" }
   },
   "articles": [
+    {
+      "slug": "old-villa-inspection-before-buying",
+      "title": "فحص الفيلا القديمة قبل الشراء بالرياض",
+      "excerpt": "قائمة فحص من السطح إلى الحوش، وعلامات تخفيها الدهانات الجديدة، ومتى تطلب فاحصًا أو مهندسًا.",
+      "category": "renovation",
+      "hub": "renovation",
+      "primary": "renovation/villas",
+      "related": [],
+      "cities": ["riyadh"],
+      "featured": false,
+      "langs": ["ar"],
+      "published": "2026-12-25",
+      "updated": "2026-12-25",
+      "image": {
+        "src": "assets/img/renovation/old-villa-inspection-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "صالة فيلا قديمة في جدارها أثر رطوبة، وأمامها كشاف ولوح ملاحظات وجهاز قياس رطوبة",
+        "version": "20261226a"
+      }
+    },
+    {
+      "slug": "when-to-replace-old-house-wiring-plumbing",
+      "title": "متى تغير كهرباء وسباكة البيت القديم بالرياض؟",
+      "excerpt": "هل يكفي الإصلاح أم حان وقت التجديد؟ علامات الكهرباء والسباكة، والاختبارات قبل إغلاق الجدران.",
+      "category": "renovation",
+      "hub": "renovation",
+      "primary": "renovation/villas",
+      "related": ["electrical/installation", "plumbing/water-pipe-installation"],
+      "cities": ["riyadh"],
+      "featured": false,
+      "langs": ["ar"],
+      "published": "2026-12-25",
+      "updated": "2026-12-25",
+      "image": {
+        "src": "assets/img/renovation/old-house-wiring-plumbing-illustration",
+        "widths": [480, 768, 1200, 1536],
+        "width": 480,
+        "height": 320,
+        "alt": "جدار طوب مفتوح أثناء الترميم تظهر فيه تمديدات كهرباء وأنابيب مياه جديدة",
+        "version": "20261226a"
+      }
+    },
     {
       "slug": "renovation-permit-riyadh",
       "title": "هل ترميم المنزل يحتاج رخصة في الرياض؟",
