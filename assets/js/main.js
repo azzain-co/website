@@ -82,7 +82,7 @@
           <div class="dd-menu mega mega-2" id="leak-mega">
             ${col("faucet", "كشف التسربات حسب النوع", leakTypes)}
             ${col("tools", "خدمات الكشف والمعالجة", leakSvcs)}
-            <a class="mm-cta" href="/${LEAK}/no-demolition"><span><b>كشف وإصلاح التسربات</b><small>بأحدث الأجهزة وبدون تكسير</small></span>${mi("check")}</a>
+            <a class="mm-cta" href="/${LEAK}/no-demolition"><span><b>كشف وإصلاح التسربات</b><small>بالأجهزة قبل أي تكسير</small></span>${mi("check")}</a>
           </div>
         </div>`;
 
@@ -562,7 +562,7 @@
         <span class="tag">${catName(p.category)}</span>
         <h3>${p.title}</h3>
         <p>${p.desc}</p>
-        <dl class="meta"><div><dt>${T("نوع العميل", "Client type")}</dt><dd>${p.client}</dd></div><div><dt>${T("القطاع", "Sector")}</dt><dd>${p.sector}</dd></div><div><dt>${T("المدينة", "City")}</dt><dd>${p.location}</dd></div></dl>
+        
       </div>
     </article>`;
   /* صور المشاريع اللي بيرسمها الـ JS تحت أول شاشة: بتتحمل لما الزائر يقرب منها بالتمرير
