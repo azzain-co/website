@@ -25,7 +25,10 @@ function sec_log(string $event, array $data = [], string $file = 'security'): vo
     $dir = log_dir(); if (!$dir) return;
     $line = json_encode(['t' => gmdate('c'), 'ev' => $event, 'ip' => $_SERVER['REMOTE_ADDR'] ?? '', 'ua' => mb_substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 160)] + $data,
         JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-    @file_put_contents("$dir/$file-" . gmdate('Y-m') . '.log', $line . "\n", FILE_APPEND | LOCK_EX);
+    $path = "$dir/$file-" . gmdate('Y-m') . '.log';
+    $new = !is_file($path);
+    @file_put_contents($path, $line . "\n", FILE_APPEND | LOCK_EX);
+    if ($new) @chmod($path, 0600); // server-only: owner can read, nobody else
     if (random_int(1, 200) === 1) foreach (glob("$dir/*.log") ?: [] as $f) if (filemtime($f) < time() - 90 * 86400) @unlink($f);
 }
 /* Security alert by email to the owner (notify_email in the server config), at most 10 per hour. */
