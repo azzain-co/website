@@ -165,6 +165,9 @@ for (const p of pages) {
   }
 }
 
+// a professional title appears with the author's name only when data/articles.json sets it as "prefix"
+if (!author.prefix) for (const p of pages) if (/(?:المهندس|م\.|المستشار|الدكتور)\s*محمد|\b(?:Eng|Engineer|Dr)\.?\s+Moh/.test(text(p.html))) fail(p.f, "author title", "names the author with a professional title");
+
 // ---- 5) speed basics (Lighthouse itself stays in the written checklist)
 for (const p of pages.filter((x) => x.f.includes("pages/articles/") && !x.f.endsWith("index.html"))) {
   const hero = (p.main.match(/<img\b[^>]*>/) || [""])[0];
