@@ -11,10 +11,12 @@ Usage:
   python3 tools/i18n/en_build.py --missing <ar files...>   # list untranslated units
   python3 tools/i18n/en_build.py --build   <ar files...>   # write en/ pages
   python3 tools/i18n/en_build.py --check                   # CI: fail if an en/ page is out of date
+  python3 tools/i18n/en_build.py --freeze  <ar files...>   # keep the English page as it is before rewriting the Arabic one
   python3 tools/i18n/en_build.py --link                    # Arabic switchers/hreflang + sitemap.xml
 With no files, the pages listed in tools/i18n/pages.txt are used.
 After changing an Arabic page (or running build-articles.mjs), add any new
 Arabic text to en.json, then run --build and --link.
+Arabic-only changes: mark a new element with data-ar-only, or run --freeze before rewriting a whole page.
 """
 import json, re, sys, os, html, hashlib, subprocess
 from urllib.parse import quote, unquote
@@ -375,12 +377,71 @@ def drop_ar_only_cards(src):
     return src
 
 
+FROZEN = os.path.join(HERE, 'frozen')
+LIVE_BLOCK = re.compile(r'[ \t]*<!-- related-articles:start.*?<!-- related-articles:end -->', re.S)
+SECTION = re.compile(r'<section class="[^"]*"')
+FROZEN_PARTS = (re.compile(r'<title>.*?</title>', re.S),
+                re.compile(r'<meta (?:name|property)="(?:%s)" content="[^"]*">' % '|'.join(META_TEXT)),
+                re.compile(r'<script type="application/ld\+json">.*?</script>', re.S))
+
+
+def freeze(ar_rel):
+    """Keep the present Arabic text of a page as the source of its English page (owner 2026-12-25: new text is
+    Arabic only, English pages stay as they are). Header, footer, styles and article cards keep following the live page."""
+    src = en_view().get(ar_rel) or open(os.path.join(ROOT, ar_rel), encoding='utf8').read()
+    main = src[src.index('<main'):src.index('</main>')]
+    live = LIVE_BLOCK.search(main)
+    data = {'head': [p.findall(src) for p in FROZEN_PARTS], 'main': LIVE_BLOCK.sub('<!-- live-articles -->', main),
+            'articles_section': SECTION.search(live.group(0)).group(0) if live else ''}  # its background follows the frozen page
+    f = os.path.join(FROZEN, ar_rel[:-5] + '.json')
+    os.makedirs(os.path.dirname(f), exist_ok=True)
+    with open(f, 'w', encoding='utf8') as fh:
+        fh.write(json.dumps(data, ensure_ascii=False, indent=1) + '\n')
+
+
+def thaw(src, ar_rel):
+    """put the frozen text of a page (tools/i18n/frozen) back before it is translated"""
+    f = os.path.join(FROZEN, ar_rel[:-5] + '.json')
+    if not os.path.exists(f):
+        return src
+    data = json.load(open(f, encoding='utf8'))
+    live = LIVE_BLOCK.search(src)
+    block = SECTION.sub(data['articles_section'], live.group(0), count=1) if live else ''
+    main = data['main'].replace('<!-- live-articles -->', block)
+    for p, old in zip(FROZEN_PARTS, data['head']):
+        if len(p.findall(src)) != len(old):
+            sys.exit('%s: number of title, meta or JSON-LD tags differs from its frozen English source' % ar_rel)
+        it = iter(old)
+        src = p.sub(lambda m: next(it), src)
+    return src[:src.index('<main')] + main + src[src.index('</main>'):]
+
+
+def drop_ar_only_blocks(src):
+    """remove elements marked data-ar-only (text with no English version)"""
+    if 'data-ar-only' not in src:
+        return src
+    cuts = []
+
+    def walk(n):
+        for ch in n.children:
+            if isinstance(ch, tuple):
+                continue
+            if any(k == 'data-ar-only' for k, _ in ch.attrs):
+                cuts.append((ch.a, ch.d or ch.b))
+            else:
+                walk(ch)
+    walk(Tree(src).root)
+    for a, b in reversed(cuts):
+        src = src[:a].rstrip() + src[b:]
+    return src
+
+
 def build_page(ar_rel, d, ctx=None):
     """Return (english_html, missing_keys)."""
     src = en_view().get(ar_rel) or open(os.path.join(ROOT, ar_rel), encoding='utf8').read()
     if not ARTICLE_CTA_EN:
         src = ARTICLE_CTA.sub('', src)
-    src = drop_ar_only_cards(src)
+    src = drop_ar_only_blocks(thaw(drop_ar_only_cards(src), ar_rel))
     missing = []
     tree = Tree(src)
     out = src
@@ -554,6 +615,10 @@ def main():
     pairs = []
     for f in files:
         rel = os.path.relpath(os.path.abspath(os.path.join(ROOT, f)), ROOT)
+        if mode == '--freeze':
+            freeze(rel)
+            print('frozen', rel)
+            continue
         if mode == '--link':
             en_url = to_en_url(ar_url_of(rel))
             pairs.append((ar_url_of(rel), en_url))
