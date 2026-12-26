@@ -388,7 +388,7 @@ FROZEN_PARTS = (re.compile(r'<title>.*?</title>', re.S),
 def freeze(ar_rel):
     """Keep the present Arabic text of a page as the source of its English page (owner 2026-12-25: new text is
     Arabic only, English pages stay as they are). Header, footer, styles and article cards keep following the live page."""
-    src = en_view().get(ar_rel) or open(os.path.join(ROOT, ar_rel), encoding='utf8').read()
+    src = full_cities(en_view().get(ar_rel) or open(os.path.join(ROOT, ar_rel), encoding='utf8').read(), ar_rel)
     main = src[src.index('<main'):src.index('</main>')]
     live = LIVE_BLOCK.search(main)
     data = {'head': [p.findall(src) for p in FROZEN_PARTS], 'main': LIVE_BLOCK.sub('<!-- live-articles -->', main),
@@ -416,6 +416,17 @@ def thaw(src, ar_rel):
     return src[:src.index('<main')] + main + src[src.index('</main>'):]
 
 
+def full_cities(src, ar_rel):
+    """service pages that name Riyadh only for now: read the lines they had before (tools/i18n/city-focus.json,
+    [present line, earlier line]), so their English pages stay as they are"""
+    f = os.path.join(HERE, 'city-focus.json')
+    for new, old in (json.load(open(f, encoding='utf8')).get(ar_rel, []) if os.path.exists(f) else []):
+        if src.count(new) != 1:
+            sys.exit('%s: this line changed, update tools/i18n/city-focus.json too: %s' % (ar_rel, new[:160]))
+        src = src.replace(new, old)
+    return src
+
+
 def drop_ar_only_blocks(src):
     """remove elements marked data-ar-only (text with no English version)"""
     if 'data-ar-only' not in src:
@@ -438,7 +449,7 @@ def drop_ar_only_blocks(src):
 
 def build_page(ar_rel, d, ctx=None):
     """Return (english_html, missing_keys)."""
-    src = en_view().get(ar_rel) or open(os.path.join(ROOT, ar_rel), encoding='utf8').read()
+    src = full_cities(en_view().get(ar_rel) or open(os.path.join(ROOT, ar_rel), encoding='utf8').read(), ar_rel)
     if not ARTICLE_CTA_EN:
         src = ARTICLE_CTA.sub('', src)
     src = drop_ar_only_blocks(thaw(drop_ar_only_cards(src), ar_rel))
